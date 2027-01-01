@@ -19,3 +19,5 @@ Each entry: what went wrong or slowly, what changed, and whether it helped. Revi
 | 0 | Describing a style in words failed twice. | The coordinator draws a benchmark in the real medium, and lanes match it | Open |
 | 0 | One art lane had cast, 73 cards, scenes, map and icons. | Split in two, with a separate judge | Open |
 | 0 | Lanes tested against small seed data. Real content broke three learning tests the moment they met. | Merge content first and early; every lane merges `main` daily and before reporting | Open |
+| 0 | A usage limit stopped nine lanes at once. Seven had work that existed only in the container. | Automatic snapshots to `wip/<lane>`, an hourly restart check, `harness/RESUME.md` | Yes: resumed within minutes of the reset, nothing lost |
+| 0 | Nine lanes at full speed used a five-hour allowance in about one hour. | Design lane retired, lanes told to work economically, priority order for short capacity | Open |
