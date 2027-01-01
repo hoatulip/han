@@ -31,17 +31,15 @@ export function Plant({ days, size = 180 }: { days: number; size?: number }) {
   );
 }
 
-/** Seed, sprout, leaf, flower: four shapes, so growth never depends on colour. */
+/** Sketch, ink, colour, seal: four shapes, so progress never depends on colour alone. */
 export function GrowthMark({ n, size = 28 }: { n: Growth; size?: number }) {
   return (
     <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" class="growth">
-      <path d="M5 27c4-4 18-4 22 0z" fill={n ? '#8a6238' : '#d8cbb0'} />
-      {n === 0 && <circle cx="16" cy="20" r="4" fill="none" stroke="#8b8370" stroke-width="2" stroke-dasharray="2.5 2.5" />}
-      {n === 1 && <ellipse cx="16" cy="21" rx="5" ry="4" fill="#a97a43" stroke="#6b4a24" stroke-width="1.5" />}
-      {n >= 2 && <path d={n === 2 ? 'M16 25V16' : 'M16 25V11'} stroke="#3c6e2e" stroke-width="2.6" stroke-linecap="round" />}
-      {n >= 2 && <path d="M16 18c-7 1-9-4-9-7 6-1 9 2 9 7zM16 16c0-5 3-8 9-7 0 4-3 8-9 7z" fill="#6fa84f" stroke="#3c6e2e" stroke-width="1.3" />}
-      {n === 3 && <path d="M16 12c-4-2-4-7 0-9 4 2 4 7 0 9z" fill="#8cc063" stroke="#3c6e2e" stroke-width="1.3" />}
-      {n === 4 && <g>{[0, 72, 144, 216, 288].map((a) => <ellipse key={a} cx="16" cy="3.8" rx="3.3" ry="4.2" fill="#f5a8b4" stroke="#a5385a" stroke-width="1" transform={`rotate(${a} 16 8.4)`} />)}<circle cx="16" cy="8.4" r="2.8" fill="#ffd35c" stroke="#a5385a" stroke-width=".8" /></g>}
+      {n === 0 && <circle cx="16" cy="16" r="10" fill="none" stroke="#8b8370" stroke-width="2.4" stroke-dasharray="3 4" />}
+      {n === 1 && <path d="M22 7C14 3 5 8 5 17c0 8 9 12 16 9 6-3 8-10 5-15" fill="none" stroke="#24343a" stroke-width="2.8" stroke-linecap="round" />}
+      {n === 2 && <path d="M16 3C22 11 27 15 26 21 25 27 21 29 16 29S6 27 6 20C6 15 11 11 16 3Z" fill="#24343a" />}
+      {n === 3 && <><path d="M5 20C4 12 10 9 12 5c6 0 5 6 9 7 6 2 8 7 5 12-4 6-19 6-21-4Z" fill="#35a28f" /><path d="M14 27C12 21 18 20 20 15c6 1 9 5 6 9-3 4-8 4-12 3Z" fill="#f6a23c" /><path d="M6 18c1-5 4-6 6-9 2 4-1 8-6 9Z" fill="#e2573c" /></>}
+      {n === 4 && <><path d="M4 6C11 4 22 5 28 4 27 12 29 21 28 28 20 27 11 29 4 28 5 20 3 12 4 6Z" fill="#b0341f" /><path d="M10 17l4 5 8-12" fill="none" stroke="#fff3df" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></>}
     </svg>
   );
 }

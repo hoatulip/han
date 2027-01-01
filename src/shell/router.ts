@@ -1,4 +1,4 @@
-// Where the learner is. The address bar mirrors it when the page is allowed to (#/grove/日), so the phone's back button
+// Where the learner is. The address bar mirrors it when the page is allowed to (#/scroll/日), so the phone's back button
 // works; inside a sandboxed frame the same stack lives in memory.
 import { signal } from '@preact/signals';
 
@@ -6,9 +6,10 @@ export type Route =
   | { at: 'title' }
   | { at: 'map'; level?: string }      // level: its intro sheet is open
   | { at: 'play'; level: string }
-  | { at: 'grove'; glyph?: string }
+  | { at: 'scroll'; glyph?: string }
   | { at: 'write'; glyph: string }     // practise one character
   | { at: 'recall'; go?: boolean }     // go: the session itself
+  | { at: 'story'; world: string }     // the story so far, over the map
   | { at: 'settings' };                // a sheet over whichever tab was open
 
 export function toHash(r: Route): string {
@@ -17,10 +18,11 @@ export function toHash(r: Route): string {
     case 'title': return '#/';
     case 'map': return r.level ? `#/map/${part(r.level)}` : '#/map';
     case 'play': return `#/play/${part(r.level)}`;
-    case 'grove': return r.glyph ? `#/grove/${part(r.glyph)}` : '#/grove';
+    case 'scroll': return r.glyph ? `#/scroll/${part(r.glyph)}` : '#/scroll';
     case 'write': return `#/write/${part(r.glyph)}`;
     case 'recall': return r.go ? '#/recall/go' : '#/recall';
     case 'settings': return '#/settings';
+    case 'story': return `#/story/${part(r.world)}`;
   }
 }
 export function fromHash(hash: string): Route | null {
@@ -30,10 +32,11 @@ export function fromHash(hash: string): Route | null {
   switch (at) {
     case 'map': return { at, level: arg };
     case 'play': return arg ? { at, level: arg } : { at: 'map' };
-    case 'grove': return { at, glyph: arg };
-    case 'write': return arg ? { at, glyph: arg } : { at: 'grove' };
+    case 'scroll': return { at, glyph: arg };
+    case 'write': return arg ? { at, glyph: arg } : { at: 'scroll' };
     case 'recall': return { at, go: arg === 'go' };
     case 'settings': return { at };
+    case 'story': return arg ? { at, world: arg } : { at: 'map' };
     default: return null;
   }
 }

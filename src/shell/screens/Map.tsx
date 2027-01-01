@@ -1,21 +1,23 @@
 // The journey: one road climbing through six painted places, first light at the bottom, the moon at the top.
-// Levels are landmarks beside the road. The companion and up to three spirits walk from one to the next.
+// Levels are landmarks beside the road. The hero and the otter walk from one to the next.
 import { signal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Level, World } from '@/contract/types';
-import { Companion, Guardian, Icon, Spirit } from '@/art';
+import { Companion, Guardian, Icon } from '@/art';
 import { music, sfx } from '@/audio';
 import { allLevels, glyphs, worlds } from '@/content';
 import { t, tl } from '@/i18n';
-import { Landmark, MapArt, Scene } from '../land';
+import { Hero, Landmark, MapArt, Scene, story, type StoryBeat } from '../parts';
 import { between, kindIcon, layoutMap, MAP_W, pathThrough, type Section, type Spot } from '../levels';
 import { calm } from '../prefs';
 import { back, go, route } from '../router';
-import { currentIndex, fadedness, isOpen, isPassed, partyOf, save, totalStars, update } from '../store';
+import { currentIndex, fadedness, isOpen, isPassed, save, totalStars, update } from '../store';
 import { Stars, toast } from '../ui/bits';
+import { dueOnMap } from '../story';
 import { LevelSheet } from './LevelSheet';
+import { openStory, StoryPlayer, StorySheet } from './Story';
 
-/** Where the companion stood when the map was last seen, so it can walk to the next landmark. */
+/** Where the hero stood when the map was last seen, so it can walk to the next landmark. */
 const stoodAt = signal<number | null>(null);
 
 export const levelName = (l: Level): string => t(`shell.kind.${l.kind}`);
@@ -47,7 +49,16 @@ export function MapScreen() {
   const [away, setAway] = useState(false);
   const r = route.value;
   const chosen = r.at === 'map' && r.level ? allLevels.find((l) => l.id === r.level) : undefined;
-  const arriving = !s.arrived.includes(here.world.id) && isOpen(s, allLevels, now);
+  // What is shown over the map before it can be used: the beat after the last level, the title card, the arrival beat.
+  const due = dueOnMap(story, s.story, allLevels, now, isPassed(s, allLevels[now]!.id));
+  const after = due.filter((b) => b.when !== 'arrive'), arrive = due.filter((b) => b.when === 'arrive');
+  const carded = s.arrived.includes(here.world.id);
+  const [replay, setReplay] = useState<StoryBeat | null>(null);
+  const showing = replay ? 'replay' : after.length ? 'after' : !carded ? 'card' : arrive.length ? 'arrive' : null;
+  const arriving = showing !== null;
+  // The very first time, the road leads straight into level one.
+  const brandNew = useRef(!carded && now === 0 && !s.levels[allLevels[0]!.id]);
+  useEffect(() => { if (!showing && brandNew.current && r.at === 'map') { brandNew.current = false; go({ at: 'play', level: allLevels[0]!.id }); } }, [showing]);
   const topFor = (i: number) => (map.height - placeOf(i).y) * u - size.h * 0.6;
 
   useLayoutEffect(() => {
@@ -61,9 +72,9 @@ export function MapScreen() {
   }, []);
   useLayoutEffect(() => { scroller.current!.scrollTop = topFor(now); }, [size, now]);
 
-  // A level was just passed: walk there from the last landmark, each spirit a step behind.
+  // A level was just passed: walk there from the last landmark, the otter a step behind.
   useEffect(() => {
-    if (arriving) return;                                              // the title card is up; the walk waits for it
+    if (arriving) return;                                              // something is being told; the walk waits for it
     const old = stoodAt.value;
     stoodAt.value = now;
     if (old === null || now !== old + 1 || calm() || !group.current?.animate) return;
@@ -104,8 +115,6 @@ export function MapScreen() {
   const spot = placeOf(now), side = sideOf(spot, now - here.start);
   const px = (n: number) => `${(n * u).toFixed(1)}px`;
   const left = (x: number) => `calc(50% + ${px(x)})`;
-  // The companion stands on the road in front of the landmark; friends gather on the open side.
-  const friends = partyOf(s).slice(0, 3).map((id, k) => ({ id, x: spot.x - side * [44, 78, 20][k]!, y: spot.y + [4, -14, -30][k]! }));
   return (
     <main class="screen map" data-world={world.id}>
       <header class="hud">
@@ -116,18 +125,22 @@ export function MapScreen() {
       <div class="map-scroll" ref={scroller} onScroll={onScroll} tabIndex={-1}>
         <div class="map-land" style={{ height: px(map.height) }}>
           {map.sections.map((x, w) => <WorldPart key={x.world.id} x={x} u={u} near={Math.abs(w - seen) <= 1} now={now} top={w === map.sections.length - 1} open={open} />)}
-          <div class="walkers" ref={group} style={{ zIndex: 20 }}>
-            <button class="buddy" tabIndex={-1} aria-hidden="true" style={{ left: left(spot.x - side * 6), bottom: px(spot.y - 10) }} onClick={() => open(now)}>
+          <div class="walkers" ref={group} style={{ zIndex: 20, '--u': u } as never}>
+            <button class="buddy" tabIndex={-1} aria-hidden="true" style={{ left: left(spot.x - side * 8), bottom: px(spot.y - 12) }} onClick={() => open(now)}>
               {!isPassed(s, allLevels[now]!.id) && <span class="buddy-say">{t(now === 0 ? 'shell.start' : 'shell.next')}</span>}
-              <span class="bob"><Companion mood="happy" size={Math.round(70 * u)} /></span>
+              <Hero pose="stand" size={Math.round(92 * u)} />
             </button>
-            {friends.map((f, k) => <span key={f.id} class="friend" aria-hidden="true" style={{ left: left(f.x), bottom: px(f.y - 10) }}><span class="bob" style={{ animationDelay: `${-0.6 * (k + 1)}s` }}><Spirit id={f.id} mood="happy" size={Math.round(42 * u)} /></span></span>)}
+            <span class="friend" aria-hidden="true" style={{ left: left(spot.x - side * 56), bottom: px(spot.y - 16) }}><Companion size={Math.round(48 * u)} /></span>
           </div>
         </div>
       </div>
-      {away && <button class="map-back hl-btn is-small hl-pop" onClick={() => scroller.current!.scrollTo({ top: topFor(now), behavior: calm() ? 'auto' : 'smooth' })}><Companion size={30} /><span>{t('shell.backToMe')}</span></button>}
+      {away && <button class="map-back hl-btn is-small hl-pop" onClick={() => scroller.current!.scrollTo({ top: topFor(now), behavior: calm() ? 'auto' : 'smooth' })}><Icon name="map" size={20} /><span>{t('shell.backToMe')}</span></button>}
       {chosen && !arriving && <LevelSheet key={chosen.id} level={chosen} number={levelNumber(chosen)} onClose={() => back()} />}
-      {arriving && <Arrival world={here.world} onDone={() => update((x) => ({ arrived: [...x.arrived, here.world.id] }))} />}
+      {r.at === 'story' && !replay && <StorySheet world={here.world.id === r.world ? here.world.id : (worlds.find((w) => w.id === r.world) ?? here.world).id} onPlay={setReplay} />}
+      {showing === 'replay' && <StoryPlayer key={replay!.id} beats={[replay!]} faded={fadeOf(worlds.find((w) => w.id === replay!.world)!)} onDone={() => setReplay(null)} />}
+      {showing === 'after' && <StoryPlayer key={after[0]!.id} beats={after} faded={fadeOf(worlds.find((w) => w.id === after[0]!.world)!)} onDone={() => undefined} />}
+      {showing === 'card' && <Arrival world={here.world} onDone={() => update((x) => ({ arrived: [...new Set([...x.arrived, here.world.id])] }))} />}
+      {showing === 'arrive' && <StoryPlayer key={arrive[0]!.id} beats={arrive} faded={fadeOf(here.world)} onDone={() => undefined} />}
     </main>
   );
 }
@@ -153,7 +166,7 @@ function Arrival({ world, onDone }: { world: World; onDone: () => void }) {
         <span class="arrival-line"><i /><b>{tl(world.domain)}</b><i /></span>
         <span class="arrival-blurb">{tl(world.blurb)}</span>
       </span>
-      <span class="arrival-who" aria-hidden="true"><span class="bob"><Companion mood="wow" size={104} /></span>{partyOf(save.value).slice(0, 3).map((id) => <Spirit key={id} id={id} mood="happy" size={58} />)}</span>
+      <span class="arrival-who" aria-hidden="true"><Hero pose="walk" size={150} /><Companion size={78} /></span>
     </button>
   );
 }
@@ -173,11 +186,12 @@ function WorldPart({ x, u, near, now, top, open }: { x: Section; u: number; near
         <path class="p-stones" d={road} /></svg>}
       <div class="gate" style={{ height: px(170) }}>
         {start > 0 && <svg class="gate-cloud" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C14 40 42 42 54 52 66 24 108 26 120 48 138 30 166 32 180 50 200 26 238 28 252 50 270 36 294 38 308 52 326 32 360 36 370 54 382 46 394 50 400 58V78C380 92 352 88 340 76 322 92 290 90 278 76 260 90 226 92 212 76 192 92 158 90 146 76 126 90 96 90 82 76 62 92 30 90 18 76 10 84 2 82 0 78Z" /></svg>}
-        <div class="gate-card">
+        <button class="gate-card" onClick={() => { sfx('page'); openStory(world.id); }}>
           <h2>{tl(world.name)}</h2>
           <p class="hl-small">{closed ? t('shell.gateClosed') : tl(world.domain)}</p>
           <div class="gate-row"><span class="hl-progress" role="progressbar" aria-valuemin={0} aria-valuemax={spots.length} aria-valuenow={passed} aria-label={t('shell.worldProgress')}><i style={{ width: `${(passed / spots.length) * 100}%` }} /></span><b>{passed}/{spots.length}</b></div>
-        </div>
+          <span class="gate-more"><Icon name="book" size={16} /> {t('shell.story2')}</span>
+        </button>
       </div>
       <ol>
         {world.levels.map((l, i) => {

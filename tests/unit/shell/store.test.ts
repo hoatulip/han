@@ -56,16 +56,7 @@ describe('unlocking', () => {
   });
 });
 
-describe('party and colour', () => {
-  it('takes the last three friends until the learner chooses', async () => {
-    const a = await fresh();
-    a.update(() => ({ met: { 日: 1, 月: 2, 山: 3, 水: 4 } }));
-    expect(a.partyOf(a.save.value)).toEqual(['水', '山', '月']);
-    a.toggleParty('日');
-    expect(a.partyOf(a.save.value)).toEqual(['山', '月', '日']);
-    a.toggleParty('月');
-    expect(a.partyOf(a.save.value)).toEqual(['山', '日']);
-  });
+describe('colour', () => {
   it('a world goes from faded to full colour', async () => {
     const a = await fresh(), ls = [{ kind: 'brush', id: 'a', world: 'w1', glyphs: [] }] as Level[];
     expect(a.fadedness(a.save.value, ls, ['日'])).toBe(1);

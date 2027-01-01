@@ -5,20 +5,20 @@ import { route, swap, type Route } from './router';
 import { dueNow, save, storageWorks } from './store';
 import { sfx } from '@/audio';
 import { Boundary, PlayScreen, WriteScreen } from './screens/Play';
-import { GroveScreen } from './screens/Grove';
+import { AlbumScreen } from './screens/Album';
 import { MapScreen } from './screens/Map';
 import { RecallHome } from './screens/Recall';
 import { SettingsSheet } from './screens/Settings';
 import { TitleScreen } from './screens/Title';
 import { toast, Toaster } from './ui/bits';
 
-type Tab = 'map' | 'grove' | 'recall';
-const tabs: { at: Tab; icon: IconName }[] = [{ at: 'map', icon: 'map' }, { at: 'grove', icon: 'grove' }, { at: 'recall', icon: 'recall' }];
+type Tab = 'map' | 'scroll' | 'recall';
+const tabs: { at: Tab; icon: IconName }[] = [{ at: 'map', icon: 'map' }, { at: 'scroll', icon: 'grove' }, { at: 'recall', icon: 'recall' }];
 
 export function App() {
   const r = route.value;
   const tab = useRef<Tab>('map');
-  if (r.at === 'map' || r.at === 'grove' || r.at === 'recall') tab.current = r.at;
+  if (r.at === 'map' || r.at === 'scroll' || r.at === 'recall') tab.current = r.at;
   const warned = useRef(false);
   useEffect(() => { if (!storageWorks.value && !warned.current && r.at === 'map') { warned.current = true; toast(t('shell.noStorageToast')); } }, [r.at]);
 
@@ -32,17 +32,17 @@ export function App() {
   );
 }
 
-const toKey = (r: Route, tab: Tab) => (r.at === 'settings' ? tab : r.at === 'play' ? `play ${r.level}` : r.at);
+const toKey = (r: Route, tab: Tab) => (r.at === 'settings' ? tab : r.at === 'story' ? 'map' : r.at === 'play' ? `play ${r.level}` : r.at);
 
 function screen(r: Route, tab: Tab) {
   if (r.at === 'title') return <TitleScreen />;
   if (r.at === 'play') return <PlayScreen key={r.level} levelId={r.level} />;
   if (r.at === 'write') return <WriteScreen glyph={r.glyph} />;
-  const at = r.at === 'settings' ? tab : r.at;
+  const at = r.at === 'settings' ? tab : r.at === 'story' ? 'map' : r.at;
   const busy = r.at === 'recall' && r.go;
   return (
     <div class="tabs">
-      {at === 'map' ? <MapScreen /> : at === 'grove' ? <GroveScreen /> : <RecallHome />}
+      {at === 'map' ? <MapScreen /> : at === 'scroll' ? <AlbumScreen /> : <RecallHome />}
       {!busy && <Nav at={at} />}
       {r.at === 'settings' && <SettingsSheet />}
     </div>

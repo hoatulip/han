@@ -1,10 +1,11 @@
-// Daily recall: "the spirits remember you". Nothing here can be lost, broken or owed.
+// Daily recall: "fresh ink for characters met before". Nothing here can be lost, broken or owed.
 import { useEffect, useState } from 'preact/hooks';
-import { Companion, Icon, Scene, Spirit } from '@/art';
+import { Companion, Icon } from '@/art';
 import { music, sfx } from '@/audio';
 import { locale, t } from '@/i18n';
 import { glyphs, worlds } from '@/content';
 import { LANTERNS, lanterns, months } from '../growth';
+import { CharCard, Hero, Scene } from '../parts';
 import { back, go, route } from '../router';
 import { dayOf, dueNow, recordResult, save } from '../store';
 import { Says } from '../ui/bits';
@@ -34,7 +35,7 @@ export function RecallHome() {
         <h1 class="hl-h1 hl-onscene">{t('shell.recall')}</h1>
         <section class="hl-card recall-card">
           {due.length > 0 ? <>
-            <div class="recall-who" aria-hidden="true">{who.length ? who.map((id) => <span key={id}><Spirit id={id} mood="happy" size={84} /></span>) : <Companion mood="happy" size={96} />}</div>
+            <div class="recall-who" aria-hidden="true">{who.length ? who.map((id) => <CharCard key={id} id={id} size={84} faded={0.3} />) : <Companion mood="happy" size={96} />}</div>
             <h2 class="hl-h2">{t(due.length === 1 ? 'shell.dueOne' : 'shell.due', { n: due.length })}</h2>
             <p class="hl-body">{t('shell.dueWhy')}</p>
             <button class="hl-btn is-primary is-wide big" onClick={go1}><Icon name="recall" />{t('shell.recallGo')}</button>
@@ -64,7 +65,7 @@ function RecallDone({ result, onClose }: { result: LevelResult; onClose: () => v
       <Scene world="home" dim />
       <Petals />
       <div class="result-scroll"><div class="result-in">
-        <div class="result-hero"><Companion mood="happy" size={132} /></div>
+        <div class="result-hero"><Hero pose="cast" size={150} /><Companion mood="happy" size={76} /></div>
         <div class="hl-card result-card">
           <h1 class="hl-h1">{t('shell.recallDone')}</h1>
           <Lanterns lit={lanterns(save.value.recalls.length).lit} />

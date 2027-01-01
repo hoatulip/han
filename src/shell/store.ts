@@ -8,7 +8,6 @@ import { applyReview, dueItems, type SkillCard } from '@/learn/srs';
 export const SAVE_KEY = 'hanling.save';
 export const BROKEN_KEY = 'hanling.save.broken';
 export const VERSION = 1;
-export const PARTY = 3;
 
 export type Motion = 'device' | 'less' | 'full';
 export type TextSize = 'normal' | 'large' | 'largest';
@@ -24,12 +23,12 @@ export interface Save {
   days: string[];                     // local dates practised, "2027-01-31", oldest first
   recalls: string[];                  // local dates on which a recall was finished
   arrived: string[];                  // worlds whose title card has been shown
-  party: string[];                    // spirits chosen to travel along, at most PARTY. Empty means "whoever joined last"
+  story: string[];                    // story beats already seen
   settings: Settings;
 }
 
 export const blankSave = (): Save => ({
-  v: VERSION, locale: null, welcomed: false, levels: {}, met: {}, cards: {}, days: [], recalls: [], arrived: [], party: [],
+  v: VERSION, locale: null, welcomed: false, levels: {}, met: {}, cards: {}, days: [], recalls: [], arrived: [], story: [],
   settings: { sfx: 0.7, music: 0.35, voice: 1, muted: false, motion: 'device', text: 'normal' },
 });
 
@@ -74,7 +73,7 @@ export function readSave(raw: unknown): Save | null {
   return {
     v: VERSION, locale: oneOf<Locale | null>(s.locale, ['en', 'vi'], null), welcomed: s.welcomed === true,
     levels, met, cards, days: dates(s.days), recalls: dates(s.recalls),
-    arrived: ids(s.arrived), party: ids(s.party).filter((id) => id in met).slice(0, PARTY),
+    arrived: ids(s.arrived), story: ids(s.story),
     settings: {
       sfx: num(set.sfx, 0, 1, d.settings.sfx), music: num(set.music, 0, 1, d.settings.music), voice: num(set.voice, 0, 1, d.settings.voice),
       muted: set.muted === true, motion: oneOf(set.motion, ['device', 'less', 'full'] as const, 'device'),
@@ -98,7 +97,7 @@ export function mergeSaves(a: Save, b: Save): Save {
   return {
     v: VERSION, locale: b.locale ?? a.locale, welcomed: a.welcomed || b.welcomed, levels, met, cards,
     days: dates([...a.days, ...b.days]), recalls: dates([...a.recalls, ...b.recalls]),
-    arrived: ids([...a.arrived, ...b.arrived]), party: b.party.length ? b.party : a.party, settings: b.settings,
+    arrived: ids([...a.arrived, ...b.arrived]), story: ids([...a.story, ...b.story]), settings: b.settings,
   };
 }
 
@@ -207,14 +206,7 @@ export const currentIndex = (s: Save, levels: Level[]): number => {
 };
 export const totalStars = computed(() => Object.values(save.value.levels).reduce((n, l) => n + l.stars, 0));
 
-/** Who travels with the companion: the learner's choice, or the last ones befriended. */
-export const partyOf = (s: Save): string[] =>
-  s.party.length ? s.party : Object.entries(s.met).sort((a, b) => b[1] - a[1]).slice(0, PARTY).map(([id]) => id);
-export const toggleParty = (id: string) => update((s) => {
-  const now = partyOf(s);
-  return { party: now.includes(id) ? now.filter((x) => x !== id) : [...now, id].slice(-PARTY) };
-});
-/** A world regains its colour as its levels are passed and its spirits befriended. 0 is full colour, 1 is ink-faded. */
+/** A world regains its colour as its levels are passed and its characters learned. 0 is full colour, 1 is ink-faded. */
 export const fadedness = (s: Save, levels: Level[], glyphIds: string[]): number => {
   const part = (n: number, all: number) => (all ? n / all : 1);
   const k = (part(levels.filter((l) => isPassed(s, l.id)).length, levels.length) + part(glyphIds.filter((g) => g in s.met).length, glyphIds.length)) / 2;

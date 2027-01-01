@@ -1,7 +1,11 @@
-// Stand-in paintings for the map, drawn from simple matte shapes. Replaced by the art lane through ./index.tsx.
+// Stand-ins, drawn from simple matte shapes, for paintings and story the other lanes are making. Replaced through ./index.tsx.
+import { useState } from 'preact/hooks';
+import { sfx } from '@/audio';
 import type { WorldId } from '@/contract/types';
 import { between, GATE, heightFor, spotsFor, type Spot } from '../levels';
-import type { LandmarkKind, LandmarkState } from './index';
+import { Zh } from '../ui/bits';
+import { getGlyph } from '@/content';
+import type { LandmarkKind, LandmarkState, StoryBeat } from './index';
 
 interface Key { ground: string[]; edge: string; tuft: string[]; trunk: string; water: string; foam: string; light: string; house: [string, string] }
 const keys: Record<WorldId, Key> = {
@@ -89,5 +93,60 @@ export function LandmarkPlaceholder({ kind, state, world }: { kind: LandmarkKind
       </>}
       {state === 'done' && <g transform="translate(102 52)"><path d="M0 0V-34" stroke={wood} stroke-width="4" stroke-linecap="round" /><path d="M1-34C10-38 14-28 24-32 22-24 24-20 22-16 14-12 10-20 1-16Z" fill="#b0341f" /></g>}
     </svg>
+  );
+}
+
+export function HeroPlaceholder({ size = 120, pose = 'stand' }: { pose?: 'stand' | 'walk' | 'cast'; size?: number }) {
+  return (
+    <svg viewBox="0 0 120 150" width={size * 0.8} height={size} class="hero" data-pose={pose} aria-hidden="true">
+      <path d="M44 62C30 56 14 64 4 60 14 76 30 78 46 72Z" fill="#c8402f" />
+      <path d="M48 118 44 144h14l4-26ZM70 118l4 26h14l-6-26Z" fill="#37404f" /><path d="M40 140h18v8H38ZM74 140h18l2 8H74Z" fill="#6a3b28" />
+      <path d="M44 58 82 58 94 122 34 122Z" fill="#33737c" /><path d="M66 58H82L94 122H68Z" fill="#2a5a66" /><path d="M38 96 90 96 91 104 37 104Z" fill="#e6b443" />
+      <g style={{ transformOrigin: '78px 66px', transform: pose === 'cast' ? 'rotate(0deg)' : 'rotate(52deg)' }}><path d="M74 62 98 40 104 47 82 74Z" fill="#33737c" /><circle cx="103" cy="41" r="6" fill="#efba92" /><path d="M96 52 116 14" stroke="#6d4630" stroke-width="5" stroke-linecap="round" /><path d="M110 20C108 8 116 4 119 0 122 10 122 18 117 24Z" fill="#24343a" /></g>
+      <circle cx="62" cy="36" r="22" fill="#23262b" /><circle cx="56" cy="12" r="9" fill="#23262b" /><path d="M49 17h15v5H49Z" fill="#c8402f" /><path d="M56 30C60 24 78 24 82 32 84 46 76 56 66 56 58 54 54 44 56 30Z" fill="#efba92" /><path d="M72 36v6" stroke="#23262b" stroke-width="3" stroke-linecap="round" />
+    </svg>
+  );
+}
+
+const faces: Record<string, [string, string]> = { hero: ['#33737c', '#c8402f'], otter: ['#8a5a3c', '#e8c99b'], scholar: ['#d9d2c0', '#a59c86'] };
+export function PortraitPlaceholder({ who, size = 96 }: { who: string; size?: number }) {
+  if (who === 'hero') return <HeroPlaceholder size={size} pose="cast" />;
+  const [a, b] = faces[who] ?? ['#6f7fca', '#e9d5aa'];
+  return <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true"><path d="M12 100C14 70 34 62 50 62S86 70 88 100Z" fill={a} /><circle cx="50" cy="42" r="24" fill={b} /><path d="M20 30C34 12 66 12 80 30 60 24 40 24 20 30Z" fill={a} /></svg>;
+}
+
+/** Until the painted cards arrive: the real character in ink on its world's colours. */
+export function BlankCard({ id, size = 96, faded = 0 }: { id: string; size?: number; faded?: number }) {
+  let world: WorldId = 'w1';
+  try { world = getGlyph(id).world ?? 'w1'; } catch { /* unknown glyph */ }
+  const k = keys[world], n = (id.codePointAt(0) ?? 0) % 4;
+  return (
+    <span class="card-pic" style={{ width: `${size}px`, height: `${size}px`, '--faded': faded } as never}>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill={k.light} /><circle cx={28 + n * 14} cy="34" r="20" fill="#fffaf0" opacity=".7" /><path d={`M0 ${66 - n * 3}C22 ${54 + n * 4} 40 62 58 56S88 62 100 54V100H0Z`} fill={k.ground[n]} /><path d="M0 84C30 74 64 88 100 76V100H0Z" fill={k.tuft[2]} /></svg>
+      <span style={{ fontSize: `${size * 0.68}px` }}><Zh>{id}</Zh></span>
+    </span>
+  );
+}
+
+const l = (who: string, en: string, vi: string, zh?: string) => ({ who, text: { en, vi }, ...(zh ? { zh } : {}) });
+/** Enough story to build and test the player with. The real one is src/content/data/story.json. */
+export const StorySeed: StoryBeat[] = [
+  { id: 'seed-w1-arrive', world: 'w1', when: 'arrive', lines: [
+    l('otter', 'You wrote the sun, and it came back! Nobody has done that since the Blank began.', 'Bạn viết chữ mặt trời, và mặt trời trở lại! Từ khi Vùng Trắng lan đến, chưa ai làm được thế.'),
+    l('hero', 'My strokes still wobble.', 'Nét của mình vẫn còn run lắm.'),
+    l('otter', 'The world did not mind. Shall we find the others?', 'Thế giới đâu có chê. Mình đi tìm những chữ khác nhé?')] },
+  { id: 'seed-w1-boss', world: 'w1', when: 'boss-intro', lines: [l('scholar', 'A crooked stroke is worse than no stroke. Leave the page clean.', 'Nét xiêu vẹo còn tệ hơn không có nét nào. Hãy để trang giấy sạch.'), l('hero', 'A clean page cannot say anything.', 'Trang giấy sạch thì chẳng nói được gì.')] },
+  { id: 'seed-w1-boss-out', world: 'w1', when: 'boss-outro', lines: [l('otter', 'Look at the valley. Green again.', 'Nhìn thung lũng kìa. Xanh trở lại rồi.')] },
+];
+
+/** Stands in for the learn lane's WriteCast: any drag or tap inks the next stroke. No grading. */
+const sun = ['M28 16V86', 'M28 18H74V86', 'M30 50H72', 'M30 82H72'];
+export function WriteCastPlaceholder({ onDone }: { char: string; mode?: string; onDone: () => void }) {
+  const [n, setN] = useState(0);
+  const next = () => { if (n >= sun.length) return; setN(n + 1); sfx('strokeOk'); if (n + 1 === sun.length) setTimeout(onDone, 500); };
+  return (
+    <button class="cast-stand-in" aria-label="日" onPointerUp={next} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') next(); }}>
+      <svg viewBox="0 0 100 100" aria-hidden="true">{sun.map((d, i) => <path key={i} d={d} fill="none" stroke={i < n ? '#24343a' : '#24343a2e'} stroke-width="9" stroke-linecap="round" stroke-linejoin="round" class={i === n ? 'now' : ''} />)}</svg>
+    </button>
   );
 }

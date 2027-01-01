@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ReviewEvent, World } from '@/contract/types';
+import type { Level, ReviewEvent, World } from '@/contract/types';
 import { shell } from '@/i18n/strings/shell';
 import { worlds } from '@/content';
 import { between, canDo, layoutMap, pathThrough } from '@/shell/levels';
+import { dueOnMap, replayable } from '@/shell/story';
+import type { StoryBeat } from '@/shell/parts';
+import { StorySeed } from '@/shell/parts/placeholder';
 import { lanterns, months } from '@/shell/growth';
 import { fromHash, toHash, type Route } from '@/shell/router';
 import { guessLocale } from '@/shell/prefs';
@@ -69,12 +72,31 @@ describe('results and growth', () => {
   });
 });
 
+describe('story', () => {
+  const beat = (id: string, when: StoryBeat['when'], world: 'w1' | 'w2' = 'w1'): StoryBeat => ({ id, world, when, lines: [{ who: 'otter', text: { en: 'a', vi: 'b' } }] });
+  const all = [beat('a', 'arrive'), beat('b', 'after:l1'), beat('c', 'after:l2'), beat('d', 'boss-intro'), beat('e', 'arrive', 'w2')];
+  const ls = ['l1', 'l2', 'l3'].map((id) => ({ kind: 'brush', id, world: 'w1', glyphs: [] }) as Level).concat({ kind: 'brush', id: 'm1', world: 'w2', glyphs: [] });
+  it('plays the beat after the level just passed, and never a backlog', () => {
+    expect(dueOnMap(all, [], ls, 0, false).map((b) => b.id)).toEqual(['a']);
+    expect(dueOnMap(all, ['a'], ls, 1, false).map((b) => b.id)).toEqual(['b']);
+    expect(dueOnMap(all, ['a'], ls, 2, false).map((b) => b.id)).toEqual(['c']);
+    expect(dueOnMap(all, ['a', 'c'], ls, 2, false)).toEqual([]);
+    expect(dueOnMap(all, [], ls, 3, false).map((b) => b.id)).toEqual(['e']);
+  });
+  it('can replay what was seen and what was missed, not what is still to come', () => {
+    expect(replayable(all, ['a'], 'w1', (id) => id === 'l1').map((b) => b.id)).toEqual(['a', 'b']);
+  });
+  it('the stand-in story has both languages and no long lines', () => {
+    for (const b of StorySeed) for (const l of b.lines) { expect(l.text.vi).toBeTruthy(); expect(Math.max(l.text.en.length, l.text.vi.length)).toBeLessThan(140); }
+  });
+});
+
 describe('routes', () => {
   it('survive the address bar', () => {
-    const all: Route[] = [{ at: 'map', level: undefined }, { at: 'map', level: 'w1-l1' }, { at: 'play', level: 'w1-p1' }, { at: 'grove', glyph: '日' }, { at: 'write', glyph: '好' }, { at: 'recall', go: true }, { at: 'recall', go: false }, { at: 'settings' }];
+    const all: Route[] = [{ at: 'map', level: undefined }, { at: 'map', level: 'w1-l1' }, { at: 'play', level: 'w1-p1' }, { at: 'scroll', glyph: '日' }, { at: 'story', world: 'w1' }, { at: 'write', glyph: '好' }, { at: 'recall', go: true }, { at: 'recall', go: false }, { at: 'settings' }];
     for (const r of all) expect(fromHash(toHash(r))).toEqual(r);
     expect(fromHash('#/nowhere')).toBeNull();
-    expect(fromHash('#/grove/%E0%A4%A')).toEqual({ at: 'grove', glyph: undefined });
+    expect(fromHash('#/scroll/%E0%A4%A')).toEqual({ at: 'scroll', glyph: undefined });
   });
   it('guesses the language from the device', () => {
     expect(guessLocale(['vi-VN', 'en'])).toBe('vi'); expect(guessLocale(['fr', 'vi'])).toBe('vi'); expect(guessLocale(['en-GB', 'vi'])).toBe('en'); expect(guessLocale(['fr'])).toBe('en');

@@ -1,63 +1,64 @@
-// The Spirit Grove: everyone befriended so far, living in clearings, one clearing for each world.
+// The scroll: every character restored so far, as a painted card, one length of paper for each world.
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Glyph } from '@/contract/types';
-import { Evolution, Icon, Scene, Spirit } from '@/art';
+import { Evolution, Icon } from '@/art';
 import { music, say, sfx } from '@/audio';
 import { glyphs, words, worlds } from '@/content';
 import { locale, t, tl } from '@/i18n';
-import { glyphGrowth, lanterns, madeWith, skillGrowth, skills } from '../growth';
+import { cardFade, glyphGrowth, madeWith, skillGrowth, skills } from '../growth';
+import { CharCard, Scene } from '../parts';
 import { calm } from '../prefs';
 import { back, go, route } from '../router';
-import { partyOf, save, toggleParty } from '../store';
+import { save } from '../store';
 import { Pinyin, SayButton, toast, ToneLine, Zh } from '../ui/bits';
-import { GrowthMark, Lanterns } from '../ui/Plant';
+import { GrowthMark } from '../ui/Plant';
 import { Sheet } from '../ui/Sheet';
 
-export function GroveScreen() {
+export function AlbumScreen() {
   const s = save.value, r = route.value;
   const taught = useMemo(() => glyphs.filter((g) => g.world !== null), []);
   const met = taught.filter((g) => g.id in s.met).length;
-  const lamp = lanterns(s.recalls.length);
-  const one = r.at === 'grove' && r.glyph ? glyphs.find((g) => g.id === r.glyph) : undefined;
+  const one = r.at === 'scroll' && r.glyph ? glyphs.find((g) => g.id === r.glyph) : undefined;
   useEffect(() => { music.play('home'); }, []);
   return (
-    <main class="screen grove">
-      <div class="grove-back"><Scene world="home" /></div>
+    <main class="screen album">
+      <Scene world="home" />
       <div class="page-scroll">
-        <header class="grove-head">
-          <Lanterns lit={lamp.lit} />
-          <h1 class="hl-h1 hl-onscene">{t('shell.grove')}</h1>
-          <p class="hl-chip is-night">{t('shell.groveCount', { n: met, all: taught.length })}</p>
-        </header>
-        {met === 0 && <p class="grove-empty hl-veil">{t('shell.groveEmpty')}</p>}
-        {worlds.map((w) => {
-          const here = taught.filter((g) => g.world === w.id);
-          const n = here.filter((g) => g.id in s.met).length;
-          if (!here.length) return null;
-          return (
-            <section key={w.id} class="clearing" data-world={w.id} aria-label={tl(w.name)}>
-              <h2 class="clearing-name hl-chip">{tl(w.domain)} <b>{n}/{here.length}</b></h2>
-              <ul>{here.map((g, i) => <Resident key={g.id} g={g} i={i} met={g.id in s.met} />)}</ul>
-            </section>
-          );
-        })}
+        <div class="paper">
+          <header class="paper-head">
+            <h1 class="hl-h1">{t('shell.scroll')}</h1>
+            <p class="hl-body">{met === 0 ? t('shell.scrollEmpty') : t('shell.scrollCount', { n: met, all: taught.length })}</p>
+            <span class="hl-progress" aria-hidden="true"><i style={{ width: `${(met / taught.length) * 100}%` }} /></span>
+          </header>
+          {worlds.map((w) => {
+            const here = taught.filter((g) => g.world === w.id);
+            if (!here.length) return null;
+            return (
+              <section key={w.id} class="length" data-world={w.id} aria-label={tl(w.name)}>
+                <h2 class="length-name"><span>{tl(w.domain)}</span><i /><b>{here.filter((g) => g.id in s.met).length}/{here.length}</b></h2>
+                <ul>{here.map((g) => <Card key={g.id} g={g} met={g.id in s.met} />)}</ul>
+              </section>
+            );
+          })}
+        </div>
       </div>
-      {one && <GlyphSheet key={one.id} g={one} onClose={() => back({ at: 'grove' })} />}
+      {one && <GlyphSheet key={one.id} g={one} onClose={() => back({ at: 'scroll' })} />}
     </main>
   );
 }
 
-function Resident({ g, i, met }: { g: Glyph; i: number; met: boolean }) {
-  const grown = met ? glyphGrowth(save.value.cards, g.id) : 0;
-  const name = met ? `${g.id} ${g.pinyin}, ${tl(g.meaning)}. ${t(`shell.growth.${grown || 1}`)}` : t('shell.unmet');
+function Card({ g, met }: { g: Glyph; met: boolean }) {
+  const grown = met ? (Math.max(1, glyphGrowth(save.value.cards, g.id)) as 1 | 2 | 3 | 4) : 0;
+  const name = met ? `${g.id} ${g.pinyin}, ${tl(g.meaning)}. ${t(`shell.growth.${grown}`)}` : t('shell.unmet');
   return (
-    <li class={met ? 'resident' : 'resident unmet'} style={{ '--n': i } as never}>
+    <li class={met ? 'char' : 'char unmet'}>
       <button aria-label={name} onClick={() => {
-        if (!met) { sfx('tap'); toast(t('shell.unmetTap', { world: tl(worlds.find((w) => w.id === g.world)!.name) })); return; }
-        sfx('tap'); go({ at: 'grove', glyph: g.id });
+        sfx('tap');
+        if (met) go({ at: 'scroll', glyph: g.id });
+        else toast(t('shell.unmetTap', { world: tl(worlds.find((w) => w.id === g.world)!.name) }));
       }}>
-        <span class="resident-pic" aria-hidden="true"><Spirit id={g.id} mood={grown >= 3 ? 'happy' : 'idle'} size={68} /></span>
-        <span class="resident-foot" aria-hidden="true">{met ? <><Zh>{g.id}</Zh><GrowthMark n={(grown || 1) as 1} size={24} /></> : <b>?</b>}</span>
+        <CharCard id={g.id} size={100} faded={cardFade[grown]} />
+        <span class="char-foot" aria-hidden="true">{met ? <><b>{tl(g.meaning)}</b><GrowthMark n={grown} size={22} /></> : <b>?</b>}</span>
       </button>
     </li>
   );
@@ -84,7 +85,7 @@ export function GlyphSheet({ g, onClose }: { g: Glyph; onClose: () => void }) {
 
   const uses = words.filter((w) => w.glyphs.includes(g.id)).slice(0, 6);
   const made = madeWith(glyphs, g.id).filter((x) => x.world !== null);
-  const stage = Math.round(at), along = partyOf(s).includes(g.id);
+  const stage = Math.round(at);
   return (
     <Sheet tall label={`${g.id}, ${tl(g.meaning)}`} onClose={onClose}>
       <article class="detail" data-world={g.world ?? undefined}>
@@ -106,7 +107,6 @@ export function GlyphSheet({ g, onClose }: { g: Glyph; onClose: () => void }) {
         <section><h3 class="hl-label">{t('shell.howStrong')}</h3>
           <ul class="growths">{skills.map((k) => { const n = skillGrowth(s.cards, g.id, k); return (
             <li key={k}><GrowthMark n={n} size={40} /><b>{t(`shell.skill.${k}`)}</b><small>{t(`shell.growth.${n}`)}</small></li>); })}</ul></section>
-        {g.id in s.met && <button class="hl-btn is-wide" aria-pressed={along} onClick={() => { toggleParty(g.id); sfx('tap'); }}><Icon name={along ? 'check' : 'map'} />{t(along ? 'shell.travelling' : 'shell.travel')}</button>}
         <button class="hl-btn is-primary is-wide" onClick={() => go({ at: 'write', glyph: g.id })}><Icon name="brush" />{t('shell.practise', { x: g.id })}</button>
         <section class="tale"><h3 class="hl-h3">{t('shell.origin')} <span class="hl-chip">{t(`shell.sure.${g.originConfidence}`)}</span></h3><p>{tl(g.origin)}</p></section>
         <section class="tale tale-story"><h3 class="hl-h3">{t('shell.story')} <span class="hl-chip">{t('shell.storyNote')}</span></h3><p>{tl(g.story)}</p></section>

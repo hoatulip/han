@@ -1,6 +1,6 @@
 // The one talking box for the whole game: paper, a portrait, a name, tap anywhere to go on.
 // It fills its nearest positioned ancestor and sits at the bottom of it. Any lane may use it:
-//   <Dialogue lines={[{ who: t('learn.mountain'), portrait: <Spirit id="山" size={84} />, text: t('learn.hello') }]} onDone={next} />
+//   <Dialogue lines={[{ who: t('learn.otter'), portrait: <Portrait who="otter" size={96} />, text: t('learn.hello') }]} onDone={next} />
 // Keep lines to two short sentences.
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -8,7 +8,8 @@ import { sfx } from '@/audio';
 import { t } from '@/i18n';
 import { calm } from './prefs';
 
-export interface Line { who: string; portrait?: ComponentChildren; text: string }
+/** `zh` is a line of Chinese shown under the words, for example what a guardian says. */
+export interface Line { who: string; portrait?: ComponentChildren; text: string; zh?: string }
 
 export function Dialogue({ lines, onDone }: { lines: Line[]; onDone: () => void }) {
   const [at, setAt] = useState(0);
