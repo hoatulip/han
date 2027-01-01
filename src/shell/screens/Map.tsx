@@ -11,7 +11,7 @@ import { Hero, Landmark, MapArt, Scene, story, type StoryBeat } from '../parts';
 import { between, kindIcon, layoutMap, MAP_W, pathThrough, type Section, type Spot } from '../levels';
 import { calm } from '../prefs';
 import { back, go, route } from '../router';
-import { currentIndex, fadedness, isOpen, isPassed, save, totalStars, update } from '../store';
+import { currentIndex, fadedness, isOpen, isPassed, save, totalStars, unlockEverything, update } from '../store';
 import { Stars, toast } from '../ui/bits';
 import { dueOnMap } from '../story';
 import { LevelSheet } from './LevelSheet';
@@ -57,7 +57,7 @@ export function MapScreen() {
   const showing = replay ? 'replay' : after.length ? 'after' : !carded ? 'card' : arrive.length ? 'arrive' : null;
   const arriving = showing !== null;
   // The very first time, the road leads straight into level one.
-  const brandNew = useRef(!carded && now === 0 && !s.levels[allLevels[0]!.id]);
+  const brandNew = useRef(!unlockEverything.value && !carded && now === 0 && !s.levels[allLevels[0]!.id]);
   useEffect(() => { if (!showing && brandNew.current && r.at === 'map') { brandNew.current = false; go({ at: 'play', level: allLevels[0]!.id }); } }, [showing]);
   const topFor = (i: number) => (map.height - placeOf(i).y) * u - size.h * 0.6;
 
