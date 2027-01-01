@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Companion, Icon } from '@/art';
 import { Portrait, Scene } from '@/shell/parts';
 import { say, sfx, stopVoice, unlockAudio } from '@/audio';
-import type { WorldId } from '@/contract/types';
+import type { ReviewEvent, WorldId } from '@/contract/types';
 import { getGlyph, getGrammar, getSentence, getWord } from '@/content';
 import { t, tl } from '@/i18n';
 import { probe } from '../probe';
@@ -17,7 +17,7 @@ import { promptOf, reviewsOf, solution, StepView, type Outcome } from './steps';
 import '../learn.css';
 
 export interface SessionProps {
-  steps: Step[]; world: WorldId; onFinish: (run: Run) => void; onExit: () => void;
+  steps: Step[]; world: WorldId; onFinish: (run: Run) => void; /** Leaving early hands over what was answered so far. */ onExit: (soFar?: ReviewEvent[]) => void;
   openPinyin?: boolean;
   /** Replaces the companion and its words, for the boss. */
   head?: (run: Run, step: Step, done: Outcome | null) => ComponentChildren;
@@ -56,6 +56,10 @@ export function Session(p: SessionProps): JSX.Element | null {
 
   const advance = (o: Outcome, ms: number) => { setDone(null); setRun((r) => answer({ ...r, queue: r.queue.map((q, i) => (i === r.at ? step! : q)) }, { correct: o.correct, hinted: o.hinted, ms, reviews: reviewsOf(step!, o, ms) })); };
   const ms = useRef(0);
+  // Steps without a question. Tracing is writing with help, and its review has to say so.
+  const onNext = () => advance({ correct: true, hinted: step?.kind === 'write' }, step?.kind === 'write' ? Math.round(performance.now() - t0.current) : 0);
+  /** An answer whose feedback is still open counts too: it was given. */
+  const leave = () => { if (over.current) return; over.current = true; p.onExit([...run.answers.flatMap((a) => a.reviews), ...(done && step ? reviewsOf(step, done, ms.current) : [])]); };
   const onAnswer = (o: Outcome) => {
     if (done || !step) return;
     unlockAudio(); ms.current = Math.round(performance.now() - t0.current);
@@ -83,11 +87,11 @@ export function Session(p: SessionProps): JSX.Element | null {
       </header>
       {p.head ? p.head(run, step, done) : <div class="lr-guide"><span class="lr-who"><Companion mood={done ? (done.correct ? 'happy' : 'idle') : 'idle'} size={56} /></span>
         <div class="lr-bubble"><h1 tabIndex={-1} data-prompt>{promptOf(step)}</h1>{step.retry ? <span class="hl-chip">{t('learn.again')}</span> : null}</div></div>}
-      <div class={`lr-paper ${done ? 'is-done' : ''}`} key={step.id}>{!cover && !takeover && <StepView step={step} done={done} onAnswer={onAnswer} onNext={() => advance({ correct: true, hinted: false }, 0)} openPinyin={!!p.openPinyin} />}</div>
+      <div class={`lr-paper ${done ? 'is-done' : ''}`} key={step.id}>{!cover && !takeover && <StepView step={step} done={done} onAnswer={onAnswer} onNext={onNext} openPinyin={!!p.openPinyin} />}</div>
       <div aria-live="assertive" class="lr-live">{done && <Feedback step={step} o={done} place={p.place} onNext={() => advance(done, ms.current)} />}</div>
     </div>
     {cover}{takeover}
-    {leaving && <Leave onStay={() => setLeaving(false)} onLeave={p.onExit} />}
+    {leaving && <Leave onStay={() => setLeaving(false)} onLeave={leave} />}
   </div>;
 }
 
