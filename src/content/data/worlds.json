@@ -3,19 +3,19 @@
   "id": "w1",
   "name": {
    "en": "Valley of First Light",
-   "vi": "Thung lũng Ánh Sớm"
+   "vi": "Thung lũng Ban Mai"
   },
   "domain": {
    "en": "Nature",
    "vi": "Thiên nhiên"
   },
   "blurb": {
-   "en": "Where the first spirits wake.",
-   "vi": "Nơi những tinh linh đầu tiên thức giấc."
+   "en": "The mist lifts, and the oldest spirits open their eyes: sun, moon, mountain and water.",
+   "vi": "Sương tan, những tinh linh cổ xưa nhất mở mắt: mặt trời, mặt trăng, núi và nước."
   },
   "guardian": {
-   "en": "Seed",
-   "vi": "Mẫu"
+   "en": "Grandpa Moss, the napping mountain",
+   "vi": "Ông Rêu, ngọn núi ngủ gật"
   },
   "levels": [
    {
@@ -30,7 +30,10 @@
      "水"
     ],
     "words": [
-     "山水"
+     "山",
+     "水",
+     "山水",
+     "日月"
     ],
     "sentences": []
    },
@@ -50,22 +53,104 @@
     ],
     "goals": [
      {
-      "kind": "collect",
-      "id": "山",
-      "count": 9
-     },
-     {
       "kind": "fuse",
       "id": "明",
       "count": 2
+     },
+     {
+      "kind": "collect",
+      "id": "山",
+      "count": 9
      }
     ],
-    "moves": 20,
+    "moves": 22,
     "size": {
      "cols": 6,
      "rows": 7
     },
-    "seed": 11
+    "seed": 101
+   },
+   {
+    "kind": "lesson",
+    "id": "w1-l2",
+    "world": "w1",
+    "lesson": 2,
+    "glyphs": [
+     "人",
+     "口",
+     "大",
+     "小"
+    ],
+    "words": [
+     "人",
+     "大",
+     "小",
+     "大人",
+     "人口",
+     "大山",
+     "口水"
+    ],
+    "sentences": [
+     "w1-s01",
+     "w1-s02",
+     "w1-s03"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w1-p2",
+    "world": "w1",
+    "index": 2,
+    "tiles": [
+     "日",
+     "月",
+     "人",
+     "口",
+     "小"
+    ],
+    "fusions": [
+     "明"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "明",
+      "count": 3
+     },
+     {
+      "kind": "collect",
+      "id": "人",
+      "count": 10
+     }
+    ],
+    "moves": 22,
+    "size": {
+     "cols": 6,
+     "rows": 7
+    },
+    "seed": 102
+   },
+   {
+    "kind": "lesson",
+    "id": "w1-l3",
+    "world": "w1",
+    "lesson": 3,
+    "glyphs": [
+     "火",
+     "木",
+     "林",
+     "明"
+    ],
+    "words": [
+     "火",
+     "火山",
+     "山林",
+     "明月"
+    ],
+    "sentences": [
+     "w1-s04",
+     "w1-s05"
+    ]
    },
    {
     "kind": "brush",
@@ -73,28 +158,1403 @@
     "world": "w1",
     "glyphs": [
      "日",
-     "月",
      "山",
-     "水"
+     "水",
+     "小",
+     "木",
+     "明"
     ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w1-p3",
+    "world": "w1",
+    "index": 3,
+    "tiles": [
+     "木",
+     "日",
+     "月",
+     "火",
+     "山"
+    ],
+    "fusions": [
+     "林",
+     "明"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "林",
+      "count": 2
+     },
+     {
+      "kind": "fuse",
+      "id": "明",
+      "count": 2
+     }
+    ],
+    "moves": 24,
+    "size": {
+     "cols": 6,
+     "rows": 7
+    },
+    "seed": 103
    },
    {
     "kind": "boss",
     "id": "w1-boss",
     "world": "w1",
     "glyphs": [
-     "日",
-     "月",
      "山",
      "水",
-     "大"
+     "人",
+     "大",
+     "小",
+     "火",
+     "林",
+     "明"
     ],
     "words": [
      "山水",
-     "大山"
+     "大人",
+     "人口",
+     "火山",
+     "山林",
+     "明月"
     ],
     "sentences": [
-     "w1-s01"
+     "w1-s01",
+     "w1-s02",
+     "w1-s03",
+     "w1-s04",
+     "w1-s05"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w2",
+  "name": {
+   "en": "Lantern Village",
+   "vi": "Làng Đèn Lồng"
+  },
+  "domain": {
+   "en": "People and greetings",
+   "vi": "Con người và lời chào"
+  },
+  "blurb": {
+   "en": "Every window glows, and everyone wants to say hello.",
+   "vi": "Cửa sổ nhà nào cũng sáng đèn, ai cũng muốn chào bạn một câu."
+  },
+  "guardian": {
+   "en": "Auntie Ember, keeper of the lanterns",
+   "vi": "Dì Đốm Lửa, người giữ đèn lồng"
+  },
+  "levels": [
+   {
+    "kind": "lesson",
+    "id": "w2-l1",
+    "world": "w2",
+    "lesson": 1,
+    "glyphs": [
+     "我",
+     "你",
+     "好",
+     "女"
+    ],
+    "words": [
+     "我",
+     "你",
+     "好",
+     "你好",
+     "女人",
+     "好人"
+    ],
+    "sentences": [
+     "w2-s01",
+     "w2-s02",
+     "w2-s03"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w2-p1",
+    "world": "w2",
+    "index": 1,
+    "tiles": [
+     "亻",
+     "尔",
+     "女",
+     "子",
+     "我"
+    ],
+    "fusions": [
+     "你",
+     "好"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "你",
+      "count": 2
+     },
+     {
+      "kind": "fuse",
+      "id": "好",
+      "count": 2
+     }
+    ],
+    "moves": 24,
+    "size": {
+     "cols": 6,
+     "rows": 7
+    },
+    "seed": 201
+   },
+   {
+    "kind": "lesson",
+    "id": "w2-l2",
+    "world": "w2",
+    "lesson": 2,
+    "glyphs": [
+     "子",
+     "妈",
+     "爸",
+     "是"
+    ],
+    "words": [
+     "是",
+     "妈妈",
+     "爸爸",
+     "爸妈",
+     "日子"
+    ],
+    "sentences": [
+     "w2-s04",
+     "w2-s05",
+     "w2-s06",
+     "w2-s07",
+     "w2-s08"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w2-p2",
+    "world": "w2",
+    "index": 2,
+    "tiles": [
+     "女",
+     "马",
+     "父",
+     "巴",
+     "子"
+    ],
+    "fusions": [
+     "妈",
+     "爸",
+     "好"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "妈",
+      "count": 2
+     },
+     {
+      "kind": "fuse",
+      "id": "爸",
+      "count": 2
+     }
+    ],
+    "moves": 25,
+    "size": {
+     "cols": 6,
+     "rows": 8
+    },
+    "seed": 202
+   },
+   {
+    "kind": "lesson",
+    "id": "w2-l3",
+    "world": "w2",
+    "lesson": 3,
+    "glyphs": [
+     "不",
+     "很",
+     "家",
+     "们"
+    ],
+    "words": [
+     "不",
+     "很",
+     "家",
+     "我们",
+     "你们",
+     "大家",
+     "家人",
+     "很好",
+     "不是",
+     "大家好"
+    ],
+    "sentences": [
+     "w2-s09",
+     "w2-s10",
+     "w2-s11",
+     "w2-s12",
+     "w2-s13",
+     "w2-s14",
+     "w2-s15",
+     "w2-s16"
+    ]
+   },
+   {
+    "kind": "brush",
+    "id": "w2-b1",
+    "world": "w2",
+    "glyphs": [
+     "我",
+     "女",
+     "子",
+     "妈",
+     "是",
+     "家"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w2-p3",
+    "world": "w2",
+    "index": 3,
+    "tiles": [
+     "亻",
+     "门",
+     "宀",
+     "豕",
+     "女",
+     "子"
+    ],
+    "fusions": [
+     "家",
+     "们",
+     "好"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "家",
+      "count": 2
+     },
+     {
+      "kind": "fuse",
+      "id": "们",
+      "count": 2
+     }
+    ],
+    "moves": 26,
+    "size": {
+     "cols": 7,
+     "rows": 8
+    },
+    "seed": 203
+   },
+   {
+    "kind": "boss",
+    "id": "w2-boss",
+    "world": "w2",
+    "glyphs": [
+     "我",
+     "你",
+     "好",
+     "妈",
+     "爸",
+     "不",
+     "家",
+     "们"
+    ],
+    "words": [
+     "你好",
+     "妈妈",
+     "爸爸",
+     "我们",
+     "大家",
+     "家人"
+    ],
+    "sentences": [
+     "w2-s01",
+     "w2-s06",
+     "w2-s09",
+     "w2-s12",
+     "w2-s13",
+     "w2-s15"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w3",
+  "name": {
+   "en": "Night Market",
+   "vi": "Chợ Đêm"
+  },
+  "domain": {
+   "en": "Food and numbers",
+   "vi": "Đồ ăn và con số"
+  },
+  "blurb": {
+   "en": "Steam, lights and sizzling pans. Count the stalls, then count the dumplings.",
+   "vi": "Hơi nước nghi ngút, đèn sáng trưng, chảo xèo xèo. Đếm quầy hàng xong thì đếm há cảo."
+  },
+  "guardian": {
+   "en": "Captain Ladle, the soup-cooking carp",
+   "vi": "Thuyền trưởng Muôi, bác cá chép nấu canh"
+  },
+  "levels": [
+   {
+    "kind": "lesson",
+    "id": "w3-l1",
+    "world": "w3",
+    "lesson": 1,
+    "glyphs": [
+     "一",
+     "二",
+     "三",
+     "个"
+    ],
+    "words": [
+     "一",
+     "二",
+     "三",
+     "个",
+     "一个",
+     "二月",
+     "三月",
+     "一个人",
+     "一家人",
+     "个子"
+    ],
+    "sentences": [
+     "w3-s01",
+     "w3-s02",
+     "w3-s03",
+     "w3-s04",
+     "w3-s05"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w3-p1",
+    "world": "w3",
+    "index": 1,
+    "tiles": [
+     "一",
+     "二",
+     "三",
+     "女",
+     "子"
+    ],
+    "fusions": [
+     "好"
+    ],
+    "goals": [
+     {
+      "kind": "collect",
+      "id": "三",
+      "count": 10
+     },
+     {
+      "kind": "fuse",
+      "id": "好",
+      "count": 3
+     }
+    ],
+    "moves": 24,
+    "size": {
+     "cols": 6,
+     "rows": 7
+    },
+    "seed": 301
+   },
+   {
+    "kind": "lesson",
+    "id": "w3-l2",
+    "world": "w3",
+    "lesson": 2,
+    "glyphs": [
+     "吃",
+     "喝",
+     "米",
+     "茶"
+    ],
+    "words": [
+     "吃",
+     "喝",
+     "茶",
+     "大米",
+     "小米",
+     "喝茶",
+     "喝水",
+     "好吃",
+     "好喝"
+    ],
+    "sentences": [
+     "w3-s06",
+     "w3-s07",
+     "w3-s08",
+     "w3-s09",
+     "w3-s10",
+     "w3-s11",
+     "w3-s12"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w3-p2",
+    "world": "w3",
+    "index": 2,
+    "tiles": [
+     "口",
+     "乞",
+     "米",
+     "茶",
+     "喝"
+    ],
+    "fusions": [
+     "吃"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "吃",
+      "count": 3
+     },
+     {
+      "kind": "collect",
+      "id": "茶",
+      "count": 10
+     }
+    ],
+    "moves": 24,
+    "size": {
+     "cols": 6,
+     "rows": 8
+    },
+    "seed": 302
+   },
+   {
+    "kind": "lesson",
+    "id": "w3-l3",
+    "world": "w3",
+    "lesson": 3,
+    "glyphs": [
+     "鱼",
+     "有",
+     "要",
+     "吗"
+    ],
+    "words": [
+     "鱼",
+     "有",
+     "要",
+     "吗",
+     "有人",
+     "不要",
+     "好吗",
+     "是吗"
+    ],
+    "sentences": [
+     "w3-s13",
+     "w3-s14",
+     "w3-s15",
+     "w3-s16",
+     "w3-s17",
+     "w3-s18",
+     "w3-s19",
+     "w3-s20"
+    ]
+   },
+   {
+    "kind": "brush",
+    "id": "w3-b1",
+    "world": "w3",
+    "glyphs": [
+     "三",
+     "吃",
+     "米",
+     "茶",
+     "鱼",
+     "有"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w3-p3",
+    "world": "w3",
+    "index": 3,
+    "tiles": [
+     "口",
+     "马",
+     "乞",
+     "女",
+     "鱼"
+    ],
+    "fusions": [
+     "吗",
+     "吃",
+     "妈"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "吗",
+      "count": 3
+     },
+     {
+      "kind": "fuse",
+      "id": "吃",
+      "count": 2
+     }
+    ],
+    "moves": 26,
+    "size": {
+     "cols": 7,
+     "rows": 8
+    },
+    "seed": 303
+   },
+   {
+    "kind": "boss",
+    "id": "w3-boss",
+    "world": "w3",
+    "glyphs": [
+     "三",
+     "个",
+     "吃",
+     "喝",
+     "茶",
+     "鱼",
+     "有",
+     "要"
+    ],
+    "words": [
+     "一个",
+     "喝茶",
+     "好吃",
+     "一家人",
+     "大米",
+     "好吗"
+    ],
+    "sentences": [
+     "w3-s04",
+     "w3-s07",
+     "w3-s15",
+     "w3-s16",
+     "w3-s17",
+     "w3-s19"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w4",
+  "name": {
+   "en": "Whisker Woods",
+   "vi": "Rừng Ria Vểnh"
+  },
+  "domain": {
+   "en": "Animals and the body",
+   "vi": "Con vật và cơ thể"
+  },
+  "blurb": {
+   "en": "Something is watching from the bushes. It has paws, whiskers and a very kind heart.",
+   "vi": "Có ai đó đang nhìn từ bụi cây: có móng nhỏ, có ria mép và một tấm lòng rất hiền."
+  },
+  "guardian": {
+   "en": "Granny Tabby, who counts every creature",
+   "vi": "Bà Mướp, cô mèo già đếm muôn loài"
+  },
+  "levels": [
+   {
+    "kind": "lesson",
+    "id": "w4-l1",
+    "world": "w4",
+    "lesson": 1,
+    "glyphs": [
+     "马",
+     "羊",
+     "鸟",
+     "狗"
+    ],
+    "words": [
+     "马",
+     "羊",
+     "鸟",
+     "狗",
+     "小狗",
+     "小鸟",
+     "山羊",
+     "木马"
+    ],
+    "sentences": [
+     "w4-s01",
+     "w4-s02",
+     "w4-s03",
+     "w4-s04"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w4-p1",
+    "world": "w4",
+    "index": 1,
+    "tiles": [
+     "犭",
+     "句",
+     "马",
+     "羊",
+     "鸟"
+    ],
+    "fusions": [
+     "狗"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "狗",
+      "count": 3
+     },
+     {
+      "kind": "collect",
+      "id": "羊",
+      "count": 10
+     }
+    ],
+    "moves": 24,
+    "size": {
+     "cols": 6,
+     "rows": 8
+    },
+    "seed": 401
+   },
+   {
+    "kind": "lesson",
+    "id": "w4-l2",
+    "world": "w4",
+    "lesson": 2,
+    "glyphs": [
+     "手",
+     "目",
+     "耳",
+     "心"
+    ],
+    "words": [
+     "手",
+     "心",
+     "小心",
+     "水手",
+     "二手",
+     "木耳",
+     "好心"
+    ],
+    "sentences": [
+     "w4-s05",
+     "w4-s06",
+     "w4-s07",
+     "w4-s08",
+     "w4-s09"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w4-p2",
+    "world": "w4",
+    "index": 2,
+    "tiles": [
+     "手",
+     "目",
+     "耳",
+     "心",
+     "犭",
+     "句"
+    ],
+    "fusions": [
+     "看",
+     "狗"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "看",
+      "count": 3
+     },
+     {
+      "kind": "collect",
+      "id": "心",
+      "count": 9
+     }
+    ],
+    "moves": 26,
+    "size": {
+     "cols": 7,
+     "rows": 8
+    },
+    "seed": 402
+   },
+   {
+    "kind": "lesson",
+    "id": "w4-l3",
+    "world": "w4",
+    "lesson": 3,
+    "glyphs": [
+     "猫",
+     "只",
+     "爱",
+     "看"
+    ],
+    "words": [
+     "猫",
+     "只",
+     "爱",
+     "看",
+     "一只",
+     "小猫",
+     "好看",
+     "看看"
+    ],
+    "sentences": [
+     "w4-s10",
+     "w4-s11",
+     "w4-s12",
+     "w4-s13",
+     "w4-s14",
+     "w4-s15",
+     "w4-s16",
+     "w4-s17"
+    ]
+   },
+   {
+    "kind": "brush",
+    "id": "w4-b1",
+    "world": "w4",
+    "glyphs": [
+     "马",
+     "羊",
+     "鸟",
+     "手",
+     "心",
+     "看"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w4-p3",
+    "world": "w4",
+    "index": 3,
+    "tiles": [
+     "手",
+     "目",
+     "犭",
+     "苗",
+     "口",
+     "八"
+    ],
+    "fusions": [
+     "看",
+     "猫",
+     "只"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "猫",
+      "count": 2
+     },
+     {
+      "kind": "fuse",
+      "id": "看",
+      "count": 2
+     },
+     {
+      "kind": "fuse",
+      "id": "只",
+      "count": 1
+     }
+    ],
+    "moves": 28,
+    "size": {
+     "cols": 7,
+     "rows": 8
+    },
+    "seed": 403
+   },
+   {
+    "kind": "boss",
+    "id": "w4-boss",
+    "world": "w4",
+    "glyphs": [
+     "马",
+     "羊",
+     "鸟",
+     "狗",
+     "手",
+     "心",
+     "猫",
+     "看"
+    ],
+    "words": [
+     "小心",
+     "小狗",
+     "水手",
+     "一只",
+     "好看",
+     "看看"
+    ],
+    "sentences": [
+     "w4-s01",
+     "w4-s05",
+     "w4-s10",
+     "w4-s11",
+     "w4-s13",
+     "w4-s17"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w5",
+  "name": {
+   "en": "Cloud Station",
+   "vi": "Ga Trên Mây"
+  },
+  "domain": {
+   "en": "Places and movement",
+   "vi": "Nơi chốn và đi lại"
+  },
+  "blurb": {
+   "en": "Trains leave from platform cloud. Where are you going, and when will you be home?",
+   "vi": "Tàu rời ga từ sân mây số một. Bạn đi đâu thế, bao giờ về nhà?"
+  },
+  "guardian": {
+   "en": "Stationmaster Crane, in a cap of cloud",
+   "vi": "Trưởng ga Hạc, đội chiếc mũ bằng mây"
+  },
+  "levels": [
+   {
+    "kind": "lesson",
+    "id": "w5-l1",
+    "world": "w5",
+    "lesson": 1,
+    "glyphs": [
+     "门",
+     "车",
+     "上",
+     "下"
+    ],
+    "words": [
+     "门",
+     "车",
+     "上",
+     "下",
+     "大门",
+     "门口",
+     "火车",
+     "上车",
+     "下车",
+     "山上",
+     "马上"
+    ],
+    "sentences": [
+     "w5-s01",
+     "w5-s02",
+     "w5-s03",
+     "w5-s04",
+     "w5-s05",
+     "w5-s06"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w5-p1",
+    "world": "w5",
+    "index": 1,
+    "tiles": [
+     "亻",
+     "门",
+     "车",
+     "上",
+     "下"
+    ],
+    "fusions": [
+     "们"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "们",
+      "count": 3
+     },
+     {
+      "kind": "collect",
+      "id": "车",
+      "count": 10
+     }
+    ],
+    "moves": 24,
+    "size": {
+     "cols": 6,
+     "rows": 8
+    },
+    "seed": 501
+   },
+   {
+    "kind": "lesson",
+    "id": "w5-l2",
+    "world": "w5",
+    "lesson": 2,
+    "glyphs": [
+     "来",
+     "去",
+     "在",
+     "中"
+    ],
+    "words": [
+     "来",
+     "去",
+     "在",
+     "中心"
+    ],
+    "sentences": [
+     "w5-s07",
+     "w5-s08",
+     "w5-s09",
+     "w5-s10",
+     "w5-s11",
+     "w5-s12"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w5-p2",
+    "world": "w5",
+    "index": 2,
+    "tiles": [
+     "宀",
+     "豕",
+     "来",
+     "去",
+     "在",
+     "中"
+    ],
+    "fusions": [
+     "家"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "家",
+      "count": 3
+     },
+     {
+      "kind": "collect",
+      "id": "来",
+      "count": 9
+     }
+    ],
+    "moves": 26,
+    "size": {
+     "cols": 7,
+     "rows": 8
+    },
+    "seed": 502
+   },
+   {
+    "kind": "lesson",
+    "id": "w5-l3",
+    "world": "w5",
+    "lesson": 3,
+    "glyphs": [
+     "国",
+     "学",
+     "文",
+     "回"
+    ],
+    "words": [
+     "学",
+     "回",
+     "中国",
+     "国家",
+     "中文",
+     "中国人",
+     "大学",
+     "小学",
+     "上学",
+     "回家",
+     "回来",
+     "文学"
+    ],
+    "sentences": [
+     "w5-s13",
+     "w5-s14",
+     "w5-s15",
+     "w5-s16",
+     "w5-s17",
+     "w5-s18",
+     "w5-s19"
+    ]
+   },
+   {
+    "kind": "brush",
+    "id": "w5-b1",
+    "world": "w5",
+    "glyphs": [
+     "门",
+     "车",
+     "上",
+     "来",
+     "国",
+     "学"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w5-p3",
+    "world": "w5",
+    "index": 3,
+    "tiles": [
+     "囗",
+     "玉",
+     "口",
+     "学",
+     "文"
+    ],
+    "fusions": [
+     "国",
+     "回"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "国",
+      "count": 3
+     },
+     {
+      "kind": "fuse",
+      "id": "回",
+      "count": 2
+     }
+    ],
+    "moves": 26,
+    "size": {
+     "cols": 7,
+     "rows": 8
+    },
+    "seed": 503
+   },
+   {
+    "kind": "boss",
+    "id": "w5-boss",
+    "world": "w5",
+    "glyphs": [
+     "门",
+     "车",
+     "上",
+     "来",
+     "去",
+     "在",
+     "国",
+     "学"
+    ],
+    "words": [
+     "火车",
+     "门口",
+     "上车",
+     "中国",
+     "中文",
+     "回家"
+    ],
+    "sentences": [
+     "w5-s01",
+     "w5-s07",
+     "w5-s10",
+     "w5-s17",
+     "w5-s16",
+     "w5-s19"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w6",
+  "name": {
+   "en": "Moon Festival",
+   "vi": "Hội Trăng Rằm"
+  },
+  "domain": {
+   "en": "Time, weather and plans",
+   "vi": "Thời gian, thời tiết và dự định"
+  },
+  "blurb": {
+   "en": "The whole valley gathers under one round moon. What will you wish for tomorrow?",
+   "vi": "Cả thung lũng quây quần dưới vầng trăng tròn. Ngày mai bạn ước điều gì?"
+  },
+  "guardian": {
+   "en": "The Moon Weaver, who spins lantern light",
+   "vi": "Bà Dệt Trăng, người se ánh đèn thành tơ"
+  },
+  "levels": [
+   {
+    "kind": "lesson",
+    "id": "w6-l1",
+    "world": "w6",
+    "lesson": 1,
+    "glyphs": [
+     "今",
+     "天",
+     "年",
+     "生"
+    ],
+    "words": [
+     "天",
+     "年",
+     "今天",
+     "明天",
+     "今年",
+     "明年",
+     "天天",
+     "天上",
+     "生日",
+     "学生",
+     "大学生"
+    ],
+    "sentences": [
+     "w6-s01",
+     "w6-s02",
+     "w6-s03",
+     "w6-s04",
+     "w6-s05",
+     "w6-s06"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w6-p1",
+    "world": "w6",
+    "index": 1,
+    "tiles": [
+     "一",
+     "大",
+     "日",
+     "月",
+     "今",
+     "年"
+    ],
+    "fusions": [
+     "天",
+     "明"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "天",
+      "count": 3
+     },
+     {
+      "kind": "fuse",
+      "id": "明",
+      "count": 2
+     }
+    ],
+    "moves": 26,
+    "size": {
+     "cols": 7,
+     "rows": 8
+    },
+    "seed": 601
+   },
+   {
+    "kind": "lesson",
+    "id": "w6-l2",
+    "world": "w6",
+    "lesson": 2,
+    "glyphs": [
+     "雨",
+     "雪",
+     "风",
+     "的"
+    ],
+    "words": [
+     "雨",
+     "雪",
+     "风",
+     "的",
+     "下雨",
+     "下雪",
+     "雪人",
+     "我的",
+     "好的",
+     "风水"
+    ],
+    "sentences": [
+     "w6-s07",
+     "w6-s08",
+     "w6-s09",
+     "w6-s10",
+     "w6-s11",
+     "w6-s12",
+     "w6-s13"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w6-p2",
+    "world": "w6",
+    "index": 2,
+    "tiles": [
+     "雨",
+     "彐",
+     "白",
+     "勺",
+     "风",
+     "天"
+    ],
+    "fusions": [
+     "雪",
+     "的"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "雪",
+      "count": 3
+     },
+     {
+      "kind": "fuse",
+      "id": "的",
+      "count": 2
+     }
+    ],
+    "moves": 27,
+    "size": {
+     "cols": 7,
+     "rows": 8
+    },
+    "seed": 602
+   },
+   {
+    "kind": "lesson",
+    "id": "w6-l3",
+    "world": "w6",
+    "lesson": 3,
+    "glyphs": [
+     "了",
+     "会",
+     "想",
+     "和"
+    ],
+    "words": [
+     "了",
+     "会",
+     "想",
+     "和",
+     "想家",
+     "学会"
+    ],
+    "sentences": [
+     "w6-s14",
+     "w6-s15",
+     "w6-s16",
+     "w6-s17",
+     "w6-s18",
+     "w6-s19",
+     "w6-s20",
+     "w6-s21",
+     "w6-s22",
+     "w6-s23"
+    ]
+   },
+   {
+    "kind": "brush",
+    "id": "w6-b1",
+    "world": "w6",
+    "glyphs": [
+     "天",
+     "年",
+     "雨",
+     "风",
+     "的",
+     "想"
+    ]
+   },
+   {
+    "kind": "puzzle",
+    "id": "w6-p3",
+    "world": "w6",
+    "index": 3,
+    "tiles": [
+     "人",
+     "云",
+     "相",
+     "心",
+     "禾",
+     "口"
+    ],
+    "fusions": [
+     "会",
+     "想",
+     "和"
+    ],
+    "goals": [
+     {
+      "kind": "fuse",
+      "id": "会",
+      "count": 2
+     },
+     {
+      "kind": "fuse",
+      "id": "想",
+      "count": 2
+     },
+     {
+      "kind": "fuse",
+      "id": "和",
+      "count": 2
+     }
+    ],
+    "moves": 30,
+    "size": {
+     "cols": 7,
+     "rows": 8
+    },
+    "seed": 603
+   },
+   {
+    "kind": "boss",
+    "id": "w6-boss",
+    "world": "w6",
+    "glyphs": [
+     "今",
+     "天",
+     "年",
+     "生",
+     "雨",
+     "的",
+     "会",
+     "想"
+    ],
+    "words": [
+     "今天",
+     "明天",
+     "生日",
+     "学生",
+     "下雨",
+     "我的"
+    ],
+    "sentences": [
+     "w6-s01",
+     "w6-s02",
+     "w6-s10",
+     "w6-s16",
+     "w6-s21",
+     "w6-s23"
     ]
    }
   ]
