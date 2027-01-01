@@ -138,7 +138,7 @@ function Choose({ step, done, onAnswer, openPinyin }: StepProps<StepOf<'choose'>
       {step.ask === 'sound' && <Sound it={it} onPeek={() => setPeek(true)} />}
       {oracle && <span class="lr-oracle"><Evolution id={it.id} progress={1} size={150} /></span>}
       {(step.ask === 'meaning' || (step.ask === 'oracle' && !oracle)) && <p class="lr-mean is-ask">{x.meaning}</p>}
-      {step.peek && !done ? <><span class={`lr-eyes ${hid ? 'is-shut' : ''}`}>{hid ? <span aria-hidden="true">{[0, 1].map((i) => <i key={i} />)}</span> : <Hanzi char={x.text} size={128} />}</span>
+      {step.peek && !done ? <><span class={`lr-eyes ${hid ? 'is-shut' : ''}`}>{hid ? <span aria-hidden="true">{[0, 1].map((i) => <i key={i} />)}</span> : <Hanzi char={x.text} size={92} />}</span>
         {hid ? <button class="hl-btn is-quiet is-small" data-peek onClick={() => { setAgain(true); setHid(false); }}>{t('learn.lookAgain')}</button> : calm() ? <button class="hl-btn is-small" data-hide onClick={() => setHid(true)}>{t('learn.hideIt')}</button> : <span class="lr-gaphold" />}</> : step.ask === 'char' && <><Hanzi char={x.text} size={it.type === 'sentence' ? Math.min(48, 310 / [...x.text].length) : it.type === 'word' ? 84 : 128} />
         {openPinyin || peek || done ? <Pinyin tone={x.tone} big>{x.spoken ?? x.pinyin}</Pinyin> : <button class="hl-btn is-quiet is-small" data-peek onClick={() => { setPeek(true); void say(it.id); }}>{t('learn.showPinyin')}</button>}</>}
     </div>
@@ -187,8 +187,8 @@ function Match({ step, done, onAnswer }: StepProps<StepOf<'match'>>): JSX.Elemen
 function Pair({ step, done, onAnswer }: StepProps<StepOf<'pair'>>): JSX.Element {
   const [now, setNow] = useState(0), [again, setAgain] = useState(false), still = calm(), t0 = useRef(performance.now());
   useEffect(() => { if (now > 1 || still) return; const q = setTimeout(() => setNow(now + 1), 1200); return () => clearTimeout(q); }, [now]);
-  if (now < 2) return <Body class="lr-center lr-split"><div class="lr-ask"><span class="lr-eyes" key={now}><Hanzi char={step.glyphs[now]} size={140} /></span><b class="hl-h3">{now + 1} / 2</b>{still && <button class="hl-btn is-small" data-hide onClick={() => setNow(now + 1)}>{t('learn.next')}</button>}</div></Body>;
-  return <Builder tiles={step.options} slots={2} size={62} right={step.glyphs} done={done} onCheck={(a) => { const ok = a.join() === step.glyphs.join(), ms = Math.round((performance.now() - t0.current) / 2); onAnswer({ correct: ok, hinted: again, given: a.join(''), reviews: step.glyphs.map((g, i) => ({ itemId: g, itemType: 'glyph', skill: 'read', correct: a[i] === g, ms, hinted: again || !!step.retry })) }); }}>
+  if (now < 2) return <Body class="lr-center lr-split"><div class="lr-ask"><span class="lr-eyes" key={now}><Hanzi char={step.glyphs[now]} size={92} /></span><b class="hl-h3">{now + 1} / 2</b>{still && <button class="hl-btn is-small" data-hide onClick={() => setNow(now + 1)}>{t('learn.next')}</button>}</div></Body>;
+  return <Builder tiles={step.options} slots={2} size={52} right={step.glyphs} done={done} onCheck={(a) => { const ok = a.join() === step.glyphs.join(), ms = Math.round((performance.now() - t0.current) / 2); onAnswer({ correct: ok, hinted: again, given: a.join(''), reviews: step.glyphs.map((g, i) => ({ itemId: g, itemType: 'glyph', skill: 'read', correct: a[i] === g, ms, hinted: again || !!step.retry })) }); }}>
     {!done && <button class="hl-btn is-quiet is-small" data-peek onClick={() => { setAgain(true); setNow(0); }}>{t('learn.lookAgain')}</button>}
   </Builder>;
 }
@@ -215,7 +215,7 @@ function Builder({ tiles, slots, done, size, right, comma, onCheck, children }: 
 function Parts({ step, done, onAnswer }: StepProps<StepOf<'parts'>>): JSX.Element {
   const g = getGlyph(step.glyph);
   useSay(g.id, step.id);
-  return <Builder tiles={step.options} slots={2} size={62} right={g.parts} done={done} onCheck={(a) => onAnswer({ correct: [...a].sort().join() === [...g.parts].sort().join(), hinted: false, given: a.join('+') })}>
+  return <Builder tiles={step.options} slots={2} size={52} right={g.parts} done={done} onCheck={(a) => onAnswer({ correct: [...a].sort().join() === [...g.parts].sort().join(), hinted: false, given: a.join('+') })}>
     <div class="lr-asked"><Say id={g.id} /><span><Pinyin tone={g.tone} big>{g.pinyin}</Pinyin><span class="lr-mean">{tl(g.meaning)}</span></span></div>
   </Builder>;
 }

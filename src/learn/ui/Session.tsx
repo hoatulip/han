@@ -22,6 +22,8 @@ export interface SessionProps {
   /** Shown over everything, for the turning points of a boss fight. */
   between?: (step: Step) => JSX.Element | null;
   kind?: string;
+  /** Replaces the progress bar beside the close button. */
+  bar?: (run: Run, step: Step, done: Outcome | null) => ComponentChildren;
   /** The characters being painted back. They replace the progress bar. */
   pale?: string[];
   /** Takes over the whole screen for a step, for a finishing move. */
@@ -69,10 +71,10 @@ export function Session(p: SessionProps): JSX.Element | null {
   const faded = p.faded?.(run) ?? 0;
   return <div class="lr hl" data-world={p.world} data-kind={p.kind} data-step={step.kind} ref={root} onKeyDown={keys}>
     <Scene world={p.world} dim faded={faded} />
-    <div class="lr-col" inert={leaving || !!cover || !!takeover}>
+    <div class={`lr-col ${cover || takeover ? 'is-away' : ''}`} inert={leaving || !!cover || !!takeover}>
       <header class="lr-top">
         <button class="lr-close" aria-label={t('learn.exit')} data-exit onClick={() => setLeaving(true)}><Icon name="close" size={22} /></button>
-        {p.pale ? <div class="lr-pales" role="group" aria-label={t('learn.progress')}>{p.pale.map((g) => <PaleCard key={g} id={g} coat={coats(run, g, shownDone)} size={p.pale!.length > 4 ? 46 : 52} now={glyphOf(step) === g && !isRetrieval(step)} />)}</div>
+        {p.bar ? p.bar(run, step, done) : p.pale ? <div class="lr-pales" role="group" aria-label={t('learn.progress')}>{p.pale.map((g) => <PaleCard key={g} id={g} coat={coats(run, g, shownDone)} size={p.pale!.length > 4 ? 46 : 52} now={glyphOf(step) === g && !isRetrieval(step)} />)}</div>
           : <div class="hl-progress" role="progressbar" aria-label={t('learn.progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(run) * 100)}><i style={{ width: `${Math.max(4, progress(run) * 100)}%` }} /></div>}
       </header>
       {p.head ? p.head(run, step, done) : <div class="lr-guide"><span class="lr-who"><Companion mood={done ? (done.correct ? 'happy' : 'idle') : 'idle'} size={56} /></span>

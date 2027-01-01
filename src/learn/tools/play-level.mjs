@@ -35,7 +35,7 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
 const url = opt('url', `http://localhost:${opt('port', 8120)}/?level=${level}&seed=${seed}&lang=${opt('lang', 'en')}`);
 await page.goto(url);
-await page.waitForFunction(() => window.__hanLearn?.current || document.querySelector('[data-turn]'), null, { timeout: 15000 });
+await page.waitForFunction(() => window.__hanLearn?.current || document.querySelector('[data-turn], .talk-box'), null, { timeout: 15000 });
 
 let n = 0, strokes = 0, bad = 0;
 async function shot(name) {
@@ -96,17 +96,23 @@ const strokeNow = () => page.evaluate(() => document.querySelector('[data-writer
 
 const t0 = Date.now();
 for (; n < max; n++) {
+  if (await page.$('.story-skip')) { await page.click('.story-skip'); await page.waitForTimeout(400); continue; }
   if (await page.$('[data-turn]')) {
     await page.waitForTimeout(300); await shot('turn-' + n); await check('turn');
     await page.click('[data-turn]'); await page.waitForTimeout(150); continue;
   }
+  if (await page.$('.lr-turn .talk-box')) {
+    await page.waitForTimeout(700); await shot('talk-' + n); await check('talk');
+    for (let i = 0; i < 12 && await page.$('.lr-turn .talk-box'); i++) { await page.click('.lr-turn .talk-box'); await page.waitForTimeout(90); }
+    continue;
+  }
   const c = await page.evaluate(() => { const x = window.__hanLearn?.current; return x && document.querySelector('.lr') ? { ...x } : null; });
   if (!c) break;
-  const S = c.step, name = S.kind + (S.ask ? '-' + S.ask : '') + (S.mode ? '-' + S.mode : '');
+  const S = c.step, name = S.kind + (S.ask ? '-' + S.ask : '') + (S.mode ? '-' + S.mode : '') + (S.peek ? '-peek' : '') + (S.pin ? '-final' : '');
   const miss = S.kind !== 'meet' && S.kind !== 'tip' && rnd() < wrong;
   await page.waitForTimeout(S.kind === 'meet' ? 220 : 120);
   await check(name); await shot(name); log.push(name + (S.retry ? '*' : ''));
-  const wait = () => page.waitForFunction((id) => window.__hanLearn.current?.step?.id !== id || document.querySelector('[data-next]') || document.querySelector('[data-turn]'), S.id, { timeout: 20000 });
+  const wait = () => page.waitForFunction((id) => window.__hanLearn.current?.step?.id !== id || document.querySelector('[data-next]') || document.querySelector('[data-turn], .talk-box'), S.id, { timeout: 20000 }).catch(async (e) => { await page.screenshot({ path: `${out}/zz-stuck.png` }); console.log('stuck at', name, log.join(' '), errors); throw e; });
   if (S.kind === 'meet') {
     for (const _ of S.newParts) { await shot('part'); await check('part'); await page.click('[data-primary]'); await page.waitForTimeout(150); }
     await page.click('[data-primary]'); await page.waitForTimeout(450); await shot('meet-mid');
@@ -134,7 +140,12 @@ for (; n < max; n++) {
       await page.waitForTimeout(i === 1 ? 90 : 30);
       if (i === 1) await shot('inking-' + mode);
     }
-    await page.waitForTimeout(330); await shot('cast-' + mode); await wait();
+    await page.waitForTimeout(330); await shot('cast-' + mode + (S.pin ? '-final' : '')); await wait();
+  } else if (S.kind === 'pair') {
+    for (let i = 0; i < 2 && opt('calm'); i++) await page.click('[data-hide]');
+    await page.waitForSelector('[data-tile]', { timeout: 6000 }); await shot('pair-pick'); await check('pair-pick');
+    for (const x of miss ? [...c.answer].reverse() : c.answer) await page.locator(`[data-tile="${x}"]:not([disabled])`).first().click();
+    await page.click('[data-primary]'); await wait();
   } else if (S.kind === 'match') {
     for (const x of c.answer) { await page.click(`[data-left="${x}"]`); await page.click(`[data-right="${x}"]`); }
     await wait();
@@ -142,6 +153,7 @@ for (; n < max; n++) {
     for (const x of miss ? [...c.answer].reverse() : c.answer) await page.locator(`[data-tile="${x}"]:not([disabled])`).first().click();
     await shot('filled-' + S.kind); await page.click('[data-primary]'); await wait();
   } else {
+    if (S.peek) { if (opt('calm')) await page.click('[data-hide]'); await page.waitForSelector('.lr-eyes.is-shut', { timeout: 6000 }); await shot('peek-shut'); await check('peek-shut'); }
     const o = miss ? S.options.map(String).find((x) => x !== c.answer) : c.answer;
     if (keys) await page.keyboard.press(await page.$eval(`[data-opt="${o}"]`, (e) => e.dataset.key));
     else await page.click(`[data-opt="${o}"]`);
@@ -156,7 +168,7 @@ for (; n < max; n++) {
     await page.waitForTimeout(60);
   }
 }
-await page.waitForTimeout(500);
+await page.waitForTimeout(1800);
 await page.screenshot({ path: `${out}/zz-end.png` });
 console.log(JSON.stringify({ level, steps: log.length, strokes, bad, seconds: Math.round((Date.now() - t0) / 1000), errors, layout: [...layout], log: log.join(' ') }, null, 1));
 await browser.close();

@@ -9,6 +9,7 @@ import { locale, t, tl } from '@/i18n';
 import { learn } from '@/i18n/strings/learn';
 import { Dialogue } from '@/shell/Dialogue';
 import { castNames, Portrait, Scene } from '@/shell/parts';
+import story from '@/content/data/story.json';
 import { Hanzi } from '../Hanzi';
 import { calm } from '../probe';
 import { buildBoss, historyBefore, plain, result, type Run } from '../session';
@@ -19,10 +20,14 @@ import { Session } from './Session';
 import { promptOf, type Outcome } from './steps';
 
 const HOW: Record<BossTask, string> = { 'hear-glyph': 'howHear', 'hear-word': 'howHearWord', 'hear-sentence': 'howHearSentence', build: 'howBuild', 'build-by-ear': 'howByEar', gap: 'howGap', peek: 'howPeek', 'peek-pair': 'howPair', missing: 'howMissing', reunion: 'howReunion' };
+/** "Grandpa Moss, the napping mountain" is his title; in a fight he is Grandpa Moss. */
+const short = (world: WorldId): string => tl(getWorld(world).guardian).split(',')[0];
 const nameOf = (who: string, world: WorldId): string => {
-  if (who === 'guardian') return tl(getWorld(world).guardian);
+  if (who === 'guardian') return short(world);
   const other = /^guardian-(w\d)$/.exec(who)?.[1] as WorldId | undefined;
-  return other ? tl(getWorld(other).guardian) : castNames[who] ? tl(castNames[who]) : who;
+  if (other) return short(other);
+  const said = castNames[who] ?? story.cast.find((x) => x.id === who)?.name;
+  return said ? tl(said) : who;
 };
 const faceOf = (who: string, world: WorldId) => (who === 'guardian' ? `guardian-${world}` : who);
 /** Story lines in the shared paper box. */
@@ -39,8 +44,8 @@ export function BossScreen({ level, onDone, onExit, seed }: ScreenProps<BossLeve
   const right = (run: Run) => Math.min(beats - 1, run.answers.filter((a) => a.correct && !a.step.pin).length);
   const hp = (run: Run, extra = 0) => Math.max(0, 1 - (right(run) + extra) / beats);
 
-  return <Session kind="boss" steps={steps} world={world} onExit={onExit} faded={(run) => 0.75 * hp(run)} onFinish={(run) => onDone(result(level, run))}
-    head={(run, step, done) => <Foe key={step.id} world={world} who={spec.who} name={step.by ? tl(getWorld(step.by).guardian) : who} by={step.by} hp={hp(run, done?.correct ? 1 : 0)} prompt={promptOf(step)} done={done} small={step.kind === 'missing' || step.kind === 'write'} />}
+  return <Session kind="boss" bar={(run, step, done) => <Life name={step.by ? short(step.by) : who} hp={hp(run, done?.correct ? 1 : 0)} />} steps={steps} world={world} onExit={onExit} faded={(run) => 0.75 * hp(run)} onFinish={(run) => onDone(result(level, run))}
+    head={(run, step, done) => <Foe key={`foe-${step.id}`} world={world} by={step.by} hp={hp(run, done?.correct ? 1 : 0)} prompt={promptOf(step)} done={done} small={step.kind === 'missing' || step.kind === 'write'} />}
     between={(step) => {
       const ph = step.phase ?? 0; if (step.retry || ph <= seen) return null;
       const go = () => { unlockAudio(); setSeen(ph); };
@@ -61,14 +66,17 @@ function Tell(p: { world: WorldId; title: string; tell: string; how: string; onN
     <div class="lr-turncard hl-rise"><h2 class="hl-h2" id="lr-tell">{p.title}</h2><p class="hl-body">{p.tell}</p><p class="lr-how">{p.how}</p><button ref={b} class="hl-btn is-primary is-wide" data-primary data-turn onClick={p.onNext}>{t('learn.bossReady')}</button></div></div>;
 }
 
+/** Who it is and how much of the colour is back. */
+const Life = ({ name, hp }: { name: string; hp: number }) => <div class="lr-life"><span class="lr-bossname">{name}</span>
+  <div class="hl-progress is-sun" role="progressbar" aria-label={t('learn.bossColour')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((1 - hp) * 100)}><i style={{ width: `${Math.max(4, (1 - hp) * 100)}%` }} /></div></div>;
+
 /** The guardian above the question. Mounted fresh for each beat, so it moves once before each attack. */
-function Foe(p: { world: WorldId; who: string; name: string; by?: WorldId; hp: number; prompt: string; done: Outcome | null; small: boolean }) {
+function Foe(p: { world: WorldId; by?: WorldId; hp: number; prompt: string; done: Outcome | null; small: boolean }) {
   useEffect(() => { sfx('tell'); }, []);
   const good = p.done?.correct;
   return <div class={`lr-boss ${p.small ? 'is-small' : ''} ${p.done ? (good ? 'is-hit' : 'is-miss') : 'is-tell'}`}>
-    <span class="lr-bossart"><Guardian world={p.by ?? p.world} hp={p.by ? 0 : p.hp} mood={good ? 'wow' : 'idle'} size={p.small ? 84 : 150} />{good && !calm() && <i class="lr-strike" aria-hidden="true" />}</span>
-    <div class="lr-bosstext"><span class="lr-bossname">{p.name}</span><h1 tabIndex={-1} data-prompt>{p.prompt}</h1>
-      <div class="hl-progress is-sun" role="progressbar" aria-label={t('learn.bossColour')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((1 - p.hp) * 100)}><i style={{ width: `${Math.max(4, (1 - p.hp) * 100)}%` }} /></div></div>
+    <span class="lr-bossart"><Guardian world={p.by ?? p.world} hp={p.by ? 0 : p.hp} mood={good ? 'wow' : 'idle'} size={p.small ? 76 : 116} />{good && !calm() && <i class="lr-strike" aria-hidden="true" />}</span>
+    <div class="lr-bosstext"><h1 tabIndex={-1} data-prompt>{p.prompt}</h1></div>
     {p.done && !good && <i class="lr-splash" aria-hidden="true" />}
   </div>;
 }
