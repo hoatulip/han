@@ -15,14 +15,17 @@ export interface StageHooks {
   call(index: number): void;
   chain(n: number): void;
   make(sp: NonNullable<Tile['sp']>): void;
-  gift(): void;
   reshuffle(): void;
+  cast(e: Ev<'cast'>): Promise<void>;
+  wake(id: string): void;
+  ink(have: number): void;
 }
 const LAND = 'cubic-bezier(.45,.05,.85,.62)', POP = 'cubic-bezier(.3,1.6,.5,1)', SOFT = 'cubic-bezier(.3,.7,.2,1)';
 
 export class Stage {
   cell = 48; hurry = false;
   private sprites = new Map<number, Sprite>();
+  private veils = new Map<Cell, HTMLElement>();
   private dead = false;
   constructor(private host: HTMLElement, private cols: number, private rows: number, private fx: Fx, private calm: () => boolean, private on: StageHooks) {}
 
@@ -64,7 +67,23 @@ export class Stage {
     if (!s) return;
     this.sprites.delete(k); render(null, s.body); s.el.remove();
   }
-  resize(cell: number) { if (cell === this.cell) return; this.cell = cell; for (const s of this.sprites.values()) this.paint(s); }
+  /** The Blank lies on the cells, not on the tiles, so it stays where it is when they fall. */
+  private veil(c: Cell, left: number) {
+    let el = this.veils.get(c);
+    if (!left) {
+      if (!el) return;
+      this.veils.delete(c);
+      const [x, y] = this.center(c), gone = el;
+      this.fx.burst(x, y, ['#fffdf5', '#e9e6dc', '#bfe3c4'], 7, 0.7);
+      this.anim(gone, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: this.calm() ? 'none' : 'scale(1.5) rotate(20deg)' }], 320, 'ease-out');
+      setTimeout(() => gone.remove(), 300);
+      return;
+    }
+    if (!el) { el = document.createElement('i'); this.veils.set(c, el); this.host.append(el); }
+    const [x, y] = this.xy(c);
+    el.className = `hp-veil is-${left}`; el.style.cssText = `width:${this.cell}px;height:${this.cell}px;left:${x}px;top:${y}px`;
+  }
+  resize(cell: number) { if (cell === this.cell) return; this.cell = cell; for (const s of this.sprites.values()) this.paint(s); for (const [c, el] of this.veils) this.veil(c, el.classList.contains('is-2') ? 2 : 1); }
   destroy() { this.dead = true; for (const k of [...this.sprites.keys()]) this.remove(k); }
 
   private anim(el: HTMLElement, frames: Keyframe[], ms: number, easing = 'ease', delay = 0) {
@@ -76,6 +95,8 @@ export class Stage {
   /** Shows a board at once, with tiles dropping in. */
   deal(s: PuzzleState) {
     for (const k of [...this.sprites.keys()]) this.remove(k);
+    for (const el of this.veils.values()) el.remove();
+    this.veils.clear(); s.mist.forEach((left, c) => { if (left) this.veil(c, left); });
     s.board.forEach((t, c) => {
       if (!t) return;
       const sp = this.add(t, c), delay = (this.rows - Math.floor(c / this.cols)) * 34 + (c % this.cols) * 22;
@@ -152,6 +173,10 @@ export class Stage {
           break;
         }
         case 'power': await this.power(e, events[i + 1]?.type === 'power'); break;
+        case 'cast': await this.on.cast(e); await this.magic(e); break;
+        case 'mist': for (const c of e.cells) this.veil(c.cell, c.left); break;
+        case 'wake': this.on.wake(e.id); break;
+        case 'ink': this.on.ink(e.have); break;
         case 'turn': {
           sfx('page');
           for (const t of e.tiles) {
@@ -163,7 +188,6 @@ export class Stage {
           await this.wait(300);
           break;
         }
-        case 'gift': this.on.gift(); break;
         case 'clear': {
           const makes: Ev<'make'>[] = [], goals: Ev<'goal'>[] = [];
           for (let j = i + 1; events[j]?.type === 'make' || events[j]?.type === 'goal'; j++) (events[j].type === 'make' ? makes : goals).push(events[j] as never);
@@ -214,10 +238,9 @@ export class Stage {
 
   /** A character acts out its meaning: lines are swept, the near is ringed, the far is reached by streaks. */
   private async power(e: Ev<'power'>, more: boolean) {
-    const k = e.effect, [core, edge, spark] = PAINT[elementOf(e.id)], from = this.center(e.at);
-    this.host.style.setProperty('--core', core); this.host.style.setProperty('--edge', edge); this.host.style.setProperty('--spark', spark);
+    const k = e.effect, [core, edge, spark] = this.dye(e.id), from = this.center(e.at);
     if (e.strong && !this.calm()) this.anim(this.host, [{ translate: '0 0' }, { translate: '3px -4px' }, { translate: '-4px 3px' }, { translate: '2px 2px' }, { translate: '0 0' }], 260);
-    if (k.kind === 'moves' || k.kind === 'mix') return;
+    if (k.kind === 'mix') return;
     sfx('special', 1);
     const [x, y] = this.xy(e.at), row = (r: number, w = 1) => this.stroke(false, r * this.cell, w, x), col = (w = 1) => this.stroke(true, x, w, y);
     const wide = 'width' in k && k.width ? 1 + 2 * k.width : 1;
@@ -229,6 +252,41 @@ export class Stage {
     if (k.kind === 'tiles' || k.kind === 'scatter' || k.kind === 'turn') for (const c of e.cells) this.fx.beam(from, this.center(c), k.kind === 'turn' ? edge : spark);
     this.fx.burst(from[0], from[1], [core, edge, spark], e.strong ? 22 : 12, 1.1);
     await this.wait(more ? 120 : 190);
+  }
+  /** A cast character at work: its colour washes over each tile it reaches, in the order its meaning would. */
+  private async magic(e: Ev<'cast'>) {
+    const [core, edge, spark] = this.dye(e.id), at = e.at ?? Math.floor(this.rows / 2) * this.cols + Math.floor(this.cols / 2), [ax, ay] = this.xy(at);
+    const flows = e.id === '水', falls = e.id === '雨' || e.id === '雪', rises = e.id === '山';
+    let last = 0;
+    for (const c of e.cells) {
+      const [x, y] = this.xy(c), d = Math.hypot(x - ax, y - ay) / this.cell;
+      const delay = flows || falls ? (y / this.cell) * 42 + (falls ? (x / this.cell % 3) * 40 : 0) : rises ? (this.rows - y / this.cell) * 45 : d * 42;
+      last = Math.max(last, delay);
+      const w = document.createElement('i');
+      w.className = `hp-wash is-${elementOf(e.id)}`; w.style.cssText = `width:${this.cell}px;height:${this.cell}px;left:${x}px;top:${y}px`;
+      this.host.append(w);
+      const from = flows || falls ? `translateY(${-this.cell * (falls ? 2.5 : 1)}px) scale(.8,1.5)` : rises ? `translateY(${this.cell}px) scale(1,.3)` : 'scale(.2)';
+      this.anim(w, this.calm() ? [{ opacity: 0 }, { opacity: 0.9 }, { opacity: 0 }] : [{ transform: from, opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.45 }, { transform: 'scale(1)', opacity: 0.75, offset: 0.75 }, { transform: 'scale(.7)', opacity: 0 }], 430, 'ease-out', this.calm() ? 0 : delay);
+      setTimeout(() => w.remove(), 440 + delay);
+      if (e.at === null && !falls) this.fx.beam(this.center(at), this.center(c), spark);
+    }
+    const mid = this.center(at);
+    this.fx.burst(mid[0], mid[1], [core, edge, spark], e.big ? 34 : 20, 1.3);
+    if (!this.calm()) this.anim(this.host, [{ translate: '0 0' }, { translate: '4px -5px' }, { translate: '-5px 4px' }, { translate: '3px 2px' }, { translate: '0 0' }], e.big ? 420 : 280);
+    await this.wait((this.calm() ? 0 : last) + 190);
+  }
+  /** Shows where a cast would land. */
+  aim(cells: Cell[] | null, at: Cell | null = null, id = '') {
+    this.host.querySelectorAll('.hp-aim').forEach((x) => x.remove());
+    this.host.classList.toggle('is-aiming', !!cells);
+    if (!cells) return;
+    this.dye(id);
+    for (const c of cells) { const [x, y] = this.xy(c), d = document.createElement('i'); d.className = `hp-aim${c === at ? ' is-at' : ''}`; d.style.cssText = `width:${this.cell}px;height:${this.cell}px;left:${x}px;top:${y}px`; this.host.append(d); }
+  }
+  private dye(id: string): [string, string, string] {
+    const p = PAINT[elementOf(id)];
+    ['--core', '--edge', '--spark'].forEach((v, i) => this.host.style.setProperty(v, p[i]!));
+    return p;
   }
   /** One brush stroke across the board, opening from `origin` along its length. */
   private stroke(col: boolean, line: number, wide: number, origin: number) {
