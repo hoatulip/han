@@ -19,8 +19,7 @@ export const puzzle: Record<string, L10n> = {
   hiddenPart: { en: 'hidden part', vi: 'phần chưa biết' },
   recipeLabel: { en: 'Recipe for {c}', vi: 'Cách ghép {c}' },
 
-  guideFuse: { en: 'Slide {a} onto {b}.', vi: 'Vuốt {a} sang {b}.' },
-  guideFuse2: { en: '{am} meets {bm}. What will they make?', vi: '{am} gặp {bm}. Sẽ thành chữ gì nhỉ?' },
+  guideFuse: { en: 'Slide {a} onto {b}. What do {am} and {bm} make?', vi: 'Vuốt {a} sang {b}. {am} với {bm} ghép thành chữ gì nhỉ?' },
   guideMatch: { en: 'Now line up three {a}.', vi: 'Giờ xếp ba {a} thẳng hàng nhé.' },
   guideFree: { en: 'You have it. Fusing clears the most!', vi: 'Bạn nắm được rồi. Ghép chữ xóa được nhiều ô nhất!' },
   callFull: { en: 'Find {a} next to {b}, and swap them.', vi: 'Tìm {a} nằm cạnh {b} rồi đổi chỗ.' },
@@ -38,6 +37,10 @@ export const puzzle: Record<string, L10n> = {
   reshuffled: { en: 'No moves left, so the board mixed itself.', vi: 'Hết nước đi rồi, nên bàn chơi tự xáo lại.' },
 
   discovered: { en: 'You discovered a character!', vi: 'Bạn vừa khám phá một chữ mới!' },
+  whyBoth: { en: 'Two meanings together.', vi: 'Hai nghĩa ghép lại.' },
+  whySound: { en: '{a} {p} lends its sound.', vi: '{a} {p} cho biết âm đọc.' },
+  whyOld: { en: '{a} gave the sound long ago. It has drifted since.', vi: '{a} từng cho biết âm đọc. Ngày nay âm đã khác đi.' },
+  whyShape: { en: 'This is how it is written today.', vi: 'Đây là cách viết ngày nay.' },
   hanViet: { en: 'Hán Việt: {h}', vi: 'Âm Hán Việt: {h}' },
   carryOn: { en: 'Keep playing', vi: 'Chơi tiếp' },
   praise3: { en: 'Good!', vi: 'Tốt!' },

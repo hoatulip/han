@@ -1,11 +1,10 @@
 // What one tile looks like, including the mark of a special tile. Specials differ in shape, never only in colour.
 import type { JSX } from 'preact';
-import { TileArt } from '@/art';
+import { TileArt, tileColor } from '@/art';
 import type { Special, Tile } from './engine';
 
-/** Pigments for petals and chips. One per character, steady for the whole game. */
-const PAINT = ['#f6a23c', '#7f8bd0', '#6fa84f', '#35a28f', '#e2573c', '#86cbe0', '#f5a8b4', '#a486dd', '#ffd35c', '#4aa585'];
-export const paintOf = (id: string) => PAINT[(id.codePointAt(0) ?? 0) % PAINT.length];
+/** The pigment of petals and seeds thrown by this tile. */
+export const paintOf = (id: string) => (id === '*' ? '#f6a23c' : tileColor(id));
 
 export function Mark({ sp }: { sp: Special }): JSX.Element {
   if (sp === 'lantern') return (

@@ -1,5 +1,6 @@
 // The pieces around the board: goals, recipes, the discovery card and the two endings.
 import type { ComponentChildren, JSX } from 'preact';
+import { useEffect, useRef } from 'preact/hooks';
 import { Companion, Icon, Spirit, TileArt } from '@/art';
 import { say } from '@/audio';
 import { getGlyph } from '@/content';
@@ -8,8 +9,8 @@ import { Hanzi } from '@/learn';
 import type { GoalState, PuzzleState, Recipe } from './engine';
 import { clueOf, type Recall } from './recall';
 
-/** The first, shortest sense: "sun, day" becomes "sun". */
-export const short = (id: string) => tl(getGlyph(id).meaning).split(/[,;(]/)[0]!.trim();
+/** The first, shortest sense: "sun, day" becomes "sun", "(question word)" becomes "question word". */
+export const short = (id: string) => { const m = tl(getGlyph(id).meaning); return (m.startsWith('(') ? m.slice(1).split(')')[0]! : m.split(/[,;(]/)[0]!).trim(); };
 export const Zh = ({ id }: { id: string }) => <b lang="zh-Hans" class="hp-zh">{id}</b>;
 /** Puts marked-up characters into a translated sentence: {a} becomes a large readable character. */
 export function Line({ k, zh = {}, vars = {} }: { k: string; zh?: Record<string, string>; vars?: Record<string, string> }): JSX.Element {
@@ -19,9 +20,17 @@ export function Line({ k, zh = {}, vars = {} }: { k: string; zh?: Record<string,
 }
 export const Pinyin = ({ id }: { id: string }) => { const g = getGlyph(id); return <span class="hl-pinyin" data-tone={g.tone}>{g.pinyin}</span>; };
 
+/** Takes the focus once, when it appears. */
+function FocusBtn(p: { class: string; onClick?: () => void; children: ComponentChildren }): JSX.Element {
+  const el = useRef<HTMLButtonElement>(null);
+  useEffect(() => { el.current?.focus({ preventScroll: true }); }, []);
+  return <button ref={el} class={p.class} onClick={p.onClick}>{p.children}</button>;
+}
+
 // ---------- goals ----------
 export function GoalChip({ g, covered, bump, onPeek }: { g: GoalState; covered: boolean; bump: number; onPeek: () => void }): JSX.Element {
   const left = g.count - g.have, done = left <= 0;
+  if (g.kind === 'fuse') return <span class={`hp-goal${done ? ' is-done' : ''}`} data-goal="fuse-any"><Icon name="puzzle" size={22} /><span class="hp-goal-n is-text" key={left}>{done ? <Icon name="check" size={20} /> : t('puzzle.anyFuse', { n: left })}</span></span>;
   const what = g.kind === 'score' ? t('puzzle.points') : g.id ? (covered ? short(g.id) : `${g.id} ${short(g.id)}`) : t('puzzle.anyTiles');
   const label = done ? t('puzzle.goalDone', { what }) : t('puzzle.goalLeft', { what, n: left });
   const body = <>
@@ -74,6 +83,20 @@ export function RecipeMini({ s, r, recipe, onOpen }: { s: PuzzleState; r: Recall
 }
 
 // ---------- making a character ----------
+const plainSound = (p: string) => p.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g, '');
+/** The part that still sounds like the whole character, if there is one: 巴 bā in 爸 bà. */
+export function soundPart(id: string): string | null {
+  const g = getGlyph(id), i = g.partRoles?.findIndex((r) => r === 'sound' || r === 'both') ?? -1;
+  return i >= 0 && plainSound(getGlyph(g.parts[i]!).pinyin) === plainSound(g.pinyin) ? g.parts[i]! : null;
+}
+/** One true sentence about how the parts work. Shapes that only meet in today's writing are called just that. */
+function Why({ id }: { id: string }): JSX.Element {
+  const g = getGlyph(id), roles = g.partRoles, live = soundPart(id), i = roles?.findIndex((r) => r === 'sound' || r === 'both') ?? -1;
+  if (!roles) return <Line k="puzzle.whyShape" />;
+  if (live) return <Line k="puzzle.whySound" zh={{ a: live }} vars={{ p: getGlyph(live).pinyin }} />;
+  if (i >= 0) return <Line k="puzzle.whyOld" zh={{ a: g.parts[i]! }} />;
+  return <Line k="puzzle.whyBoth" />;
+}
 export interface Celebration { id: string; parts: [string, string]; discovery: boolean; done: () => void }
 export function MadeCard({ c }: { c: Celebration }): JSX.Element {
   const g = getGlyph(c.id), [a, b] = c.parts;
@@ -92,7 +115,8 @@ export function MadeCard({ c }: { c: Celebration }): JSX.Element {
           <Hanzi char={c.id} size={60} />
           <span><Pinyin id={c.id} /><b>{tl(g.meaning)}</b>{locale.value === 'vi' && g.hanViet && <small>{t('puzzle.hanViet', { h: g.hanViet })}</small>}</span>
         </div>
-        {c.discovery && <button class="hl-btn is-sun hp-go" ref={(el) => { el?.focus({ preventScroll: true }); }}>{t('puzzle.carryOn')}</button>}
+        <p class="hp-why hl-onscene"><Why id={c.id} /></p>
+        {c.discovery && <FocusBtn class="hl-btn is-sun hp-go">{t('puzzle.carryOn')}</FocusBtn>}
       </div>
     </div>);
 }
@@ -124,7 +148,7 @@ export function LostSheet(p: { s: PuzzleState; made: string[]; losses: number; e
         {next && p.losses < 3 && <><p class="hl-label">{t('puzzle.tryMaking')}</p><p class="hp-lesson"><Zh id={next.parts[0]} /> + <Zh id={next.parts[1]} /> = <Zh id={next.id} /> <span>{short(next.id)}</span></p></>}
         <div class="hp-acts">
           {p.losses >= 2 && <button class="hl-btn is-sun is-wide" onClick={p.onExtra}>{t('puzzle.extra', { n: p.extra })}</button>}
-          <button class="hl-btn is-primary is-wide" onClick={p.onRetry} ref={(el) => { el?.focus({ preventScroll: true }); }}><Icon name="redo" size={22} />{t('puzzle.retry')}</button>
+          <FocusBtn class="hl-btn is-primary is-wide" onClick={p.onRetry}><Icon name="redo" size={22} />{t('puzzle.retry')}</FocusBtn>
           {p.losses >= 3 && <button class="hl-btn is-wide" onClick={p.onMoveOn}>{t('puzzle.moveOn')}</button>}
           <button class="hl-btn is-quiet is-wide" onClick={p.onLeave}>{t('puzzle.toMap')}</button>
         </div>

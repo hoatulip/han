@@ -282,6 +282,18 @@ export class Stage {
       s.el.classList.add('is-nudge');
     }
   }
+  /** A fingertip that shows the gesture, for the guided first moves. */
+  hand(pair: { a: Cell; b: Cell } | null) {
+    this.host.querySelector('.hp-hand')?.remove();
+    this.host.classList.toggle('is-guide', !!pair);
+    if (!pair) return;
+    const d = document.createElement('i'), h = this.cell / 2, p = (c: Cell) => { const [x, y] = this.xy(c); return `translate(${x + h - 8}px,${y + h - 2}px)`; };
+    d.className = 'hp-hand'; d.style.transform = p(pair.b);
+    d.innerHTML = '<svg viewBox="0 0 44 52" width="44" height="52" aria-hidden="true"><path d="M12 30V8a5 5 0 0 1 10 0v14l11 2.5c5 1.200 7 4 6 9l-2 10c-.8 4-3 6-7 6H20c-3 0-5-1-7-4L4 34c-2.5-4 2.5-8 6-5z" fill="#fffaf0" stroke="#24343a" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+    this.host.append(d);
+    if (this.calm()) return;
+    d.animate?.([{ transform: `${p(pair.a)} scale(1.15)`, opacity: 0 }, { transform: p(pair.a), opacity: 1, offset: 0.2 }, { transform: p(pair.a), opacity: 1, offset: 0.32 }, { transform: p(pair.b), opacity: 1, offset: 0.7 }, { transform: p(pair.b), opacity: 0 }], { duration: 1900, iterations: Infinity, easing: 'ease-in-out' });
+  }
   pick(c: Cell | null) { for (const s of this.sprites.values()) s.el.classList.toggle('is-picked', s.cell === c); }
   /** The held tile follows the finger a little, and the one it would swap with leans the other way. */
   lean(c: Cell, dx: number, dy: number, other: Cell | null) {
