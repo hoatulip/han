@@ -34,7 +34,7 @@ type Guide = 'fuse' | 'cast' | 'match' | null;
 export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>): JSX.Element {
   const attempt = useRef(0);
   const recipes = () => level.fusions.map((id) => ({ id, parts: getGlyph(id).parts as [string, string] }));
-  const deal = () => createGame(level as Board, recipes(), { seed: level.seed + attempt.current * 7907 });
+  const deal = () => createGame(level, recipes(), { seed: level.seed + attempt.current * 7907 });
   const game = useRef<PuzzleState>(null as never);
   if (!game.current) game.current = deal();
   const recall = useRef<Recall>(null as never);
@@ -186,6 +186,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
     await settled(done);
     void pump();
   };
+  const inkSeen = useRef(0);
   const wanted = useRef<string | null>(null);
   const pump = async () => {
     if (busy.current) return;
@@ -276,7 +277,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
         if (!alive.current) return;
         setRecall(made(recall.current, id, thinking.current));
         setFocus(null);
-        flash({ k: 'puzzle.madeLine', zh: { a: e.parts[0], b: e.parts[1], c: id }, vars: { cm: short(id) } });
+        if (!level.helpers?.length) flash({ k: 'puzzle.madeLine', zh: { a: e.parts[0], b: e.parts[1], c: id }, vars: { cm: short(id) } });
       },
       goal: (e, from) => {
         const g = level.goals[e.index]!, chip = root.current?.querySelector(`[data-goal="${g.kind === 'fuse' ? `fuse-${g.id ?? 'any'}` : g.id ?? g.kind}"]`)?.getBoundingClientRect();
@@ -298,7 +299,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
       chain: (n) => { feel('happy'); setCallout({ zh: n === 3 ? '好！' : n === 4 ? '很好！' : '太好了！', k: n === 3 ? 'praise3' : n === 4 ? 'praise4' : 'praise5', n: Date.now() }); },
       make: (sp) => { feel('wow'); once(sp === 'lantern' ? 'puzzle.tipLantern' : sp === 'bloom' ? 'puzzle.tipBloom' : 'puzzle.tipStroke'); },
       cast: async (e) => {
-        feel('wow', 2000); sfx('fuse');
+        feel('wow', 2000); sfx('cast', e.big ? 1 : 0);
         const word = e.big ? `大${e.id}` : e.id;
         if (e.big && !words.some((w) => w.id === word)) void say(BIG).then(() => say(e.id)); else void say(word);
         const done = () => {};
@@ -307,7 +308,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
         await pause(430);
       },
       wake: (id) => { setShown((x) => ({ ...x, helpers: game.current.helpers })); flash({ k: 'puzzle.woke', zh: { c: id } }, 7000); },
-      ink: (have) => setShown((x) => ({ ...x, ink: have })),
+      ink: (have) => { if (have > inkSeen.current) sfx('ink'); inkSeen.current = have; setShown((x) => ({ ...x, ink: have })); },
       reshuffle: () => flash({ k: 'puzzle.reshuffled' }),
     }));
     const fit = () => {

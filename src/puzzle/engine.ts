@@ -28,7 +28,7 @@ const SMALL_BURST: Effect = { kind: 'plus' }, BIG_BURST: Effect = { kind: 'area'
 export interface Recipe { id: string; parts: [string, string] }
 /** A character that hangs from the brush and can be cast. One that is made on this board sleeps until it is first made. */
 export interface Helper { id: string; awake: boolean }
-export type Board = PuzzleLevel & { helpers?: string[] };
+export type Board = PuzzleLevel;
 export interface GoalState extends PuzzleGoal { have: number }
 export interface PuzzleState {
   levelId: string; cols: number; rows: number;

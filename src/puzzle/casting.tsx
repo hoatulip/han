@@ -19,9 +19,9 @@ export function Charm({ id, s, big, on, onTap }: { id: string; s: PuzzleState; b
   return (
     <button class={`hp-charm${h.awake ? '' : ' is-asleep'}${full ? ' is-ready' : ''}${on ? ' is-on' : ''}${big && !powers[id]?.big && id !== BIG ? ' is-dim' : ''}`} data-charm={id} style={paint(id)}
       aria-pressed={on} aria-label={`${id}, ${getGlyph(id).pinyin}, ${short(id)}. ${state}`} onClick={onTap}>
-      <span class="hp-fill" style={{ transform: `scaleY(${h.awake ? Math.min(1, s.ink / need) : 0})` }} />
+      <span class="hp-paper"><span class="hp-fill" style={{ transform: `scaleY(${h.awake ? Math.min(1, s.ink / need) : 0})` }} />
       <Ink id={id} size={34} />
-      {!h.awake && <i class="hp-doze">z</i>}
+      {!h.awake && <i class="hp-doze">z</i>}</span>
     </button>);
 }
 /** How much ink the brush holds: one drop is one cast. */

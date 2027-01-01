@@ -243,7 +243,7 @@ export class Stage {
       const delay = flows || falls ? (y / this.cell) * 42 + (falls ? (x / this.cell % 3) * 40 : 0) : rises ? (this.rows - y / this.cell) * 45 : d * 42;
       last = Math.max(last, delay);
       const w = document.createElement('i');
-      w.className = 'hp-wash'; w.style.cssText = `width:${this.cell}px;height:${this.cell}px;left:${x}px;top:${y}px`;
+      w.className = `hp-wash is-${elementOf(e.id)}`; w.style.cssText = `width:${this.cell}px;height:${this.cell}px;left:${x}px;top:${y}px`;
       this.host.append(w);
       const from = flows || falls ? `translateY(${-this.cell * (falls ? 2.5 : 1)}px) scale(.8,1.5)` : rises ? `translateY(${this.cell}px) scale(1,.3)` : 'scale(.2)';
       this.anim(w, this.calm() ? [{ opacity: 0 }, { opacity: 0.9 }, { opacity: 0 }] : [{ transform: from, opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.45 }, { transform: 'scale(1)', opacity: 0.75, offset: 0.75 }, { transform: 'scale(.7)', opacity: 0 }], 430, 'ease-out', this.calm() ? 0 : delay);
