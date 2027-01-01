@@ -8,7 +8,7 @@ import { locale, t, tl } from '@/i18n';
 import { glyphGrowth, lanterns, madeWith, skillGrowth, skills } from '../growth';
 import { calm } from '../prefs';
 import { back, go, route } from '../router';
-import { save } from '../store';
+import { partyOf, save, toggleParty } from '../store';
 import { Pinyin, SayButton, toast, ToneLine, Zh } from '../ui/bits';
 import { GrowthMark, Lanterns } from '../ui/Plant';
 import { Sheet } from '../ui/Sheet';
@@ -84,7 +84,7 @@ export function GlyphSheet({ g, onClose }: { g: Glyph; onClose: () => void }) {
 
   const uses = words.filter((w) => w.glyphs.includes(g.id)).slice(0, 6);
   const made = madeWith(glyphs, g.id).filter((x) => x.world !== null);
-  const stage = Math.round(at);
+  const stage = Math.round(at), along = partyOf(s).includes(g.id);
   return (
     <Sheet tall label={`${g.id}, ${tl(g.meaning)}`} onClose={onClose}>
       <article class="detail" data-world={g.world ?? undefined}>
@@ -106,6 +106,7 @@ export function GlyphSheet({ g, onClose }: { g: Glyph; onClose: () => void }) {
         <section><h3 class="hl-label">{t('shell.howStrong')}</h3>
           <ul class="growths">{skills.map((k) => { const n = skillGrowth(s.cards, g.id, k); return (
             <li key={k}><GrowthMark n={n} size={40} /><b>{t(`shell.skill.${k}`)}</b><small>{t(`shell.growth.${n}`)}</small></li>); })}</ul></section>
+        {g.id in s.met && <button class="hl-btn is-wide" aria-pressed={along} onClick={() => { toggleParty(g.id); sfx('tap'); }}><Icon name={along ? 'check' : 'map'} />{t(along ? 'shell.travelling' : 'shell.travel')}</button>}
         <button class="hl-btn is-primary is-wide" onClick={() => go({ at: 'write', glyph: g.id })}><Icon name="brush" />{t('shell.practise', { x: g.id })}</button>
         <section class="tale"><h3 class="hl-h3">{t('shell.origin')} <span class="hl-chip">{t(`shell.sure.${g.originConfidence}`)}</span></h3><p>{tl(g.origin)}</p></section>
         <section class="tale tale-story"><h3 class="hl-h3">{t('shell.story')} <span class="hl-chip">{t('shell.storyNote')}</span></h3><p>{tl(g.story)}</p></section>

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { ReviewEvent, World } from '@/contract/types';
 import { shell } from '@/i18n/strings/shell';
 import { worlds } from '@/content';
-import { canDo, layoutMap, pathThrough } from '@/shell/levels';
+import { between, canDo, layoutMap, pathThrough } from '@/shell/levels';
 import { lanterns, months } from '@/shell/growth';
 import { fromHash, toHash, type Route } from '@/shell/router';
 import { guessLocale } from '@/shell/prefs';
@@ -36,18 +36,21 @@ describe('strings', () => {
 
 describe('map layout', () => {
   const w = (id: string, n: number) => ({ ...worlds[0]!, id, levels: Array.from({ length: n }, () => worlds[0]!.levels[0]!) }) as World;
-  it('stacks worlds upwards without overlap and keeps every stone inside its world', () => {
-    const { sections, height } = layoutMap([w('w1', 8), w('w2', 8), w('w3', 4)], 100);
+  it('stacks worlds upwards without overlap and keeps every landmark inside its world', () => {
+    const { sections, height } = layoutMap([w('w1', 8), w('w2', 8), w('w3', 4)]);
     expect(sections.map((s) => s.start)).toEqual([0, 8, 16]);
+    expect(sections[0]!.height).toBe(1320);            // the size the art lane paints to
     sections.forEach((s, i) => {
       expect(s.bottom).toBe(i ? sections[i - 1]!.bottom + sections[i - 1]!.height : 0);
-      for (const p of s.spots) { expect(Math.abs(p.x)).toBeLessThanOrEqual(100); expect(p.y).toBeGreaterThan(0); expect(p.y).toBeLessThan(s.height); }
+      // 46 out from the road plus half a landmark must stay inside the 400-wide painting.
+      for (const p of s.spots) { expect(Math.abs(p.x) + 46 + 52).toBeLessThanOrEqual(200); expect(p.y).toBeGreaterThan(0); expect(p.y).toBeLessThan(s.height); }
     });
     expect(height).toBe(sections.reduce((n, s) => n + s.height, 0));
   });
-  it('fits a 320 px phone: a stone never leaves the screen', () => {
-    const { sections } = layoutMap([w('w1', 8)], 320 * 0.27);
-    for (const p of sections[0]!.spots) expect(Math.abs(p.x) + 50).toBeLessThanOrEqual(160);
+  it('walks along the road it draws', () => {
+    expect(between({ x: 0, y: 0 }, { x: 10, y: 100 }, 0)).toEqual({ x: 0, y: 0 });
+    expect(between({ x: 0, y: 0 }, { x: 10, y: 100 }, 0.5)).toEqual({ x: 5, y: 50 });
+    expect(between({ x: 0, y: 0 }, { x: 10, y: 100 }, 1)).toEqual({ x: 10, y: 100 });
   });
   it('draws the path from the bottom up', () => expect(pathThrough([{ x: 0, y: 0 }, { x: 10, y: 100 }], 100)).toBe('M0 100C0 50 10 50 10 0'));
 });

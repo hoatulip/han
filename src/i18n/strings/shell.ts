@@ -43,6 +43,11 @@ export const shell: Record<string, L10n> = {
   'kind.lesson': s('New spirits', 'Tinh linh mới'), 'kind.puzzle': s('Fusion board', 'Bàn ghép chữ'),
   'kind.brush': s('Brush practice', 'Luyện viết'), 'kind.boss': s('Wake the guardian', 'Đánh thức thần giữ cửa'),
 
+  place: s('Place {n}', 'Chặng {n}'),
+  talkNext: s('Tap to go on', 'Chạm để tiếp'), talkEnd: s('Tap to continue', 'Chạm để tiếp tục'),
+  companion: s('Mo', 'Mo'),
+  travel: s('Travel with me', 'Đi cùng mình'), travelling: s('Travelling with you', 'Đang đi cùng bạn'),
+
   // level sheet
   levelOf: s('{world}, level {n}', '{world}, màn {n}'),
   wake: s('Wake {name}', 'Đánh thức {name}'),
