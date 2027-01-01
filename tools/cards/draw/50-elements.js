@@ -1,6 +1,6 @@
 // 水 火 : elements in a real place. No contour lines; each object lights what is around it.
 (() => {
-  const { rng, fbm, lerp, clamp, mix, ramp } = window.Brush;
+  const { rng, fbm, lerp, clamp, mix, ramp, css } = window.Brush;
   const blob = (x, y, w, h, r, n = 9) => `M${Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.283, k = 0.82 + r() * 0.36; return `${(x + Math.cos(a) * w * k).toFixed(1)},${(y + Math.sin(a) * h * k).toFixed(1)}`; }).join(' L')}Z`;
   /** a wet rock: dark base, moonlit or firelit top */
   const rock = (K, x, y, w, h, [dk, md, lt], seed, lx = -0.3) => { const r = rng(seed), d = blob(x, y, w, h, r); K.form(() => K.fill(d, '#000', { r: 3 }), (c) => { c.fillStyle = window.Brush.css(md); c.fillRect(-100, -100, 1300, 1300); K.fill(blob(x + w * 0.25, y + h * 0.45, w * 1.1, h * 0.75, r), dk, { r: 4 }); K.fill(blob(x + w * lx, y - h * 0.55, w * 0.7, h * 0.42, r), lt, { r: 4 }); }); };
@@ -28,11 +28,12 @@
     // channel: every stroke a current with its own banks; rocks bite into the edge
     const cur = [K.limb(0, { grow: 12, a: 20, ta: 0.9, w: (t) => 0.95 + 0.3 * t }), K.limb(1, { grow: 11, a: 18, b: 26, w: (t) => 0.95 + 0.35 * t }), K.limb(2, { grow: 13, a: 16 }), K.limb(3, { grow: 11, b: 22, w: (t) => 1 + 0.12 * t })];
     const rocks = []; const r = rng(14); cur.forEach((_, i) => { const n = [9, 6, 3, 6][i]; for (let k = 0; k < n; k++) for (const s of [1, -1]) if (r() > 0.28) { const t = (k + 0.3 + r() * 0.5) / n, w = 15 + r() * 17, [x, y] = K.at(i, t, s, 15 + w * 0.5); if (cur.some((_, j) => j !== i && K.near(j, x, y).d < 52)) continue; rocks.push([x, y, w, w * (0.6 + r() * 0.2), 100 + i * 20 + k * 2 + (s > 0 ? 1 : 0)]); } });
-    const mask = K.canvas(); K.on(mask, (c) => { cur.forEach((d) => K.fill(d, '#000', { r: 9, wl: 30 })); c.globalCompositeOperation = 'destination-out'; rocks.forEach(([x, y, w, h, s]) => K.fill(blob(x, y, w, h, rng(s)), '#000', { r: 3 })); c.globalCompositeOperation = 'source-over'; });
+    const mask = K.canvas(); K.on(mask, (c) => { cur.forEach((d) => K.fill(d, '#000', { r: 9, wl: 30 })); K.fill('M530,390 L600,440 L640,500 L560,520 L530,470Z', '#000', { r: 3 }); c.globalCompositeOperation = 'destination-out'; rocks.forEach(([x, y, w, h, s]) => K.fill(blob(x, y, w, h, rng(s)), '#000', { r: 3 })); c.globalCompositeOperation = 'source-over'; });
     K.on(K.fl, (c) => {
       const tint = (col, blur, dx, dy, al) => { const g = K.canvas(); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = `blur(${Math.max(1, Math.round(blur * K.k))}px)`; g.drawImage(mask.canvas, dx * K.k, dy * K.k); g.restore(); g.globalCompositeOperation = 'source-in'; g.fillStyle = col; g.fillRect(-200, -200, 1500, 1500); K.stamp(g, c, al); };
       // each current lies in a gully: wide soft shade, a damp bank on the side away from the moon, moonlight on the far lip
       tint('#0b2a36', 30, -6, -4, 0.75); tint('#0b2a36', 12, -4, -5, 0.75); tint('#4f9a94', 16, 16, 20, 0.3); tint('#0f3540', 4, -2, -3, 0.9);
+      for (const [x, y, w, h, q] of [[92, 424, 54, 46, 3], [66, 462, 34, 26, 4], [826, 214, 62, 50, 5], [770, 168, 40, 32, 6], [880, 262, 40, 28, 7], [1022, 716, 58, 44, 8], [1062, 760, 40, 28, 9], [74, 812, 50, 38, 10], [30, 850, 36, 26, 11], [600, 940, 54, 36, 12], [330, 840, 42, 28, 13]]) { K.c.fillStyle = css('#0b2a36', 0.5); K.c.beginPath(); K.c.ellipse(x + 8, y + h * 0.7, w * 1.25, h * 0.5, 0, 0, 7); K.c.fill(); rock(K, x, y, w, h, ['#173741', '#35606a', '#7fb0aa'], q); }
       rocks.forEach(([x, y, w, h, s]) => rock(K, x, y, w, h, ['#173741', '#35606a', '#79a7a4'], s));
     });
     const R = K.relief(mask);
@@ -43,10 +44,10 @@
       // long threads of light riding the current
       for (const [i, s0, t0, t1, w] of [[0, 0.3, 0, 0.5, 5], [0, -0.35, 0.1, 0.62, 4], [0, 0.1, 0.5, 0.92, 5], [1, 0.3, 0.1, 0.9, 4], [1, -0.3, 0.3, 1, 4], [2, 0.2, 0.05, 0.9, 4], [3, 0.3, 0.2, 0.95, 5], [3, -0.35, 0.35, 0.98, 4]]) K.pull(K.path(i, t0, t1, (u) => s0 + 0.2 * Math.sin(u * 9 + i)), (t) => w * Math.sin(Math.PI * t) + 0.4, '#f6fbee', { a: 0.9, dry: 0.3, seed: i * 7 + w, n: 8 });
       // foam only where currents meet and where the fall lands
-      const q = rng(4); for (const [x, y, w, h, n] of [[552, 436, 34, 44, 90], [508, 912, 40, 22, 70], [470, 868, 40, 14, 40]]) for (let k = 0; k < n; k++) { const a = q() * 6.28, d = Math.sqrt(q()); K.circle(x + Math.cos(a) * d * w, y + Math.sin(a) * d * h, 2 + q() * 5, q() > 0.3 ? '#fbfdf3' : '#c8ece4', 0.9); }
+      const q = rng(4); for (const [x, y, w, h, n] of [[556, 440, 40, 60, 110], [508, 908, 52, 26, 80], [460, 860, 46, 16, 36]]) for (let k = 0; k < n; k++) { const a = q() * 6.28, d = Math.sqrt(q()); K.circle(x + Math.cos(a) * d * w, y + Math.sin(a) * d * h, 1.4 + q() * q() * 7, q() > 0.3 ? '#fbfdf3' : '#c8ece4', 0.9); }
     }, K.fig);
     K.on(K.fl, () => { const q = rng(8); for (let k = 0; k < 26; k++) { const [x, y] = [[505, 945], [590, 440], [505, 70]][k % 3]; K.circle(x + (q() - 0.5) * 190, y + (q() - 0.6) * 90, 1.5 + q() * 4, '#d9f2e6', 0.8); } for (let k = 0; k < 22; k++) { const x = q() * 1080 - 30, y = 400 + q() * 640; K.glow(x, y, 20, '#ffe08a', 0.5); K.circle(x, y, 2.6, '#fff3b8'); } });
-    await K.svg(K.bg, L.edge(L.grass(51, 60, -70, 330, 1085, 1100, 120, ['#0d2f3c', '#154451', '#1f5a5c']) + L.grass(52, 70, 640, 1100, 1085, 1100, 130, ['#0d2f3c', '#154451', '#1f5a5c'], -0.35)));
+    await K.svg(K.bg, L.edge(L.grass(51, 110, -70, 620, 1085, 1100, 120, ['#0d2f3c', '#154451', '#1f5a5c']) + L.grass(52, 110, 420, 1100, 1085, 1100, 130, ['#0d2f3c', '#154451', '#1f5a5c'], -0.35)));
   };
 
   // 火 : one campfire at dusk. Two tongues rise from two logs and lean on each other; two flakes of fire fly off.
@@ -67,7 +68,7 @@
     const log = (d, end, ang, seed) => { const m = K.canvas(); K.on(m, () => K.fill(d, '#000', { r: 4 })); const R = K.relief(m); K.form(() => K.stamp(m), (c) => { c.fillStyle = window.Brush.css(WOOD[1]); c.fillRect(-100, -100, 1300, 1300); K.dabs({ box: [20, 800, 1040, 1040], n: 900, len: 60, w: 5, dir: () => ang, col: (x, y) => { const q = R(x, y); return !q.d ? null : Math.abs(x - 510) < 330 && y < 905 && q.d < 14 ? WOOD[3] : q.light > 0.1 ? WOOD[2] : q.light < -0.3 ? WOOD[0] : WOOD[1]; }, a: 0.75, seed }); }); if (end) { K.circle(end[0], end[1], end[2], '#b06a3c'); K.circle(end[0], end[1], end[2] * 0.62, '#7d4430'); K.circle(end[0], end[1], end[2] * 0.3, '#c98550'); } };
     K.on(K.fl, () => {
       const st = ['#2a2136', '#5b3a42', '#c9774c']; for (const [x, y, w, s] of [[36, 946, 44, 1], [110, 980, 50, 2], [214, 1000, 46, 3], [320, 1008, 40, 4], [660, 1010, 42, 5], [762, 1006, 50, 6], [876, 992, 52, 7], [984, 962, 48, 8]]) rock(K, x, y, w, w * 0.62, st, s, x < 510 ? 0.3 : -0.3);
-      K.c.save(); K.c.translate(0, -34);
+      K.c.save(); K.c.translate(0, -40);
       log('M40,930 C50,906 70,898 92,902 L330,940 C350,946 352,976 334,984 L70,972 C46,966 36,950 40,930Z', [62, 938, 30], 0.14, 3); log('M980,940 C970,912 950,906 930,910 L690,944 C668,950 666,980 686,988 L950,982 C974,976 984,960 980,940Z', [958, 946, 30], -0.13, 4);
       log('M150,990 L300,872 C316,862 338,880 326,898 L196,1012 C170,1022 146,1010 150,990Z', null, -0.7, 5); log('M880,1000 L730,880 C712,870 694,888 704,906 L832,1018 C860,1030 886,1018 880,1000Z', null, 0.7, 6);
       K.c.restore();
@@ -79,7 +80,7 @@
       0: 'M150,262 C168,312 232,344 282,380 C328,410 368,448 360,500 C356,540 328,562 302,552 C262,536 232,476 200,426 C172,388 150,330 150,262 Z',
       1: 'M850,150 C832,214 848,268 836,328 C826,374 780,378 732,410 C682,440 632,484 598,498 C570,502 564,476 582,456 C632,400 688,352 692,306 C696,272 714,248 746,236 C792,218 834,206 850,150 Z',
     };
-    const heat = ramp([0, '#d8481f'], [0.28, '#f0702a'], [0.5, '#fb9f3c'], [0.72, '#ffcf66'], [0.9, '#ffeeb0'], [1, '#fffae0']);
+    const heat = ramp([0, '#e25a26'], [0.28, '#f3782d'], [0.5, '#fb9f3c'], [0.72, '#ffcf66'], [0.9, '#ffeeb0'], [1, '#fffae0']);
     const flame = (i) => {
       const m = K.canvas(); K.on(m, () => K.fill(D[i], '#000', { r: 5, wl: 30 })); const R = K.relief(m), P = window.Brush.poly(D[i]).flat(), X = P.map((q) => q[0]), Y = P.map((q) => q[1]), box = [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)];
       const base = i === 2 ? 820 : i === 3 ? 840 : i === 0 ? 520 : 470, top = i === 2 ? 40 : i === 3 ? 500 : i === 0 ? 270 : 170;
