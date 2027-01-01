@@ -15,6 +15,11 @@
   "what": "Testable rules for lanes"
  },
  {
+  "path": "docs/STORY.md",
+  "lane": "design",
+  "what": "Story, characters, chapters, bosses"
+ },
+ {
   "path": "docs/research/L1-NOTES.md",
   "lane": "research",
   "what": "Notes for English and Vietnamese speakers"
