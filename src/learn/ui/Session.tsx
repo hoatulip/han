@@ -12,7 +12,7 @@ import { adapt, answer, coats, currentStep, glyphOf, isRetrieval, itemOf, LOOKAL
 import { momentOf } from '../moments';
 import { faceOf, nameOf } from './cast';
 import { PaleCard } from './PaleCard';
-import { Contour, FullItem, info, toneName } from './bits';
+import { Contour, FullItem, info, patternText, toneName } from './bits';
 import { promptOf, reviewsOf, solution, StepView, type Outcome } from './steps';
 import '../learn.css';
 
@@ -125,7 +125,7 @@ function Why({ step, o }: { step: Step; o: Outcome }) {
   if (step.kind === 'parts') { const g = getGlyph(step.glyph); return <p class="lr-why">{t('learn.partsAre', { a: g.parts[0], b: g.parts[1], c: g.id })}</p>; }
   const it = itemOf(step), x = it && it.type !== 'glyph' ? info(it) : null;
   // A missed sentence gets its pattern in one line. This is also how patterns without a card are met (B-008).
-  if (!o.correct && it?.type === 'sentence') { const g = getGrammar(getSentence(it.id).grammar); return <p class="lr-why lr-note"><span><b>{tl(g.title)}:</b> {typeof g.pattern === 'string' ? g.pattern : tl(g.pattern)}</span></p>; }
+  if (!o.correct && it?.type === 'sentence') { const g = getGrammar(getSentence(it.id).grammar); return <p class="lr-why lr-note"><span><b>{tl(g.title)}:</b> {patternText(g.pattern)}</span></p>; }
   if (o.correct) return x?.spoken && x.spoken !== x.pinyin ? <p class="lr-why">{t('learn.spokenNote', { p: x.spoken })}</p> : null;
   if ((step.kind === 'choose' || step.kind === 'cloze') && o.given) {
     const type = step.kind === 'cloze' ? 'glyph' : step.item.type, right = step.kind === 'cloze' ? solution(step) as string : step.item.id;

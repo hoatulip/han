@@ -296,12 +296,15 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
   const memory = [...G].sort((a, b) => getGlyph(a).strokes - getGlyph(b).strokes || (a < b ? -1 : 1)).slice(0, 2);
   const byHeart = memory[Math.floor(r() * memory.length)];
   const second = new Map(G.map((g) => [g, add(mk.glyph(g, 'sound', 'char', 4), 2, [seenFirst.get(g)])]));
+  let glimpse = 0;
   G.forEach((g) => {
     const canJoin = getGlyph(g).parts.length === 2 && getGlyph(g).parts.every((p) => pool.includes(p) || getGlyph(p).world === null);
-    add((canJoin && mk.parts(g)) || mk.glyph(g, 'char', 'meaning', 4), 3.2, [second.get(g)]);
+    const plainly = mk.glyph(g, 'char', 'meaning', 4);
+    // Every other one is a glimpse: the same question, with a little more game in it.
+    add((canJoin && mk.parts(g)) || (plainly?.kind === 'choose' && !firstLesson && glimpse++ % 2 === 0 ? { ...plainly, peek: true } : plainly), 3.2, [second.get(g)]);
   });
   const gapGlyph = shuffle(G.filter((g) => g !== byHeart && getGlyph(g).strokes > 2), r)[0];
-  if (gapGlyph) add(mk.missing(gapGlyph), 2.9, [second.get(gapGlyph)], 3);
+  if (gapGlyph) add(mk.missing(gapGlyph), 2.9, [second.get(gapGlyph)], 1);
   const heart = add(mk.write(byHeart, 'memory'), 4.3);
   // One direct contrast with a look-alike from an earlier lesson.
   const twin = G.map((g) => [g, shuffle(h.glyphs.filter((o) => look(g, o)), r)[0]]).find(([, o]) => o);
@@ -333,7 +336,7 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
   }
   // A new pattern without a card is understood before it is built, like any other.
   [...fresh, ...builds].slice(0, 3).forEach((id, i) => { const u = i === 0 || i < fresh.length ? add(mk.understand(id, 'sound', among), 3) : undefined; add(mk.order(id, i % 2 ? 'sound' : 'meaning'), 4.4 + i * 0.4, [u], i ? 3 + i : undefined); });
-  add(mk.match(G), 3.6, [...seenFirst.values()], 4);
+  add(mk.match(G), 3.6, [...seenFirst.values()], 2);
 
   // Ends on something made by the learner: a sentence, or a character from memory.
   const end = items.filter((x) => x.step?.kind === 'order').sort((a, b) => b.tier - a.tier)[0]?.step ?? heart;
