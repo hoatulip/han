@@ -14,3 +14,10 @@ Every visible design choice traces to a line here. Intent is paraphrased.
 | O-9 | Run parallel lanes autonomously. Each lane pushes regularly: code, assets, research, docs, successes and failures. | In progress |
 | O-10 | Keep an audit trail so the process can be repeated and extended. Coordinator keeps the ledger here. | In progress |
 | O-11 | Iterate until the user panel is satisfied for a beta. | In progress |
+| O-12 | Take inspiration from Viki Learn Mode and its drama quiz, the AI language tools talk, and Arch Chinese. | In progress (docs/research/REFERENCES.md) |
+| O-13 | It is a game first. A chief game designer designs it properly, with match-three, platform adventure and bite-sized course references. | In progress (docs/GDD.md) |
+| O-14 | A running ledger for features, chapters, research, documents, lanes, panel reviews, bugs and patches. Keep improving the coordination. | Done: `harness/LEDGER.md` (generated), `harness/COORDINATION.md` |
+| O-15 | Hand-painted storybook film look, with the feel of a round, friendly platform RPG, and one coherent style across all lanes. Creative direction reviews the drawings as they are made. | In progress (docs/ART-DIRECTION.md, reviewer P8) |
+| O-16 | The drawings are too ugly. Character-as-picture, elemental martial fantasy, painted anime look. | Benchmark drawn (docs/art/benchmark), art lane to match |
+| O-17 | A panel of the different users we should cover, with rubrics designed for them. | Done: 12 people, coverage table, art rubric (harness/panel) |
+| O-18 | A story with coherent progress, protagonist, antagonist, and bosses. | In progress (docs/STORY.md) |
