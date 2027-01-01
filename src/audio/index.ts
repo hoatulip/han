@@ -1,7 +1,7 @@
 // Audio API. Owned by the audio lane. Signatures are the contract.
 // Nothing here ever throws or rejects: a browser without sound plays the same game in silence.
 import type { SfxName, WorldId } from '@/contract/types';
-import { audioSettings, liveMixer, mixer, unlock } from './context';
+import { audioSettings, liveMixer, mixer, unlock, waking } from './context';
 import { current, halt, start, tuning } from './music';
 import { SCORES, type TrackId } from './scores';
 import { castLevel, fuseLevel, renderSfx } from './sfx';
@@ -25,7 +25,7 @@ const last = new Map<string, number>();
 export function sfx(name: SfxName, level = 0): void {
   try {
     const s = audioSettings.value; if (s.muted || !(s.sfx > 0)) return;
-    const m = mixer(); if (!m || m.ctx.state !== 'running') return;
+    const m = mixer(); if (!m || (m.ctx.state !== 'running' && !waking())) return;
     const now = m.ctx.currentTime, key = `${name}${level}`; if (now - (last.get(key) ?? -1) < 0.03) return; last.set(key, now);
     renderSfx(m, name, level, now + 0.004, tuning());
   } catch { /* silence */ }
