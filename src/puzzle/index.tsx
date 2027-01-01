@@ -260,6 +260,13 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
   useLayoutEffect(() => {
     alive.current = true;
     const f = (fx.current = new Fx(canvas.current!, calm));
+    // The character stands alone on a dark board for a moment, then the lights come up on what it does.
+    const flare = (mine: Celebration['done'], go: () => void, quick = false) => {
+      const st = stage.current, long = quick ? 330 : 560;
+      st.hush(true);
+      setTimeout(() => { if (alive.current) st.hush(false); go(); }, long);
+      setTimeout(() => setParty((p) => (p?.done === mine ? null : p)), 700);
+    };
     const s: Stage = (stage.current = new Stage(host.current!, level.size.cols, level.size.rows, f, calm, {
       fuse: async (e) => {
         const id = e.id, discovery = isDiscovery(allLevels, level.id, id) && !recall.current.tally[id], first = !firstMade.current.has(id), voice = soundPart(id);
@@ -273,7 +280,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
           setParty({ id, parts: e.parts, way, done });
           if (way === 'told') setTimeout(done, s.hurry ? 1000 : 2000);
           // A character made again flashes up and fades by itself while its power is already at work.
-          if (way === 'brief') { setTimeout(done, s.hurry ? 200 : 430); setTimeout(() => setParty((p) => (p?.done === done ? null : p)), 1050); }
+          if (way === 'brief') flare(done, done, s.hurry);
         });
         if (!alive.current) return;
         setRecall(made(recall.current, id, thinking.current));
@@ -303,10 +310,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
         feel('wow', 2000); sfx('cast', e.big ? 1 : 0);
         const word = e.big ? `大${e.id}` : e.id;
         if (e.big && !words.some((w) => w.id === word)) void say(BIG).then(() => say(e.id)); else void say(word);
-        const done = () => {};
-        setParty({ id: e.id, big: e.big, parts: [], way: 'brief', done });
-        setTimeout(() => setParty((p) => (p?.done === done ? null : p)), 1050);
-        await pause(430);
+        await new Promise<void>((ok) => { const done = () => {}; setParty({ id: e.id, big: e.big, parts: [], way: 'brief', done }); flare(done, ok); });
       },
       wake: (id) => { setShown((x) => ({ ...x, helpers: game.current.helpers })); flash({ k: 'puzzle.woke', zh: { c: id } }, 7000); },
       ink: (have) => { if (have > inkSeen.current) sfx('ink'); inkSeen.current = have; setShown((x) => ({ ...x, ink: have })); },

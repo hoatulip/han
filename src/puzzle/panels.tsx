@@ -37,7 +37,7 @@ export function GoalChip({ g, covered, bump, onPeek }: { g: GoalState; covered: 
   const what = g.kind === 'score' ? t('puzzle.points') : g.kind === 'mist' ? t('puzzle.mist') : g.id ? (covered ? short(g.id) : `${g.id} ${short(g.id)}`) : t('puzzle.anyTiles');
   const label = done ? t('puzzle.goalDone', { what }) : t('puzzle.goalLeft', { what, n: left });
   const body = <>
-    {g.id && !covered ? <TileArt id={g.id} size={34} /> : <span class="hp-goal-word">{what}</span>}
+    {g.kind === 'mist' ? <span class="hp-goal-veil" /> : g.id && !covered ? <TileArt id={g.id} size={34} /> : <span class="hp-goal-word">{what}</span>}
     <span class="hp-goal-n" key={bump}>{done ? <Icon name="check" size={20} /> : left}</span>
   </>;
   const cls = `hp-goal${done ? ' is-done' : ''}`;
