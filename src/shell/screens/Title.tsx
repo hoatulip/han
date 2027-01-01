@@ -6,8 +6,9 @@ import { music, say, sfx } from '@/audio';
 import { allLevels, getGlyph } from '@/content';
 import { locale, t, tl } from '@/i18n';
 import { useModule } from '../lazy';
+import { calm } from '../prefs';
 import { CharCard, Hero, Scene, titleHasHero } from '../parts';
-import { WriteCastPlaceholder } from '../parts/placeholder';
+import { WritePadPlaceholder } from '../parts/placeholder';
 import { swap } from '../router';
 import { save, update } from '../store';
 import { Pinyin, ToneLine, Zh } from '../ui/bits';
@@ -52,41 +53,78 @@ export function TitleScreen() {
   );
 }
 
-/** The learner writes the sun on a blank world, and the colour spreads out from it. */
+type Phase = 'write' | 'sun' | 'join' | 'bright';
+
+/** Write the sun on a blank world. Then bring it to the moon: the two ideas of the whole game in one minute. */
 function FirstCast() {
-  const [lit, setLit] = useState(false);
+  const [phase, setPhase] = useState<Phase>('write');
   const { mod, failed, retry } = useModule('learn');
-  const Write = (mod as unknown as { WriteCast?: typeof WriteCastPlaceholder } | undefined)?.WriteCast ?? WriteCastPlaceholder;
-  const g = getGlyph(FIRST), world = allLevels[0]!.world;
+  const Write = (mod as unknown as { WritePad?: typeof WritePadPlaceholder } | undefined)?.WritePad ?? WritePadPlaceholder;
+  const world = allLevels[0]!.world, g = getGlyph(phase === 'bright' ? '明' : FIRST);
+  const size = Math.round(Math.max(240, Math.min(innerWidth * 0.86, innerHeight * 0.56, 420)));
   const on = useRef<HTMLButtonElement>(null);
-  const light = () => {
-    setLit(true);
-    sfx('unlock'); music.play(world);
-    setTimeout(() => void say(FIRST), 700);
-  };
-  useEffect(() => { if (lit) on.current?.focus({ preventScroll: true }); }, [lit]);
+  const sunUp = () => { if (phase !== 'write') return; setPhase('sun'); sfx('unlock'); music.play(world); setTimeout(() => void say(FIRST), 600); };
+  const bright = () => { setPhase('bright'); sfx('fuse'); setTimeout(() => void say('明'), 400); };
+  useEffect(() => { on.current?.focus({ preventScroll: true }); }, [phase]);
   const start = () => { sfx('page'); update(() => ({ welcomed: true })); swap({ at: 'map' }); };
   return (
-    <main class="screen first" data-lit={lit} data-world={world}>
+    <main class="screen first" data-phase={phase} data-world={world}>
       <Scene world={world} faded={1} />
       <div class="first-colour" aria-hidden="true"><Scene world={world} faded={0} /></div>
-      {!lit && <>
+      {phase === 'write' && <>
         <p class="first-ask" aria-live="polite"><b>{t('shell.firstBlank')}</b><span>{t('shell.firstAsk')}</span></p>
-        <div class="first-write">{mod ? <Write char={FIRST} mode="trace" onDone={light} /> : <Waiting failed={failed} retry={retry} />}</div>
-        <button class="first-skip hl-btn is-quiet is-small" onClick={light}>{t('shell.firstSkip')}</button>
+        <div class="first-write" style={{ width: `${size}px`, height: `${size}px` }}>{mod ? <Write char={FIRST} help="trace" look="air" size={size} onDone={sunUp} /> : <Waiting failed={failed} retry={retry} />}</div>
+        <button class="first-skip hl-btn is-quiet is-small" onClick={sunUp}>{t('shell.firstSkip')}</button>
       </>}
-      {lit && <>
-        <div class="first-sun" aria-hidden="true"><CharCard id={FIRST} size={190} faded={0} /></div>
-        <section class="first-card hl-card" aria-live="polite">
+      {phase === 'join' && <Join onDone={bright} />}
+      {(phase === 'sun' || phase === 'bright') && <>
+        <div class="first-sun" aria-hidden="true" key={phase}><CharCard id={g.id} size={Math.min(190, Math.round(innerHeight * 0.28))} /></div>
+        <section class="first-card hl-card" aria-live="polite" key={`card ${phase}`}>
           <div class="first-word">
-            <Zh class="first-zh">{FIRST}</Zh>
+            <Zh class="first-zh">{g.id}</Zh>
             <div><div class="row"><Pinyin tone={g.tone}>{g.pinyin}</Pinyin><ToneLine tone={g.tone} /></div><strong>{tl(g.meaning)}</strong></div>
-            <button class="hl-btn is-round is-sun" aria-label={t('shell.hear', { x: FIRST })} onClick={() => void say(FIRST)}><Icon name="sound" /></button>
+            <button class="hl-btn is-round is-sun" aria-label={t('shell.hear', { x: g.id })} onClick={() => void say(g.id)}><Icon name="sound" /></button>
           </div>
-          <p>{t('shell.firstTold')}</p>
-          <button class="hl-btn is-primary is-wide" ref={on} onClick={start}>{t('shell.firstNext')}</button>
+          <p>{t(phase === 'sun' ? 'shell.firstTold' : 'shell.brightTold')}</p>
+          <button class="hl-btn is-primary is-wide" ref={on} onClick={phase === 'sun' ? () => { sfx('page'); setPhase('join'); } : start}>{t(phase === 'sun' ? 'shell.firstMoon' : 'shell.firstNext')}</button>
         </section>
       </>}
     </main>
+  );
+}
+
+/** Bring the sun to the moon. Drag it, or tap it, or press Enter. */
+function Join({ onDone }: { onDone: () => void }) {
+  const sun = useRef<HTMLButtonElement>(null), moon = useRef<HTMLSpanElement>(null);
+  const from = useRef<{ x: number; y: number } | null>(null), over = useRef(false);
+  const size = Math.round(Math.min(136, innerWidth * 0.34));
+  useEffect(() => { sun.current?.focus({ preventScroll: true }); void say('月'); }, []);
+  const gap = () => { const a = sun.current!.getBoundingClientRect(), b = moon.current!.getBoundingClientRect(); return { x: b.left - a.left, y: b.top - a.top }; };
+  const join = () => {
+    if (over.current) return;
+    over.current = true; from.current = null;
+    const el = sun.current!, now = new DOMMatrix(getComputedStyle(el).transform), g = gap();
+    el.style.transition = calm() ? 'none' : 'transform .42s cubic-bezier(.3, .7, .3, 1)';
+    el.style.transform = `translate(${now.m41 + g.x}px, ${now.m42 + g.y}px)`;
+    setTimeout(onDone, calm() ? 0 : 430);
+  };
+  return (
+    <div class="join">
+      <p class="first-ask" aria-live="polite"><b>{t('shell.joinAsk')}</b><span>{t('shell.joinHow')}</span></p>
+      <div class="join-row">
+        <button class="join-sun" ref={sun} aria-label={t('shell.joinLabel')} onClick={join}
+          onPointerDown={(e) => { if (over.current) return; from.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); e.currentTarget.style.transition = 'none'; }}
+          onPointerMove={(e) => {
+            if (!from.current) return;
+            e.currentTarget.style.transform = `translate(${e.clientX - from.current.x}px, ${e.clientY - from.current.y}px)`;
+            const g = gap();
+            if (Math.hypot(g.x, g.y) < size * 0.62) join();
+          }}
+          onPointerUp={(e) => { if (!from.current) return; const far = Math.hypot(e.clientX - from.current.x, e.clientY - from.current.y) > 10; from.current = null; if (far) { over.current = true; e.currentTarget.style.transition = ''; e.currentTarget.style.transform = ''; setTimeout(() => { over.current = false; }, 60); } }}
+          onPointerCancel={(e) => { from.current = null; e.currentTarget.style.transform = ''; }}><CharCard id="日" size={size} /></button>
+        <span class="join-way" aria-hidden="true"><i /><i /><i /></span>
+        <span class="join-moon" ref={moon}><CharCard id="月" size={size} /></span>
+      </div>
+    </div>
   );
 }

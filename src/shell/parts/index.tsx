@@ -3,9 +3,9 @@
 import type { JSX } from 'preact';
 import * as art from '@/art';
 import type { Mood } from '@/art';
-import * as content from '@/content';
-import type { L10n, WorldId } from '@/contract/types';
-import { BlankCard, HeroPlaceholder, LandmarkPlaceholder, MapPlaceholder, PortraitPlaceholder, StorySeed } from './placeholder';
+import { Card, hasCard } from '@/cards';
+import type { WorldId } from '@/contract/types';
+import { BlankCard, HeroPlaceholder, LandmarkPlaceholder, MapPlaceholder, PortraitPlaceholder } from './placeholder';
 
 export type LandmarkKind = 'lesson' | 'puzzle' | 'brush' | 'boss';
 export type LandmarkState = 'locked' | 'open' | 'done';
@@ -15,7 +15,6 @@ interface FromArt {
   Landmark?: Painting<{ kind: LandmarkKind; state: LandmarkState; world: WorldId }>;
   Hero?: Painting<{ pose?: 'stand' | 'walk' | 'cast'; mood?: Mood; size?: number }>;
   Portrait?: Painting<{ who: string; mood?: Mood; size?: number }>;
-  CharCard?: Painting<{ id: string; size?: number; faded?: number }>;
 }
 const extra = art as unknown as FromArt;
 /** Fills its box. The box is 800 x 1320 units with the road's centre line in the middle; phones see the middle 400. */
@@ -29,12 +28,10 @@ export const Portrait: NonNullable<FromArt['Portrait']> = extra.Portrait ?? Port
 /** The painted title shows the hero writing. Until it does, the shell places the two of them itself. */
 export const titleHasHero = extra.Hero !== undefined;
 /** The character as a picture, square. `faded` 1 is blank paper, 0 is full colour. */
-export const CharCard: NonNullable<FromArt['CharCard']> = extra.CharCard ?? BlankCard;
-
-// ---------- story ----------
-export interface StoryLine { who: string; text: L10n; zh?: string }
-export interface StoryBeat { id: string; world: WorldId; when: 'arrive' | 'boss-intro' | 'boss-outro' | `after:${string}`; lines: StoryLine[] }
-const told = content as unknown as { story?: StoryBeat[]; cast?: Record<string, L10n> };
-export const story: StoryBeat[] = told.story?.length ? told.story : StorySeed;
-/** Names of the people who speak. Story data may name them; otherwise the shell's own strings do. */
-export const castNames: Record<string, L10n> = told.cast ?? {};
+export function CharCard({ id, size = 96, faded = 0 }: { id: string; size?: number; faded?: number }) {
+  return (
+    <span class="card-pic" aria-hidden="true" style={{ width: `${size}px`, height: `${size}px`, '--faded': faded } as never}>
+      <span class="card-ink">{hasCard(id) ? <Card id={id} size={size} /> : <BlankCard id={id} size={size} />}</span>
+    </span>
+  );
+}

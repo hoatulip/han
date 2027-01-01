@@ -2,18 +2,18 @@
 // Levels are landmarks beside the road. The hero and the otter walk from one to the next.
 import { signal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { Level, World } from '@/contract/types';
+import type { Level, StoryBeat, World } from '@/contract/types';
 import { Companion, Guardian, Icon } from '@/art';
 import { music, sfx } from '@/audio';
-import { allLevels, glyphs, worlds } from '@/content';
+import { allLevels, glyphs, storyBeats, worlds } from '@/content';
 import { t, tl } from '@/i18n';
-import { Hero, Landmark, MapArt, Scene, story, type StoryBeat } from '../parts';
+import { Hero, Landmark, MapArt, Scene } from '../parts';
 import { between, kindIcon, layoutMap, MAP_W, pathThrough, type Section, type Spot } from '../levels';
 import { calm } from '../prefs';
 import { back, go, route } from '../router';
 import { currentIndex, fadedness, isOpen, isPassed, save, totalStars, unlockEverything, update } from '../store';
 import { Stars, toast } from '../ui/bits';
-import { dueOnMap } from '../story';
+import { dueAfter, dueArrival } from '../story';
 import { LevelSheet } from './LevelSheet';
 import { openStory, StoryPlayer, StorySheet } from './Story';
 
@@ -49,16 +49,17 @@ export function MapScreen() {
   const [away, setAway] = useState(false);
   const r = route.value;
   const chosen = r.at === 'map' && r.level ? allLevels.find((l) => l.id === r.level) : undefined;
-  // What is shown over the map before it can be used: the beat after the last level, the title card, the arrival beat.
-  const due = dueOnMap(story, s.story, allLevels, now, isPassed(s, allLevels[now]!.id));
-  const after = due.filter((b) => b.when !== 'arrive'), arrive = due.filter((b) => b.when === 'arrive');
+  // What is told over the map before it can be used. In order: the beat after the last level, the walk, the title card of a
+  // new world, its arrival beat. The walk always lies between two beats, so they never play back to back.
+  const after = dueAfter(storyBeats, s.story, allLevels, now, isPassed(s, allLevels[now]!.id))[0];
+  const arrive = dueArrival(storyBeats, s.story, here.world.id)[0];
   const carded = s.arrived.includes(here.world.id);
   const [replay, setReplay] = useState<StoryBeat | null>(null);
-  const showing = replay ? 'replay' : after.length ? 'after' : !carded ? 'card' : arrive.length ? 'arrive' : null;
-  const arriving = showing !== null;
+  const [walking, setWalking] = useState(stoodAt.value !== null && stoodAt.value !== now);
+  const showing = replay ? 'replay' : after ? 'after' : walking ? null : !carded ? 'card' : arrive ? 'arrive' : null;
   // The very first time, the road leads straight into level one.
   const brandNew = useRef(!unlockEverything.value && !carded && now === 0 && !s.levels[allLevels[0]!.id]);
-  useEffect(() => { if (!showing && brandNew.current && r.at === 'map') { brandNew.current = false; go({ at: 'play', level: allLevels[0]!.id }); } }, [showing]);
+  useEffect(() => { if (!showing && !walking && brandNew.current && r.at === 'map') { brandNew.current = false; go({ at: 'play', level: allLevels[0]!.id }); } }, [showing]);
   const topFor = (i: number) => (map.height - placeOf(i).y) * u - size.h * 0.6;
 
   useLayoutEffect(() => {
@@ -74,10 +75,12 @@ export function MapScreen() {
 
   // A level was just passed: walk there from the last landmark, the otter a step behind.
   useEffect(() => {
-    if (arriving) return;                                              // something is being told; the walk waits for it
+    if (after) return;                                                 // the walk waits until it has been told
     const old = stoodAt.value;
     stoodAt.value = now;
-    if (old === null || now !== old + 1 || calm() || !group.current?.animate) return;
+    if (!walking) return;
+    const arrived = () => setWalking(false);
+    if (old === null || now !== old + 1 || calm() || !group.current?.animate) { const id = setTimeout(arrived, 600); return () => clearTimeout(id); }
     const stops = walk(old, now), end = stops[stops.length - 1]!, hops = stops.length - 1;
     const frames: Keyframe[] = [];
     stops.forEach((p, i) => {
@@ -87,8 +90,8 @@ export function MapScreen() {
       if (q) frames.push({ translate: `${((p.x + q.x) / 2 - end.x) * u}px ${(end.y - (p.y + q.y) / 2) * u - 34 * u}px`, scale: '.94 1.1', offset: o + 0.5 / hops, easing: 'cubic-bezier(.5,0,.8,.4)' });
     });
     const runs = [...group.current.children].map((el, k) => el.animate(frames, { duration: 340 * hops, delay: 350 + k * 110, fill: 'backwards' }));
-    runs[0]?.finished.then(() => sfx('unlock'), () => undefined);
-  }, [now, arriving]);
+    runs[0]?.finished.then(() => { sfx('unlock'); arrived(); }, arrived);
+  }, [now, after === undefined]);
 
   const onScroll = () => {
     const el = scroller.current!;
@@ -135,12 +138,12 @@ export function MapScreen() {
         </div>
       </div>
       {away && <button class="map-back hl-btn is-small hl-pop" onClick={() => scroller.current!.scrollTo({ top: topFor(now), behavior: calm() ? 'auto' : 'smooth' })}><Icon name="map" size={20} /><span>{t('shell.backToMe')}</span></button>}
-      {chosen && !arriving && <LevelSheet key={chosen.id} level={chosen} number={levelNumber(chosen)} onClose={() => back()} />}
+      {chosen && !showing && !walking && <LevelSheet key={chosen.id} level={chosen} number={levelNumber(chosen)} onClose={() => back()} />}
       {r.at === 'story' && !replay && <StorySheet world={here.world.id === r.world ? here.world.id : (worlds.find((w) => w.id === r.world) ?? here.world).id} onPlay={setReplay} />}
-      {showing === 'replay' && <StoryPlayer key={replay!.id} beats={[replay!]} faded={fadeOf(worlds.find((w) => w.id === replay!.world)!)} onDone={() => setReplay(null)} />}
-      {showing === 'after' && <StoryPlayer key={after[0]!.id} beats={after} faded={fadeOf(worlds.find((w) => w.id === after[0]!.world)!)} onDone={() => undefined} />}
+      {showing === 'replay' && <StoryPlayer key={replay!.id} beat={replay!} faded={fadeOf(worlds.find((w) => w.id === replay!.world)!)} onDone={() => setReplay(null)} />}
+      {showing === 'after' && <StoryPlayer key={after!.id} beat={after!} faded={fadeOf(worlds.find((w) => w.id === after!.world)!)} onDone={() => undefined} />}
       {showing === 'card' && <Arrival world={here.world} onDone={() => update((x) => ({ arrived: [...new Set([...x.arrived, here.world.id])] }))} />}
-      {showing === 'arrive' && <StoryPlayer key={arrive[0]!.id} beats={arrive} faded={fadeOf(here.world)} onDone={() => undefined} />}
+      {showing === 'arrive' && <StoryPlayer key={arrive!.id} beat={arrive!} faded={fadeOf(here.world)} onDone={() => undefined} />}
     </main>
   );
 }
@@ -153,7 +156,7 @@ function Arrival({ world, onDone }: { world: World; onDone: () => void }) {
     ref.current?.focus({ preventScroll: true });
     sfx('unlock');
     if (calm()) return;                                                // nothing disappears by itself when movement is reduced
-    const id = setTimeout(() => done.current(), 4200);
+    const id = setTimeout(() => done.current(), 2600);
     return () => clearTimeout(id);
   }, []);
   const n = worlds.indexOf(world) + 1;

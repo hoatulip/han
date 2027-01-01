@@ -4,14 +4,13 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { BrushLevel, Level, LevelResult } from '@/contract/types';
 import { Companion } from '@/art';
 import { music, stopVoice } from '@/audio';
-import { allLevels, getGlyph, getWorld } from '@/content';
+import { allLevels, getGlyph, storyBeats } from '@/content';
 import { t } from '@/i18n';
 import { report } from '../errors';
 import { useModule } from '../lazy';
 import { back, swap } from '../router';
-import { story } from '../parts';
 import { beatsAt } from '../story';
-import { dueNow, fadedness, recordResult, save } from '../store';
+import { dueNow, recordResult, save } from '../store';
 import { toast } from '../ui/bits';
 import { ResultScreen } from './Result';
 import { StoryPlayer } from './Story';
@@ -48,13 +47,17 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   useEffect(() => stopVoice, []);
   if (!level) return null;
 
-  const world = getWorld(level.world), boss = level.kind === 'boss';
-  const beats = (when: 'boss-intro' | 'boss-outro') => (boss ? beatsAt(story, level.world, when).filter((b) => !save.value.story.includes(b.id)) : []);
-  const intro = done ? [] : beats('boss-intro'), outro = done?.r.passed ? beats('boss-outro') : [];
-  if (intro.length) return <StoryPlayer key="intro" beats={intro} faded={0.5} onDone={() => undefined} />;
-  if (outro.length) return <StoryPlayer key="outro" beats={outro} faded={fadedness(save.value, world.levels, [])} onDone={() => undefined} />;
+  const unseen = (when: 'boss-intro' | 'boss-outro') => (level.kind === 'boss' ? beatsAt(storyBeats, level.world, when).find((b) => !save.value.story.includes(b.id)) : undefined);
+  const intro = done ? undefined : unseen('boss-intro'), outro = done?.r.passed ? unseen('boss-outro') : undefined;
+  if (intro) return <StoryPlayer key={intro.id} beat={intro} faded={0.5} onDone={() => undefined} />;
+  if (outro) return <StoryPlayer key={outro.id} beat={outro} onDone={() => undefined} />;
   const leave = () => back();
-  const finish = (r: LevelResult) => setDone((old) => old ?? { r, news: recordResult({ ...r, levelId: level.id }, 'level') });
+  const finish = (r: LevelResult) => {
+    const news = recordResult({ ...r, levelId: level.id }, 'level');
+    // The board has its own screen for a loss, with every choice on it. Do not ask twice.
+    if (level.kind === 'puzzle' && !r.passed) { leave(); return; }
+    setDone((old) => old ?? { r, news });
+  };
   if (done) {
     return <ResultScreen level={level} result={done.r} news={done.news} onRetry={() => { setDone(null); setAttempt((n) => n + 1); }} />;
   }
