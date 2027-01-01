@@ -1,5 +1,5 @@
 // Landscape and element pieces shared by scenes, maps and bosses. Flat layers, mist between them, light from the top left.
-import { at, hi, id, ink, line, lo, mix, path, rib, ridge, rng, shape } from './kit.mjs';
+import { at, hi, id, ink, line, lo, mix, path, rib, ridge, rng, shape, flow, stroke } from './kit.mjs';
 const n1 = v => Math.round(v * 10) / 10, str = a => a.map(q => q.map(n1).join(',')).join(' ');
 export const paint = s => `<g filter="url(#paint)">${s}</g>`, edge = s => `<g filter="url(#edge)">${s}</g>`, rough = s => `<g filter="url(#rough)">${s}</g>`;
 /** Full background gradient, larger than the page so filters never show an edge. */
@@ -77,3 +77,22 @@ export const lantern = (x, y, k = 1, c = '#f08a3c') => at(line('0,-46 0,-22', '#
 export function flame(x, y, w, h, c, seed = 1, lean = 0) { const r = rng(seed), q = (a, b) => `${n1(x + a * w + lean * (-b) * h * .5)},${n1(y + b * h)}`; return shape(`${q(0, 0)} ${q(-.38, -.05)} ${q(-.5, -.24)} ${q(-.44, -.4)} ${q(-.34 - r() * .06, -.58)}! ${q(-.27, -.44)} ${q(-.18, -.52)} ${q(-.14, -.7)} ${q(-.02 + r() * .04, -1)}! ${q(.08, -.78)} ${q(.2, -.62)} ${q(.22, -.46)} ${q(.34, -.52)} ${q(.4 + r() * .05, -.68)}! ${q(.47, -.44)} ${q(.5, -.24)} ${q(.36, -.05)}`, c); }
 /** Small open pavilion with a red roof, foot at (x,y). */
 export const pavilion = (x, y, k = 1, red = '#b8402c') => at(shape('-34,0! -34,-7! 34,-7! 34,0!', '#8d7a66') + [-24, -9, 9, 24].map(a => path(`M${a - 2.5} -6v-34h5v34z`, '#6b3530')).join('') + shape('-46,-34! -26,-42 -12,-62! 12,-62! 26,-42 46,-34! 0,-40', red) + shape('3,-62! 12,-62! 26,-42 46,-34! 8,-39', lo(red, .3)) + shape('-5,-62! 0,-76! 5,-62!', red), x, y, k);
+
+/** Fire as brush strokes: each tongue is pressed down at the root, swells, leans with the wind and flicks off its tip. (x,y) is the root, h the height. */
+export function fire(x, y, h, seed = 1, wind = .22) {
+  const r = rng(seed), K = [['#7c2430', '#cf432b', '#f08a3c'], ['#cf5a28', '#f59a38', '#ffd070'], ['#f0a63c', '#ffdf7e', '#fffbe0']], out = [];
+  const tongue = (dx, k, fat, c, s, sw) => { const H = h * k, q = (a, b) => `${n1(x + dx * h + a * h + wind * b * b * H * .9)},${n1(y - b * H)}`; return stroke(`${q(-dx * .45, 0)} ${q(.05 * sw, .26)} ${q(-.045 * sw, .52)} ${q(.05 * sw, .78)} ${q(-.04 * sw, 1)}`, [h * fat * .7, h * fat * 1.45, h * fat * 1.1, h * fat * .5, 1], c, { seed: s, wet: .72, hairs: 9, rag: .6, drops: 2, drop: .7, fling: .8, n: 44, press: 0 }); };
+  for (const [dx, k, fat, sw] of [[-.3, .58, .2, -1], [.3, .64, .2, 1], [-.14, .86, .24, 1], [.15, 1, .25, -1]]) out.push(tongue(dx, k * (.94 + r() * .12), fat, K[0], seed + out.length, sw));
+  for (const [dx, k, fat, sw] of [[-.19, .5, .17, 1], [.19, .56, .17, -1], [0, .76, .22, 1]]) out.push(tongue(dx, k, fat, K[1], seed + 9 + out.length, sw));
+  for (const [dx, k, fat, sw] of [[-.07, .36, .13, -1], [.08, .46, .14, 1]]) out.push(tongue(dx, k, fat, K[2], seed + 20 + out.length, sw));
+  return out.join('');
+}
+/** Current drawn along a river: tapered lines that follow the bed, long in the middle, and curl where they meet a stone.
+ *  way: middle of the river as points, w: half widths along it, stones: [x, y, r]. */
+export function current(seed, way, w, n, cols, stones = []) {
+  const r = rng(seed), N = 120, c = flow(way, N), W = t => { const u = t * (w.length - 1), i = Math.min(w.length - 2, Math.floor(u)); return w[i] + (w[i + 1] - w[i]) * (u - i); }, off = (i, u) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(N - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, h = W(i / (N - 1)) * u; return [c[i][0] - (b[1] - a[1]) / l * h, c[i][1] + (b[0] - a[0]) / l * h]; };
+  let s = ''; for (let k = 0; k < n; k++) { const u = (r() * 2 - 1) * .86, i0 = Math.floor(r() * (N - 14)), len = Math.round(10 + r() * 34 * (1 - Math.abs(u) * .6)), p = []; for (let j = 0; j <= 5; j++) { const i = Math.min(N - 1, Math.round(i0 + len * j / 5)), q = off(i, u + .05 * Math.sin(j * 1.3 + k)); p.push(`${n1(q[0])},${n1(q[1])}`); } const z = W(i0 / (N - 1)) * (.035 + r() * .06); s += shape(rib(p.join(' '), [z * .2, z, z * 1.5, z * .7, .5], 0), cols[Math.floor(r() * cols.length)], `opacity="${n1(.5 + r() * .5)}"`); }
+  return s + stones.map(([x, y, q]) => shape(rib(`${x - q * 1.1},${y - q * .5} ${x - q * 1.4},${y + q * .5} ${x - q * .7},${y + q * 1.05} ${x + q * .6},${y + q * 1.1} ${x + q * 1.7},${y + q * 2} ${x + q * 1.2},${y + q * 2.7}`, [1, q * .3, q * .36, q * .3, q * .16, 0], 0), cols[0]) + shape(rib(`${x - q * 1.5},${y + q * .9} ${x - q},${y + q * 1.6} ${x - q * 1.5},${y + q * 2.5}`, [1, q * .22, 0], 0), cols[0])).join('');
+}
+/** Falling water: a few loaded strokes that part, cross and go to spray. lanes: [points, widths]. */
+export const falls = (seed, lanes, c = ['#5fa6b8', '#bfe6e6', '#fbfffa']) => lanes.map(([p, w], i) => stroke(p, w, c, { seed: seed + i, wet: .42, hairs: 16, drops: 6, drop: .8, n: 70, press: .8, light: i % 2 ? 1 : -1 })).join('');

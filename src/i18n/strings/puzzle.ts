@@ -33,7 +33,7 @@ export const puzzle: Record<string, L10n> = {
   madeLine: { en: '{a} + {b} = {c}, {cm}', vi: '{a} + {b} = {c}, {cm}' },
   nothing: { en: 'Those two make nothing together. No move lost.', vi: 'Hai ô này không ghép được với nhau. Bạn không mất lượt nào.' },
   tipStroke: { en: 'Four in a line leaves a brush stroke. Clear it to sweep the line.', vi: 'Xếp bốn ô sẽ có nét cọ. Xóa ô đó để quét sạch cả hàng.' },
-  tipBloom: { en: 'A corner makes a bloom. It clears everything around it.', vi: 'Xếp hình góc vuông sẽ có bông hoa, xóa mọi ô xung quanh.' },
+  tipBloom: { en: 'A corner makes a bloom. It clears everything around it.', vi: 'Xếp thành góc vuông sẽ nở một bông hoa. Hoa xóa mọi ô xung quanh.' },
   tipLantern: { en: 'Five in a line lights a lantern. Swap it with a tile to gather them all.', vi: 'Xếp năm ô sẽ thắp đèn lồng. Đổi đèn với một ô để gom hết chữ đó.' },
   reshuffled: { en: 'No moves left, so the board mixed itself.', vi: 'Hết nước đi rồi, nên bàn chơi tự xáo lại.' },
 

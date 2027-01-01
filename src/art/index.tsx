@@ -10,6 +10,7 @@ import { tileUri } from './tiles';
 import icons from './generated/icons.json';
 
 export { tileColor } from './tiles';
+export { PowerFx } from './PowerFx';
 
 export type Mood = 'idle' | 'happy' | 'wow' | 'sad' | 'sleepy';
 /** Evolution stages: 0 the thing itself as a spirit, 1 oracle bone form, 2 bronze or seal form, 3 modern character. */

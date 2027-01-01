@@ -86,7 +86,7 @@
    "en": "Hello!",
    "vi": "Xin chào!"
   },
-  "grammar": "topic-adj",
+  "grammar": "greeting",
   "world": "w2",
   "lesson": 1
  },
@@ -189,7 +189,7 @@
    "en": "Hi, Mum!",
    "vi": "Con chào mẹ!"
   },
-  "grammar": "topic-adj",
+  "grammar": "greeting",
   "world": "w2",
   "lesson": 2
  },
@@ -242,7 +242,7 @@
    "en": "Hello, everyone!",
    "vi": "Chào mọi người!"
   },
-  "grammar": "topic-adj",
+  "grammar": "greeting",
   "world": "w2",
   "lesson": 3
  },
@@ -953,7 +953,7 @@
   "pinyin": "Wǒ ài nǐ.",
   "meaning": {
    "en": "I love you.",
-   "vi": "Tôi yêu bạn."
+   "vi": "Mẹ yêu con."
   },
   "grammar": "verb-object",
   "world": "w4",
@@ -1300,7 +1300,7 @@
   "pinyin": "Zhōng guó hěn dà.",
   "meaning": {
    "en": "China is big.",
-   "vi": "Trung Quốc rộng lắm."
+   "vi": "Trung Quốc rộng lớn."
   },
   "grammar": "hen-adj",
   "world": "w5",
@@ -1335,7 +1335,7 @@
   "pinyin": "Nǐ shì zhōng guó rén ma?",
   "meaning": {
    "en": "Are you Chinese?",
-   "vi": "Bạn là người Trung Quốc à?"
+   "vi": "Bạn có phải là người Trung Quốc không?"
   },
   "grammar": "ma-question",
   "world": "w5",
@@ -1520,7 +1520,7 @@
   "pinyin": "Nǐ shì dà xué shēng ma?",
   "meaning": {
    "en": "Are you a university student?",
-   "vi": "Bạn là sinh viên à?"
+   "vi": "Bạn có phải là sinh viên không?"
   },
   "grammar": "ma-question",
   "world": "w6",
@@ -1614,7 +1614,7 @@
   "spoken": "Mā ma de chá hén hǎo hē.",
   "meaning": {
    "en": "Mum's tea tastes good.",
-   "vi": "Trà của mẹ ngon lắm."
+   "vi": "Trà của mẹ ngon."
   },
   "grammar": "de-link",
   "world": "w6",
@@ -1751,7 +1751,7 @@
   "spoken": "Wó xiǎng qù zhōng guó.",
   "meaning": {
    "en": "I would like to go to China.",
-   "vi": "Tôi muốn đi Trung Quốc."
+   "vi": "Tôi đang muốn đi Trung Quốc."
   },
   "grammar": "hui-xiang",
   "world": "w6",
