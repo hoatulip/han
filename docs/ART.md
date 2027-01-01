@@ -1,13 +1,35 @@
 # Art guide
 
-One hand-made world: painted countryside light, soft paper grounds, small round-eyed character spirits, candy-bright tiles.
-Everything in `src/art` is original and drawn in code. Importing anything from `@/art` also loads `tokens.css`.
+Painted animation: matte poster paint, flat layered silhouettes, mist, tall lit clouds, calm expressive faces. Direction: `docs/ART-DIRECTION.md`.
+Everything in `src/art` is original and drawn in code. Importing anything from `@/art` also loads `tokens.css`. Sheets to look at: `docs/art/*.jpg`.
 
 ## Rules of the picture
-- Light always comes from the top left. Shade sits bottom right, shadows are warm brown, never grey.
-- Outlines are dark versions of the fill colour, thicker at the lower right, never pure black.
-- The learner should see the character first and the creature second.
-- No picture is presented as history. Stage 1 and 2 drawings are "redrawn, simplified" (see Evolution).
+- Light always comes from the top left. Shade is one clean shape at the lower right. No gloss, no bevels, no sticker outlines.
+- Faces only on people, animals and the mountain who is asleep. Never on tiles or objects.
+- Healed land is saturated. Blank land is the same picture as pale paper.
+- Broad brush wash belongs to backgrounds. Figures carry only a fine cloth grain.
+
+## Pictures
+| Component | Use |
+|---|---|
+| `Hero({pose, size})` | Mo: idle, walk, cast, hurt, cheer |
+| `Companion({mood, size, running})` | Dot the otter |
+| `Traveller({pose, pale, size})` | Mo and Dot together: walk, ready, write, cheer |
+| `Villain({mood, size})` | Master Bai: calm, angry, hurt. He holds a paper scraper, never a weapon |
+| `Portrait({who, mood, size, world})` | mo, dot, jing, bai, weaver, `guardian` with `world`, or `guardian-w3`. An unknown name gives an empty box |
+| `Guardian({world, hp, mood, size})` | Colour returns as `hp` falls. 0 or `happy` is calm, `sleepy` is asleep (w1) |
+| `Scene({world, dim, faded})` | Fills its parent. `dim` darkens a little, so text on it stays cream |
+| `MapArt({world})`, `Landmark({kind, state, world})` | The land with its road, 800 x 1320 units as in `src/shell/levels.ts`; places beside it |
+| `TileArt({id, size})`, `tileColor(id)` | Matte charms |
+| `Icon({name, size})` | One ink, takes the text colour |
+| `Spirit`, `Evolution` | Thin wrappers over `Card` from the cards lane |
+Pictures are decorative (`alt=""`): whoever places one supplies the words. Size 0 fills the parent.
+
+## Repainting
+Figures are joint tables and point lists in `tools/art/paint`, so every pose is the same person. `tools/art/paint/jobs.mjs` lists every picture.
+`node tools/art/bake.mjs [name prefix]` paints what changed to `src/art/baked` and updates `baked.json`. Needs Chromium from Playwright. Icons: `node tools/art/icons.mjs`.
+Quick look at one painter: `node tools/art/paint/look.mjs out.png hero.mjs "hero('cast')" 900 900`; a scene: `scene-look.mjs out.png w1`.
+To add a world: write `scene-wN.mjs`, a function in `map.mjs`, colours in `landmarks.mjs`, then add the scene to `jobs.mjs`.
 
 ## Using the tokens
 Put `class="hl"` on the app root, and `data-world="w1"` (to `w6`) on a screen to tint everything in it.
