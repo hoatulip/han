@@ -13,3 +13,4 @@
 | puzzle | `lane/puzzle` | fusion board engine, interface, simulated players |
 | learn | `lane/learn` | stroke practice, exercises, sentence builder, boss, recall |
 | shell | `lane/shell` | app, map, onboarding, grove, settings, saving, install |
+| design | `lane/design` | chief game designer: GDD, cross-lane change requests |
