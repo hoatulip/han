@@ -3,8 +3,10 @@ import './tokens.css';
 import './art.css';
 import type { WorldId } from '@/contract/types';
 import type { JSX } from 'preact';
-import { spiritSvg } from './spirits';
+import { Card } from '@/cards';
+import { glyphOnPage } from './kit';
 import { tileUri } from './tiles';
+import icons from './generated/icons.json';
 
 export { tileColor } from './tiles';
 
@@ -12,21 +14,16 @@ export type Mood = 'idle' | 'happy' | 'wow' | 'sad' | 'sleepy';
 /** Evolution stages: 0 the thing itself as a spirit, 1 oracle bone form, 2 bronze or seal form, 3 modern character. */
 export type Stage = 0 | 1 | 2 | 3;
 
-/** One inline picture. Small ones do not animate, so a full collection page stays smooth. */
-function Picture(p: { svg: string; size: number; mood: Mood; title?: string; cls?: string }): JSX.Element {
-  const a11y = p.title ? { role: 'img' as const, 'aria-label': p.title } : { 'aria-hidden': true as const };
-  return <span class={`sp ${p.size >= 72 ? 'sp-live' : ''} ${p.cls ?? ''}`} data-mood={p.mood} {...a11y} style={{ width: `${p.size}px`, height: `${p.size}px` }}>
-    <svg viewBox="0 0 200 200" width={p.size} height={p.size} dangerouslySetInnerHTML={{ __html: p.svg }} /></span>;
-}
-
-/** The character as a living spirit. Falls back to a friendly generic spirit holding the character when it has no drawing. */
+/** The character's picture. A thin wrapper: the drawings belong to the cards lane. */
 export function Spirit(p: { id: string; size?: number; mood?: Mood; title?: string }): JSX.Element {
-  const mood = p.mood ?? 'idle';
-  return <Picture svg={spiritSvg(p.id, mood)} size={p.size ?? 96} mood={mood} title={p.title ?? p.id} />;
+  return <Card id={p.id} size={p.size} title={p.title} />;
 }
-/** Picture to oracle form to modern character. `progress` runs 0 to 3; fractional values are mid-morph. */
+/** Picture to modern character, a cross-fade until the cards lane exports its own. `progress` runs 0 to 3. */
 export function Evolution(p: { id: string; progress: number; size?: number }): JSX.Element {
-  return <span data-progress={p.progress} style={{ fontSize: `${(p.size ?? 160) * 0.7}px` }}>{p.id}</span>;
+  const n = p.size ?? 160, k = Math.min(1, Math.max(0, p.progress - 1)), at = { gridArea: '1 / 1' };
+  return <span data-progress={p.progress} style={{ display: 'inline-grid', placeItems: 'center', width: `${n}px`, height: `${n}px` }}>
+    <span aria-hidden={k > .5} style={{ ...at, opacity: 1 - k }}><Card id={p.id} size={n} /></span>
+    <svg aria-hidden="true" viewBox="0 0 200 200" width={n} height={n} style={{ ...at, opacity: k }} dangerouslySetInnerHTML={{ __html: glyphOnPage(p.id, '#25324a') }} /></span>;
 }
 /** Small flat version of a glyph for puzzle tiles: readable at 40 px, distinct in silhouette and colour. */
 export function TileArt(p: { id: string; size?: number }): JSX.Element {
@@ -46,6 +43,8 @@ export function Guardian(p: { world: WorldId; hp: number; mood?: Mood; size?: nu
   return <span data-world={p.world} style={{ fontSize: `${(p.size ?? 160) * 0.7}px` }}>山</span>;
 }
 export type IconName = 'back' | 'close' | 'sound' | 'mute' | 'star' | 'lock' | 'brush' | 'puzzle' | 'book' | 'crown' | 'settings' | 'grove' | 'map' | 'hint' | 'play' | 'slow' | 'check' | 'redo' | 'recall';
+/** One brush-cut set in a single ink. Takes the colour of the text around it. */
 export function Icon(p: { name: IconName; size?: number }): JSX.Element {
-  return <span aria-hidden="true" data-icon={p.name} style={{ fontSize: `${p.size ?? 24}px` }}>●</span>;
+  const n = p.size ?? 24;
+  return <svg class="hl-icon" aria-hidden="true" data-icon={p.name} viewBox="0 0 100 100" width={n} height={n} fill="currentColor" style={{ display: 'inline-block', flex: 'none', verticalAlign: '-.16em' }}>{(icons as Record<string, string[]>)[p.name]!.map(d => <path d={d} fill-rule={d.indexOf('M', 1) > 0 ? 'evenodd' : 'nonzero'} />)}</svg>;
 }
