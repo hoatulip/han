@@ -248,7 +248,7 @@ function Tip({ step, onNext }: StepProps<StepOf<'tip'>>): JSX.Element {
   const g = getGrammar(step.grammar), s = getSentence(step.example);
   useSay(s.id, step.id, 500);
   return <><Body class="lr-center"><div class="lr-card lr-tip">
-    <p class="hl-label lr-kicker">{t('learn.tipTitle')}</p><h2 class="hl-h2">{tl(g.title)}</h2>
+    <h2 class="hl-h2">{tl(g.title)}</h2>
     <p class="lr-pattern">{g.pattern}</p>
     <div class="lr-example"><Hanzi char={s.tokens.join('') + s.end} size={Math.min(46, 280 / (s.tokens.join('').length + 0.6))} /><Pinyin>{s.spoken ?? s.pinyin}</Pinyin><span class="lr-mean">{tl(s.meaning)}</span><Say id={s.id} label={t('learn.listen')} /></div>
     <p class="hl-body">{tl(g.explain)}</p>
@@ -295,7 +295,9 @@ export function StepView(p: StepProps): JSX.Element {
 export function reviewsOf(step: Step, o: Outcome, ms: number): ReviewEvent[] {
   if (o.reviews) return o.reviews;
   const it = itemOf(step); if (!it) return [];
-  return [{ itemId: it.id, itemType: it.type, skill: skillOf(step), correct: o.correct, ms: o.ms ?? ms, hinted: o.hinted || !!step.retry }];
+  // In recall the card that was due is the one that moves. One stroke out of a whole character is weaker proof of writing, so it counts as helped.
+  const skill = (step.way?.key.split('|')[1] as ReviewEvent['skill'] | undefined) ?? skillOf(step), part = step.kind === 'missing' && !!step.way;
+  return [{ itemId: it.id, itemType: it.type, skill, correct: o.correct, ms: o.ms ?? ms, hinted: o.hinted || !!step.retry || part }];
 }
 /** The right answer in a form the harness can act on. */
 export function solution(s: Step): unknown {
