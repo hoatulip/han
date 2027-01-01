@@ -73,25 +73,6 @@ def split(text, py):
     return list(r)
 
 
-def sandhi(words):
-    """words: list of lists of (hanzi, base, tone). Returns the same shape with surface tones."""
-    flat = [[c, b, t] for w in words for (c, b, t) in w]
-    pos, wi = [], []
-    for i, w in enumerate(words):
-        for j in range(len(w)): pos.append((j, len(w))); wi.append(i)
-    for i, (c, b, t) in enumerate(flat):
-        nxt = flat[i + 1] if i + 1 < len(flat) else None
-        prev = flat[i - 1] if i else None
-        if c == '不' and t in (2, 4): flat[i][2] = 2 if nxt and nxt[2] == 4 else 4
-        if c == '一' and nxt and nxt[0] not in '一二三四五六七八九十月' and not (prev and prev[0] in '第十'):
-            flat[i][2] = 2 if nxt[2] == 4 or nxt[0] == '个' else 4
-    for i in range(len(flat) - 2, -1, -1):  # third tone sandhi, right to left so chains keep their last low tone
-        if flat[i][2] == 3 and flat[i + 1][2] == 3 and (pos[i][0] < pos[i][1] - 1 or pos[i][1] == 1): flat[i][2] = 2
-    out, k = [], 0
-    for w in words: out.append([tuple(x) for x in flat[k:k + len(w)]]); k += len(w)
-    return out
-
-
 def phon(base, tone):
     t = str(tone or 5)
     if base in ZERO: return F_MAP[ZERO[base]] + t
@@ -109,5 +90,11 @@ def phonemes(words, end='.'):
 
 
 def heard(text):
-    """Recognised text -> list of reading sets, one per hanzi."""
-    return [readings(c) for c in re.findall(r'[\u3400-\u9fff]', text)]
+    """Recognised text -> per hanzi (common readings in this phrase, all dictionary readings, the character)."""
+    han = ''.join(re.findall(r'[\u3400-\u9fff]', text)); ctx = pinyin(han, style=Style.TONE) if han else []
+    out = []
+    for i, c in enumerate(han):
+        common = {untone(pinyin(c, style=Style.TONE)[0][0])}
+        if len(ctx) == len(han): common.add(untone(ctx[i][0]))
+        out.append((common, readings(c), c))
+    return out

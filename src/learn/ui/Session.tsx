@@ -2,15 +2,17 @@
 import type { ComponentChildren, JSX } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { Companion, Icon } from '@/art';
-import { Scene } from '@/shell/parts';
+import { Portrait, Scene } from '@/shell/parts';
 import { say, sfx, stopVoice, unlockAudio } from '@/audio';
 import type { WorldId } from '@/contract/types';
-import { getGlyph, getWord } from '@/content';
+import { getGlyph, getGrammar, getSentence, getWord } from '@/content';
 import { t, tl } from '@/i18n';
 import { probe } from '../probe';
-import { adapt, answer, coats, currentStep, glyphOf, isRetrieval, itemOf, progress, skillOf, startRun, type Run, type Step } from '../session';
+import { adapt, answer, coats, currentStep, glyphOf, isRetrieval, itemOf, LOOKALIKES, progress, skillOf, startRun, type Run, type Step } from '../session';
+import { momentOf } from '../moments';
+import { faceOf, nameOf } from './cast';
 import { PaleCard } from './PaleCard';
-import { Contour, FullItem, info, toneName } from './bits';
+import { Contour, FullItem, info, patternText, toneName } from './bits';
 import { promptOf, reviewsOf, solution, StepView, type Outcome } from './steps';
 import '../learn.css';
 
@@ -22,6 +24,8 @@ export interface SessionProps {
   /** Shown over everything, for the turning points of a boss fight. */
   between?: (step: Step) => JSX.Element | null;
   kind?: string;
+  /** Place of this level in the course. After a miss, story lines heard before it may come back. */
+  place?: number;
   /** Replaces the progress bar beside the close button. */
   bar?: (run: Run, step: Step, done: Outcome | null) => ComponentChildren;
   /** The characters being painted back. They replace the progress bar. */
@@ -80,7 +84,7 @@ export function Session(p: SessionProps): JSX.Element | null {
       {p.head ? p.head(run, step, done) : <div class="lr-guide"><span class="lr-who"><Companion mood={done ? (done.correct ? 'happy' : 'idle') : 'idle'} size={56} /></span>
         <div class="lr-bubble"><h1 tabIndex={-1} data-prompt>{promptOf(step)}</h1>{step.retry ? <span class="hl-chip">{t('learn.again')}</span> : null}</div></div>}
       <div class={`lr-paper ${done ? 'is-done' : ''}`} key={step.id}>{!cover && !takeover && <StepView step={step} done={done} onAnswer={onAnswer} onNext={() => advance({ correct: true, hinted: false }, 0)} openPinyin={!!p.openPinyin} />}</div>
-      <div aria-live="assertive" class="lr-live">{done && <Feedback step={step} o={done} onNext={() => advance(done, ms.current)} />}</div>
+      <div aria-live="assertive" class="lr-live">{done && <Feedback step={step} o={done} place={p.place} onNext={() => advance(done, ms.current)} />}</div>
     </div>
     {cover}{takeover}
     {leaving && <Leave onStay={() => setLeaving(false)} onLeave={p.onExit} />}
@@ -96,17 +100,23 @@ function Leave({ onStay, onLeave }: { onStay: () => void; onLeave: () => void })
 }
 
 /** What to say after an answer: the right one, and one reason. */
-function Feedback({ step, o, onNext }: { step: Step; o: Outcome; onNext: () => void }) {
+function Feedback({ step, o, place, onNext }: { step: Step; o: Outcome; place?: number; onNext: () => void }) {
   const btn = useRef<HTMLButtonElement>(null);
   useEffect(() => { btn.current?.focus({ preventScroll: true }); }, []);
   const it = itemOf(step), good = o.correct, skill = skillOf(step);
+  // Back to the moment: who said this in the story. It is played once the answer itself has been heard.
+  const then = !good && !o.skipped && place !== undefined ? momentOf(step, place) : undefined;
+  useEffect(() => { if (!then || then.sentence.id === it?.id) return; const q = setTimeout(() => void say(then.sentence.id), 1700); return () => clearTimeout(q); }, []);
   const title = o.skipped ? t('learn.skipped') : !good ? t(skill === 'write' ? 'learn.missWrite' : 'learn.miss') : o.hinted ? t('learn.goodHelp') : t(`learn.good${skill[0].toUpperCase()}${skill.slice(1)}`);
   return <div class={`lr-sheet ${o.skipped ? 'is-skip' : good ? 'is-good' : 'is-bad'}`} data-feedback={o.skipped ? 'skip' : good ? 'good' : 'bad'}>
     <div class="lr-sheet-in">
       <p class="lr-verdict"><span class="lr-seal"><Icon name={good ? 'check' : 'redo'} size={20} /></span>{title}</p>
       {!o.skipped && it && skill !== 'write' && <FullItem it={it} />}
       {!o.skipped && <Why step={step} o={o} />}
-      <button ref={btn} class={`hl-btn is-wide ${good ? 'is-good' : 'is-bad'}`} data-next onClick={onNext}>{t('learn.next')}</button>
+      {then && <button class="lr-moment" data-moment={then.sentence.id} onClick={() => void say(then.sentence.id)}>
+        <span class="lr-momentface" aria-hidden="true"><Portrait who={faceOf(then.who, then.world)} size={56} /></span>
+        <span><small>{t('learn.moment', { who: nameOf(then.who, then.world) })}</small>{then.sentence.id !== it?.id && <><b lang="zh-Hans">{then.sentence.tokens.join('')}{then.sentence.end}</b><small>{tl(then.sentence.meaning)}</small></>}</span><Icon name="sound" size={22} /></button>}
+      <button ref={btn} class={`hl-btn is-wide ${good ? 'is-good' : 'is-primary'}`} data-next onClick={onNext}>{t('learn.next')}</button>
     </div></div>;
 }
 
@@ -114,6 +124,8 @@ function Why({ step, o }: { step: Step; o: Outcome }) {
   if (step.kind === 'tone') { const n = getGlyph(step.glyph).tone; return <p class="lr-why"><Contour tone={n} w={56} /><span><b>{toneName(n)}.</b> {t(`learn.toneWhy${n}`)}</span></p>; }
   if (step.kind === 'parts') { const g = getGlyph(step.glyph); return <p class="lr-why">{t('learn.partsAre', { a: g.parts[0], b: g.parts[1], c: g.id })}</p>; }
   const it = itemOf(step), x = it && it.type !== 'glyph' ? info(it) : null;
+  // A missed sentence gets its pattern in one line. This is also how patterns without a card are met (B-008).
+  if (!o.correct && it?.type === 'sentence') { const g = getGrammar(getSentence(it.id).grammar); return <p class="lr-why lr-note"><span><b>{tl(g.title)}:</b> {patternText(g.pattern)}</span></p>; }
   if (o.correct) return x?.spoken && x.spoken !== x.pinyin ? <p class="lr-why">{t('learn.spokenNote', { p: x.spoken })}</p> : null;
   if ((step.kind === 'choose' || step.kind === 'cloze') && o.given) {
     const type = step.kind === 'cloze' ? 'glyph' : step.item.type, right = step.kind === 'cloze' ? solution(step) as string : step.item.id;
@@ -122,7 +134,7 @@ function Why({ step, o }: { step: Step; o: Outcome }) {
     let extra = '';
     if (type === 'glyph') {
       const a = getGlyph(o.given), b = getGlyph(right), flat = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      extra = step.kind === 'choose' && step.ask === 'sound' && flat(a.pinyin) === flat(b.pinyin) ? t('learn.sameSound') : step.kind === 'choose' && step.want === 'char' && a.strokes !== b.strokes ? t('learn.strokesDiffer', { a: a.id, x: a.strokes, b: b.id, y: b.strokes }) : '';
+      extra = step.kind === 'choose' && step.ask === 'sound' && flat(a.pinyin) === flat(b.pinyin) ? t('learn.sameSound') : step.kind === 'choose' && step.want === 'char' && step.ask !== 'sound' && LOOKALIKES.some((x) => x.includes(a.id) && x.includes(b.id)) && a.strokes !== b.strokes ? t('learn.strokesDiffer', { a: a.id, x: a.strokes, b: b.id, y: b.strokes }) : '';
     }
     return <p class="lr-why">{t('learn.youPicked', { c: o.given, m })} {extra}</p>;
   }

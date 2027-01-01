@@ -38,8 +38,8 @@ const wash = (c: string) => <i aria-hidden="true" style={{ position: 'absolute',
 export function Scene(p: { world: WorldId | 'home' | 'title'; dim?: boolean; faded?: number }): JSX.Element {
   const own = urlOf(`scene-${p.world}`), swap = own ? undefined : stand[p.world], f = Math.min(1, Math.max(0, p.faded ?? 0));
   return <div class="hl-scene" data-scene={p.world} aria-hidden="true">
-    <img src={own ?? urlOf(`scene-${swap?.[0] ?? 'home'}`)} alt="" draggable={false} style={{ opacity: String(1 - .62 * f), filter: f ? `saturate(${(1 - .9 * f).toFixed(2)})` : 'none' }} />
-    {swap && f < 1 && wash(swap[1])}{p.dim && <i class="hl-veil" />}
+    <img src={own ?? urlOf(`scene-${swap?.[0] ?? 'home'}`)} alt="" draggable={false} style={{ opacity: String(1 - .5 * f), filter: f ? `saturate(${(1 - .88 * f).toFixed(2)}) brightness(${(1 + .14 * f).toFixed(2)})` : 'none' }} />
+    {swap && f < 1 && wash(swap[1])}{p.dim && <i class="hl-scene-dim" />}
   </div>;
 }
 /** The land a road runs through: 800 x 1320 units, road included, matching src/shell/levels.ts. Fills its box. */
@@ -54,14 +54,14 @@ MapArt.paintsRoad = true;
 export function Landmark(p: { kind: 'lesson' | 'puzzle' | 'brush' | 'boss'; state: 'locked' | 'open' | 'done'; world?: WorldId; size?: number }): JSX.Element {
   const world = p.world ?? 'w1', s = p.state === 'done' ? 'done' : 'open';
   if (p.kind === 'boss') return <Guardian world={world} hp={p.state === 'done' ? 0 : 1} mood={p.state === 'done' ? 'happy' : 'sleepy'} size={p.size ?? 0} />;
-  return <Painted name={urlOf(`place-${world}-${p.kind}-${s}`) ? `place-${world}-${p.kind}-${s}` : `place-w1-${p.kind}-${s}`} size={p.size ?? 0} pale={p.state === 'locked' ? .7 : 0} cls={s === 'done' ? 'is-lit' : ''} />;
+  return <Painted name={urlOf(`place-${world}-${p.kind}-${s}`) ? `place-${world}-${p.kind}-${s}` : `place-w1-${p.kind}-${s}`} size={p.size ?? 0} pale={p.state === 'locked' ? .35 : 0} cls={s === 'done' ? 'is-lit' : ''} />;
 }
-/** Dot, the river otter whose tail is a brush. */
-export function Companion(p: { mood?: Mood; size?: number; running?: boolean }): JSX.Element {
+/** Dot, the river otter whose paws are always wet with ink. Two moods more than the rest of the cast. */
+export function Companion(p: { mood?: Mood | 'sly' | 'cross'; size?: number; running?: boolean }): JSX.Element {
   return <Painted name={`dot-${p.running ? 'run' : p.mood ?? 'idle'}`} size={p.size ?? 96} live />;
 }
-/** Mo, the hero, with a brush as tall as they are. Feet stay in place from pose to pose. */
-export function Hero(p: { pose?: 'idle' | 'stand' | 'walk' | 'cast' | 'hurt' | 'cheer'; size?: number }): JSX.Element {
+/** Mo, the hero: a brush as tall as a person, and one long sleeve soaked in ink. `write` is seen from behind. Feet stay in place from pose to pose. */
+export function Hero(p: { pose?: 'idle' | 'stand' | 'walk' | 'cast' | 'hurt' | 'cheer' | 'write'; size?: number }): JSX.Element {
   return <Painted name={`mo-${!p.pose || p.pose === 'stand' ? 'idle' : p.pose}`} size={p.size ?? 160} live />;
 }
 /** Mo and Dot together. `pale` is the moment after a splash from the Blank. */

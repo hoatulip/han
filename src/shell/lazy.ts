@@ -19,8 +19,10 @@ export function useModule<N extends Name>(name: N): { mod: Loaded[N] | undefined
     setFailed(false);
     load(name).then(() => redraw((n) => n + 1), (e) => { report(`chunk ${name}`, e); setFailed(true); });
   };
-  useEffect(() => { if (!ready[name]) fetchIt(); }, [name]);
-  return { mod: ready[name] as Loaded[N] | undefined, failed, retry: fetchIt };
+  const mod = ready[name] as Loaded[N] | undefined;
+  // Judged by what was drawn, not by what is ready now: the chunk may land between the drawing and this effect.
+  useEffect(() => { if (!mod) fetchIt(); }, [name]);
+  return { mod, failed, retry: fetchIt };
 }
 /** Fetches both while the learner is looking at the map, so play starts at once and works offline afterwards. */
 export const warmUp = () => Promise.all([load('learn'), load('puzzle')]).then(() => true, () => false);

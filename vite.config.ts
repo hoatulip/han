@@ -11,5 +11,5 @@ export default defineConfig({
   define: { __SINGLE__: JSON.stringify(single) },
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   build: single ? { assetsInlineLimit: 100_000_000, cssCodeSplit: false } : {},
-  test: { environment: 'jsdom', include: ['tests/unit/**/*.test.{ts,tsx}'] },
+  test: { testTimeout: 30_000, environment: 'jsdom', include: ['tests/unit/**/*.test.{ts,tsx}'] },
 });

@@ -4,6 +4,9 @@
 - `src/learn/srs.ts`: FSRS scheduling per item and skill, pure. API: `applyReview`, `dueItems`, `mastery`, `schedule`, `due`, `gradeOf`, `cardKey`.
 - `src/learn/strokes`: outlines for 96 characters, pure grader with specific reasons, brush ink, `WriteCast` (full ceremony) and `WritePad` (CR-03, no page around it).
 - `src/learn/session.ts`: seeded lessons, brush, boss and recall. The research rules are property tests over every lesson, both languages, 25 seeds.
+- CR-03 `WritePad`, CR-06 guardians as fights, CR-08 pale cards, CR-10 back to the moment and varied recall. B-001, B-002, B-003, B-008.
+- `skillLevel(card)` 1 to 4, asked for by the shell.
+- Played in Chromium with touch strokes: lessons w1-l1, w1-l2, w2-l3 (vi, 30% wrong), w3-l3 (keys only, reduced motion), all six guardians, brush w1-b1 with bad strokes, recall. Opening steps of w1-l3 at 320x568, 740x360, 820x1180 and 1280x800. No errors, no layout faults.
 - Lesson, brush, boss and recall screens. `src/learn/tools/play-level.mjs` plays any level in Chromium with real touch strokes.
 
 ## Decided
@@ -18,13 +21,28 @@
 - First build of a word spells out its parts ("mountain + water"), so the order has one answer.
 - `WritePad` draws its own "Cast without writing" button (`skipLabel` changes the words). Hosts should not add a second one.
 
+- The guardian's name and its colour sit in the top bar. A second progress bar said the same thing twice.
+- The continue button after a miss is the normal one, not red. A miss is not an alarm.
+- Two grammar cards go to the patterns with most sentences in the lesson. Ties go to the first one.
+
 ## What failed and why
+- A boss in w6 seemed to hang. Only the test tool did: the writer that was leaving cleared the probe of the one arriving.
+- Long lessons lost their variety first, because the match and missing-stroke rounds were the first to drop. Extra words drop first now, and some reading questions are glimpses.
+- The stroke-count remark ("口 has 3 strokes") also came after listening questions, where it explains nothing. It is kept for look-alikes.
 - Grader, first version: a zigzag scrubbed over the stroke passed 45% of the time, because resampling and smoothing removed the zigzag.
   Fixed by measuring how far the raw line strays from its smoothed self, and its length in steps of 30 units.
 - Hooks: the first detector saw a hook in the short side of 中 and 要, and missed the one in 水. Now judged by the sharpest turn and the heading of the tip.
 - Lesson order: a greedy scheduler left three listening questions in a row in some seeds (B-003). Now it tries several orders and then trades places until the rules hold.
 - w2-l3 ran to 382 s (B-002). Optional rounds (match, extra word, missing stroke) now drop out above 315 s.
 
+## Rules not fully met
+- R-25: w2-l3, w3-l3 and w6-l3 still bring two or three new patterns each. At most two get a card. Only moving sentences between lessons can fix the rest.
+- R-19: one voice per syllable unless the audio lane adds another.
+- R-12: one direct contrast with a look-alike per lesson, not two.
+- R-08: there is no "read first" setting yet.
+
 ## Requests
-- content: `origin/main` is red in `tests/unit/content`: `w6-s24` is in `sentences.json` but not in level `w6-l3`.
-- art: export `hasOracle(id): boolean`. "Which character did this old shape become?" is only asked when it returns true.
+- cards: `stagesOf` has no 'oracle' or 'seal' yet, so the time slider and the "which one did this become?" question stay hidden and fall back to plain forms.
+- shell: answers given before leaving a level halfway are lost, because `onExit` takes no argument.
+- shell: CR-14, save the picture after a brush level, is not started.
+- panel: a native speaker should read the Vietnamese strings in `src/i18n/strings/learn.ts`, and the grammar terms in `patternText`.

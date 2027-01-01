@@ -13,7 +13,7 @@ import { TitleScreen } from './screens/Title';
 import { toast, Toaster } from './ui/bits';
 
 type Tab = 'map' | 'scroll' | 'recall';
-const tabs: { at: Tab; icon: IconName }[] = [{ at: 'map', icon: 'map' }, { at: 'scroll', icon: 'grove' }, { at: 'recall', icon: 'recall' }];
+const tabs: { at: Tab; icon: IconName }[] = [{ at: 'map', icon: 'map' }, { at: 'scroll', icon: 'book' }, { at: 'recall', icon: 'recall' }];
 
 export function App() {
   const r = route.value;

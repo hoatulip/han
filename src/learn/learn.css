@@ -172,7 +172,10 @@
 .lr-verdict { display: flex; align-items: center; gap: 10px; font: 800 20px/1.15 var(--font-display, system-ui); color: #27501b; } .is-bad > .lr-sheet-in > .lr-verdict { color: #82220f; } .is-skip > .lr-sheet-in > .lr-verdict { color: #4a3005; font-size: 18px; }
 .lr-seal { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 9px; background: var(--good, #3c6e2e); color: #fff; } .is-bad .lr-seal { background: var(--bad, #b0341f); } .is-skip .lr-seal { background: #80590a; }
 .lr-full { display: flex; align-items: center; gap: 12px; } .lr-full.is-long { flex-direction: column; align-items: flex-start; gap: 4px; } .lr-full-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
-.lr-why { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; font-size: 16px; line-height: 1.35; } .lr-why svg { flex: none; }
+.lr-why { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; font-size: 16px; line-height: 1.35; } .lr-why svg { flex: none; } .lr-note { padding: 7px 12px; border-radius: 11px; background: var(--hint-bg, #fff1c6); }
+.lr-moment { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 64px; padding: 6px 12px 6px 6px; border: 0; border-radius: 15px 18px 14px 19px; background: var(--paper, #fffaf0); color: var(--ink, #24343a); text-align: left; cursor: pointer; box-shadow: inset 0 0 0 1.5px #d9c294; }
+.lr-moment > span:nth-child(2) { display: grid; gap: 1px; } .lr-moment b { font: 500 22px/1.25 var(--font-hanzi, serif); } .lr-moment small { font: 600 14px/1.25 var(--font-body, system-ui); color: var(--ink-2, #4a5b60); }
+.lr-momentface { width: 56px; height: 56px; overflow: hidden; display: grid; place-items: end center; }
 @keyframes lr-up { from { transform: translateY(60%); opacity: 0; } }
 
 .lr-shade { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: 20px; background: #1b2a33b0; }
@@ -204,10 +207,12 @@
 @keyframes lr-moon { from { transform: translateY(70vh); } }
 @keyframes lr-hit { 30% { transform: translateX(7px) rotate(3deg); } 60% { transform: translateX(-5px); } }
 
-@media (min-width: 700px) { .lr-col { padding-bottom: 24px; } .lr-paper { border-radius: 20px; } .lr-sheet { border-radius: 22px; bottom: 24px; } .lr-body { padding: 24px; } }
+@media (max-width: 360px) { .lr-pales { gap: 4px; padding-right: 0; justify-content: flex-end; } .lr-tools .hl-btn { padding-inline: 10px; font-size: 15px; } .lr-write:not(.is-air) { --sq: min(100vw - 52px, 100dvh - 350px); } }
+@media (min-width: 700px) and (min-height: 940px) { .lr-col { align-content: center; grid-template-rows: auto auto minmax(0, 780px) auto; } }
+@media (min-width: 700px) { .lr-write:not(.is-air) { --sq: min(100dvh - 372px, 460px); } .lr-col { padding-bottom: 24px; } .lr-paper { border-radius: 20px; } .lr-sheet { border-radius: 22px; bottom: 24px; } .lr-body { padding: 24px; } }
 @media (max-height: 700px) { .lr-options:not(.is-chars) { gap: 8px; } .lr-options:not(.is-chars) .hl-option { min-height: 48px; padding-block: 7px 9px; } }
 /* Landscape phones: the prompt and the work sit side by side */
-@media (max-height: 480px) and (orientation: landscape) { .lr-col { max-width: none; grid-template: auto minmax(0, 1fr) auto / minmax(150px, .6fr) minmax(0, 1.6fr); } .lr-top { grid-column: 1 / -1; } .lr-paper { grid-column: 2; grid-row: 2 / 4; } .lr-guide, .lr-boss { align-self: start; grid-template-columns: 1fr; } .lr-finale { flex-flow: row wrap; justify-content: center; } .lr-finalehead { width: auto; max-width: 40vw; } .lr-write { --sq: calc(100dvh - 190px); } }
+@media (max-height: 480px) and (orientation: landscape) { .lr-col { max-width: none; grid-template: auto minmax(0, 1fr) auto / minmax(150px, .6fr) minmax(0, 1.6fr); } .lr-options:not(.is-chars) { grid-auto-flow: column; grid-auto-columns: 1fr; max-width: none; } .lr-body { gap: 6px; padding-block: 8px; } .lr-top { grid-column: 1 / -1; } .lr-paper { grid-column: 2; grid-row: 2 / 4; } .lr-guide, .lr-boss { align-self: start; grid-template-columns: 1fr; } .lr-finale { flex-flow: row wrap; justify-content: center; } .lr-finalehead { width: auto; max-width: 40vw; } .lr-write { --sq: calc(100dvh - 190px); } }
 
 html[data-motion='less'] :is(.lr-splash, .lr-strike) { display: none; }
 @media (prefers-reduced-motion: reduce) { html:not([data-motion]) :is(.lr, .lr *) { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }

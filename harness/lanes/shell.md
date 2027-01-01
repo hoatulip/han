@@ -5,7 +5,11 @@
 - Router with the phone's back button. `?level=`, `?unlock=all`, `?lang=`.
 - Title, first minute (write 日, colour returns), map as a painted place with landmarks and a walking hero, title cards, story player and replay,
   level sheet, results, scroll of character cards, recall, settings, shared `Dialogue`.
-- Offline worker and manifest (normal build only), manual Pages workflow, placeholder icons, `docs/SHELL.md`, `docs/NATIVE.md`.
+- CR-02: sun meets moon, beats from `@/content` with Skip and spoken sentences, the open road after two losses, gifts on the result and in the scroll.
+  Accepted in Chromium on a build with every lane in it, in both languages, with pointer and with keyboard only.
+- From CR-11: bond names, "Level n", "Would like a visit". Not yet: trading charms on the level sheet.
+- Pages at `/han/`: worker scope, manifest, offline and hash routes checked. A push to main publishes only while `PAGES_LIVE` is "true".
+- Offline worker and manifest (normal build only), placeholder icons, `docs/SHELL.md`, `docs/NATIVE.md`.
 
 ## Decided
 - **Everything not delivered yet goes through `src/shell/parts`**, which switches from stand-in to real export by itself. No cross-lane edits on merge day.
@@ -15,7 +19,11 @@
 - `after:` beats play on the map, not before the results: stars first, story second.
 - A new card already shows 60% of its colour; the rest returns with practice. A nearly blank card right after learning felt like a punishment.
 - Importing a file merges instead of replacing. Nothing earned can be lost by a wrong tap.
-- Companion name is "Otter" until the story lane names it.
+- Writing 日 stays the first act; bringing the sun to the moon is the second. Nothing is added to `met`: both are learned properly on the board and in lesson one.
+- The first minute uses the paper pad. The dark "air" look is made for fights and looked like a hole in a pale world.
+- Land colour comes from levels passed, card colour from practice. They used to be mixed, so a finished world still looked grey.
+- A guardian's ending plays before its result. If the page closes in the middle, the map tells it next time.
+- The lesson's first character is laid over the 日 painted on the pavilion's scroll (`.place-sign`). If art redraws the pavilion, check its position.
 
 ## What failed, and why
 - First map: round 3D buttons on a scene. Owner direction asked for a place. Replaced by landmarks on a painting after one day of use in tests only.
@@ -24,10 +32,15 @@
 - Fading the map with saturation and contrast made worlds look dead grey. A paler wash over paper reads as "lost its ink".
 - Unit tests that reload the store left earlier copies listening to `pagehide`, which then wrote during the next test. Flush before clearing.
 
+- `.hl-veil` was defined twice, in `tokens.css` and later in `art.css`; the second one blew up the map's top bar. The shell now has its own `.plate`.
+- "Losing twice" could not be counted from results alone: the board retries without leaving. See the request to puzzle.
+
 ## Requests
-- **Art**: map numbers are in `docs/SHELL.md` (Map geometry). Exports the shell looks for: `MapArt({world})`, `Landmark({kind, state, world})` with kind
-  lesson/puzzle/brush/boss and state locked/open/done, `Hero({pose: stand|walk|cast, mood, size})`, `Portrait({who, mood, size})`, `CharCard({id, size, faded})`,
-  `Scene({world, dim, faded})`, `Companion` (the otter). In `Scene('title')` keep the top 30% calm for the logo and the bottom 30% for buttons.
-- **Learn**: `WriteCast({char, mode, onDone})` from `@/learn`, filling a square box, with keyboard or "show me" help inside.
-  Please export `skillLevel(card): 1..4`: `mastery` caps a single skill at 3, so a skill can never show its seal.
-- **Content or design**: `story` and, if possible, `cast: Record<who, {en, vi}>` exported from `@/content`. World blurb still says "spirits".
+- **Puzzle** (needed to finish CR-02.3 on the board itself): call the optional prop `onLost?.()` once per loss. The shell already passes it and saves the loss at
+  once. On the second loss show "Go on, come back later" (calls `onLeave`) next to "Again", in place of "Move on with 1 star" at the third.
+  Until then the road opens when a learner leaves the board twice without winning. For CR-11: `powersFor(level)` and `party?: string[]`.
+- **Learn**: in 日 a middle stroke drawn all the way to the right wall (70% of the pad) is refused, 66% is accepted. Many people write it full width.
+  "The Blank" is Khoảng Trắng in learn's Vietnamese and Màn Trắng everywhere else.
+- **Art**: remove the second `.hl-veil` from `art.css`. A pavilion with an empty scroll would be better than covering 日.
+- **Cards**: nothing. The moment `hasCard(id)` is true the shell shows `Card` in the scroll, sheets, results and first minute, and the evolution buttons follow `stagesOf`.
+- **Coordinator**: `onLost` and `party` belong in `ScreenProps`.
