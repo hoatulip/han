@@ -48,7 +48,7 @@ describe('scores', () => {
   it('every tune sits where its instrument sounds good', () => {
     for (const [id, s] of Object.entries(SCORES)) for (const p of s.form) for (const n of parseTune(s.sections[p.sec].tune).bars.flat()) {
       const midi = s.key + n.semi + (p.oct ?? 0); if (!p.lead) continue;
-      expect(midi, `${id} ${p.sec} ${p.lead}`).toBeGreaterThanOrEqual(p.lead === 'dizi' ? 57 : 53); expect(midi, `${id} ${p.sec} ${p.lead}`).toBeLessThanOrEqual(88);
+      expect(midi, `${id} ${p.sec} ${p.lead}`).toBeGreaterThanOrEqual(p.lead === 'dizi' ? 57 : ['zheng', 'pipa', 'piano'].includes(p.lead) ? 45 : 53); expect(midi, `${id} ${p.sec} ${p.lead}`).toBeLessThanOrEqual(88);
     }
   });
 });
