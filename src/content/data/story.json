@@ -131,7 +131,7 @@
      "who": "mo",
      "text": {
       "en": "No! I wrote it from memory.",
-      "vi": "Đừng! Chữ này cháu tự nhớ mà viết đấy."
+      "vi": "Đừng ạ! Chữ này cháu tự nhớ mà viết đấy ạ."
      }
     },
     {
@@ -159,7 +159,7 @@
      "who": "dot",
      "text": {
       "en": "Grandpa Moss is a mountain, but his 山 was washed away.",
-      "vi": "Ông Rêu là núi đấy, mà chữ 山 của ông bị rửa mất rồi."
+      "vi": "Ông Rêu là núi đấy, mà chữ 山 của ông bị tẩy mất rồi."
      }
     },
     {
@@ -187,7 +187,7 @@
      "who": "guardian",
      "text": {
       "en": "Take my inkstone. It holds enough for something big.",
-      "vi": "Cầm lấy nghiên mực của ta. Đủ mực cho một chữ thật to đấy."
+      "vi": "Cầm lấy nghiên mực của ta. Nó chứa đủ mực để viết một chữ thật to đấy."
      }
     },
     {
@@ -385,7 +385,7 @@
      "who": "jing",
      "text": {
       "en": "No signs, no mistakes. Master Bai is pleased.",
-      "vi": "Không có chữ thì không có lỗi. Bạch tiên sinh hài lòng lắm."
+      "vi": "Không có chữ thì không có lỗi. Thầy tớ hài lòng lắm."
      }
     },
     {
@@ -399,7 +399,7 @@
      "who": "jing",
      "text": {
       "en": "He is... neat.",
-      "vi": "Ông ấy... gọn gàng."
+      "vi": "Thầy... gọn gàng."
      }
     }
    ]
@@ -633,7 +633,7 @@
      "who": "jing",
      "text": {
       "en": "Do not tell Master Bai.",
-      "vi": "Đừng mách Bạch tiên sinh nhé."
+      "vi": "Đừng mách thầy tớ nhé."
      }
     }
    ]
@@ -724,7 +724,7 @@
      "who": "jing",
      "text": {
       "en": "Master Bai came this way. He took all the paper.",
-      "vi": "Bạch tiên sinh qua đây rồi. Ông ấy lấy hết giấy."
+      "vi": "Thầy tớ qua đây rồi. Thầy lấy hết cả giấy."
      }
     }
    ]
@@ -860,7 +860,7 @@
      "who": "jing",
      "text": {
       "en": "The last train goes to the Moon Festival. He is there.",
-      "vi": "Chuyến cuối chạy tới Hội Trăng Rằm. Ông ấy ở đó."
+      "vi": "Chuyến cuối chạy tới Hội Trăng Rằm. Thầy ở đó."
      }
     }
    ]
@@ -874,14 +874,14 @@
      "who": "weaver",
      "text": {
       "en": "I have no light to weave. He washed the moon off the sky.",
-      "vi": "Bà chẳng còn ánh trăng mà dệt. Ông ấy rửa mất mặt trăng trên trời rồi."
+      "vi": "Bà chẳng còn ánh trăng mà dệt. Ông ấy tẩy mất mặt trăng trên trời rồi."
      }
     },
     {
      "who": "jing",
      "text": {
       "en": "It was his own moon, from the first festival. One stroke shook.",
-      "vi": "Trăng ấy do chính tay ông viết, hồi hội trăng đầu tiên. Có một nét bị run."
+      "vi": "Trăng ấy do chính tay thầy viết, hồi hội trăng đầu tiên. Có một nét bị run."
      }
     },
     {
@@ -895,7 +895,7 @@
      "who": "jing",
      "text": {
       "en": "Nobody even noticed. Only he could not forgive it.",
-      "vi": "Có ai để ý đâu. Chỉ có ông ấy không tha thứ cho mình."
+      "vi": "Có ai để ý đâu. Chỉ có thầy là không tha thứ được cho chính mình."
      }
     }
    ]
@@ -909,7 +909,7 @@
      "who": "dot",
      "text": {
       "en": "It's very windy today. Hold my tail!",
-      "vi": "Hôm nay gió to quá. Giữ đuôi mình với!"
+      "vi": "Hôm nay gió to lắm. Giữ đuôi mình với!"
      },
      "zh": "w6-s08"
     }
@@ -988,7 +988,7 @@
      "who": "jing",
      "text": {
       "en": "He takes one stroke at a time. Put it back, Mo!",
-      "vi": "Ông ấy xóa từng nét một. Viết bù lại đi, Mặc!"
+      "vi": "Thầy xóa từng nét một. Viết bù lại đi, Mặc!"
      }
     }
    ]
@@ -1009,7 +1009,7 @@
      "who": "mo",
      "text": {
       "en": "It is yours.",
-      "vi": "Nhưng là chữ của ông."
+      "vi": "Nhưng là chữ của ông mà."
      }
     },
     {
