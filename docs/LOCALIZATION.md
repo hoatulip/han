@@ -5,9 +5,18 @@ The method (first pass, self-score, post-edit, score again, read in context, an 
 Vietnamese games. Only the idea was used: no code and no text was copied.
 
 ## Honest status
-**Everything in Vietnamese was written and scored by a language model. No native speaker has reviewed it yet.** The gate below says that the
-work was done with care. It does not say that the text is right. The same is true for the Chinese, which was also checked against pypinyin,
-stroke data and the research lane's etymology audit. Before a public release: one native Vietnamese reader and one Chinese teacher.
+**Written by a language model. Reviewed by an independent model editor. No native speaker has reviewed it yet.**
+
+| Independent review 1 (all 1,146 Vietnamese strings, `docs/reviews/vi-independent-1.json`) | 1 to 5 |
+|---|---|
+| Natural | 4 |
+| Accurate | 4 |
+| Voice | 4 |
+| Hán Việt and tones | 3 |
+
+It found 3 blockers, 8 majors and 36 minors. All blockers and majors are fixed, and the minors with the exceptions in `harness/lanes/content.md`. The scores are from before
+the fixes and have not been given again. The lane's own scores were too generous: they passed a grammar rule that our own sentences broke, and two origins that taught a wrong tone. So
+they are used only to see what changed and was read again, never as a measure of quality. Before a public release: one native Vietnamese reader and one Chinese teacher.
 
 ## The pipeline for a language
 | Step | Command | What it does |
@@ -17,7 +26,8 @@ stroke data and the research lane's etymology audit. Before a public release: on
 | 3. Post-edit | edit the JSON, `sync` again | The older version moves to `revisions`. The score is cleared, so it has to be given again |
 | 4. Score the edit | `score` again | |
 | 5. Read in context | `l10n.ts compose w3-l2`, then `judge FILE` | Prints a whole lesson, chapter or world as one learner meets it. Lines that are fine alone can clash here: pronouns, repeated words, one gloss for two words |
-| 6. Gate | `l10n.ts gate`, also part of `npm test` | Every line 85 or more, mean 92; every screen 88 or more, mean 91. A screen that changed after it was read fails until it is read again |
+| 6. Gate (bookkeeping, not quality) | `l10n.ts gate`, also part of `npm test` | Every line 85 or more, mean 92; every screen 88 or more, mean 91. A screen that changed after it was read fails until it is read again |
+| 7. Independent review | a fresh editor, never the author | Reads every string and the cards against the sentences they explain. Its scores are the ones we quote |
 
 Scores are bands, not measurements: 96 a native could have written it, 93 natural, 90 right but stiff or a little lossy, 88 a known weak spot with its reason,
 under 85 rewrite. Most lines without a remark carry the band of their kind. The lines under 92 were marked one by one and are where a native reader should start:
@@ -29,10 +39,14 @@ under 85 rewrite. Most lines without a remark carry the band of their kind. The 
 - **Sino-Vietnamese (Hán Việt)** is the learner's head start. `hanViet` on a glyph is its reading, on a word only a cognate that is really used. Origins name a familiar word with the sound.
   Left out when it misleads: 大雨 is not given "đại vũ", which is a king's name.
 - **False friends** we handle: 小心 is not "tiểu tâm" (petty), 很 is not "rất" in a plain description, 有 is not the "có" of a yes or no question.
-- **很.** 我家很小 is "Nhà tôi nhỏ", not "rất nhỏ". "Lắm" is allowed where the bare adjective sounds cut off. The card says why.
+- **很.** 我家很小 is "Nhà tôi nhỏ", not "rất nhỏ". "Lắm" is allowed where the bare adjective sounds cut off, and the card says so.
 - **Pronouns.** 我 and 你 are "tôi" and "bạn" in neutral sentences. Inside a family the Vietnamese uses mẹ, con, bố as people do, and the 是 card explains it.
 - **Voices in the story** never change their pair: Mo and Dot "mình, cậu"; Mo and Jing "tớ, cậu"; Bai "ta" with Mo "cháu, ông" and with Jing "con, thầy"; Ember "dì", Ladle "ta" and called "bác",
   Crane "bác", the Weaver "bà". Granny Tabby says "ta" while her heart is gone and "bà" once it is back.
+- **Pinyin marks are not Vietnamese marks.** à is not huyền, á is only close to sắc. `learn.pinyinNote` says so before the first tone question. When a Vietnamese word is used to
+  show a sound (má, ba), say in the same breath how the tone differs.
+- **One label, one character.** A tile shows the first gloss only. 国 is "đất nước", not "nước", and 只 is "đếm con vật", not "con". The validator stops two taught characters, or two on one board, from sharing a label in either language.
+- **Jing calls Bai "thầy"**, also behind his back. Mo and Dot say "ông ấy".
 - Tone marks follow the older placement (hóa, hòa, lóe, tòe), everywhere.
 
 ## Chinese conventions
