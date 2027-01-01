@@ -74,7 +74,7 @@ function FirstCast() {
       <div class="first-colour" aria-hidden="true"><Scene world={world} faded={0} /></div>
       {phase === 'write' && <>
         <p class="first-ask" aria-live="polite"><b>{t('shell.firstBlank')}</b><span>{t('shell.firstAsk')}</span></p>
-        <div class="first-write" style={{ width: `${size}px`, height: `${size}px` }}>{mod ? <Write char={FIRST} help="trace" look="air" size={size} skipLabel={t('shell.firstSkip')} onDone={(o) => sunUp(o.how)} /> : <Waiting failed={failed} retry={retry} />}</div>
+        <div class="first-write" style={{ width: `${size}px`, height: `${size}px` }}>{mod ? <Write char={FIRST} help="trace" look="paper" size={size} skipLabel={t('shell.firstSkip')} onDone={(o) => sunUp(o.how)} /> : <Waiting failed={failed} retry={retry} />}</div>
         {/* The real pad carries its own way out. */}
         {!real && <button class="first-skip hl-btn is-quiet is-small" onClick={() => sunUp('skipped')}>{t('shell.firstSkip')}</button>}
       </>}
