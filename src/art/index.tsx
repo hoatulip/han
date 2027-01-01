@@ -1,4 +1,5 @@
 // Art API. Owned by the art lane. Signatures are the contract; these bodies are placeholders.
+import './tokens.css';
 import type { WorldId } from '@/contract/types';
 import type { JSX } from 'preact';
 
