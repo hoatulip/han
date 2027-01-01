@@ -5,7 +5,7 @@ import { allLevels, bossSpec, getGlyph, getGrammar, getSentence, getWord, glyphs
 
 export type ItemType = ReviewEvent['itemType'];
 export interface ItemRef { type: ItemType; id: string }
-type Base = { id: string; retry?: number; /** boss fights: 0 attack, 1 twist, 2 finish */ phase?: 0 | 1 | 2; task?: BossTask; /** in the reunion, the guardian who helps */ by?: WorldId; /** stays last */ pin?: boolean };
+type Base = { id: string; retry?: number; /** boss fights: 0 attack, 1 twist, 2 finish */ phase?: 0 | 1 | 2; task?: BossTask; /** in the reunion, the guardian who helps */ by?: WorldId; /** stays last */ pin?: boolean; /** recall: which item and skill is due, and how it is asked today */ way?: { key: string; how: string } };
 export type Step = Base & (
   | { kind: 'meet'; glyph: string; morph: boolean; onBoard: boolean; newParts: string[] }
   | { kind: 'write'; glyph: string; mode: 'trace' | 'help' | 'memory'; last?: boolean }
@@ -389,7 +389,10 @@ export function buildBoss(level: BossLevel, h: History, seed: number, spec: Boss
   return [...list, { ...mk.write(finale, 'memory', true), phase: 2, pin: true }];
 }
 
-export function buildRecall(all: { itemId: string; itemType: ItemType; skill: Skill }[], h: History, seed: number): Step[] {
+export const RECALL_MAX = 12;
+/** How each due item was asked, to pass back as `last` next time. */
+export const waysUsed = (steps: Step[]): Record<string, string> => Object.fromEntries(steps.flatMap((s) => (s.way ? [[s.way.key, s.way.how]] : [])));
+export function buildRecall(all: { itemId: string; itemType: ItemType; skill: Skill }[], h: History, seed: number, last: Record<string, string> = {}): Step[] {
   // A saved card can outlive its item when content changes.
   const has = { glyph: glyphs, word: words, sentence: sentences }, due = all.filter((d) => (has[d.itemType] as { id: string }[]).some((x) => x.id === d.itemId));
   const r = rng(seed), G = uniq([...h.glyphs, ...due.filter((d) => d.itemType === 'glyph').map((d) => d.itemId)]);
@@ -397,18 +400,31 @@ export function buildRecall(all: { itemId: string; itemType: ItemType; skill: Sk
   // With very little learned so far there may be nothing to choose between, so borrow from the same world.
   const fillG = G.length >= 4 ? G : uniq([...G, ...glyphs.filter((g) => g.world === 'w1').map((g) => g.id)]); mk.setPool(fillG);
   const fillW = W.length >= 3 ? W : uniq([...W, ...words.slice(0, 4).map((w) => w.id)]), fillS = S.length >= 3 ? S : uniq([...S, ...sentences.slice(0, 3).map((s) => s.id)]);
-  const make = (d: (typeof due)[number]): Step | undefined => {
+  // Several ways to ask for each skill. The one used last time comes last, so an item never looks the same twice running (CR-10).
+  const ways = (d: (typeof due)[number]): Record<string, () => Step | undefined> => {
+    const x = d.itemId, k = d.skill;
     if (d.itemType === 'glyph') {
-      if (d.skill === 'write') return mk.write(d.itemId, 'memory');
-      if (d.skill === 'listen') return r() < 0.3 ? mk.tone(d.itemId) ?? mk.glyph(d.itemId, 'sound', 'char') : mk.glyph(d.itemId, 'sound', 'char');
-      if (d.skill === 'build') return mk.parts(d.itemId) ?? mk.glyph(d.itemId, 'meaning', 'char');
-      return r() < 0.5 ? mk.glyph(d.itemId, 'char', 'meaning') : mk.glyph(d.itemId, 'meaning', 'char');
+      if (k === 'write') return { memory: () => mk.write(x, 'memory'), missing: () => mk.missing(x) };
+      if (k === 'listen') return { sound: () => mk.glyph(x, 'sound', 'char'), tone: () => mk.tone(x), sense: () => mk.glyph(x, 'sound', 'meaning') };
+      if (k === 'build') return getGlyph(x).parts.length === 2 ? { parts: () => mk.parts(x) } : { find: () => mk.glyph(x, 'meaning', 'char'), mean: () => mk.glyph(x, 'char', 'meaning') };
+      return { mean: () => mk.glyph(x, 'char', 'meaning'), find: () => mk.glyph(x, 'meaning', 'char'), peek: () => { const st = mk.glyph(x, 'char', 'meaning'); return st?.kind === 'choose' ? { ...st, peek: true } : undefined; } };
     }
-    if (d.itemType === 'word') return d.skill === 'build' ? mk.word(d.itemId, 'meaning') : mk.chooseWord(d.itemId, d.skill === 'listen' ? 'sound' : 'char', 'meaning', fillW);
-    return d.skill === 'build' ? mk.order(d.itemId, 'meaning') : mk.understand(d.itemId, d.skill === 'listen' ? 'sound' : 'char', fillS);
+    if (d.itemType === 'word') {
+      if (k === 'build') return { word: () => mk.word(x, 'meaning'), byEar: () => mk.word(x, 'sound') };
+      if (k === 'listen') return { sense: () => mk.chooseWord(x, 'sound', 'meaning', fillW), sound: () => mk.chooseWord(x, 'sound', 'char', fillW) };
+      return { mean: () => mk.chooseWord(x, 'char', 'meaning', fillW), find: () => mk.chooseWord(x, 'meaning', 'char', fillW) };
+    }
+    if (k === 'build') return { order: () => mk.order(x, 'meaning'), byEar: () => mk.order(x, 'sound'), gap: () => mk.cloze(x) };
+    if (k === 'listen') return { sense: () => mk.understand(x, 'sound', fillS), byEar: () => mk.order(x, 'sound') };
+    return { mean: () => mk.understand(x, 'char', fillS), gap: () => mk.cloze(x) };
+  };
+  const make = (d: (typeof due)[number]): Step | undefined => {
+    const key = `${d.itemId}|${d.skill}`, w = ways(d), names = shuffle(Object.keys(w), r).sort((a, b) => +(a === last[key]) - +(b === last[key]));
+    for (const how of names) { const st = w[how](); if (st) return { ...st, way: { key, how } }; }
+    return undefined;
   };
   const tier: Record<Skill, number> = { read: 1, listen: 1.4, build: 2, write: 2.4 };
-  return arrange([], due.slice(0, 15).map((d) => ({ step: make(d), tier: tier[d.skill] })), r);
+  return arrange([], due.slice(0, RECALL_MAX).map((d) => ({ step: make(d), tier: tier[d.skill] })), r);
 }
 
 // ---------- running ----------

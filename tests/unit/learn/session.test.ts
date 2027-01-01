@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { BossLevel, BrushLevel, LessonLevel, Locale } from '@/contract/types';
 import { allLevels, bossSpec, getGlyph, getSentence, getWord, glyphs } from '@/content';
-import { adapt, answer, buildBoss, buildBrush, buildRecall, buildSession, coats, currentStep, fromSoundAlone, glyphOf, historyBefore, isRetrieval, LOOKALIKES, orderOk, plain, progress, result, seconds, showsPicture, startRun, type History, type Step, type StepOf } from '@/learn/session';
+import { adapt, answer, buildBoss, buildBrush, buildRecall, buildSession, coats, currentStep, fromSoundAlone, glyphOf, historyBefore, isRetrieval, LOOKALIKES, orderOk, plain, progress, result, seconds, seedOf, showsPicture, startRun, waysUsed, type History, type Step, type StepOf } from '@/learn/session';
+import { momentOf } from '@/learn/moments';
 
 const CURR = ['日月山水', '人口大小', '火木林明', '你好女子', '我是妈爸', '不很家们', '一二三两个', '吃喝米茶', '鱼有要吗', '马羊鸟狗', '手目耳心', '猫只爱看', '门车上下', '来去在中', '国学文回', '今天年生', '雨雪风的', '了会想和'].map((x) => [...x].filter((c) => glyphs.some((g) => g.id === c)));
 const real = allLevels.filter((l): l is LessonLevel => l.kind === 'lesson');
@@ -101,10 +102,28 @@ describe('boss, brush and recall', { timeout: 60_000 }, () => {
   it('brush goes trace, help, memory for every character', () => {
     for (const l of allLevels.filter((x): x is BrushLevel => x.kind === 'brush')) { const s = buildBrush(l, historyBefore(l, 'en'), 1) as StepOf<'write'>[]; for (const g of l.glyphs) expect(s.filter((x) => x.glyph === g).map((x) => x.mode)).toEqual(['trace', 'help', 'memory']); }
   });
+  it('thirty recalls over the same 12 items: no two lists alike, and no item asked the same way twice running', () => {
+    const l = allLevels.find((x) => x.id === 'w2-l3')!, h = historyBefore(l, 'en'), skills = ['read', 'listen', 'build', 'write'] as const;
+    const due = [...h.glyphs.slice(0, 7).map((itemId, i) => ({ itemId, itemType: 'glyph' as const, skill: getGlyph(itemId).parts.length === 2 ? skills[2] : skills[(i * 3) % 4] === 'build' ? skills[0] : skills[(i * 3) % 4] })), ...h.words.slice(0, 2).map((itemId, i) => ({ itemId, itemType: 'word' as const, skill: skills[i] })), ...h.sentences.slice(0, 3).map((itemId, i) => ({ itemId, itemType: 'sentence' as const, skill: skills[i] }))];
+    expect(due).toHaveLength(12);
+    const lists = new Set<string>(); let last: Record<string, string> = {};
+    for (let day = 0; day < 30; day++) {
+      const s = buildRecall(due, h, seedOf(`recall 2027-1-${day}`), last), now = waysUsed(s); expect(s).toHaveLength(12);
+      for (const [k, v] of Object.entries(now)) if (v !== 'parts') expect(v, k).not.toBe(last[k]);
+      lists.add(s.map((x) => x.way!.key + x.way!.how).join()); last = { ...last, ...now };
+    }
+    expect(lists.size).toBe(30);
+  });
+  it('a miss leads back to its moment in the story, and only to moments already reached', () => {
+    const at = (id: string) => allLevels.findIndex((l) => l.id === id), step = { id: 'x', kind: 'order', sentence: 'w1-s02', ask: 'meaning', options: [] } as unknown as Step;
+    expect(momentOf(step, at('w1-l2'))).toBeUndefined();
+    expect(momentOf(step, at('w1-l3'))?.sentence.id).toBe('w1-s02');
+    const big = { id: 'y', kind: 'write', glyph: '大', mode: 'memory' } as unknown as Step; expect(momentOf(big, at('w3-l1'))?.sentence.tokens.join('')).toContain('大');
+  });
   it('recall makes one step per due item, tolerates unknown ids, and stays short', () => {
     const h = historyBefore(allLevels[0], 'en');
     const due = [...CURR.flat()].map((itemId, i) => ({ itemId, itemType: 'glyph' as const, skill: (['read', 'listen', 'write', 'build'] as const)[i % 4] }));
-    const s = buildRecall([{ itemId: '??', itemType: 'glyph', skill: 'write' }, ...due], h, 3); expect(s.length).toBeGreaterThan(10); expect(s.length).toBeLessThanOrEqual(15);
+    const s = buildRecall([{ itemId: '??', itemType: 'glyph', skill: 'write' }, ...due], h, 3); expect(s).toHaveLength(Math.min(12, due.length));
     expect(buildRecall([], h, 1)).toEqual([]);
     expect(buildRecall([{ itemId: '日', itemType: 'glyph', skill: 'read' }], h, 1)).toHaveLength(1);
   });

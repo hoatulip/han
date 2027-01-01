@@ -8,28 +8,18 @@ import { bossSpec, getGlyph, getSentence, getWorld } from '@/content';
 import { locale, t, tl } from '@/i18n';
 import { learn } from '@/i18n/strings/learn';
 import { Dialogue } from '@/shell/Dialogue';
-import { castNames, Portrait, Scene } from '@/shell/parts';
-import story from '@/content/data/story.json';
+import { Portrait, Scene } from '@/shell/parts';
 import { Hanzi } from '../Hanzi';
 import { calm } from '../probe';
 import { buildBoss, historyBefore, plain, result, type Run } from '../session';
 import { WritePad, type WriteOutcome } from '../strokes/WriteCast';
 import { CastFx } from '../strokes/CastFx';
 import { elementOf } from '../strokes/elements';
+import { faceOf, nameOf, shortName } from './cast';
 import { Session } from './Session';
 import { promptOf, type Outcome } from './steps';
 
 const HOW: Record<BossTask, string> = { 'hear-glyph': 'howHear', 'hear-word': 'howHearWord', 'hear-sentence': 'howHearSentence', build: 'howBuild', 'build-by-ear': 'howByEar', gap: 'howGap', peek: 'howPeek', 'peek-pair': 'howPair', missing: 'howMissing', reunion: 'howReunion' };
-/** "Grandpa Moss, the napping mountain" is his title; in a fight he is Grandpa Moss. */
-const short = (world: WorldId): string => tl(getWorld(world).guardian).split(',')[0];
-const nameOf = (who: string, world: WorldId): string => {
-  if (who === 'guardian') return short(world);
-  const other = /^guardian-(w\d)$/.exec(who)?.[1] as WorldId | undefined;
-  if (other) return short(other);
-  const said = castNames[who] ?? story.cast.find((x) => x.id === who)?.name;
-  return said ? tl(said) : who;
-};
-const faceOf = (who: string, world: WorldId) => (who === 'guardian' ? `guardian-${world}` : who);
 /** Story lines in the shared paper box. */
 function Talk({ lines, world, onDone }: { lines: StoryLine[]; world: WorldId; onDone: () => void }) {
   const list = useMemo(() => lines.map((l) => { const s = l.zh ? getSentence(l.zh) : null; return { who: nameOf(l.who, world), text: tl(l.text), zh: s ? s.tokens.join('') + s.end : undefined, portrait: <Portrait who={faceOf(l.who, world)} mood={l.mood} size={104} /> }; }), [lines]);
@@ -44,7 +34,7 @@ export function BossScreen({ level, onDone, onExit, seed }: ScreenProps<BossLeve
   const right = (run: Run) => Math.min(beats - 1, run.answers.filter((a) => a.correct && !a.step.pin).length);
   const hp = (run: Run, extra = 0) => Math.max(0, 1 - (right(run) + extra) / beats);
 
-  return <Session kind="boss" bar={(run, step, done) => <Life name={step.by ? short(step.by) : who} hp={hp(run, done?.correct ? 1 : 0)} />} steps={steps} world={world} onExit={onExit} faded={(run) => 0.75 * hp(run)} onFinish={(run) => onDone(result(level, run))}
+  return <Session kind="boss" bar={(run, step, done) => <Life name={step.by ? shortName(step.by) : who} hp={hp(run, done?.correct ? 1 : 0)} />} steps={steps} world={world} onExit={onExit} faded={(run) => 0.75 * hp(run)} onFinish={(run) => onDone(result(level, run))}
     head={(run, step, done) => <Foe key={`foe-${step.id}`} world={world} by={step.by} hp={hp(run, done?.correct ? 1 : 0)} prompt={promptOf(step)} done={done} small={step.kind === 'missing' || step.kind === 'write'} />}
     between={(step) => {
       const ph = step.phase ?? 0; if (step.retry || ph <= seen) return null;
