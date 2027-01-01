@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/ho
 import type { Level, StoryBeat, World } from '@/contract/types';
 import { Companion, Guardian, Icon } from '@/art';
 import { music, sfx } from '@/audio';
-import { allLevels, glyphs, storyBeats, worlds } from '@/content';
+import { allLevels, storyBeats, worlds } from '@/content';
 import { t, tl } from '@/i18n';
 import { Hero, Landmark, MapArt, Scene } from '../parts';
 import { between, kindIcon, layoutMap, MAP_W, pathThrough, type Section, type Spot } from '../levels';
@@ -29,7 +29,7 @@ const sectionOf = (i: number) => map.sections.find((q) => i >= q.start && i < q.
 const placeOf = (i: number): Spot => { const q = sectionOf(i), p = q.spots[i - q.start]!; return { x: p.x, y: q.bottom + p.y }; };
 /** Landmarks stand on the outer side of the bend, so the road and the walkers stay in view. */
 const sideOf = (p: Spot, i: number) => (p.x > 8 ? 1 : p.x < -8 ? -1 : i % 2 ? -1 : 1);
-const fadeOf = (w: World) => fadedness(save.value, w.levels, glyphs.filter((g) => g.world === w.id).map((g) => g.id));
+const fadeOf = (w: World) => fadedness(save.value, w.levels);
 
 /** The stops of a walk between two neighbouring landmarks. */
 function walk(from: number, to: number): Spot[] {
@@ -116,28 +116,29 @@ export function MapScreen() {
   };
 
   const spot = placeOf(now), side = sideOf(spot, now - here.start);
+  const aside = allLevels[now]!.kind === 'boss' ? 78 : 20;             // a guardian is wide: stand clear of its face and its tag
   const px = (n: number) => `${(n * u).toFixed(1)}px`;
   const left = (x: number) => `calc(50% + ${px(x)})`;
   return (
     <main class="screen map" data-world={world.id}>
       <header class="hud">
         <div class="hud-world plate"><span class="hud-name">{tl(world.name)}</span><span class="hud-domain">{tl(world.domain)}</span></div>
-        <span class="hud-stars plate" role="img" aria-label={t('shell.totalStars', { n: totalStars.value })}><span class="lit"><Icon name="star" size={20} /></span>{totalStars.value}</span>
+        {away ? <button class="map-back hl-btn is-small hl-pop" aria-label={t('shell.backToMe')} onClick={() => scroller.current!.scrollTo({ top: topFor(now), behavior: calm() ? 'auto' : 'smooth' })}><Icon name="map" size={20} /><span>{t('shell.backToMe')}</span></button>
+          : <span class="hud-stars plate" role="img" aria-label={t('shell.totalStars', { n: totalStars.value })}><span class="lit"><Icon name="star" size={20} /></span>{totalStars.value}</span>}
         <button class="hl-btn is-round" aria-label={t('shell.settings')} onClick={() => go({ at: 'settings' })}><Icon name="settings" /></button>
       </header>
       <div class="map-scroll" ref={scroller} onScroll={onScroll} tabIndex={-1}>
         <div class="map-land" style={{ height: px(map.height) }}>
           {map.sections.map((x, w) => <WorldPart key={x.world.id} x={x} u={u} near={Math.abs(w - seen) <= 1} now={now} top={w === map.sections.length - 1} open={open} />)}
           <div class="walkers" ref={group} style={{ zIndex: 20, '--u': u } as never}>
-            <button class="buddy" tabIndex={-1} aria-hidden="true" style={{ left: left(spot.x - side * 20), bottom: px(spot.y - 14) }} onClick={() => open(now)}>
+            <button class="buddy" tabIndex={-1} aria-hidden="true" style={{ left: left(spot.x - side * aside), bottom: px(spot.y - 14) }} onClick={() => open(now)}>
               {!isPassed(s, allLevels[now]!.id) && <span class="buddy-say">{t(now === 0 ? 'shell.start' : 'shell.next')}</span>}
               <Hero pose="stand" size={Math.round(92 * u)} />
             </button>
-            <span class="friend" aria-hidden="true" style={{ left: left(spot.x - side * 66), bottom: px(spot.y - 20) }}><Companion size={Math.round(48 * u)} /></span>
+            <span class="friend" aria-hidden="true" style={{ left: left(spot.x - side * (aside + 46)), bottom: px(spot.y - 20) }}><Companion size={Math.round(48 * u)} /></span>
           </div>
         </div>
       </div>
-      {away && <button class="map-back hl-btn is-small hl-pop" onClick={() => scroller.current!.scrollTo({ top: topFor(now), behavior: calm() ? 'auto' : 'smooth' })}><Icon name="map" size={20} /><span>{t('shell.backToMe')}</span></button>}
       {chosen && !showing && !walking && <LevelSheet key={chosen.id} level={chosen} number={levelNumber(chosen)} onClose={() => back()} />}
       {r.at === 'story' && !replay && <StorySheet world={here.world.id === r.world ? here.world.id : (worlds.find((w) => w.id === r.world) ?? here.world).id} onPlay={setReplay} />}
       {showing === 'replay' && <StoryPlayer key={replay!.id} beat={replay!} faded={fadeOf(worlds.find((w) => w.id === replay!.world)!)} onDone={() => setReplay(null)} />}
@@ -184,11 +185,11 @@ function WorldPart({ x, u, near, now, top, open }: { x: Section; u: number; near
   return (
     <section class="land" data-world={world.id} data-closed={closed} aria-label={tl(world.name)} style={{ bottom: px(x.bottom), height: px(height), '--u': u } as never}>
       <div class="land-art" style={{ width: px(MAP_W * 2), marginLeft: px(-MAP_W), '--faded': fadeOf(world) } as never}>{near && <MapArt world={world.id} />}</div>
+      {start > 0 && <svg class="gate-cloud" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C14 40 42 42 54 52 66 24 108 26 120 48 138 30 166 32 180 50 200 26 238 28 252 50 270 36 294 38 308 52 326 32 360 36 370 54 382 46 394 50 400 58V78C380 92 352 88 340 76 322 92 290 90 278 76 260 90 226 92 212 76 192 92 158 90 146 76 126 90 96 90 82 76 62 92 30 90 18 76 10 84 2 82 0 78Z" /></svg>}
       {!MapArt.paintsRoad && <svg class="land-road" width={px(MAP_W)} height={px(height)} style={{ marginLeft: px(-MAP_W / 2) }} viewBox={`${-MAP_W / 2} 0 ${MAP_W} ${height}`} aria-hidden="true">
         <path class="p-edge" d={road} /><path class="p-road" d={road} />{trod.length > 1 && <path class="p-trod" d={pathThrough(trod, height)} />}
         <path class="p-stones" d={road} /></svg>}
       <div class="gate" style={{ height: px(170) }}>
-        {start > 0 && <svg class="gate-cloud" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C14 40 42 42 54 52 66 24 108 26 120 48 138 30 166 32 180 50 200 26 238 28 252 50 270 36 294 38 308 52 326 32 360 36 370 54 382 46 394 50 400 58V78C380 92 352 88 340 76 322 92 290 90 278 76 260 90 226 92 212 76 192 92 158 90 146 76 126 90 96 90 82 76 62 92 30 90 18 76 10 84 2 82 0 78Z" /></svg>}
         <button class="gate-card" onClick={() => { sfx('page'); openStory(world.id); }}>
           <h2>{tl(world.name)}</h2>
           <p class="hl-small">{closed ? t('shell.gateClosed') : tl(world.domain)}</p>
@@ -202,10 +203,11 @@ function WorldPart({ x, u, near, now, top, open }: { x: Section; u: number; near
           const side = sideOf(at, i), big = l.kind === 'boss', w = big ? 148 : 104;
           const say = `${t('shell.nodeLabel', { n: i + 1, name: levelName(l) })} ${can ? (done ? t('shell.starsOf', { n: stars }) : t('shell.ready')) : t('shell.locked')}`;
           return (
-            <li key={l.id} style={{ left: `calc(50% + ${px(at.x + side * (big ? 6 : 46))})`, bottom: px(at.y + (big ? 34 : 12)), zIndex: 10 - i }}>
+            <li key={l.id} style={{ left: `calc(50% + ${px(at.x + side * (big ? 6 : 46))})`, bottom: px(at.y + (big ? 10 : 12)), zIndex: 10 - i }}>
               <button id={`node-${l.id}`} class={`place k-${l.kind} ${can ? '' : 'is-locked'} ${n === now && !done ? 'is-now' : ''}`} style={{ width: px(w) }}
                 aria-label={say} aria-current={n === now ? 'step' : undefined} onClick={() => open(n)}>
-                <span class="place-art">{near && (big ? <Guardian world={world.id} hp={done ? 0 : 1} mood={done ? 'happy' : 'sleepy'} size={Math.round(w * u)} /> : <Landmark kind={l.kind} state={can ? (done ? 'done' : 'open') : 'locked'} world={world.id} />)}</span>
+                <span class="place-art">{near && (big ? <Guardian world={world.id} hp={done ? 0 : 1} mood={done ? 'happy' : 'sleepy'} size={Math.round(w * u)} /> : <Landmark kind={l.kind} state={can ? (done ? 'done' : 'open') : 'locked'} world={world.id} />)}
+                  {near && l.kind === 'lesson' && <i class="place-sign hl-hanzi" lang="zh-Hans">{l.glyphs[0]}</i>}</span>
                 <span class="place-tag"><Icon name={can ? kindIcon[l.kind] : 'lock'} size={18} />{done ? <Stars n={stars} size={17} label={false} /> : <b>{i + 1}</b>}</span>
               </button>
             </li>

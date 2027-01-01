@@ -84,7 +84,8 @@ small { font-size: var(--fs-xs); }
 .p-stones { stroke: #fbf1d4; stroke-width: 12; stroke-dasharray: .1 29; }
 .land[data-closed='true'] .p-road { stroke: #d6cfba; } .land[data-closed='true'] .p-stones { stroke: #e6e0cf; }
 .gate { position: absolute; left: 0; right: 0; bottom: 0; z-index: 12; display: grid; place-items: center; padding: 0 16px; pointer-events: none; }
-.gate-cloud { position: absolute; left: -3%; width: 106%; bottom: -34px; height: 110px; fill: #fbf6e8; }
+/* The cloud lies under the landmarks, so a sleeping guardian's head rises out of it. */
+.gate-cloud { position: absolute; z-index: 1; left: -3%; width: 106%; bottom: -34px; height: 110px; fill: #fbf6e8; pointer-events: none; }
 /* A painted wooden sign on two posts */
 .gate-card { pointer-events: auto; border: 0; cursor: pointer; font: inherit; position: relative; min-width: 230px; max-width: 320px; padding: 8px 20px 12px; text-align: center; background: #a97a4a; color: #fff8e4; border-radius: 16px 20px 15px 21px; box-shadow: inset 0 0 0 3px #8a5f36, 0 5px 0 #6b4726; }
 .gate-card::before, .gate-card::after { content: ''; position: absolute; top: 96%; width: 13px; height: 26px; background: #6b4726; border-radius: 0 0 5px 5px; } .gate-card::before { left: 30px; } .gate-card::after { right: 30px; }
@@ -96,6 +97,8 @@ small { font-size: var(--fs-xs); }
 .place { position: absolute; left: 0; bottom: 0; translate: -50% 0; min-width: 48px; min-height: 48px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; justify-items: center; -webkit-tap-highlight-color: transparent; transform-origin: 50% 90%; transition: scale var(--t-fast) var(--ease-pop); touch-action: manipulation; border-radius: 30px; }
 .place:active { scale: 1.06 .94; }
 .place-art { width: 100%; aspect-ratio: 1; display: grid; place-items: end center; } .place-art > svg, .place-art > img { width: 100%; height: 100%; }
+/* The lesson's own first character on the scroll that hangs in the pavilion. */
+.place-art { position: relative; container-type: inline-size; } .place-sign { position: absolute; left: 40.6%; top: 50.6%; width: 17.6%; height: 21.6%; display: grid; place-items: center; background: #fbf3dd; color: #2b2f45; font-style: normal; font-size: 16.5cqw; line-height: 1; }
 .place.is-locked .place-art { opacity: .82; filter: saturate(.25) brightness(1.06); }
 .place-tag { position: relative; margin-top: -14px; display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 2px 10px 3px; border-radius: 9px 12px 10px 13px; background: #fff8e6; color: var(--ink); box-shadow: inset 0 0 0 1.5px #d9c294, 0 3px 0 #6b472659; font: 800 var(--fs-md)/1 var(--font-display); }
 .place.is-locked .place-tag { background: #ece5d3; color: #565a50; } .place.is-now .place-tag { background: #ffe39a; box-shadow: inset 0 0 0 2px #b9791d, 0 3px 0 #6b472666; }
@@ -106,10 +109,12 @@ small { font-size: var(--fs-xs); }
 :is(.buddy, .friend) .bob { transform-origin: 50% 100%; line-height: 0; }
 .buddy-say { margin-bottom: 2px; padding: 5px 13px 7px; border-radius: 13px 16px 12px 17px; background: #fffdf6; color: var(--accent-d); font: 800 var(--fs-md)/1.1 var(--font-display); white-space: nowrap; box-shadow: 0 3px 0 #6b472640; animation: bob 1.3s ease-in-out infinite; }
 /* Title card on entering a world */
-.arrival { position: fixed; inset: 0; z-index: 30; padding: 0; border: 0; background: var(--accent-soft); cursor: pointer; text-align: center; overflow: hidden; animation: fade .35s both; color: #fffaf0; }
-.arrival-card { position: absolute; left: 20px; right: 20px; top: 24%; display: grid; justify-items: center; gap: 4px; text-shadow: 0 2px 0 #1b2a33, 0 0 4px #1b2a33, 0 3px 16px #1b2a33cc; animation: hl-rise .7s .25s var(--ease-soft) both; }
+.arrival { position: fixed; inset: 0; z-index: 30; padding: 0; border: 0; background: var(--accent-soft); cursor: pointer; text-align: center; overflow: hidden; animation: fade .35s both; color: var(--ink); }
+.arrival-card { position: absolute; left: 20px; right: 20px; top: 24%; display: grid; justify-items: center; gap: 4px; padding: 26px 8px 30px; isolation: isolate; animation: hl-rise .7s .25s var(--ease-soft) both; }
+/* Ink on a wash of paper: the land behind it is pale on the first visit and may be bright later. */
+.arrival-card::before { content: ''; position: absolute; z-index: -1; inset: -6% -20px; background: radial-gradient(closest-side, #fffaf0f5 52%, #fffaf000); }
 .arrival-n { font: 800 var(--fs-md)/1.2 var(--font-body); } .arrival-name { font: 800 clamp(38px, 11vw, 60px)/1.05 var(--font-display); }
-.arrival-line { display: flex; align-items: center; gap: 12px; width: min(300px, 80%); font: 700 var(--fs-lg)/1.3 var(--font-display); } .arrival-line i { flex: 1; height: 4px; border-radius: 9px 2px; background: #fffaf0; box-shadow: 0 2px 6px #1b2a33aa; } .arrival-line b { font-weight: 700; }
+.arrival-line { display: flex; align-items: center; gap: 12px; width: min(300px, 80%); font: 700 var(--fs-lg)/1.3 var(--font-display); } .arrival-line i { flex: 1; height: 4px; border-radius: 9px 2px; background: var(--accent-d); } .arrival-line b { font-weight: 700; }
 .arrival-blurb { max-width: 22em; font: 700 var(--fs-md)/1.4 var(--font-body); }
 .arrival-who { position: absolute; left: 0; right: 0; bottom: calc(12% + var(--safe-b)); display: flex; justify-content: center; align-items: flex-end; gap: 4px; animation: hl-rise .6s .6s var(--ease-pop) both; }
 
@@ -123,7 +128,7 @@ small { font-size: var(--fs-xs); }
 .talk-box:has(.talk-face) .talk-who { left: 112px; }
 .talk-text { font: 600 var(--fs-lg)/1.42 var(--font-body); } .talk-rest { opacity: 0; }
 .talk-next { position: absolute; right: 22px; bottom: 15px; width: 15px; height: 15px; background: var(--cinnabar-d); border-radius: 3px 70% 3px 70%; rotate: 45deg; opacity: 0; } .talk-next[data-on='true'] { opacity: 1; animation: bob 1.1s infinite; }
-.map-back { position: absolute !important; z-index: 6; left: 50%; bottom: 14px; margin-left: -80px; min-width: 160px; }
+.map-back { flex: none; min-height: 44px; }
 
 /* ---------- bottom tabs ---------- */
 .nav { position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; height: var(--nav-h); padding: 0 max(8px, calc(50% - 230px)) var(--safe-b); display: grid; grid-template-columns: repeat(3, 1fr); background: linear-gradient(var(--paper), #fdf3de); box-shadow: 0 -1px 0 #e3cfa3, 0 -6px 18px #4a35101f; }
@@ -247,5 +252,5 @@ html[data-motion='less'] .first .first-colour { transition: none; }
 /* Short, wide windows: a phone on its side */
 @media (max-height: 480px) { .title-mid { min-height: 90px; } .title-mid > * { max-height: 110px; } .logo-latin { font-size: 46px; } .title-line { margin-top: 6px; } }
 @media (max-height: 640px) { .title-in { padding-top: calc(var(--safe-t) + 16px); } .logo-latin { font-size: 56px; } }
-@media (max-width: 350px) { .hud-stars { padding: 0 9px; } .sheet-scroll { padding-inline: 14px; } }
+@media (max-width: 350px) { .hud-stars { padding: 0 9px; } .map-back span { display: none; } .sheet-scroll { padding-inline: 14px; } }
 .buddy svg, .friend svg { pointer-events: none; }
