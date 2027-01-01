@@ -1,4 +1,5 @@
-// Drawings that belong to the shell: the month plant, the growth marks and the lantern string. Original, drawn in code.
+// Drawings that belong to the shell: the month plant, the bond marks, the writing tools and the lantern string. Original, drawn in code.
+import type { GearId } from '@/contract/types';
 import type { Growth } from '../growth';
 import { LANTERNS } from '../growth';
 
@@ -31,7 +32,7 @@ export function Plant({ days, size = 180 }: { days: number; size?: number }) {
   );
 }
 
-/** Sketch, ink, colour, seal: four shapes, so progress never depends on colour alone. */
+/** The mark for Met, Remembered, Close and Kept: line, ink, colour, seal. Four shapes, so progress never depends on colour alone. */
 export function GrowthMark({ n, size = 28 }: { n: Growth; size?: number }) {
   return (
     <svg viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" class="growth">
@@ -59,6 +60,20 @@ export function Lanterns({ lit }: { lit: number }) {
           <rect x="-7" y="37" width="14" height="4" rx="2" fill={on ? '#80590a' : '#8b8370'} /><path d="M0 41v8" stroke={on ? '#b0341f' : '#8b8370'} stroke-width="2.5" stroke-linecap="round" />
         </g>;
       })}
+    </svg>
+  );
+}
+
+/** The five writing tools the guardians give. */
+export function Gear({ id, size = 64 }: { id: GearId; size?: number }) {
+  return (
+    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" class="gear">
+      <ellipse cx="33" cy="55" rx="24" ry="5" fill="#4a351026" />
+      {id === 'inkstone' && <><path d="M7 30C12 22 52 21 58 30L55 50C46 56 18 56 9 50Z" fill="#3b4550" /><path d="M7 30C12 22 52 21 58 30 50 39 15 39 7 30Z" fill="#56626c" /><path d="M16 30C22 26 44 26 49 30 42 35 22 35 16 30Z" fill="#161b22" /><path d="M22 29c6-2 11-2 15-1" stroke="#8f9ba3" stroke-width="2" stroke-linecap="round" fill="none" /></>}
+      {id === 'inkstick' && <><path d="M22 8 40 6 45 51 27 54Z" fill="#20262e" /><path d="M22 8 28 7 33 53 27 54Z" fill="#3b4550" /><path d="M31 15 39 14 42 38 34 39Z" fill="#d9a441" /><path d="M35 20v4M35 28h4M36 33l3-1" stroke="#20262e" stroke-width="2" stroke-linecap="round" /></>}
+      {id === 'ladle' && <><path d="M45 5 51 8 38 36 32 33Z" fill="#8a6140" /><path d="M9 34C14 28 36 28 42 34 42 50 34 55 26 55S9 50 9 34Z" fill="#a5502f" /><path d="M9 34C14 28 36 28 42 34 36 40 15 40 9 34Z" fill="#8fc7c4" /><path d="M16 33c5-2 9-2 13-1" stroke="#e6f3ee" stroke-width="2" stroke-linecap="round" fill="none" /></>}
+      {id === 'whisker' && <><path d="M44 4 51 8 31 40 24 36Z" fill="#8a6140" /><path d="M24 36 31 40 29 44 21 40Z" fill="#b0341f" /><path d="M21 40 29 44C29 52 20 56 13 58 13 50 15 43 21 40Z" fill="#efe6d2" /><path d="M13 58C13 53 15 50 18 48 22 50 22 54 13 58Z" fill="#20262e" /><path d="M22 42C19 46 18 49 17 52" stroke="#b9a98a" stroke-width="1.5" fill="none" /></>}
+      {id === 'paper' && <><path d="M12 14C24 10 42 18 53 12V47C42 54 24 45 12 51Z" fill="#fffaf0" /><path d="M12 14C24 10 42 18 53 12V47C42 54 24 45 12 51Z" fill="none" stroke="#cbb98e" stroke-width="2" /><path d="M18 40C20 33 28 33 30 37 35 32 42 35 42 41Z" fill="#cfe3ec" /><path d="M8 11C11 9 15 10 15 14V52C12 55 8 54 8 51ZM50 9C54 7 57 9 57 12V49C55 53 51 52 50 49Z" fill="#e2cf9f" /></>}
     </svg>
   );
 }

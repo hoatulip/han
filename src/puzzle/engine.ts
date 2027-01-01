@@ -1,6 +1,7 @@
 // The fusion board. Pure and seeded: no DOM, clock, storage or Math.random. State is plain JSON.
 // Same level, same seed, same moves, same game. Rules are explained in docs/PUZZLE.md.
-import type { PuzzleGoal, PuzzleLevel } from '@/contract/types';
+import type { PuzzleGoal, PuzzleLevel, WorldId } from '@/contract/types';
+import { BIG, BRUSHFUL, GEAR, powers } from './powers';
 
 /** row and col: a brush stroke that sweeps a line. bloom: clears 3 by 3. lantern: clears every copy of one character. */
 export type Special = 'row' | 'col' | 'bloom' | 'lantern';
@@ -17,13 +18,17 @@ export type Effect =
   | { kind: 'tiles'; ids: string[]; max?: number }          // copies of these characters, nearest first
   | { kind: 'scatter'; n: number }                          // n tiles anywhere
   | { kind: 'sky' | 'ground'; rows: number }                // whole rows from the top or the bottom
+  | { kind: 'flow'; width?: number }                        // from the spot to the floor, then a tile to each side
+  | { kind: 'peak'; rows?: number }                         // one tile, three below it, five below that
+  | { kind: 'copies' }                                      // every copy of the character at the spot
+  | { kind: 'rain'; drops: number }                         // in each column, two tiles wherever a drop lands
   | { kind: 'turn'; to: string[]; n: number }               // the nearest n other tiles become these characters
-  | { kind: 'mix' }                                         // everything changes places
-  | { kind: 'moves'; n: number };                           // spare moves
-/** `calm` is the everyday effect, `strong` the one it has while it is calling. */
-export interface Power { calm: Effect[]; strong: Effect[] }
-export const PLAIN: Power = { calm: [{ kind: 'plus' }], strong: [{ kind: 'area', r: 1 }] };
-export interface Recipe { id: string; parts: [string, string]; power?: Power }
+  | { kind: 'mix' };                                        // everything changes places
+const SMALL_BURST: Effect = { kind: 'plus' }, BIG_BURST: Effect = { kind: 'area', r: 1 };
+export interface Recipe { id: string; parts: [string, string] }
+/** A character that hangs from the brush and can be cast. One that is made on this board sleeps until it is first made. */
+export interface Helper { id: string; awake: boolean }
+export type Board = PuzzleLevel;
 export interface GoalState extends PuzzleGoal { have: number }
 export interface PuzzleState {
   levelId: string; cols: number; rows: number;
@@ -35,8 +40,14 @@ export interface PuzzleState {
   call: number;                    // index of the recipe that is calling: fusing it makes the big burst
   fused: Record<string, number>;
   collected: Record<string, number>;
+  ink: number; gear: [held: number, start: number, back: number];
+  helpers: Helper[];
+  /** The Blank lying on the cells: 0 clear, 1 thin, 2 thick. Empty when the level has none. */
+  mist: number[];
   status: 'playing' | 'won' | 'lost';
 }
+export interface Cast { id: string; at: Cell | null; big: boolean; written: 'memory' | 'helped' | 'skipped' }
+export type CastProblem = 'over' | 'asleep' | 'big' | 'ink' | 'target';
 export interface Move { a: Cell; b: Cell }
 export type MoveKind = 'fuse' | 'match' | 'special' | 'none';
 
@@ -49,8 +60,11 @@ export type PuzzleEvent =
   | { type: 'combo'; kinds: [Special, Special]; at: Cell; cells: Cell[] }
   | { type: 'clear'; tiles: { cell: Cell; k: number; id: string }[]; chain: number; points: number }
   | { type: 'power'; id: string; at: Cell; effect: Effect; cells: Cell[]; strong: boolean }
+  | { type: 'cast'; id: string; big: boolean; at: Cell | null; cells: Cell[] }
+  | { type: 'mist'; cells: { cell: Cell; left: number }[] }
+  | { type: 'wake'; id: string }
+  | { type: 'ink'; have: number; gained: number }
   | { type: 'turn'; tiles: { cell: Cell; tile: Tile }[] }
-  | { type: 'gift'; moves: number }
   | { type: 'make'; cell: Cell; tile: Tile }
   | { type: 'fall'; moves: { k: number; from: Cell; to: Cell }[] }
   | { type: 'spawn'; tiles: { tile: Tile; to: Cell; drop: number }[] }
@@ -103,6 +117,23 @@ function reach(s: PuzzleState, e: Effect, at: Cell): Cell[] {
     case 'tiles': return nearest(s, at, full.filter((c) => e.ids.includes(s.board[c]!.id)), e.max ?? 99);
     case 'sky': return full.filter((c) => rowOf(s, c) < e.rows);
     case 'ground': return full.filter((c) => rowOf(s, c) >= s.rows - e.rows);
+    case 'copies': return allOf(s, s.board[at]?.id ?? '');
+    case 'flow': {
+      const w = e.width ?? 0, R = rowOf(s, at), C = colOf(s, at);
+      return full.filter((c) => { const d = Math.abs(colOf(s, c) - C); return (d <= w && rowOf(s, c) >= R) || (!w && d === 1 && rowOf(s, c) === s.rows - 1); });
+    }
+    case 'peak': {
+      const C = colOf(s, at), top = Math.min(rowOf(s, at), s.rows - (e.rows ?? 4));
+      return full.filter((c) => { const i = rowOf(s, c) - top; return i >= 0 && i < (e.rows ?? s.rows) && Math.abs(colOf(s, c) - C) <= i; });
+    }
+    case 'rain': {
+      const out = new Set<Cell>();
+      for (let c = 0; c < s.cols; c++) {
+        const rows = Array.from({ length: s.rows }, (_, r) => r);
+        for (let d = 0; d < e.drops; d++) { const r = rows.splice(Math.floor(rand(s) * rows.length), 1)[0]; out.add(r * s.cols + c); if (r + 1 < s.rows) out.add((r + 1) * s.cols + c); }
+      }
+      return [...out].filter((c) => s.board[c]);
+    }
     case 'turn': return nearest(s, at, full.filter((c) => c !== at && !s.board[c]!.sp && !e.to.includes(s.board[c]!.id)), e.n);
     case 'scatter': { const out: Cell[] = []; for (let i = 0; i < e.n && full.length; i++) out.push(full.splice(Math.floor(rand(s) * full.length), 1)[0]); return out; }
     default: return [];
@@ -186,7 +217,7 @@ export function legalMoves(s: PuzzleState): (Move & { kind: Exclude<MoveKind, 'n
 
 // ---------- setting up ----------
 /** Problems that would make a level unfair or impossible. Empty means good. */
-export function levelProblems(level: PuzzleLevel, recipes: Recipe[]): string[] {
+export function levelProblems(level: Board, recipes: Recipe[]): string[] {
   const p: string[] = [], tiles = new Set(level.tiles);
   if (tiles.size !== level.tiles.length) p.push('a tile is listed twice');
   if (tiles.size < 3) p.push('needs at least 3 different tiles');
@@ -204,6 +235,18 @@ export function levelProblems(level: PuzzleLevel, recipes: Recipe[]): string[] {
     if (g.kind === 'fuse' && g.id && !level.fusions.includes(g.id)) p.push(`goal fuses ${g.id}, which is not in fusions`);
     if (g.kind === 'fuse' && !level.fusions.length) p.push('goal asks for a fusion but there are none');
   }
+  const veiled = (level.mist ?? []).filter(Boolean).length;
+  if (level.mist && level.mist.length !== level.size.cols * level.size.rows) p.push('mist does not fit the board');
+  if (level.mist?.some((x) => x !== 0 && x !== 1 && x !== 2)) p.push('mist is 0, 1 or 2');
+  for (const g of level.goals) if (g.kind === 'mist' && g.count > veiled) p.push(`goal clears ${g.count} cells of the Blank, there are ${veiled}`);
+  for (const h of level.helpers ?? []) {
+    if (h === BIG) { if (!level.helpers!.some((x) => powers[x]?.big)) p.push('大 has nothing to make big'); continue; }
+    const w = powers[h];
+    if (!w) p.push(`${h} has no power`);
+    else if (w.targets && !w.targets.some((x) => tiles.has(x))) p.push(`${h} has nothing to act on`);
+    else if (w.does.kind === 'tiles' && !w.does.ids.some((x) => tiles.has(x))) p.push(`${h} has nothing to light`);
+  }
+  if ((level.helpers?.length ?? 0) > 3) p.push('more than three helpers');
   return p;
 }
 
@@ -237,17 +280,21 @@ function reshuffle(s: PuzzleState): void {
   deal(s);
 }
 
-export function createGame(level: PuzzleLevel, recipes: Recipe[], opts: { seed?: number } = {}): PuzzleState {
+export function createGame(level: Board, recipes: Recipe[], opts: { seed?: number } = {}): PuzzleState {
   const own = recipes.filter((r) => level.fusions.includes(r.id)).sort((x, y) => level.fusions.indexOf(x.id) - level.fusions.indexOf(y.id));
   const problems = levelProblems(level, own);
   if (problems.length) throw new Error(`Level ${level.id}: ${problems.join('; ')}`);
   const s: PuzzleState = {
     levelId: level.id, cols: level.size.cols, rows: level.size.rows, tiles: [...level.tiles],
-    recipes: own.map((r) => ({ id: r.id, parts: [...r.parts] as [string, string], ...(r.power ? { power: r.power } : {}) })),
+    recipes: own.map((r) => ({ id: r.id, parts: [...r.parts] as [string, string] })),
     board: Array(level.size.cols * level.size.rows).fill(null),
     rng: (opts.seed ?? level.seed) | 0, nextK: 1, movesLeft: level.moves, movesUsed: 0, score: 0,
-    goals: level.goals.map((g) => ({ ...g, have: 0 })), call: 0, fused: {}, collected: {}, status: 'playing',
+    goals: level.goals.map((g) => ({ ...g, have: 0 })), call: 0, fused: {}, collected: {},
+    gear: [...(GEAR[level.world as WorldId] ?? GEAR.w1)], ink: 0,
+    helpers: (level.helpers ?? []).map((id) => ({ id, awake: !level.fusions.includes(id) })), mist: [...(level.mist ?? [])],
+    status: 'playing',
   };
+  s.ink = s.helpers.length ? Math.min(s.gear[1], s.gear[0]) : 0;
   deal(s);
   s.call = nextCall(s, -1);
   return s;
@@ -296,7 +343,7 @@ function bump(s: PuzzleState, ev: PuzzleEvent[], amount: (g: GoalState) => numbe
 function addScore(s: PuzzleState, points: number): void { s.score += points; }
 
 /** Removes cells, sets off specials, places what the groups earned, and counts everything toward the goals. */
-function clear(s: PuzzleState, start: Iterable<Cell>, groups: Group[], prefer: Cell[], chain: number, spent: Set<number>, ev: PuzzleEvent[]): void {
+function clear(s: PuzzleState, start: Iterable<Cell>, groups: Group[], prefer: Cell[], chain: number, spent: Set<number>, ev: PuzzleEvent[], light = 1): void {
   const cells = new Set<Cell>([...start].filter((c) => s.board[c]));
   setOff(s, cells, spent, ev);
   const gone = [...cells].map((cell) => ({ cell, k: s.board[cell]!.k, id: s.board[cell]!.id }));
@@ -304,6 +351,9 @@ function clear(s: PuzzleState, start: Iterable<Cell>, groups: Group[], prefer: C
   addScore(s, points);
   ev.push({ type: 'clear', tiles: gone, chain, points });
   for (const c of cells) s.board[c] = null;
+  const veiled = [...cells].filter((c) => s.mist[c]);
+  for (const c of veiled) s.mist[c] = Math.max(0, s.mist[c]! - light);
+  if (veiled.length) ev.push({ type: 'mist', cells: veiled.map((cell) => ({ cell, left: s.mist[cell]! })) });
   const count: Record<string, number> = {};
   for (const t of gone) if (t.id !== LANTERN) { count[t.id] = (count[t.id] ?? 0) + 1; s.collected[t.id] = (s.collected[t.id] ?? 0) + 1; }
   for (const g of groups) {
@@ -315,7 +365,7 @@ function clear(s: PuzzleState, start: Iterable<Cell>, groups: Group[], prefer: C
     s.board[at] = tile;
     ev.push({ type: 'make', cell: at, tile });
   }
-  bump(s, ev, (g) => (g.kind === 'collect' ? (g.id ? count[g.id] ?? 0 : gone.length) : 0));
+  bump(s, ev, (g) => (g.kind === 'collect' ? (g.id ? count[g.id] ?? 0 : gone.length) : g.kind === 'mist' ? veiled.filter((c) => !s.mist[c]).length : 0));
 }
 
 function drop(s: PuzzleState, refill: boolean, ev: PuzzleEvent[]): void {
@@ -355,6 +405,7 @@ function settle(s: PuzzleState, refill: boolean, ev: PuzzleEvent[], spent: Set<n
 
 const copy = (s: PuzzleState): PuzzleState => ({
   ...s, board: [...s.board], goals: s.goals.map((g) => ({ ...g })), fused: { ...s.fused }, collected: { ...s.collected },
+  helpers: s.helpers.map((h) => ({ ...h })), mist: [...s.mist],
 });
 
 /** Lets a character act out its meaning at a spot: what it clears goes at once, what it changes stays and may fall into lines. */
@@ -365,7 +416,6 @@ function unleash(s: PuzzleState, id: string, effects: Effect[], strong: boolean,
     const cells = reach(s, e, at);
     ev.push({ type: 'power', id, at, effect: e, cells, strong });
     if (e.kind === 'turn') cells.forEach((cell, i) => turned.push({ cell, tile: { k: s.board[cell]!.k, id: e.to[i % e.to.length] } }));
-    else if (e.kind === 'moves') { s.movesLeft += e.n; ev.push({ type: 'gift', moves: e.n }); }
     else if (e.kind === 'mix') mix = true;
     else hit.push(...cells);
   }
@@ -384,16 +434,25 @@ function unleash(s: PuzzleState, id: string, effects: Effect[], strong: boolean,
 function wrapUp(s: PuzzleState, refill: boolean, ev: PuzzleEvent[]): Applied {
   bump(s, ev, (g) => (g.kind === 'score' ? s.score - g.have : 0));
   if (goalsMet(s)) s.status = 'won';
-  else if (s.movesLeft <= 0) s.status = 'lost';
+  else if (s.movesLeft <= 0 && !canCast(s)) s.status = 'lost';
   if (s.status !== 'playing') ev.push({ type: 'end', status: s.status, movesLeft: s.movesLeft });
   else if (refill && !legalMoves(s).length) { reshuffle(s); ev.push({ type: 'reshuffle', board: [...s.board] }); }
   return { state: s, events: ev };
+}
+/** Ink comes from what the learner brings about by swapping: 1 a group, 3 a fusion, 5 when it was calling, a brushful when a helper wakes. */
+function earn(s: PuzzleState, ev: PuzzleEvent[]): void {
+  if (!s.helpers.length) return;
+  let n = 0;
+  for (const e of ev) if (e.type === 'match') n += e.groups.length; else if (e.type === 'fuse') n += e.called ? 5 : 3; else if (e.type === 'wake') n += BRUSHFUL;
+  const was = s.ink;
+  s.ink = Math.min(s.gear[0], s.ink + n);
+  if (s.ink > was) ev.push({ type: 'ink', have: s.ink, gained: s.ink - was });
 }
 /** A preview must not foretell chance, so it draws from another stream. */
 const blind = (s: PuzzleState, refill: boolean) => { if (!refill) s.rng = (s.rng ^ 0x5bd1e995) | 0; };
 
 function play(prev: PuzzleState, move: Move, refill: boolean): Applied {
-  const { a, b } = move, kind = prev.status === 'playing' ? classify(prev, a, b) : 'none';
+  const { a, b } = move, kind = prev.status === 'playing' && prev.movesLeft > 0 ? classify(prev, a, b) : 'none';
   const A = prev.board[a], B = prev.board[b];
   const swap: PuzzleEvent = { type: 'swap', a, b, ka: A?.k ?? 0, kb: B?.k ?? 0, ok: kind !== 'none', kind };
   if (kind === 'none' || !A || !B) return { state: prev, events: [swap] };
@@ -408,8 +467,9 @@ function play(prev: PuzzleState, move: Move, refill: boolean): Applied {
     s.fused[r.id] = (s.fused[r.id] ?? 0) + 1;
     addScore(s, called ? 150 : 80);
     bump(s, ev, (g) => (g.kind === 'fuse' && (!g.id || g.id === r.id) ? 1 : 0));
-    const power = r.power ?? PLAIN;
-    unleash(s, r.id, called ? power.strong : power.calm, called, b, [a, b], groups, [b, a], spent, ev);
+    const helper = s.helpers.find((h) => h.id === r.id);
+    if (helper && !helper.awake) { helper.awake = true; ev.push({ type: 'wake', id: r.id }); }
+    unleash(s, r.id, [called ? BIG_BURST : SMALL_BURST], called, b, [a, b], groups, [b, a], spent, ev);
     if (called) { const next = nextCall(s, s.call); if (next !== s.call) { s.call = next; ev.push({ type: 'call', index: next }); } }
   } else if (kind === 'special') {
     const sp = [A.sp, B.sp].filter(Boolean) as Special[];
@@ -442,6 +502,7 @@ function play(prev: PuzzleState, move: Move, refill: boolean): Applied {
     clear(s, groups.flatMap((g) => g.cells), groups, [b, a], 1, spent, ev);
   }
   settle(s, refill, ev, spent);
+  earn(s, ev);
   return wrapUp(s, refill, ev);
 }
 
@@ -450,14 +511,56 @@ export const apply = (state: PuzzleState, move: Move): Applied => play(state, mo
 /** What a move does before any new tile falls. Used for hints and simulated players, so neither can see the future. */
 export const preview = (state: PuzzleState, move: Move): Applied => play(state, move, false);
 
-/** A character cast from outside the board, by writing it or by a tap. Costs no move. */
-export function cast(state: PuzzleState, id: string, effects: Effect[], at: Cell, refill = true): Applied {
-  if (state.status !== 'playing') return { state, events: [] };
-  const s = copy(state), ev: PuzzleEvent[] = [], spent = new Set<number>();
+/** Why this cast cannot be made, or null. A refused cast costs nothing. */
+export function castProblem(s: PuzzleState, c: Cast): CastProblem | null {
+  const p = powers[c.id], awake = (id: string) => s.helpers.some((h) => h.id === id && h.awake);
+  if (s.status !== 'playing') return 'over';
+  if (!p || !awake(c.id)) return 'asleep';
+  if (c.big && (!p.big || !awake(BIG) || s.gear[0] < 2 * BRUSHFUL)) return 'big';
+  if (s.ink < BRUSHFUL * (c.big ? 2 : 1)) return 'ink';
+  const t = c.at === null ? null : s.board[c.at];
+  if (p.aim !== 'none' && !t) return 'target';
+  if (p.aim === 'kind' && (t!.id === LANTERN || (p.targets && !p.targets.includes(t!.id)))) return 'target';
+  if (p.does.kind === 'tiles' && !p.does.ids.some((id) => allOf(s, id).length)) return 'target';
+  return null;
+}
+/** Every cast worth considering: one per spot, or one per kind of tile. */
+export function legalCasts(s: PuzzleState, written: Cast['written'] = 'skipped'): Cast[] {
+  const out: Cast[] = [];
+  for (const h of s.helpers) {
+    const p = powers[h.id];
+    if (!p || !h.awake || s.ink < BRUSHFUL) continue;
+    const spots: (Cell | null)[] = p.aim === 'none' ? [null] : p.aim === 'cell' ? s.board.map((_, c) => c) : s.tiles.flatMap((id) => allOf(s, id).slice(0, 1));
+    for (const at of spots) for (const big of [false, true]) { const c = { id: h.id, at, big, written }; if (!castProblem(s, c)) out.push(c); }
+  }
+  return out;
+}
+const canCast = (s: PuzzleState) => legalCasts({ ...s, status: 'playing' }).length > 0;
+/** The tiles a cast will reach, to show while aiming. Rain answers with nothing: nobody can aim it. */
+export function aimed(s: PuzzleState, id: string, at: Cell, big: boolean): Cell[] {
+  const p = powers[id], e = (big && p?.big) || p?.does;
+  return !e || e.kind === 'rain' ? [] : reach(s, e, at);
+}
+/** Casts a character. It costs ink, never a move, and its own clears give no ink back. Writing it from memory returns a little. */
+export function cast(state: PuzzleState, c: Cast, refill = true): Applied {
+  if (castProblem(state, c)) return { state, events: [] };
+  const s = copy(state), ev: PuzzleEvent[] = [], spent = new Set<number>(), p = powers[c.id], e = (c.big && p.big) || p.does;
   blind(s, refill);
-  unleash(s, id, effects, true, at, [], [], [], spent, ev);
+  s.ink -= BRUSHFUL * (c.big ? 2 : 1);
+  ev.push({ type: 'ink', have: s.ink, gained: 0 });
+  const middle = Math.floor(s.rows / 2) * s.cols + Math.floor(s.cols / 2), cells = reach(s, e, c.at ?? middle);
+  ev.push({ type: 'cast', id: c.id, big: c.big, at: c.at, cells });
+  clear(s, cells, [], [], 1, spent, ev, p.bright ? 2 : 1);
   settle(s, refill, ev, spent);
+  if (c.written === 'memory') { const was = s.ink; s.ink = Math.min(s.gear[0], was + s.gear[2]); ev.push({ type: 'ink', have: s.ink, gained: s.ink - was }); }
   return wrapUp(s, refill, ev);
+}
+/** Runs any effect at a spot, for free. Guardians and tests use it. */
+export function unfold(state: PuzzleState, id: string, effects: Effect[], at: Cell): Applied {
+  const s = copy(state), ev: PuzzleEvent[] = [], spent = new Set<number>();
+  unleash(s, id, effects, true, at, [], [], [], spent, ev);
+  settle(s, true, ev, spent);
+  return wrapUp(s, true, ev);
 }
 
 /** Free extra moves after repeated losses. */

@@ -255,7 +255,7 @@
   "originConfidence": "attested",
   "story": {
    "en": "Two trees 木 grow so close that the left one pulls in a root. Step between them and you are in the forest.",
-   "vi": "Hai cái cây 木 mọc sát nhau, cây bên trái phải thu bớt rễ lại. Bước vào giữa là bạn đã ở trong rừng."
+   "vi": "Hai cái cây 木 mọc sát nhau, cây đứng trước đành thu bớt một cái rễ. Bước vào giữa là bạn đã ở trong rừng."
   },
   "world": "w1"
  },
@@ -413,8 +413,8 @@
   },
   "originConfidence": "attested",
   "story": {
-   "en": "Dusk on the village wall. I raise my left hand, and my right holds a long hooked lantern pole. \"Me! I am here.\"",
-   "vi": "Chạng vạng trên tường làng. Tay trái tôi giơ lên, tay phải cầm cây sào treo đèn có móc. \"Tôi đây!\""
+   "en": "Dusk at the village gate. I raise my left hand, and my right holds a long hooked lantern pole. \"Me! I am here.\"",
+   "vi": "Chạng vạng ở cổng làng. Tay trái tôi giơ lên, tay phải cầm cây sào treo đèn có móc. \"Tôi đây!\""
   },
   "world": "w2"
  },
@@ -590,7 +590,7 @@
   "tone": 0,
   "meaning": {
    "en": "(plural for people)",
-   "vi": "(số nhiều chỉ người)"
+   "vi": "(số nhiều, chỉ người)"
   },
   "hanViet": "môn",
   "strokes": 5,

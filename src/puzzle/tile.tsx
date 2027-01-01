@@ -23,13 +23,14 @@ export function Mark({ sp }: { sp: Special }): JSX.Element {
       {[0, 60, 120, 180, 240, 300].map((a) => <ellipse key={a} cx="30" cy="9" rx="8.5" ry="8" fill="#f5a8b4" stroke="#a5385a" stroke-width="1.6" transform={`rotate(${a} 30 30)`} />)}
     </svg>);
   return (
-    <svg class="hp-mark" viewBox="0 0 60 60" aria-hidden="true" style={sp === 'col' ? { transform: 'rotate(90deg)' } : undefined}>
-      <path d="M1 45c9-5 20-2 30-3 11-1 19-4 28 0-5 3-4 6 1 8-9 3-19 1-29 2-11 1-19 4-28 0 4-2 3-5-2-7z" fill="#24343a" />
-      <path d="M1 30l9-7v14zM59 30l-9-7v14z" fill="#24343a" stroke="#fffaf0" stroke-width="2" stroke-linejoin="round" />
+    <svg class={`hp-mark is-${sp}`} viewBox="0 0 60 60" aria-hidden="true">
+      <path d="M-2 30L9 19c7-2 14 1 22 0 8-1 14-2 20 0L62 30 51 41c-8 2-14-1-21 0-8 1-15 2-21 0z" fill="#c9452b" stroke="#fffaf0" stroke-width="2.4" stroke-linejoin="round" />
+      <path d="M6 30l5-5v10zM54 30l-5-5v10z" fill="#fff0c2" />
     </svg>);
 }
 
 export function TileFace({ tile, size }: { tile: Tile; size: number }): JSX.Element {
   if (tile.sp === 'lantern') return <Mark sp="lantern" />;
-  return <>{tile.sp === 'bloom' && <Mark sp="bloom" />}<span class={`hp-art${tile.sp ? ' is-sp' : ''}`}><TileArt id={tile.id} size={Math.round(size * (tile.sp === 'bloom' ? 0.72 : 0.9))} /></span>{(tile.sp === 'row' || tile.sp === 'col') && <Mark sp={tile.sp} />}</>;
+  const scale = tile.sp === 'bloom' ? 0.72 : tile.sp === 'row' || tile.sp === 'col' ? 0.7 : 0.9;
+  return <>{tile.sp && <Mark sp={tile.sp} />}<span class="hp-art"><TileArt id={tile.id} size={Math.round(size * scale)} /></span></>;
 }

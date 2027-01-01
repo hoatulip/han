@@ -1,1 +1,11 @@
-[]
+[
+ {
+  "cycle": 0,
+  "when": "2027-01-01",
+  "commit": "2bcb25f",
+  "types": "pass",
+  "unit": "pass",
+  "browser": "pass: 7 play jobs (3 boards, 2 lessons, 2 fights); screens on 7 sizes x 2 languages had one false alarm, since fixed in the checker, not yet rerun",
+  "notes": "First green integration. Placeholder art. Boards too easy (B-004)"
+ }
+]

@@ -1,0 +1,62 @@
+// 木 林 : one species of tree, trunk and bough dark, crown behind
+(() => {
+  const { rng, fbm, lerp, clamp, mix, ramp, line, catmull } = window.Brush;
+  const BARK = ['#331d1a', '#533022', '#7d4b2c', '#ad7641'];
+  /** one living body of wood: all strokes share one skin, the grain turns where they meet. ids = strokes, ds = outlines */
+  const wood = (K, ids, ds, { seed = 1, bark = BARK, scale = 1 } = {}) => {
+    const each = () => ds.forEach((d) => K.fill(d, '#000', { r: 5, wl: 44 }));
+    const m0 = K.canvas(); K.on(m0, each); const R = K.relief(m0); const ps = ds.flatMap((d) => K.P(d, 0).flat()), X = ps.map((q) => q[0]), Y = ps.map((q) => q[1]), box = [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)];
+    const near = (x, y) => { let b = null; for (const i of ids) { const q = K.near(i, x, y); if (!b || q.d < b.d) b = { ...q, i }; } return b; };
+    K.form(each, (c) => {
+      c.fillStyle = window.Brush.css(bark[1]); c.fillRect(-100, -100, 1300, 1300);
+      const tone = (x, y) => { const q = R(x, y); if (!q.d) return null; const e = clamp(1 - q.d / (34 * scale)), v = q.light * (0.25 + 0.75 * e) + 0.55 * fbm(x / 34, y / 70, seed); return v > 0.5 ? mix(bark[2], bark[3], clamp((v - 0.45) * 1.4)) : v > -0.05 ? mix(bark[1], bark[2], clamp(v * 2 + 0.1)) : v < -0.42 ? bark[0] : mix(bark[1], bark[0], clamp(-v * 1.6)); };
+      K.dabs({ box, n: Math.round(3400 * scale), len: 74 * scale, w: 6 * scale + 1, dir: (x, y) => near(x, y).ang + 0.2 * fbm(x / 40, y / 40, seed), col: tone, a: 0.7, dry: 0.42, seed });
+      K.dabs({ box, n: Math.round(420 * scale), len: 120 * scale, w: 2, dir: (x, y) => near(x, y).ang + 0.22 * fbm(x / 36, y / 36, seed + 1), col: (x, y) => (R(x, y).d ? (R(x, y).light > 0.2 ? bark[0] : '#24140f') : null), a: 0.55, dry: 0.3, seed: seed + 9 });
+    });
+    return R;
+  };
+  /** blades of grass bite into the foot of the wood and stand in front of it, only past the ends of the strokes */
+  const rootedIn = (K, spots, cols, seed = 1) => { const r = rng(seed); for (const [x0, x1, y0, y1, n] of spots) for (let k = 0; k < n; k++) { const t = r(), x = lerp(x0, x1, t) + (r() - 0.5) * 10, y = lerp(y0, y1, t) + 8, h = 16 + r() * 20, l = (r() - 0.5) * 16; K.fill(`M${x - 4},${y} Q${x - 2},${y - h * 0.6} ${x + l},${y - h} Q${x + 3},${y - h * 0.5} ${x + 4},${y}Z`, cols[Math.floor(r() * cols.length)], { r: 0 }); } };
+  /** a cushion of leaves: dark hollow, body, then light catching the upper left, painted as leaf-shaped dabs */
+  const leaves = (K, puffs, pal, seed, { n = 1, size = 1 } = {}) => {
+    const r = rng(seed); const leaf = (x, y, s, a, col) => { const C = Math.cos(a), S = Math.sin(a), q = (u, v) => `${(x + u * C - v * S).toFixed(1)},${(y + u * S + v * C).toFixed(1)}`; K.fill(`M${q(-s, 0)} C${q(-s * 0.5, -s * 0.72)} ${q(s * 0.4, -s * 0.6)} ${q(s, 0)} C${q(s * 0.4, s * 0.6)} ${q(-s * 0.5, s * 0.72)} ${q(-s, 0)}Z`, col, { r: 0 }); };
+    for (const [x, y, R] of [...puffs].sort((a, b) => a[1] - b[1])) {
+      K.fill([Array.from({ length: 50 }, (_, i) => [x + R * 0.92 * Math.cos(i / 7.96), y + R * 0.72 * Math.sin(i / 7.96)])], pal[0], { r: 14, wl: 26, seed });
+      for (let L = 0; L < 4; L++) { const m = Math.round(R * R * [0.036, 0.034, 0.03, 0.012][L] * n / size); for (let k = 0; k < m; k++) { const a = r() * 6.283, d = Math.sqrt(r()) * R * [1.04, 0.86, 0.66, 0.5][L], X = x + Math.cos(a) * d - R * [0, 0.08, 0.2, 0.3][L], Y = y + Math.sin(a) * d * 0.74 - R * [-0.04, 0.12, 0.28, 0.4][L]; leaf(X, Y, (6.5 + r() * 5) * size, Math.atan2(Y - y, X - x) + 0.9 + (r() - 0.5) * 1.5, mix(pal[L], pal[Math.min(3, L + 1)], r() * 0.55)); } }
+    }
+  };
+  /** a dome of clumps around the strokes that carry it: [x, y, half width, half height, count] */
+  const crown = (seed, list, R) => { const r = rng(seed), o = []; for (const [x, y, w, h, m] of list) for (let k = 0; k < m; k++) { const a = r() * 6.283, d = Math.sqrt(r()); o.push([x + Math.cos(a) * d * w, y + Math.sin(a) * d * h, R * (0.72 + r() * 0.5)]); } return o; };
+  const SPRING = ['#55975a', '#7db85f', '#afd66c', '#eaf0a2'];
+  window.TreeKit = { wood, rootedIn, leaves, crown, BARK, SPRING };
+
+  // ground that the roots stand on: two pale banks, soft contact shade under the real outline of the wood
+  const meadow = (K, ds, { top = 690, seed = 6, bank = [[-80, 768], [90, 776], [220, 796], [370, 850], [520, 872], [650, 822], [760, 756], [900, 740], [1040, 746], [1120, 740]], pal = ['#d9ebbd', '#bfdd9c', '#a8d285', '#7fbb67'] } = {}) => K.on(K.bg, () => {
+    K.hill([[-80, top + 22], [120, top + 4], [300, top + 12], [500, top - 6], [720, top + 8], [900, top - 8], [1120, top + 20]], pal[0], pal[1], { y0: top - 10, y1: 1000, seed });
+    K.hill(bank, pal[2], pal[3], { y0: Math.min(...bank.map((q) => q[1])), y1: 1090, seed: seed + 2 });
+    const sh = K.canvas(); K.on(sh, (c) => { c.filter = `blur(${Math.round(K.k * 11)}px)`; c.save(); c.beginPath(); c.rect(-100, top + 24, 1300, 500); c.clip(); c.translate(14, 20); ds.forEach((d) => K.fill(d, '#4d8a52')); c.restore(); }); K.stamp(sh, K.c, 0.5);
+    const r = rng(31 + seed); for (let k = 0; k < 90; k++) { const x = -40 + r() * 1100, y = top + 190 + r() * 210, h = 10 + r() * 18; K.fill(`M${x - 3},${y} Q${x - 1},${y - h * 0.6} ${x + 6 - r() * 12},${y - h} Q${x + 2},${y - h * 0.5} ${x + 3},${y}Z`, r() > 0.45 ? '#74b25c' : '#dcedab', { r: 0 }); }
+  });
+  const drift = (K, seed, spots) => { const r = rng(seed); for (const [x, y] of spots) { const a = r() * 6, C = Math.cos(a), S = Math.sin(a); K.fill(`M${x - 13 * C},${y - 13 * S} Q${x + 9 * S},${y - 9 * C} ${x + 13 * C},${y + 13 * S} Q${x - 9 * S},${y + 9 * C} ${x - 13 * C},${y - 13 * S}Z`, SPRING[r() > 0.5 ? 1 : 0], { r: 0 }); } };
+  const daySky = (K) => { K.ground([[0, '#93cbdd'], [0.45, '#d6ecdf'], [0.7, '#fbf1d2'], [1, '#f6e7bd']], { seed: 12 }); K.on(K.bg, () => { K.glow(130, 40, 620, '#fff8dc', 0.75); K.cloud([[880, 600, 92], [980, 560, 112], [780, 650, 66], [1070, 620, 90], [50, 620, 84], [-40, 590, 96], [160, 660, 56]], ['#fffdf2', '#eef4e4', '#bfdcd8'], { floor: [640, 770], seed: 4 }); }); };
+  const TEAL = ['#4b8f78', '#5fa67a', '#79bb7c', '#9dd083'];
+  window.TreeKit = { ...window.TreeKit, meadow, drift, daySky, TEAL };
+
+  window.Draw.木 = (K) => {
+    daySky(K);
+    const trunk = 'M462,210 C462,170 446,136 434,104 C424,72 430,34 450,4 C456,-6 468,-4 468,8 C468,40 486,66 514,76 C540,86 562,104 556,130 C544,170 540,214 538,260 C534,330 540,380 540,430 C538,530 536,620 544,720 C548,800 556,862 590,910 C606,932 628,944 636,956 C626,968 598,962 576,964 C556,968 544,982 524,990 C508,994 492,986 478,976 C456,966 430,974 404,974 C388,972 382,962 390,954 C424,930 452,830 458,720 C466,620 462,520 462,420 Z';
+    const bough = 'M140,312 C150,306 164,316 184,322 C206,330 226,332 250,328 C330,326 390,322 430,306 C450,298 462,280 466,250 L536,236 C538,270 546,286 570,288 C620,284 660,276 700,266 C752,250 800,242 852,206 C864,200 872,214 862,226 C840,254 818,278 808,300 C806,312 804,320 800,328 C788,350 776,350 756,354 C690,360 620,366 570,376 C548,384 540,400 538,430 L464,430 C462,406 452,396 430,396 C390,402 340,406 296,418 C250,420 206,400 184,374 C168,354 152,340 138,324 C132,318 134,314 140,312 Z';
+    const rootL = 'M436,366 C460,340 510,350 522,372 C528,420 512,470 468,530 C444,566 420,600 392,628 C352,668 306,706 268,740 C240,766 210,782 184,800 C150,824 108,836 62,834 C50,830 52,820 64,814 C92,802 106,780 122,758 C154,722 200,690 236,652 C292,592 352,524 388,464 C410,424 424,388 436,366 Z';
+    const rootR = 'M500,352 C534,346 556,384 584,424 C636,490 690,544 742,590 C800,632 872,664 944,698 C984,714 1016,734 1050,758 C1056,770 1040,776 1024,772 C990,768 960,768 920,774 C880,782 830,786 790,780 C750,776 722,758 706,734 C664,680 612,596 566,520 C540,490 500,440 494,400 C492,380 494,362 500,352 Z';
+    const all = [rootL, rootR, trunk, bough]; meadow(K, all, { top: 694 });
+    K.on(K.fl, () => {
+      leaves(K, crown(9, [[520, 100, 280, 90, 16], [250, 210, 150, 60, 8], [790, 180, 150, 70, 8]], 84), TEAL, 4, { n: 0.8 });
+      for (const [d, w] of [['M470,200 C430,170 380,170 330,120', 8], ['M520,180 C570,150 620,150 660,90', 8], ['M330,322 C300,280 290,250 250,220', 8], ['M650,280 C680,230 720,200 730,150', 8], ['M520,80 C560,60 570,40 590,10', 7]]) K.pull(line(d), (t) => w * (1 - t * 0.6), '#7b5a3a', { a: 1, dry: 0, n: 12 });
+      leaves(K, crown(5, [[500, 80, 200, 60, 13], [320, 165, 120, 50, 8], [700, 155, 120, 50, 8], [170, 262, 90, 50, 7], [870, 220, 80, 60, 7], [400, 232, 80, 30, 3], [610, 212, 80, 30, 3]], 60), SPRING, 3);
+      drift(K, 7, [[90, 470], [940, 440], [860, 500], [170, 560], [700, 500], [330, 480], [960, 560]]);
+    });
+    K.on(K.fig, () => { wood(K, [1, 0, 2, 3], all, { seed: 7 }); });
+    K.on(K.fr, () => { leaves(K, [[452, 4, 40], [500, 22, 36], [414, 30, 30], [858, 214, 30], [126, 306, 24]], SPRING, 21); });
+    K.on(K.fr, () => rootedIn(K, [[380, 480, 976, 978, 10], [530, 640, 986, 966, 10], [40, 210, 834, 800, 18], [780, 1060, 786, 772, 26]], ['#7fbb67', '#9ccb7a', '#d3e8a4'], 4));
+  };
+})();

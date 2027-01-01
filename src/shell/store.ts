@@ -172,7 +172,7 @@ const applyAll = (s: Save, events: ReviewEvent[], now: number): Pick<Save, 'card
 export function recordReview(e: ReviewEvent, now = Date.now()): void { update((s) => applyAll(s, [e], now)); }
 
 /** Takes in a finished level. Returns what is new, for the celebration. */
-export function recordResult(r: LevelResult, kind: 'level' | 'practice' | 'recall', now = Date.now()): { newSpirits: string[]; bestStars: boolean; firstPass: boolean } {
+export function recordResult(r: LevelResult, kind: 'level' | 'practice' | 'recall', now = Date.now(), counted = false): { newSpirits: string[]; bestStars: boolean; firstPass: boolean } {
   const old = save.value.levels[r.levelId];
   const newSpirits = r.learned.filter((id, i) => !(id in save.value.met) && r.learned.indexOf(id) === i);
   update((s) => {
@@ -181,13 +181,19 @@ export function recordResult(r: LevelResult, kind: 'level' | 'practice' | 'recal
     const next: Partial<Save> = { ...applyAll(s, r.reviews, now), met };
     if (kind === 'level') next.levels = { ...s.levels, [r.levelId]: {
       stars: Math.max(old?.stars ?? 0, r.stars) as 0 | 1 | 2 | 3, passed: (old?.passed ?? false) || r.passed,
-      best: Math.max(old?.best ?? 0, r.score), plays: (old?.plays ?? 0) + 1 } };
+      best: Math.max(old?.best ?? 0, r.score), plays: (old?.plays ?? 0) + (counted ? 0 : 1) } };
     if (kind === 'level' || kind === 'recall') next.days = dates([...(next.days ?? s.days), dayOf(now)]);
     if (kind === 'recall') next.recalls = dates([...s.recalls, dayOf(now)]);
     return next;
   });
   return { newSpirits, bestStars: r.stars > (old?.stars ?? 0), firstPass: r.passed && !old?.passed };
 }
+
+/** A board was lost and the player may try again on the spot. Counted at once, so closing the page cannot undo it. */
+export const recordLoss = (id: string) => update((s) => {
+  const old = s.levels[id] ?? { stars: 0 as const, passed: false, best: 0, plays: 0 };
+  return { levels: { ...s.levels, [id]: { ...old, plays: old.plays + 1 } } };
+});
 
 export const setSettings = (x: Partial<Settings>) => update((s) => ({ settings: { ...s.settings, ...x } }));
 
@@ -196,12 +202,15 @@ export const setSettings = (x: Partial<Settings>) => update((s) => ({ settings: 
 export const unlockEverything = signal(false);
 
 export const isPassed = (s: Save, id: string) => s.levels[id]?.passed === true;
-/** A level opens when the one before it is passed, with any number of stars. A passed level never closes again. */
+/** Two tries at a board are enough: after that it no longer stands in the way, won or not. */
+export const isWalkedRound = (s: Save, l: Level) => l.kind === 'puzzle' && (s.levels[l.id]?.plays ?? 0) >= 2;
+const leadsOn = (s: Save, l: Level) => isPassed(s, l.id) || isWalkedRound(s, l);
+/** A level opens when the one before it is passed with any number of stars. A passed level never closes again. */
 export const isOpen = (s: Save, levels: Level[], i: number): boolean =>
-  unlockEverything.value || i === 0 || isPassed(s, levels[i]!.id) || isPassed(s, levels[i - 1]!.id);
-/** Where the companion waits: the first level not yet passed, or the last level when all are done. */
+  unlockEverything.value || i === 0 || isPassed(s, levels[i]!.id) || leadsOn(s, levels[i - 1]!);
+/** Where the hero waits: the first level that is neither passed nor walked round. At the end, whatever is left, or the last one. */
 export const currentIndex = (s: Save, levels: Level[]): number => {
-  const i = levels.findIndex((l) => !isPassed(s, l.id));
+  const i = levels.findIndex((l) => !leadsOn(s, l));
   return i < 0 ? levels.length - 1 : i;
 };
 export const totalStars = computed(() => Object.values(save.value.levels).reduce((n, l) => n + l.stars, 0));

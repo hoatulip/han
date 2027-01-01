@@ -6,7 +6,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 // The curriculum list, so this lane does not wait for content. glyphs.json adds anything newer.
-const CURRICULUM = '日月山水人口大小火木林明我你好女子妈爸是不很家们一二三个吃喝米茶鱼有要吗马羊鸟狗手目耳心猫只爱看门车上下来去在中国学文回今天年生雨雪风的了会想和' + '亻父巴宀豕尔乞八囗玉相禾云白勺彐彳艮犭句苗' + '灵汉';
+const CURRICULUM = '日月山水人口大小火木林明我你好女子妈爸是不很家们一二三两个吃喝米茶鱼有要吗马羊鸟狗手目耳心猫只爱看门车上下来去在中国学文回今天年生雨雪风的了会想和' + '亻父巴宀豕尔乞八囗玉相禾云白勺彐彳艮犭句苗' + '灵汉';
 const glyphs = JSON.parse(readFileSync(root + 'src/content/data/glyphs.json', 'utf8')).map((g) => g.id);
 const flip = (d) => {
   let isX = true;

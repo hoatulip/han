@@ -11,6 +11,8 @@ import { calm } from '../prefs';
 import { swap } from '../router';
 import { fadedness, save, type recordResult } from '../store';
 import { Pinyin, Zh } from '../ui/bits';
+import { Gear } from '../ui/Plant';
+import { giftOf } from './Story';
 
 const skillIcon: Record<Skill, Parameters<typeof Icon>[0]['name']> = { read: 'book', listen: 'sound', write: 'brush', build: 'puzzle' };
 
@@ -47,6 +49,7 @@ export function CanDo({ result }: { result: Pick<LevelResult, 'reviews'> }) {
 export function ResultScreen({ level, result: r, news, onRetry }: { level: Level; result: LevelResult; news: ReturnType<typeof recordResult>; onRetry: () => void }) {
   const next = allLevels[allLevels.indexOf(level) + 1];
   const worldDone = r.passed && level.kind === 'boss';
+  const gift = giftOf(level.world);
   const main = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     main.current?.focus({ preventScroll: true });
@@ -73,10 +76,11 @@ export function ResultScreen({ level, result: r, news, onRetry }: { level: Level
             </div>
             <h1 class="hl-h1">{worldDone ? t('shell.worldDone', { world: tl(getWorld(level.world).name) }) : t(r.passed ? `shell.won${r.stars || 1}` : 'shell.lost')}</h1>
             {!r.passed && <p class="hl-body">{t(`shell.lostTip.${level.kind}`)}</p>}
+            {worldDone && gift && <section class="gift"><Gear id={gift.id} size={76} /><div><h2 class="hl-label">{t('shell.gift')}</h2><b>{tl(gift.name)}</b><p>{tl(gift.effect)}.</p></div></section>}
             {news.newSpirits.length > 0 && (
               <section class="friends"><h2 class="hl-label">{t('shell.newFriends')}</h2>
                 <ul>{news.newSpirits.map((id) => { const g = getGlyph(id); return (
-                  <li key={id}><button class="meet-one" aria-label={t('shell.hear', { x: `${id}, ${tl(g.meaning)}` })} onClick={() => void say(id)}><CharCard id={id} size={68} faded={0} /><Pinyin tone={g.tone}>{g.pinyin}</Pinyin></button></li>); })}</ul>
+                  <li key={id}><button class="meet-one" aria-label={t('shell.hear', { x: `${id}, ${tl(g.meaning)}` })} onClick={() => void say(id)}><CharCard id={id} size={68} /><Pinyin tone={g.tone}>{g.pinyin}</Pinyin></button></li>); })}</ul>
               </section>)}
             <CanDo result={r} />
           </div>

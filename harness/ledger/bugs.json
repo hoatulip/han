@@ -6,7 +6,8 @@
   "title": "两 has no stroke data in the subset",
   "foundBy": "unit tests at first integration",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "0339fdf, covered by tests/unit/learn"
  },
  {
   "id": "B-002",
@@ -15,7 +16,8 @@
   "title": "w2-l3 lesson runs past 6 minutes with full content",
   "foundBy": "unit tests at first integration",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "0339fdf, covered by tests/unit/learn"
  },
  {
   "id": "B-003",
@@ -24,6 +26,26 @@
   "title": "w1-l1 can ask four of the same kind of question in a row",
   "foundBy": "unit tests at first integration",
   "cycle": 0,
+  "status": "fixed",
+  "fix": "0339fdf, covered by tests/unit/learn"
+ },
+ {
+  "id": "B-004",
+  "severity": "major",
+  "lane": "puzzle",
+  "title": "Boards end too soon: a strong player needs 2, 4 and 6 moves on w1-p1, w3-p2 and w6-p3",
+  "foundBy": "browser checks",
+  "cycle": 0,
   "status": "open"
+ },
+ {
+  "id": "B-005",
+  "severity": "minor",
+  "lane": "content",
+  "title": "w6-s24 and level w6-l3 disagree",
+  "foundBy": "content validator",
+  "cycle": 0,
+  "status": "fixed",
+  "fix": "content validator clean after merging lane/content"
  }
 ]

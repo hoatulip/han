@@ -53,3 +53,6 @@ export function canDo(r: Pick<LevelResult, 'reviews'>): Record<Skill, string[]> 
   for (const e of last.values()) if (e.correct && !e.hinted) out[e.skill].push(e.itemId);
   return out;
 }
+
+/** The first sense only, for tight places: "sun, day" becomes "sun". */
+export const gloss = (meaning: string): string => meaning.split(/[,;]/)[0]!.trim();
