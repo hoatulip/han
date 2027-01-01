@@ -1,8 +1,9 @@
 // Head-and-shoulders portraits, 300 x 300, each on its own painted ground. Also Jing and the Moon Weaver.
-import { as, head, pal } from './hero.mjs';
-import { otterHead } from './otter.mjs';
+import { as, head } from './hero.mjs';
+import { F, otterHead } from './otter.mjs';
+import { C as MO, heads } from './mo.mjs';
 import { scholarHead } from './scholar.mjs';
-import { at, form, hi, ink, line, lo, rib, shape } from './kit.mjs';
+import { at, dryShape, form, hi, ink, line, lo, mix, paper, rib, shape } from './kit.mjs';
 import { cumulus, disc, halo, mist, paint, sky, stars, streaks } from './land.mjs';
 import { guardians } from './guardians.mjs';
 
@@ -13,10 +14,16 @@ const ground = (a, b, x = '') => sky([[0, a], [1, b]], 300, 300) + x;
 const bust = (C, o = {}) => form('20,330 34,262 72,226 118,210 150,204 184,212 226,232 258,270 270,330', C.coat, { dark: C.coatD, sh: [-26, -12], in: ink('70,330 78,284 96,256', lo(C.coat, .45), 7) + ink('226,330 220,290 206,262', lo(C.coat, .45), 7) + (o.in ?? '') })
   + form(rib('138,246 132,214 142,180', [48, 42, 40], 0), C.skinD, { dark: lo(C.skinD, .18), sh: [-6, 0], line: '#8a4a3c' }) + form(rib('186,208 176,250 148,292', [24, 28, 26], 0), C.creamD, { dark: lo(C.creamD, .2), sh: [-5, -5] }) + form(rib('96,210 126,262 174,330', [26, 30, 30], 0), C.cream, { dark: C.creamD, sh: [-6, -6] });
 const M = { idle: 'calm', happy: 'joy', wow: 'wide', sad: 'shut', sleepy: 'shut' };
-export const mo = m => ground('#8fcbd0', '#f6e2ae', paint(halo(70, 60, 200, '#fff6cf', .9) + streaks(4, 4, 0, 30, 300, 80, '#fff6dc', .6))) + form(rib('90,236 50,226 10,246 -40,232', [40, 54, 52, 30], 0), pal.red, { dark: pal.redD, sh: [-4, -16] }) + bust(pal)
-  + form(rib('84,232 120,262 168,258 212,226', [34, 48, 46, 32]), pal.red, { dark: pal.redD, sh: [-8, -16], in: ink('94,236 134,266 196,244', pal.redD, 7) }) + at(head(M[m], { wind: 6 }), 142, 142, 1.72, m === 'sad' ? 6 : -2);
-export const dot = m => ground('#bfe0c4', '#f3e3ae', paint(halo(220, 60, 190, '#fff8d6', .9))) + form('40,330 52,262 96,224 150,216 204,228 240,268 250,330', '#96613f', { dark: '#64402f', line: '#3f2626', sh: [-20, -12], in: shape('110,210 200,216 222,330 120,330', '#f2dfba') + shape('188,216 222,240 224,330 196,330', '#d4b58a') })
-  + form(rib('80,232 140,258 212,238', [17, 20, 17]), pal.red, { dark: pal.redD, sh: [-3, -6] }) + form('138,256 152,240 166,256 152,274', '#5fb89a', { dark: '#2f7f70', sh: [-5, -6] }) + at(otterHead(m), 142, 148, 2.05, m === 'sad' ? 8 : -3);
+// Mo: a different drawing of the head for each mood, and the wet sleeve hanging over the near shoulder.
+const moHead = { idle: [heads.level, 138, 150, 1.5, -2], happy: [heads.laugh, 134, 156, 1.44, -6], wow: [() => heads.up({ open: 1, eye: { open: 1.12 } }), 134, 158, 1.48, -4], sad: [heads.down, 140, 150, 1.5, 8], sleepy: [() => heads.level({ shut: 1 }), 140, 158, 1.5, 13] };
+export const mo = m => { const [h, x, y, k, r] = moHead[m], coat = { dark: MO.coatD, line: '#14323f' }; return ground('#8fcbd0', '#f6e2ae', paint(halo(70, 60, 200, '#fff6cf', .9) + streaks(4, 4, 0, 30, 300, 80, '#fff6dc', .6)))
+  + paper('112,246 64,226 20,250 -40,226', 62, { face: MO.red, back: MO.redD, shade: mix(MO.red, MO.redD, .5), edgeC: '#571a22', turns: 1.3, phase: .4 })
+  + form('92,330 96,262 118,232 160,222 206,230 246,254 268,290 276,330', MO.coat, { ...coat, sh: [-20, -12], in: form(rib('196,232 184,280 150,336', [22, 24, 22], 0), MO.cream, { dark: MO.creamD, sh: [-6, -5], ln: 1.4 }) + ink('236,270 232,300 240,330', MO.coatD, 8) })
+  + form('128,232 92,226 54,250 26,290 8,340 120,340 128,290', MO.coat, { ...coat, sh: [-18, -12], in: ink('92,250 66,290 52,336', MO.coatD, 9) + dryShape('-10,306 40,316 90,300 130,320 130,360 -10,360', MO.ink) })
+  + form(rib('98,226 130,256 176,254 214,224', [34, 48, 46, 32]), MO.red, { dark: MO.redD, line: '#571a22', sh: [-8, -16], in: ink('104,232 140,262 200,240', MO.redD, 7) }) + at(h(), x, y, k, r); };
+const dotHead = { idle: -6, happy: -12, wow: -14, sad: 10, sleepy: 12, sly: 3, cross: 4 };
+export const dot = m => ground('#bfe0c4', '#f3e3ae', paint(halo(220, 60, 190, '#fff8d6', .9))) + form('-10,340 6,262 34,206 74,166 140,160 190,196 212,260 222,340', F.fur, { dark: F.furD, line: '#351f20', sh: [-22, -22], in: form('118,170 196,176 232,260 236,350 150,350 138,260', F.cream, { dark: F.creamD, sh: [-14, -10], ln: 0 }) + ink('16,290 34,236 64,196', hi(F.fur, .2), 11) })
+  + (m === 'wow' || m === 'happy' ? form(rib('214,340 232,300 254,280', [64, 52, 42]), F.fur, { dark: F.furD, flat: 1, sh: [-8, -8], in: dryShape('210,306 290,300 290,250 210,250', F.ink) }) : '') + at(otterHead(m), 130, 138, 1.5, dotHead[m]);
 export const jing = m => as(jingPal, () => ground('#aebccb', '#e9e4da', paint(streaks(7, 6, 0, 20, 300, 200, '#f2f0ea', .5))) + bust(jingPal, { in: '' }) + form(rib('100,222 142,238 190,216', [22, 26, 22], .2), jingPal.cream, { dark: jingPal.creamD, sh: [-5, -7] })
   + at(head(m === 'idle' ? 'fierce' : M[m], { style: 'jing', iris: ['#3c4a5e', '#8fa3b8'], clean: 1 }), 142, 146, 1.66, m === 'sad' ? 7 : 1));
 export const weaver = m => as(weaverPal, () => ground('#1e2a5e', '#6f78b8', stars(5, 40, 0, 300, 0, 200, '#fdf2cf', 1.3) + paint(halo(214, 84, 150, '#fbeec0', .55)))
