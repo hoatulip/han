@@ -27,3 +27,32 @@ voices vary and a wrong tone teaches a wrong tone.
 
 **D-009 Vietnamese ships in the beta as a preview.** English is gated first, as requested. Vietnamese needs a native reviewer before it
 loses the preview label.
+
+**D-010 Discovery fusions.** A puzzle may offer a character that is not taught yet if both parts are taught and it is taught later in the
+same world. So 明 appears in the very first puzzle and lesson 3 names a spirit the player already made. Alternative: gather-only boards
+until lesson 3. Rejected because the core mechanic would be missing from the first ten minutes. Raised by the content lane.
+
+**D-011 Commas live on sentence tiles** ("大，"). Helpers strip them for lookup.
+
+**D-012 One art direction for all lanes.** First look at the drawings (12 spirits, tiles, interface): character shapes read very well, but the
+finish was glossy sticker art with one repeated face, and nothing said adventure. Direction set to matte paint, natural materials,
+individual faces, and an ink-drop companion who wears the powers of befriended spirits. Changed after 12 of 72 spirits, not after 72.
+
+**D-013 An art reviewer (P8) joins the panel** before the first review round, so no score is affected.
+
+**D-014 Art direction replaced (v2).** The owner called the spirit drawings ugly and asked for character-as-picture cards, elemental martial fantasy and
+painted animation. Cute faces and the ink-drop companion are dropped; 12 finished spirits are discarded. The coordinator drew the benchmark
+(`docs/art/benchmark`) so the lane matches a picture, not a paragraph.
+
+**D-015 Writing is casting.** The hero writes characters in the air and the element or meaning answers. Stroke practice becomes the main verb of the
+adventure. Replaces "spirits lend powers by being worn".
+
+**D-016 A story with a protagonist, a recurring antagonist and six bosses is P0.** Theme: fear of mistakes erases things; imperfect practice restores them.
+
+**D-017 Research changes accepted.** (a) 两 joins world 3 lesson 1, making 73 characters, because 二个人 is wrong. (b) World 2 is re-ordered so parts are
+met before wholes: 你 好 女 子, then 我 是 妈 爸, then 不 很 家 们. (c) `spoken` pinyin added for tone changes (ní hǎo, bú shì, yí gè). (d) `partRoles`
+gains 'shape' for parts that only match today's form. (e) Plain matches never count as learning; only fusions and answers do.
+Declined for now: swapping 的 and 们 (the lane was only moderately sure, and 我们 is useful early).
+
+**D-018 Panel widened to 12 people, art rubric, story dimension, and a separate beauty threshold.** Made before the first panel, so no score is affected.
+Stricter than before, not looser.

@@ -1,0 +1,92 @@
+[
+ {
+  "path": "docs/ART-DIRECTION.md",
+  "lane": "coordinator",
+  "what": "One look for the whole game"
+ },
+ {
+  "path": "docs/research/EVIDENCE.md",
+  "lane": "research",
+  "what": "What works, with sources"
+ },
+ {
+  "path": "docs/research/DESIGN-RULES.md",
+  "lane": "research",
+  "what": "Testable rules for lanes"
+ },
+ {
+  "path": "docs/STORY.md",
+  "lane": "design",
+  "what": "Story, characters, chapters, bosses"
+ },
+ {
+  "path": "docs/research/L1-NOTES.md",
+  "lane": "research",
+  "what": "Notes for English and Vietnamese speakers"
+ },
+ {
+  "path": "docs/research/ETYMOLOGY-AUDIT.md",
+  "lane": "research",
+  "what": "Origin of each character"
+ },
+ {
+  "path": "docs/research/CJK-EXPANSION.md",
+  "lane": "research",
+  "what": "Japanese and Korean plan"
+ },
+ {
+  "path": "docs/research/REFERENCES.md",
+  "lane": "coordinator",
+  "what": "What each reference taught us"
+ },
+ {
+  "path": "docs/GDD.md",
+  "lane": "design",
+  "what": "Game design"
+ },
+ {
+  "path": "docs/design/CHANGE-REQUESTS.md",
+  "lane": "design",
+  "what": "Design requests to lanes"
+ },
+ {
+  "path": "docs/CURRICULUM.md",
+  "lane": "coordinator",
+  "what": "Characters and syntax by world"
+ },
+ {
+  "path": "docs/LOCALIZATION.md",
+  "lane": "content",
+  "what": "Translation method and scores"
+ },
+ {
+  "path": "docs/ART.md",
+  "lane": "art",
+  "what": "Style and components"
+ },
+ {
+  "path": "docs/AUDIO.md",
+  "lane": "audio",
+  "what": "Voice pipeline and sound"
+ },
+ {
+  "path": "docs/PUZZLE.md",
+  "lane": "puzzle",
+  "what": "Board rules and tuning"
+ },
+ {
+  "path": "docs/LEARN.md",
+  "lane": "learn",
+  "what": "Exercises and grader"
+ },
+ {
+  "path": "docs/SHELL.md",
+  "lane": "shell",
+  "what": "App structure"
+ },
+ {
+  "path": "docs/NATIVE.md",
+  "lane": "shell",
+  "what": "App store wrap"
+ }
+]
