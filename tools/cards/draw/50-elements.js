@@ -39,12 +39,12 @@
     const R = K.relief(mask);
     K.form(() => K.stamp(mask), (c) => {
       c.fillStyle = '#7cc3cf'; c.fillRect(-100, -100, 1300, 1300); const near = K.flow([0, 1, 2, 3]);
-      const tone = ramp([0, '#5fa9bb'], [0.35, '#7fc6d0'], [0.62, '#a9dfdd'], [0.85, '#e0f4e4'], [1, '#fdfdf0']);
+      const tone = ramp([0, '#6fb7c6'], [0.35, '#86cbd4'], [0.62, '#a9dfdd'], [0.85, '#e0f4e4'], [1, '#fdfdf0']);
       K.dabs({ n: 2600, len: 84, w: 7, dir: (x, y) => near(x, y).ang + 0.18 * fbm(x / 50, y / 50, 2), col: (x, y) => { const q = R(x, y); if (!q.d) return null; const n = near(x, y); return tone(clamp(0.42 + 0.75 * fbm(n.s * 1.6 + n.i * 9, n.t * 7, 4) + (n.i === 0 ? 0.3 * (1 - clamp(n.t * 2.6)) : 0) + (q.light < -0.2 && q.d < 18 ? 0.12 : 0) - (q.light > 0.3 && q.d < 16 ? 0.26 : 0))); }, a: 0.72, dry: 0.3, seed: 3 });
       // long threads of light riding the current
       for (const [i, s0, t0, t1, w] of [[0, 0.3, 0, 0.5, 5], [0, -0.35, 0.1, 0.62, 4], [0, 0.1, 0.5, 0.92, 5], [1, 0.3, 0.1, 0.9, 4], [1, -0.3, 0.3, 1, 4], [2, 0.2, 0.05, 0.9, 4], [3, 0.3, 0.2, 0.95, 5], [3, -0.35, 0.35, 0.98, 4]]) K.pull(K.path(i, t0, t1, (u) => s0 + 0.2 * Math.sin(u * 9 + i)), (t) => w * Math.sin(Math.PI * t) + 0.4, '#f6fbee', { a: 0.9, dry: 0.3, seed: i * 7 + w, n: 8 });
       // foam only where currents meet and where the fall lands
-      const q = rng(4); for (const [x, y, w, h, n] of [[556, 440, 40, 60, 110], [508, 908, 52, 26, 80], [460, 860, 46, 16, 36]]) for (let k = 0; k < n; k++) { const a = q() * 6.28, d = Math.sqrt(q()); K.circle(x + Math.cos(a) * d * w, y + Math.sin(a) * d * h, 1.4 + q() * q() * 7, q() > 0.3 ? '#fbfdf3' : '#c8ece4', 0.9); }
+      const q = rng(4); for (const [x, y, w, h, n] of [[556, 440, 40, 60, 110], [508, 908, 52, 26, 80], [460, 860, 46, 16, 36]]) for (let k = 0; k < n; k++) { const a = q() * 6.28, d = Math.sqrt(q()); K.circle(x + Math.cos(a) * d * w, y + Math.sin(a) * d * h, 1.2 + q() ** 3 * 7, q() > 0.3 ? '#fbfdf3' : '#c8ece4', 0.9); }
     }, K.fig);
     K.on(K.fl, () => { const q = rng(8); for (let k = 0; k < 26; k++) { const [x, y] = [[505, 945], [590, 440], [505, 70]][k % 3]; K.circle(x + (q() - 0.5) * 190, y + (q() - 0.6) * 90, 1.5 + q() * 4, '#d9f2e6', 0.8); } for (let k = 0; k < 22; k++) { const x = q() * 1080 - 30, y = 400 + q() * 640; K.glow(x, y, 20, '#ffe08a', 0.5); K.circle(x, y, 2.6, '#fff3b8'); } });
     await K.svg(K.bg, L.edge(L.grass(51, 110, -70, 620, 1085, 1100, 120, ['#0d2f3c', '#154451', '#1f5a5c']) + L.grass(52, 110, 420, 1100, 1085, 1100, 130, ['#0d2f3c', '#154451', '#1f5a5c'], -0.35)));
@@ -64,8 +64,8 @@
     });
     // smoke, lit from below, drifting off to the right
     await K.svg(K.bg, L.paint(['600,120 640,40 700,-10 800,-40 900,-90', '640,150 700,80 770,50 860,40 960,0', '560,60 560,0 600,-50 640,-90'].map((p, k) => A.shape(A.rib(p, [6, 40, 70, 60, 20]), ['#5d4160', '#4b3a60', '#54405f'][k], 'opacity=".5"')).join('')));
-    const WOOD = ['#2b1a24', '#5a3029', '#8c4a2e', '#e08a44'];
-    const log = (d, end, ang, seed) => { const m = K.canvas(); K.on(m, () => K.fill(d, '#000', { r: 4 })); const R = K.relief(m); K.form(() => K.stamp(m), (c) => { c.fillStyle = window.Brush.css(WOOD[1]); c.fillRect(-100, -100, 1300, 1300); K.dabs({ box: [20, 800, 1040, 1040], n: 900, len: 60, w: 5, dir: () => ang, col: (x, y) => { const q = R(x, y); return !q.d ? null : Math.abs(x - 510) < 330 && y < 905 && q.d < 14 ? WOOD[3] : q.light > 0.1 ? WOOD[2] : q.light < -0.3 ? WOOD[0] : WOOD[1]; }, a: 0.75, seed }); }); if (end) { K.circle(end[0], end[1], end[2], '#b06a3c'); K.circle(end[0], end[1], end[2] * 0.62, '#7d4430'); K.circle(end[0], end[1], end[2] * 0.3, '#c98550'); } };
+    const WOOD = ['#2b1a24', '#5a3029', '#7c4230', '#a5562e'];
+    const log = (d, end, ang, seed) => { const m = K.canvas(); K.on(m, () => K.fill(d, '#000', { r: 4 })); const R = K.relief(m); K.form(() => K.stamp(m), (c) => { c.fillStyle = window.Brush.css(WOOD[1]); c.fillRect(-100, -100, 1300, 1300); K.dabs({ box: [20, 800, 1040, 1040], n: 900, len: 60, w: 5, dir: () => ang, col: (x, y) => { const q = R(x, y); return !q.d ? null : Math.abs(x - 510) < 330 && y < 905 && q.d < 14 ? WOOD[3] : q.light > 0.1 ? WOOD[2] : q.light < -0.3 ? WOOD[0] : WOOD[1]; }, a: 0.75, seed }); }); if (end) { K.circle(end[0], end[1], end[2], '#8a5036'); K.circle(end[0], end[1], end[2] * 0.62, '#7d4430'); K.circle(end[0], end[1], end[2] * 0.3, '#a0643f'); } };
     K.on(K.fl, () => {
       const st = ['#2a2136', '#5b3a42', '#c9774c']; for (const [x, y, w, s] of [[36, 946, 44, 1], [110, 980, 50, 2], [214, 1000, 46, 3], [320, 1008, 40, 4], [660, 1010, 42, 5], [762, 1006, 50, 6], [876, 992, 52, 7], [984, 962, 48, 8]]) rock(K, x, y, w, w * 0.62, st, s, x < 510 ? 0.3 : -0.3);
       K.c.save(); K.c.translate(0, -40);
@@ -80,7 +80,7 @@
       0: 'M150,262 C168,312 232,344 282,380 C328,410 368,448 360,500 C356,540 328,562 302,552 C262,536 232,476 200,426 C172,388 150,330 150,262 Z',
       1: 'M850,150 C832,214 848,268 836,328 C826,374 780,378 732,410 C682,440 632,484 598,498 C570,502 564,476 582,456 C632,400 688,352 692,306 C696,272 714,248 746,236 C792,218 834,206 850,150 Z',
     };
-    const heat = ramp([0, '#e25a26'], [0.28, '#f3782d'], [0.5, '#fb9f3c'], [0.72, '#ffcf66'], [0.9, '#ffeeb0'], [1, '#fffae0']);
+    const heat = ramp([0, '#ea682d'], [0.28, '#f47e30'], [0.5, '#fb9f3c'], [0.72, '#ffcf66'], [0.9, '#ffeeb0'], [1, '#fffae0']);
     const flame = (i) => {
       const m = K.canvas(); K.on(m, () => K.fill(D[i], '#000', { r: 5, wl: 30 })); const R = K.relief(m), P = window.Brush.poly(D[i]).flat(), X = P.map((q) => q[0]), Y = P.map((q) => q[1]), box = [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)];
       const base = i === 2 ? 820 : i === 3 ? 840 : i === 0 ? 520 : 470, top = i === 2 ? 40 : i === 3 ? 500 : i === 0 ? 270 : 170;

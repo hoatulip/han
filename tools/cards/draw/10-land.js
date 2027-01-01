@@ -20,11 +20,15 @@
   const AZ = ['#2c6f96', '#3a8ca0', '#4d9c86', '#7b8c47', '#143a5c', '#1b566c', '#387664'];
   const GR = ['#3d8f8e', '#56a088', '#6aa06f', '#7c8d47', '#1a515e', '#2a6b66', '#54855a'];
   const pine = (K, x, y, h, col) => { for (let k = 0; k < 5; k++) { const t = k / 5, w = h * (0.09 + 0.2 * t), Y = y - h + h * 0.84 * t; K.fill(`M${x},${Y - h * 0.1} Q${x + w * 0.4},${Y + h * 0.12} ${x + w},${Y + h * 0.19} Q${x},${Y + h * 0.15} ${x - w},${Y + h * 0.19} Q${x - w * 0.4},${Y + h * 0.12} ${x},${Y - h * 0.1}Z`, col, { r: 1.5 }); } K.fill(`M${x - h * 0.02},${y - h * 0.2}h${h * 0.04}V${y}h${-h * 0.04}Z`, col, { r: 0 }); };
-  window.Draw.山 = (K) => {
+  window.Draw.山 = async (K) => {
+    const A = window.Art, L = A.land, DAY = ['#a9c3cf', '#d3dcd8', '#f8e9d2', '#fffbee'];
     K.ground([[0, '#a9d3d3'], [0.34, '#dcebd9'], [0.62, '#fbe9c6'], [1, '#f8d9b4']], { seed: 4 });
     K.on(K.bg, () => { K.glow(760, 210, 420, '#fff3cf', 0.8); K.circle(716, 196, 62, '#fffaea', 1);
       K.hill([[-80, 640], [60, 560], [170, 600], [300, 520], [420, 590], [600, 560], [720, 600], [900, 530], [1100, 610]], '#c3d3c4', '#fbe9c6', { y0: 520, y1: 800, seed: 3, a: 0.75 }); });
-    K.on(K.fl, () => K.cloud([[90, 880, 62], [200, 900, 74], [330, 905, 66], [470, 890, 84], [610, 900, 72], [740, 915, 66], [880, 900, 70], [980, 920, 50]], ['#fffaf0', '#fbe8d0', '#edc9b0'], { floor: [890, 985], seed: 3 }));
+    await K.svg(K.bg, L.paint(L.streaks(4, 6, -60, 20, 1100, 160, '#f2f7ea', 0.6)) + L.paint(L.cumulus(1030, 700, 420, 300, 12, DAY, { n: 30, size: 1.2 }) + L.cumulus(-10, 660, 340, 200, 31, DAY, { n: 24, size: 1.2 })) + L.mist(510, 700, 760, 90, '#fdf0d4', 1)
+      // pale slopes close the gap under the ridge; the feet stand in mist
+      + L.paint(L.range(5, 800, 90, '#cfdcc8', { x0: -200, x1: 1300, foot: 190 }) + L.range(9, 880, 60, '#d9e0c8', { x0: -200, x1: 1300, foot: 190 })) + L.mist(510, 930, 800, 90, '#fff8e8', 1) + L.mist(200, 890, 300, 46, '#fffaf0', 1) + L.mist(850, 916, 300, 50, '#fffaf0', 1) + L.mist(520, 850, 330, 40, '#fffaf0', 0.9)
+      + [[640, 420, 1.5], [694, 392, 1.1], [676, 452, 0.9], [330, 330, 1.2], [296, 360, 0.9]].map(([x, y, k]) => L.bird(x, y, k, '#2b5c6a')).join('') + L.edge(L.leaves(20, 1090, 150, 60, ['#4f8f78', '#7fb58a', '#bcd8a0'], 3) + L.leaves(1040, 1096, 160, 70, ['#4f8f78', '#7fb58a', '#bcd8a0'], 5) + L.pines(3, [[90, 1070, 90], [964, 1076, 100], [1010, 1080, 70]], '#4f8f82', '#8fbf9a')) + L.mist(510, 1060, 700, 40, '#fff6e2', 0.8));
     K.on(K.fig, () => {
       const cut = (d, fn) => K.form(() => K.fill(d, '#000', { r: 5 }), fn);
       cut('M300,20 H720 L640,690 Q520,690 400,740 Z', () => { tower(K, { x: 506, y: 34, yb: 800, w: 66, foot: 104, lean: 10, seed: 12, pal: AZ }); tower(K, { x: 474, y: 300, yb: 800, w: 40, foot: 70, lean: -6, seed: 21, pal: AZ }); tower(K, { x: 560, y: 420, yb: 800, w: 38, foot: 74, lean: 14, seed: 24, pal: GR }); });
@@ -53,6 +57,7 @@
       // pines on the ledges give the scale
       for (const [x, y, h] of [[300, 660, 30], [318, 674, 24], [470, 648, 28], [556, 664, 26], [574, 660, 32], [676, 608, 30], [748, 624, 28], [766, 628, 22], [396, 664, 26]]) pine(K, x, y + 12, h, '#17414c');
     });
+    await K.svg(K.fr, L.mist(190, 886, 190, 38, '#fffaf0', 1) + L.mist(850, 944, 190, 42, '#fffaf0', 1) + L.mist(480, 840, 150, 26, '#fffaf0', 0.8));
     K.on(K.fl, () => { for (const [x0, x1, y, w] of [[250, 640, 800, 13], [560, 800, 770, 10]]) K.pull(line(`M${x0},${y} C${lerp(x0, x1, 0.3)},${y - 18} ${lerp(x0, x1, 0.7)},${y - 6} ${x1},${y - 26}`), (t) => w * Math.sin(Math.PI * t) ** 0.5, '#fffaf0', { a: 0.9, dry: 0.3, seed: y }); });
   };
 
