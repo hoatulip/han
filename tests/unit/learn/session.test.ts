@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { BossLevel, BrushLevel, LessonLevel, Locale } from '@/contract/types';
-import { allLevels, getGlyph, getSentence, getWord, glyphs } from '@/content';
-import { BOSSES } from '@/learn/bosses';
-import { adapt, answer, buildBoss, buildBrush, buildRecall, buildSession, currentStep, fromSoundAlone, glyphOf, historyBefore, isRetrieval, LOOKALIKES, orderOk, plain, progress, result, seconds, showsPicture, startRun, type History, type Step, type StepOf } from '@/learn/session';
+import { allLevels, bossSpec, getGlyph, getSentence, getWord, glyphs } from '@/content';
+import { adapt, answer, buildBoss, buildBrush, buildRecall, buildSession, coats, currentStep, fromSoundAlone, glyphOf, historyBefore, isRetrieval, LOOKALIKES, orderOk, plain, progress, result, seconds, showsPicture, startRun, type History, type Step, type StepOf } from '@/learn/session';
 
 const CURR = ['日月山水', '人口大小', '火木林明', '你好女子', '我是妈爸', '不很家们', '一二三两个', '吃喝米茶', '鱼有要吗', '马羊鸟狗', '手目耳心', '猫只爱看', '门车上下', '来去在中', '国学文回', '今天年生', '雨雪风的', '了会想和'].map((x) => [...x].filter((c) => glyphs.some((g) => g.id === c)));
 const real = allLevels.filter((l): l is LessonLevel => l.kind === 'lesson');
@@ -82,16 +81,22 @@ describe('lesson sessions, every lesson, both languages, 25 seeds', { timeout: 6
 });
 
 describe('boss, brush and recall', { timeout: 60_000 }, () => {
-  it('every boss spec makes a readable fight: one attack, one twist, a written finish', () => {
-    const level = allLevels.find((x): x is BossLevel => x.kind === 'boss')!, h = historyBefore(level, 'en');
-    for (const l of allLevels.filter((x): x is BossLevel => x.kind === 'boss')) for (const spec of [...Object.values(BOSSES), ...(['read', 'parts', 'cloze'] as const).map((attack) => ({ attack, twist: 'missing' as const, rounds: [4, 3] as [number, number] }))]) for (let seed = 1; seed < 20; seed++) {
-      const s = buildBoss(l, historyBefore(l, 'en'), seed, spec); expect(s.length, l.id).toBeGreaterThanOrEqual(8);
-      expect(s.at(-1)).toMatchObject({ kind: 'write', mode: 'memory', phase: 2 }); expect(s.every(isRetrieval)).toBe(true); expect(s.map((x) => x.phase)).toEqual([...s.map((x) => x.phase)].sort());
-      if (l.sentences.length) expect(s.some((x) => x.kind === 'order')).toBe(true);
+  it('every guardian gives its stated tasks, in 7 beats, and ends on its washed-away character', () => {
+    for (const l of allLevels.filter((x): x is BossLevel => x.kind === 'boss')) for (let seed = 1; seed < 30; seed++) {
+      const spec = bossSpec(l.world), h = historyBefore(l, 'en'), s = buildBoss(l, h, seed), known = new Set([...h.glyphs, ...l.glyphs]);
+      expect(s).toHaveLength(spec.pattern.beats + spec.twist.beats + 1);
+      expect(s.at(-1)).toMatchObject({ kind: 'write', mode: 'memory', glyph: spec.finale.glyph, phase: 2 });
+      expect(s.slice(0, spec.pattern.beats).map((x) => x.task), `${l.id} ${seed}`).toEqual(Array(spec.pattern.beats).fill(spec.pattern.task));
+      if (spec.twist.task !== 'reunion') expect(s.slice(spec.pattern.beats, -1).map((x) => x.task), `${l.id} ${seed}`).toEqual(Array(spec.twist.beats).fill(spec.twist.task));
+      else expect(s.slice(spec.pattern.beats, -1).map((x) => x.by)).toEqual(['w1', 'w2', 'w4']);
+      for (const x of s) { if ('glyph' in x) expect(known.has(x.glyph)).toBe(true); if (x.kind === 'pair') { expect(x.options).toEqual(expect.arrayContaining(x.glyphs)); expect(x.options).toHaveLength(4); } }
+      expect(s.slice(0, -1).some((x) => 'glyph' in x && x.glyph === spec.finale.glyph)).toBe(false);
     }
-    let run = startRun(buildBoss(level, h, 1)); const seen: Step[] = [];
-    for (let s = currentStep(run); s; s = currentStep(run)) { seen.push(s); run = answer(run, { correct: s.phase === 2, ms: 1, hinted: false, reviews: [] }); }
-    expect(seen.at(-1)).toMatchObject({ phase: 2 }); expect(seen.filter((x) => x.phase === 2)).toHaveLength(1);
+  });
+  it('someone who is always wrong the first time still finishes, in 24 steps or fewer', () => {
+    for (const l of allLevels.filter((x): x is BossLevel => x.kind === 'boss')) {
+      for (const right of [(s: Step) => !!s.retry, () => false]) { let run = startRun(buildBoss(l, historyBefore(l, 'en'), 1)), n = 0; const seen: Step[] = []; for (let s = currentStep(run); s && n < 60; s = currentStep(run), n++) { seen.push(s); run = answer(run, { correct: right(s), ms: 1, hinted: false, reviews: [] }); } expect(seen.length).toBeLessThanOrEqual(24); expect(seen.at(-1)).toMatchObject({ phase: 2 }); expect(currentStep(run)).toBeUndefined(); }
+    }
   });
   it('brush goes trace, help, memory for every character', () => {
     for (const l of allLevels.filter((x): x is BrushLevel => x.kind === 'brush')) { const s = buildBrush(l, historyBefore(l, 'en'), 1) as StepOf<'write'>[]; for (const g of l.glyphs) expect(s.filter((x) => x.glyph === g).map((x) => x.mode)).toEqual(['trace', 'help', 'memory']); }
@@ -113,6 +118,9 @@ describe('running a session', () => {
     let first = true; const { seen } = play((s) => { if (isRetrieval(s) && first) { first = false; return false; } return true; });
     const i = seen.findIndex(isRetrieval), j = seen.findIndex((s) => s.id === seen[i].id + 'r1'); expect(j - i).toBeGreaterThanOrEqual(3); expect(j - i).toBeLessThanOrEqual(6);
     const bad = play((s) => !isRetrieval(s)); expect(bad.seen.length).toBeLessThan(100); expect(result(level, bad.run).stars).toBe(1); for (let k = 1; k < bad.p.length; k++) expect(bad.p[k]).toBeGreaterThanOrEqual(bad.p[k - 1]);
+  });
+  it('CR-08 coats equal right retrievals, and all four are full at the end', () => {
+    each((steps, c, _h, seed) => { if (seed > 4) return; let run = startRun(steps); const n: Record<string, number> = {}; for (let s = currentStep(run); s; s = currentStep(run)) { const g = glyphOf(s); if (g && isRetrieval(s)) n[g] = (n[g] ?? 0) + 1; run = answer(run, { correct: true, ms: 1, hinted: false, reviews: [] }); for (const x of c.level.glyphs) expect(coats(run, x)).toBe(Math.min(3, n[x] ?? 0)); } for (const x of c.level.glyphs) expect(coats(run, x)).toBe(3); });
   });
   it('R-11 offers fewer choices to someone who is struggling', () => {
     let run = startRun(buildSession(level, h, 2)); const steps = run.queue;

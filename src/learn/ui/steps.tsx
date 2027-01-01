@@ -1,8 +1,8 @@
 // One screen per step. Each step asks one thing and reports one answer.
 import type { ComponentChildren, JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import * as Art from '@/art';
-import { Evolution, Icon, Spirit } from '@/art';
+import { Evolution, Icon } from '@/art';
+import { stagesOf } from '@/cards';
 import { say, sfx } from '@/audio';
 import type { Glyph, ReviewEvent } from '@/contract/types';
 import { getGlyph, getGrammar, getSentence, getWord } from '@/content';
@@ -11,6 +11,7 @@ import { Hanzi } from '../Hanzi';
 import { calm } from '../probe';
 import { itemOf, orderOk, plain, skillOf, type Step, type StepOf } from '../session';
 import { WriteCast, type WriteCastResult } from '../strokes/WriteCast';
+import { PaleCard } from './PaleCard';
 import { canHear, Contour, info, Pinyin, Say, toneName, useSay } from './bits';
 
 export interface Outcome { correct: boolean; hinted: boolean; /** what was chosen, for the explanation */ given?: string; reviews?: ReviewEvent[]; skipped?: boolean; ms?: number }
@@ -27,9 +28,8 @@ export interface StepProps<S extends Step = Step> {
 const Foot = ({ children }: { children: ComponentChildren }) => <div class="lr-foot">{children}</div>;
 const Body = ({ children, class: c }: { children: ComponentChildren; class?: string }) => <div class={`lr-body ${c ?? ''}`}>{children}</div>;
 
-/** Art that exists only for some characters. Without it the question is asked by meaning. */
-const hasOracle = (id: string): boolean => { const f = (Art as Record<string, unknown>).hasOracle; return typeof f === 'function' ? !!(f as (x: string) => boolean)(id) : false; };
-export const oracleReady = hasOracle;
+/** The old shape is shown, and asked about, only where the cards lane says one honestly exists. */
+const hasOracle = (id: string): boolean => stagesOf(id).includes('oracle');
 
 // ---------- meeting ----------
 function Names({ g }: { g: Glyph }) {
@@ -40,52 +40,51 @@ function Names({ g }: { g: Glyph }) {
 }
 const roleKey = { meaning: 'partMeaning', sound: 'partSound', both: 'partBoth', shape: 'partShape' } as const;
 
+const STAGE_AT = { picture: 0, oracle: 1, seal: 2, modern: 3 } as const;
 function Meet({ step, onNext }: StepProps<StepOf<'meet'>>): JSX.Element {
   const g = getGlyph(step.glyph), parts = step.newParts;
   // Phases: each new part, then the character itself.
-  const [part, setPart] = useState(0);
-  const [at, setAt] = useState(step.morph ? 0 : 0), [open, setOpen] = useState(false), raf = useRef(0);
-  const meetingPart = part < parts.length, top = step.morph ? 3 : 1, full = at >= top - 0.02;
-  const [seen, setSeen] = useState(false);
+  const [part, setPart] = useState(0), [at, setAt] = useState(0), [open, setOpen] = useState(false), [seen, setSeen] = useState(false), raf = useRef(0);
+  // Old shapes that exist are walked through in time. Without any, the character is simply painted back.
+  const stages = stagesOf(g.id), time = step.morph && stages.some((x) => x === 'oracle' || x === 'seal'), join = !step.morph, last = time ? 3 : 1;
+  const meetingPart = part < parts.length, full = at >= last - 0.02;
   useEffect(() => { if (full && !seen && !meetingPart) { setSeen(true); sfx('unlock'); void say(g.id); } }, [full, meetingPart]);
   useSay(meetingPart ? parts[part] : undefined, `part${part}`);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
   const grow = () => {
     cancelAnimationFrame(raf.current);
-    if (calm()) { setAt(top); return; }
-    const from = at, t0 = performance.now(), long = (top - from) * (step.morph ? 1050 : 700);
-    const f = () => { const k = Math.min(1, (performance.now() - t0) / long); setAt(from + (top - from) * k); if (k < 1) raf.current = requestAnimationFrame(f); };
+    if (calm()) { setAt(last); return; }
+    const from = at, t0 = performance.now(), long = (last - from) * (time ? 1050 : 750);
+    const f = () => { const k = Math.min(1, (performance.now() - t0) / long); setAt(from + (last - from) * k); if (k < 1) raf.current = requestAnimationFrame(f); };
     f();
   };
   if (meetingPart) {
     const q = getGlyph(parts[part]);
-    return <><Body class="lr-center" key={q.id}>
+    return <><Body class="lr-center lr-split" key={q.id}>
       <p class="hl-label lr-kicker">{t('learn.partTitle')}</p>
       <div class="lr-stagebox is-part"><Hanzi char={q.id} size={150} /></div>
-      <Names g={q} /><p class="lr-mean is-big">{tl(q.meaning)}</p><p class="hl-small">{t('learn.partUse')}</p>
+      <div class="lr-partnote"><Names g={q} /><p class="lr-mean is-big">{tl(q.meaning)}</p><p class="hl-small">{t('learn.partUse')}</p></div>
     </Body><Foot><button class="hl-btn is-primary is-wide" data-primary onClick={() => setPart(part + 1)}>{t('learn.next')}</button></Foot></>;
   }
-  const stage = Math.round(at);
-  return <><Body class="lr-meet">
-    <div class="lr-stagebox" data-stage={stage}>
-      {step.morph ? (full ? <Spirit id={g.id} size={176} mood="happy" title={g.id} /> : <Evolution id={g.id} progress={at} size={176} />) : <Join g={g} k={at} />}
+  const near = stages.reduce((m, x) => (Math.abs(STAGE_AT[x] - at) < Math.abs(STAGE_AT[m] - at) ? x : m), stages[0] ?? 'modern');
+  return <><Body class={`lr-meet ${seen ? 'is-seen' : ''}`}>
+    <div class="lr-stagebox" data-stage={near}>
+      {join ? <Join g={g} k={at} /> : time && !full ? <Evolution id={g.id} progress={at} size={200} /> : <PaleCard id={g.id} coat={full ? 3 : at > 0.55 ? 2 : at > 0.15 ? 1 : 0} size={seen ? 150 : 200} label={false} />}
     </div>
-    {step.morph ? <div class="lr-time">
-      <input type="range" min="0" max="3" step="0.01" value={at} aria-label={t('learn.meetDrag')} aria-valuetext={t(`learn.stage${stage}`)} onInput={(e) => { cancelAnimationFrame(raf.current); setAt(+(e.currentTarget as HTMLInputElement).value); }} style={{ '--v': `${(at / 3) * 100}%` } as any} />
-      <div class="lr-stages" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span key={i} class={stage === i ? 'is-on' : ''}>{t(`learn.stage${i}`)}</span>)}</div>
-    </div> : <PartRoles g={g} />}
-    <div class={`lr-card ${seen ? 'hl-rise' : 'is-wait'}`} aria-live="polite">
-      {seen && <>
-        <div class="lr-meetrow"><Hanzi char={g.id} size={56} decorative /><div><Names g={g} /><p class="lr-mean is-big">{tl(g.meaning)}</p></div></div>
-        <p class="lr-story"><b>{t('learn.story')}:</b> {tl(g.story)}</p>
-        {step.onBoard && <p class="hl-small">{t('learn.meetBoard')}</p>}
-        <button class="lr-fold" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="book" size={18} /><span>{t('learn.history')}</span></button>
-        {open && <div class="lr-origin"><span class="hl-chip">{t(g.originConfidence === 'attested' ? 'learn.confAttested' : g.originConfidence === 'debated' ? 'learn.confDebated' : 'learn.confLater')}</span><p class="hl-small">{tl(g.origin)}</p>{g.hanViet && <p class="hl-small">{t('learn.hanViet', { h: g.hanViet })}</p>}</div>}
-      </>}
-    </div>
+    {time ? <div class="lr-time">
+      <input type="range" min="0" max="3" step="0.01" value={at} aria-label={t('learn.meetDrag')} aria-valuetext={t(`learn.stage${STAGE_AT[near]}`)} onInput={(e) => { cancelAnimationFrame(raf.current); setAt(+(e.currentTarget as HTMLInputElement).value); }} style={{ '--v': `${(at / 3) * 100}%` } as any} />
+      <div class="lr-stages" aria-hidden="true">{stages.map((x) => <span key={x} class={near === x ? 'is-on' : ''} style={{ left: `${(STAGE_AT[x] / 3) * 100}%` }}>{t(`learn.stage${STAGE_AT[x]}`)}</span>)}</div>
+    </div> : join ? <PartRoles g={g} /> : null}
+    {seen ? <div class="lr-card hl-rise">
+      <div class="lr-meetrow"><div><Names g={g} /><p class="lr-mean is-big" aria-live="polite">{tl(g.meaning)}</p></div></div>
+      <p class="lr-story"><b>{t('learn.story')}:</b> {tl(g.story)}</p>
+      {step.onBoard && <p class="hl-small">{t('learn.meetBoard')}</p>}
+      <button class="lr-fold" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="book" size={18} /><span>{t('learn.history')}</span></button>
+      {open && <div class="lr-origin"><span class="hl-chip">{t(g.originConfidence === 'attested' ? 'learn.confAttested' : g.originConfidence === 'debated' ? 'learn.confDebated' : 'learn.confLater')}</span><p class="hl-small">{tl(g.origin)}</p>{g.hanViet && <p class="hl-small">{t('learn.hanViet', { h: g.hanViet })}</p>}</div>}
+    </div> : !join && <p class="lr-wait">{t('learn.meetPale')}</p>}
   </Body><Foot>{seen
     ? <button class="hl-btn is-primary is-wide" data-primary onClick={onNext}><Icon name="brush" size={22} /><span>{t('learn.meetWrite')}</span></button>
-    : <button class="hl-btn is-primary is-wide" data-primary onClick={grow}>{t(step.morph ? 'learn.meetGrow' : 'learn.joinThem')}</button>}</Foot></>;
+    : <button class="hl-btn is-primary is-wide" data-primary onClick={grow}>{t(time ? 'learn.meetGrow' : join ? 'learn.joinThem' : 'learn.meetPaint')}</button>}</Foot></>;
 }
 /** Two parts sliding together into the character. */
 function Join({ g, k }: { g: Glyph; k: number }) {
@@ -127,7 +126,10 @@ const gridSize = (n: number) => (n <= 2 ? 104 : 84);
 
 function Choose({ step, done, onAnswer, openPinyin }: StepProps<StepOf<'choose'>>): JSX.Element {
   const it = step.item, x = info(it), [peek, setPeek] = useState(false);
-  const pick = (o: string) => { if (!done) onAnswer({ correct: o === it.id, hinted: peek, given: o }); };
+  // A peek: the character shows for a moment, then hides. Looking again is free and counts as help.
+  const [hid, setHid] = useState(!step.peek), [again, setAgain] = useState(false);
+  useEffect(() => { if (hid || calm()) return; const q = setTimeout(() => setHid(true), 1500); return () => clearTimeout(q); }, [hid]);
+  const pick = (o: string) => { if (!done && hid) onAnswer({ correct: o === it.id, hinted: peek || again, given: o }); };
   const cls = (o: string) => (done ? (o === it.id ? 'is-good' : o === done.given ? 'is-bad' : 'is-dim') : '');
   const chars = step.want === 'char', long = Math.max(...step.options.map((o) => [...o].length));
   const oracle = step.ask === 'oracle' && hasOracle(it.id);
@@ -136,11 +138,12 @@ function Choose({ step, done, onAnswer, openPinyin }: StepProps<StepOf<'choose'>
       {step.ask === 'sound' && <Sound it={it} onPeek={() => setPeek(true)} />}
       {oracle && <span class="lr-oracle"><Evolution id={it.id} progress={1} size={150} /></span>}
       {(step.ask === 'meaning' || (step.ask === 'oracle' && !oracle)) && <p class="lr-mean is-ask">{x.meaning}</p>}
-      {step.ask === 'char' && <><Hanzi char={x.text} size={it.type === 'sentence' ? Math.min(48, 310 / [...x.text].length) : it.type === 'word' ? 84 : 128} />
+      {step.peek && !done ? <><span class={`lr-eyes ${hid ? 'is-shut' : ''}`}>{hid ? <span aria-hidden="true">{[0, 1].map((i) => <i key={i} />)}</span> : <Hanzi char={x.text} size={128} />}</span>
+        {hid ? <button class="hl-btn is-quiet is-small" data-peek onClick={() => { setAgain(true); setHid(false); }}>{t('learn.lookAgain')}</button> : calm() ? <button class="hl-btn is-small" data-hide onClick={() => setHid(true)}>{t('learn.hideIt')}</button> : <span class="lr-gaphold" />}</> : step.ask === 'char' && <><Hanzi char={x.text} size={it.type === 'sentence' ? Math.min(48, 310 / [...x.text].length) : it.type === 'word' ? 84 : 128} />
         {openPinyin || peek || done ? <Pinyin tone={x.tone} big>{x.spoken ?? x.pinyin}</Pinyin> : <button class="hl-btn is-quiet is-small" data-peek onClick={() => { setPeek(true); void say(it.id); }}>{t('learn.showPinyin')}</button>}</>}
     </div>
     <div class={chars ? `lr-options is-chars n${step.options.length}` : 'lr-options'} role="group">
-      {step.options.map((o, i) => <button key={o} class={`hl-option ${cls(o)}`} data-opt={o} data-key={i + 1} aria-disabled={!!done} onClick={() => pick(o)}>
+      {step.options.map((o, i) => <button key={o} class={`hl-option ${cls(o)}`} data-opt={o} data-key={i + 1} aria-disabled={!!done || !hid} onClick={() => pick(o)}>
         {chars ? <Hanzi char={o} size={it.type === 'glyph' ? gridSize(step.options.length) : Math.min(56, 130 / long)} /> : <span>{info({ type: it.type, id: o }).meaning}</span>}
         {done && o === it.id && <span class="lr-tick"><Icon name="check" size={18} /></span>}{done && o === done.given && o !== it.id && <span class="lr-tick is-no"><Icon name="close" size={16} /></span>}
       </button>)}
@@ -178,6 +181,16 @@ function Match({ step, done, onAnswer }: StepProps<StepOf<'match'>>): JSX.Elemen
     <div>{step.glyphs.map((g, i) => <button key={g} class={cls(0, g)} data-left={g} data-key={i + 1} aria-pressed={pick?.id === g && pick.side === 0} aria-disabled={ok.includes(g)} onClick={() => tap(0, g)}><Hanzi char={g} size={46} /></button>)}</div>
     <div>{step.order.map((g) => <button key={g} class={cls(1, g)} data-right={g} aria-pressed={pick?.id === g && pick.side === 1} aria-disabled={ok.includes(g)} onClick={() => tap(1, g)}><span>{tl(getGlyph(g).meaning)}</span></button>)}</div>
   </div></Body>;
+}
+
+/** Two characters flash past. Pick them back in the same order. */
+function Pair({ step, done, onAnswer }: StepProps<StepOf<'pair'>>): JSX.Element {
+  const [now, setNow] = useState(0), [again, setAgain] = useState(false), still = calm(), t0 = useRef(performance.now());
+  useEffect(() => { if (now > 1 || still) return; const q = setTimeout(() => setNow(now + 1), 1200); return () => clearTimeout(q); }, [now]);
+  if (now < 2) return <Body class="lr-center lr-split"><div class="lr-ask"><span class="lr-eyes" key={now}><Hanzi char={step.glyphs[now]} size={140} /></span><b class="hl-h3">{now + 1} / 2</b>{still && <button class="hl-btn is-small" data-hide onClick={() => setNow(now + 1)}>{t('learn.next')}</button>}</div></Body>;
+  return <Builder tiles={step.options} slots={2} size={62} right={step.glyphs} done={done} onCheck={(a) => { const ok = a.join() === step.glyphs.join(), ms = Math.round((performance.now() - t0.current) / 2); onAnswer({ correct: ok, hinted: again, given: a.join(''), reviews: step.glyphs.map((g, i) => ({ itemId: g, itemType: 'glyph', skill: 'read', correct: a[i] === g, ms, hinted: again || !!step.retry })) }); }}>
+    {!done && <button class="hl-btn is-quiet is-small" data-peek onClick={() => { setAgain(true); setNow(0); }}>{t('learn.lookAgain')}</button>}
+  </Builder>;
 }
 
 // ---------- building ----------
@@ -251,11 +264,13 @@ export function promptOf(s: Step): string {
     case 'tip': return t('learn.tipTitle');
     case 'tone': return t('learn.askTone');
     case 'match': return t('learn.askMatch');
+    case 'pair': return t('learn.askPair');
     case 'parts': return t('learn.askParts');
     case 'word': return t(s.ask === 'sound' ? 'learn.askWordSound' : 'learn.askWord');
     case 'order': return t(s.ask === 'sound' ? 'learn.askOrderSound' : 'learn.askOrder');
     case 'cloze': return t('learn.askCloze');
     case 'choose':
+      if (s.peek) return t('learn.askPeek');
       if (s.want === 'char') return t(s.ask === 'sound' ? 'learn.askSoundChar' : s.ask === 'oracle' && hasOracle(s.item.id) ? 'learn.askOracle' : s.item.type === 'word' ? 'learn.askMeaningWord' : 'learn.askMeaningChar');
       return t(s.ask === 'sound' ? 'learn.askSoundMeaning' : s.item.type === 'sentence' ? 'learn.askSentenceMeaning' : s.item.type === 'word' ? 'learn.askWordMeaning' : 'learn.askCharMeaning');
   }
@@ -267,6 +282,7 @@ export function StepView(p: StepProps): JSX.Element {
     case 'choose': return <Choose {...(p as StepProps<StepOf<'choose'>>)} />;
     case 'tone': return <Tone {...(p as StepProps<StepOf<'tone'>>)} />;
     case 'match': return <Match {...(p as StepProps<StepOf<'match'>>)} />;
+    case 'pair': return <Pair {...(p as StepProps<StepOf<'pair'>>)} />;
     case 'parts': return <Parts {...(p as StepProps<StepOf<'parts'>>)} />;
     case 'word': return <WordBuild {...(p as StepProps<StepOf<'word'>>)} />;
     case 'order': return <Order {...(p as StepProps<StepOf<'order'>>)} />;
@@ -286,7 +302,7 @@ export function solution(s: Step): unknown {
   switch (s.kind) {
     case 'choose': return s.item.id;
     case 'tone': return String(getGlyph(s.glyph).tone);
-    case 'match': return s.glyphs;
+    case 'match': case 'pair': return s.glyphs;
     case 'parts': return getGlyph(s.glyph).parts;
     case 'word': return getWord(s.word).glyphs;
     case 'order': return getSentence(s.sentence).tokens.map(plain);

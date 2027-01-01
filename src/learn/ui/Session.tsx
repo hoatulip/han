@@ -1,13 +1,15 @@
 // Runs any list of steps: progress, answers, feedback, repeats, leaving. Lessons, brush, boss and recall are all this.
 import type { ComponentChildren, JSX } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { Companion, Icon, Scene } from '@/art';
+import { Companion, Icon } from '@/art';
+import { Scene } from '@/shell/parts';
 import { say, sfx, stopVoice, unlockAudio } from '@/audio';
 import type { WorldId } from '@/contract/types';
 import { getGlyph, getWord } from '@/content';
 import { t, tl } from '@/i18n';
 import { probe } from '../probe';
-import { adapt, answer, currentStep, itemOf, progress, skillOf, startRun, type Run, type Step } from '../session';
+import { adapt, answer, coats, currentStep, glyphOf, isRetrieval, itemOf, progress, skillOf, startRun, type Run, type Step } from '../session';
+import { PaleCard } from './PaleCard';
 import { Contour, FullItem, info, toneName } from './bits';
 import { promptOf, reviewsOf, solution, StepView, type Outcome } from './steps';
 import '../learn.css';
@@ -20,6 +22,12 @@ export interface SessionProps {
   /** Shown over everything, for the turning points of a boss fight. */
   between?: (step: Step) => JSX.Element | null;
   kind?: string;
+  /** The characters being painted back. They replace the progress bar. */
+  pale?: string[];
+  /** Takes over the whole screen for a step, for a finishing move. */
+  full?: (step: Step, onAnswer: (o: Outcome) => void) => JSX.Element | null;
+  /** How much colour the land has lost, 0 to 1. */
+  faded?: (run: Run) => number;
 }
 
 export function Session(p: SessionProps): JSX.Element | null {
@@ -54,22 +62,25 @@ export function Session(p: SessionProps): JSX.Element | null {
     if (leaving || done || !/^[1-9]$/.test(e.key)) return;
     const b = root.current?.querySelector<HTMLButtonElement>(`[data-key="${e.key}"]`); if (b) { e.preventDefault(); b.click(); }
   };
+  const shownDone = done && step ? { step, correct: done.correct && !done.skipped } : null;
   if (!step) return <div class="lr hl" data-world={p.world}><Scene world={p.world} dim /></div>;
 
-  const cover = p.between?.(step) ?? null;
+  const cover = p.between?.(step) ?? null, takeover = !cover && !done ? p.full?.(step, (o) => { const t = performance.now() - t0.current; advance(o, Math.round(t)); }) : null;
+  const faded = p.faded?.(run) ?? 0;
   return <div class="lr hl" data-world={p.world} data-kind={p.kind} data-step={step.kind} ref={root} onKeyDown={keys}>
-    <Scene world={p.world} dim />
-    <div class="lr-col" inert={leaving || !!cover}>
+    <Scene world={p.world} dim faded={faded} />
+    <div class="lr-col" inert={leaving || !!cover || !!takeover}>
       <header class="lr-top">
         <button class="lr-close" aria-label={t('learn.exit')} data-exit onClick={() => setLeaving(true)}><Icon name="close" size={22} /></button>
-        <div class="hl-progress" role="progressbar" aria-label={t('learn.progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(run) * 100)}><i style={{ width: `${Math.max(4, progress(run) * 100)}%` }} /></div>
+        {p.pale ? <div class="lr-pales" role="group" aria-label={t('learn.progress')}>{p.pale.map((g) => <PaleCard key={g} id={g} coat={coats(run, g, shownDone)} size={p.pale!.length > 4 ? 46 : 52} now={glyphOf(step) === g && !isRetrieval(step)} />)}</div>
+          : <div class="hl-progress" role="progressbar" aria-label={t('learn.progress')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress(run) * 100)}><i style={{ width: `${Math.max(4, progress(run) * 100)}%` }} /></div>}
       </header>
       {p.head ? p.head(run, step, done) : <div class="lr-guide"><span class="lr-who"><Companion mood={done ? (done.correct ? 'happy' : 'idle') : 'idle'} size={56} /></span>
         <div class="lr-bubble"><h1 tabIndex={-1} data-prompt>{promptOf(step)}</h1>{step.retry ? <span class="hl-chip">{t('learn.again')}</span> : null}</div></div>}
-      <div class="lr-paper" key={step.id}>{!cover && <StepView step={step} done={done} onAnswer={onAnswer} onNext={() => advance({ correct: true, hinted: false }, 0)} openPinyin={!!p.openPinyin} />}</div>
+      <div class={`lr-paper ${done ? 'is-done' : ''}`} key={step.id}>{!cover && !takeover && <StepView step={step} done={done} onAnswer={onAnswer} onNext={() => advance({ correct: true, hinted: false }, 0)} openPinyin={!!p.openPinyin} />}</div>
       <div aria-live="assertive" class="lr-live">{done && <Feedback step={step} o={done} onNext={() => advance(done, ms.current)} />}</div>
     </div>
-    {cover}
+    {cover}{takeover}
     {leaving && <Leave onStay={() => setLeaving(false)} onLeave={p.onExit} />}
   </div>;
 }
