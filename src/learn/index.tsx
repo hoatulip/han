@@ -12,7 +12,7 @@ import { Session } from './ui/Session';
 import './learn.css';
 
 export { Hanzi } from './Hanzi';
-export { WriteCast, type WriteCastProps, type WriteCastResult, type WriteMode } from './strokes/WriteCast';
+export { WriteCast, WritePad, type WriteCastProps, type WriteCastResult, type WriteMode, type WriteOutcome, type WritePadProps } from './strokes/WriteCast';
 
 // A new order of questions each time a level is opened. ?seed=7 fixes it, for the harness.
 let opened = 0;

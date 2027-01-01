@@ -187,8 +187,12 @@ export const itemOf = (s: Step): ItemRef | undefined =>
     : s.kind === 'tone' || s.kind === 'parts' || s.kind === 'write' || s.kind === 'missing' ? { type: 'glyph', id: s.glyph } : undefined;
 
 const GAP = 3; // two other steps in between (R-02)
-type Item = { step: Step | undefined; tier: number; after?: string[] };
-const look_ = (s: Step) => s.kind + ('ask' in s ? s.ask : '') + (s.kind === 'write' ? s.mode : '') + (s.kind === 'choose' ? s.item.type : '');
+/** `drop`: may be left out when the lesson gets long, highest first. */
+type Item = { step: Step | undefined; tier: number; after?: string[]; drop?: number };
+/** Seconds a step takes a beginner, feedback included. */
+const SECONDS: Record<StepKind, number> = { meet: 14, write: 9, tip: 9, choose: 6, tone: 6, match: 14, parts: 8, word: 8, order: 11, cloze: 8, missing: 6 };
+export const seconds = (steps: Step[]) => steps.reduce((n, s) => n + SECONDS[s.kind], 0);
+const look_ = (s: Step) => s.kind + ('ask' in s ? s.ask : '') + (s.kind === 'write' ? s.mode : '');
 const touches = (s: Step, g: string) => glyphOf(s) === g || (s.kind === 'match' && s.glyphs.includes(g));
 
 /** How far an order is from the rules. 0 is what we want. */
@@ -215,6 +219,14 @@ function arrange(before: Step[], items: Item[], r: Rng, end?: Step): Step[] {
     if (end) out.push(end);
     const n = faults(out);
     if (n < bestN) { best = out; bestN = n; }
+  }
+  // Still not clean: trade places, hard part kept late, as long as it gets better.
+  const first = before.length, stop = end ? best.length - 1 : best.length, after = new Map(items.flatMap((x) => (x.step ? [[x.step.id, x.after ?? []] as const] : [])));
+  const inOrder = (o: Step[]) => { const at = new Map(o.map((s, i) => [s.id, i])); return o.every((s, i) => (after.get(s.id) ?? []).every((a) => (at.get(a) ?? -1) < i)); };
+  for (let t = 0; t < 900 && bestN > 0 && stop - first > 1; t++) {
+    const i = first + Math.floor(r() * (stop - first)), j = first + Math.floor(r() * (stop - first)); if (i === j) continue;
+    const o = [...best]; [o[i], o[j]] = [o[j], o[i]];
+    const n = faults(o); if (n <= bestN && inOrder(o)) { best = o; bestN = n; }
   }
   return best;
 }
@@ -265,7 +277,7 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
   B.forEach(intro);
 
   const items: Item[] = [];
-  const add = (step: Step | undefined, tier: number, after: (Step | undefined)[] = []) => { items.push({ step, tier, after: after.filter((x): x is Step => !!x).map((x) => x.id) }); return step; };
+  const add = (step: Step | undefined, tier: number, after: (Step | undefined)[] = [], drop?: number) => { items.push({ step, tier, drop, after: after.filter((x): x is Step => !!x).map((x) => x.id) }); return step; };
   const seenFirst = new Map<string, Step | undefined>();
   B.forEach((g) => seenFirst.set(g, add(first(g), 1)));
   // Second retrieval by ear, third harder: parts, or from the character alone. One glyph is written from memory.
@@ -277,11 +289,11 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
     add((canJoin && mk.parts(g)) || mk.glyph(g, 'char', 'meaning', 4), 3.2, [second.get(g)]);
   });
   const gapGlyph = shuffle(G.filter((g) => g !== byHeart && getGlyph(g).strokes > 2), r)[0];
-  if (gapGlyph) add(mk.missing(gapGlyph), 2.9, [second.get(gapGlyph)]);
+  if (gapGlyph) add(mk.missing(gapGlyph), 2.9, [second.get(gapGlyph)], 3);
   const heart = add(mk.write(byHeart, 'memory'), 4.3);
   // One direct contrast with a look-alike from an earlier lesson.
   const twin = G.map((g) => [g, shuffle(h.glyphs.filter((o) => look(g, o)), r)[0]]).find(([, o]) => o);
-  if (twin) { const s = mk.glyph(twin[1], 'meaning', 'char', 3); if (s?.kind === 'choose' && !s.options.includes(twin[0])) s.options[s.options.findIndex((o) => o !== twin[1])] = twin[0]; add(s, 3.4); }
+  if (twin) { const s = mk.glyph(twin[1], 'meaning', 'char', 3); if (s?.kind === 'choose' && !s.options.includes(twin[0])) s.options[s.options.findIndex((o) => o !== twin[1])] = twin[0]; add(s, 3.4, [], 2); }
 
   // Tones: the contrasts this learner confuses come first.
   const want = FIRST_TONES[h.locale];
@@ -291,8 +303,8 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
   // Words: understood first, then built.
   const knownWords = [...h.words, ...level.words];
   level.words.slice(0, 3).forEach((w, i) => {
-    const u = add(mk.chooseWord(w, i % 2 ? 'sound' : 'char', 'meaning', knownWords), 2.8);
-    if (i < 2) add(mk.word(w, i % 2 ? 'sound' : 'meaning'), 3.8, [u]);
+    const u = add(mk.chooseWord(w, i % 2 ? 'sound' : 'char', 'meaning', knownWords), 2.8, [], i === 2 ? 6 : undefined);
+    if (i < 2) add(mk.word(w, i % 2 ? 'sound' : 'meaning'), 3.8, [u], i ? 5 : undefined);
   });
 
   // Sentences: two understood examples of a new pattern, the tip, then building (R-24, R-26).
@@ -304,11 +316,11 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
     const one = add(mk.understand(list[0].id, 'char', among), 3), two = add(mk.understand((list[1] ?? list[0]).id, 'sound', among), 3.1, [one]);
     const tip = add(mk.tip(gr, list[0].id), 3.6, [one, two]);
     const todo = (list.length > 2 ? [list[2], list[0]] : [list[1] ?? list[0], list[0]]).filter((x, i, a) => a.indexOf(x) === i);
-    todo.forEach((s, i) => add(mk.order(s.id, i ? 'sound' : 'meaning'), 4.4 + i * 0.6, [tip]));
-    const gapIn = list[list.length - 1]; if (list.length > 1) add(mk.cloze(gapIn.id), 4.1, [tip]);
+    todo.forEach((s, i) => add(mk.order(s.id, i ? 'sound' : 'meaning'), 4.4 + i * 0.6, [tip], i ? 1 : undefined));
+    const gapIn = list[list.length - 1]; if (list.length > 1) add(mk.cloze(gapIn.id), 4.1, [tip], 3.5);
   }
-  builds.slice(0, 3).forEach((id, i) => { const u = i === 0 ? add(mk.understand(id, 'sound', among), 3) : undefined; add(mk.order(id, i % 2 ? 'sound' : 'meaning'), 4.4 + i * 0.4, [u]); });
-  add(mk.match(G), 3.6, [...seenFirst.values()]);
+  builds.slice(0, 3).forEach((id, i) => { const u = i === 0 ? add(mk.understand(id, 'sound', among), 3) : undefined; add(mk.order(id, i % 2 ? 'sound' : 'meaning'), 4.4 + i * 0.4, [u], i ? 3 + i : undefined); });
+  add(mk.match(G), 3.6, [...seenFirst.values()], 4);
 
   // Ends on something made by the learner: a sentence, or a character from memory.
   const end = items.filter((x) => x.step?.kind === 'order').sort((a, b) => b.tier - a.tier)[0]?.step ?? heart;
@@ -316,6 +328,9 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
   const share = () => { const all = [...head, ...items.flatMap((x) => x.step ?? [])]; return all.filter(isRetrieval).length / all.length; };
   const count = (g: string) => items.filter((x) => x.step && glyphOf(x.step) === g).length + head.filter((s) => isRetrieval(s) && glyphOf(s) === g).length;
   for (const g of toned.slice(1)) if (share() < 0.72 && count(g) < 5) add(mk.tone(g), 3, [second.get(g)]);
+  // Three to five minutes: optional rounds go first when a lesson has many words and sentences.
+  const all = () => [...head, ...items.flatMap((x) => x.step ?? [])];
+  for (const x of [...items].filter((y) => y.drop && y.step && y.step !== end).sort((a, b) => b.drop! - a.drop!)) { if (seconds(all()) <= 315) break; const was = x.step; x.step = undefined; if (share() < 0.7) x.step = was; }
   const steps = arrange(head, items, r, end);
   return steps;
 }

@@ -133,8 +133,11 @@ export function hookStart(m: readonly Pt[]): number {
 
 interface Fit { pos: number; shape: number; cos: number; start: number; end: number; err: number }
 
-function fit(user: Pt[], median: readonly Pt[], leniency: number): Fit {
+const FAR: Fit = { pos: Infinity, shape: Infinity, cos: Infinity, start: Infinity, end: Infinity, err: Infinity };
+/** `limit` skips the slow part when the ends alone already rule the stroke out. */
+function fit(user: Pt[], median: readonly Pt[], leniency: number, limit = Infinity): Fit {
   const m = resample(median), len = pathLength(median);
+  if (limit < Infinity) { const tol = (130 + len * 0.13) * leniency * limit; if (dist(user[0], m[0]) > tol || dist(user[N - 1], m[N - 1]) > tol * 1.25) return FAR; }
   const cu = centre(user), cm = centre(m);
   const spread = (p: Pt[], c: Pt) => Math.sqrt(p.reduce((s, q) => s + (q[0] - c[0]) ** 2 + (q[1] - c[1]) ** 2, 0) / p.length) || 1;
   const k = Math.min(1.7, Math.max(0.6, spread(m, cm) / spread(user, cu)));
@@ -150,11 +153,11 @@ function fit(user: Pt[], median: readonly Pt[], leniency: number): Fit {
 }
 
 /** Best fit over the full stroke and, when it ends in a hook, the stroke without it. */
-function bestFit(user: Pt[], median: readonly Pt[], leniency: number): Fit & { noHook: boolean } {
-  const full = { ...fit(user, median, leniency), noHook: false };
+function bestFit(user: Pt[], median: readonly Pt[], leniency: number, limit = Infinity): Fit & { noHook: boolean } {
+  const full = { ...fit(user, median, leniency, limit), noHook: false };
   const h = hookStart(median);
   if (h < 0) return full;
-  const cut = { ...fit(user, median.slice(0, h + 1), leniency), noHook: true };
+  const cut = { ...fit(user, median.slice(0, h + 1), leniency, limit), noHook: true };
   return cut.err < full.err * 0.9 ? cut : full;
 }
 
@@ -174,7 +177,6 @@ export function gradeStroke(points: readonly Pt[], median: readonly Pt[], opts: 
   const rough = roughness(clean, user) > 24 + len * 0.02 || pathLength(steps) > len * 1.5 + 90;
   const mine = bestFit(user, median, leniency);
   const score = Math.max(0, Math.min(1, 1.15 - mine.err * 0.65));
-  const back = bestFit([...user].reverse(), median, leniency);
   const ratio = len / want;
 
   // Is it clearly another stroke of this character?
@@ -183,7 +185,7 @@ export function gradeStroke(points: readonly Pt[], median: readonly Pt[], opts: 
     if (j === index) return;
     const r = len / pathLength(m);
     if (r < 0.55 || r > 1.6) return;
-    const f = bestFit(user, m, 1).err;
+    const f = bestFit(user, m, 1, 0.8).err;
     if (f < otherErr) { otherErr = f; other = j; }
   });
   const passes = !rough && mine.err <= 1 && ratio >= (want < 200 ? 0.35 : 0.5) && ratio <= (want < 200 ? 2 : 1.5);
@@ -192,6 +194,7 @@ export function gradeStroke(points: readonly Pt[], median: readonly Pt[], opts: 
   if (clearlyOther) return no(other > index ? 'order' : 'repeat', score, other);
   if (passes) return { ok: true, reason: 'ok', score, missedHook: mine.noHook || undefined };
 
+  const back = bestFit([...user].reverse(), median, leniency);
   if (back.err <= 1.1 && ratio >= 0.45 && ratio <= 1.8) return no('direction', score);
   if (ratio > 1.5 && mine.start <= 1) return no(joined(user, all, index) ? 'long' : 'shape', score);
   const moves = mine.shape <= 1.1 && mine.cos <= 1.1;
