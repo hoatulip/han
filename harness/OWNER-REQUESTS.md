@@ -25,3 +25,4 @@ Every visible design choice traces to a line here. Intent is paraphrased.
 | O-20 | Publish the first beta as a GitHub Pages site. | Workflow ready on the shell lane, waiting for the gate |
 | O-21 | The anime and painted-film style must itself pass. | In progress (checks F1 to F7, harness/panel/ART-LOOP.md) |
 | O-22 | Imagery may spill over the background, with the character grounded in the foreground. Linguist and creative director design it together as a squad. | In progress (three layers, card squad, harness/panel/ART-LOOP.md) |
+| O-23 | Work on its own up to the usage limits, save before they hit, and continue when they reset. | Done: snapshots, hourly check, harness/RESUME.md |
