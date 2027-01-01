@@ -126,7 +126,7 @@ export function hookStart(m: readonly Pt[]): number {
   // A sweep down to the left never ends in a hook; the turn there is an artefact of how the data was traced.
   const body = resample(m.slice(0, at + 1), 20), leg = unit(body[11], body[19]);
   const deg = (v: Pt) => (Math.atan2(v[1], v[0]) * 180) / Math.PI;
-  const ang = deg(leg), tip = deg(unit(m[at], m[m.length - 1]));
+  const ang = deg(leg), far = m.slice(at).reduce((a, b) => (b[0] > a[0] ? b : a)), tip = deg(unit(far, m[m.length - 1]));
   // A short straight drop after a level line is the side of a flat box (the top of 中), not a hook.
   return ang > 118 || ang < -150 || (Math.abs(ang) < 30 && tip > 65 && tip < 121) ? -1 : at;
 }
