@@ -25,7 +25,7 @@
   const resample = (p, n) => { const L = [0]; for (let i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); const T = L.at(-1), o = []; let j = 1; for (let i = 0; i < n; i++) { const t = (T * i) / (n - 1); while (j < p.length - 1 && L[j] < t) j++; const u = (t - L[j - 1]) / (L[j] - L[j - 1] || 1); o.push([lerp(p[j - 1][0], p[j][0], u), lerp(p[j - 1][1], p[j][1], u)]); } o.len = T; return o; };
 
   class Kit {
-    constructor(glyph, px = 1024) { this.g = glyph; this.px = px; this.k = px / VIEW[2]; this.bg = this.canvas(); this.fl = this.canvas(); this.fig = this.canvas(); this.c = this.bg; this.ribs = {}; }
+    constructor(glyph, px = 1024) { this.g = glyph; this.px = px; this.k = px / VIEW[2]; this.bg = this.canvas(); this.fl = this.canvas(); this.fig = this.canvas(); this.fr = this.canvas(); this.c = this.bg; this.ribs = {}; }
     canvas() { const c = document.createElement('canvas'); c.width = c.height = this.px; const x = c.getContext('2d'); x.setTransform(this.k, 0, 0, this.k, -VIEW[0] * this.k, -VIEW[1] * this.k); x.lineJoin = x.lineCap = 'round'; return x; }
     /** run fn with drawing directed to another canvas */
     on(ctx, fn) { const o = this.c; this.c = ctx; fn(ctx); this.c = o; return ctx; }
@@ -93,6 +93,30 @@
     }
     /** far hill: a soft painted silhouette that dissolves downward into mist */
     hill(pts, top, foot, { y0, y1, seed = 1, r = 7, a = 1 } = {}) { const d = catmull(pts, 12); const t = this.canvas(); this.on(t, () => this.form((c) => { c.fillStyle = '#000'; this.trace([rough([...d, [1200, 1200], [-200, 1200]], r, 46, seed)]); c.fill(); }, (c) => { c.fillStyle = this.grad(0, y0, 0, y1, [0, top], [1, foot]); c.fillRect(-100, -100, 1300, 1300); this.dabs({ box: [-80, y0, 1100, y1], n: 260, len: 90, w: 13, dir: (X, Y) => 0.5 * fbm(X / 200, Y / 100, seed) + 0.1, col: (X, Y) => mix(top, foot, clamp((Y - y0) / (y1 - y0) + 0.25 * fbm(X / 80, Y / 60, seed + 2))), a: 0.4, seed }); })); this.stamp(t, this.c, a); }
+    /** distance to the edge of a drawn form and the direction that edge faces, for light from the top left */
+    relief(mask) {
+      const n = 287, q = document.createElement('canvas'); q.width = q.height = n; const x = q.getContext('2d', { willReadFrequently: true }); x.drawImage(mask.canvas, 0, 0, n, n); const a = x.getImageData(0, 0, n, n).data, u = VIEW[2] / n; const d = new Float32Array(n * n); for (let i = 0; i < d.length; i++) d[i] = a[i * 4 + 3] > 127 ? 1e6 : 0;
+      const g = (i, j, w) => { if (d[j] + w < d[i]) d[i] = d[j] + w; }; for (let y = 1; y < n - 1; y++) for (let X = 1; X < n - 1; X++) { const i = y * n + X; if (d[i]) { g(i, i - 1, 1); g(i, i - n, 1); g(i, i - n - 1, 1.414); g(i, i - n + 1, 1.414); } } for (let y = n - 2; y > 0; y--) for (let X = n - 2; X > 0; X--) { const i = y * n + X; if (d[i]) { g(i, i + 1, 1); g(i, i + n, 1); g(i, i + n + 1, 1.414); g(i, i + n - 1, 1.414); } }
+      const at = (X, Y) => d[clamp(Y, 0, n - 1) * n + clamp(X, 0, n - 1)];
+      return (X, Y) => { const i = Math.round((X - VIEW[0]) / u), j = Math.round((Y - VIEW[1]) / u); const gx = at(i + 3, j) - at(i - 3, j), gy = at(i, j + 3) - at(i, j - 3), L = Math.hypot(gx, gy) || 1; return { d: at(i, j) * u, light: (gx * 0.66 + gy * 0.75) / L }; };
+    }
+    /** clean two-tone form with a painted surface: cloth, skin, fur, metal. pal = [shade, base, light]; shades = extra shadow shapes, folds = pulled lines */
+    skin(d, pal, { seed = 1, dir = 1.4, r = 2.4, edge = 26, lit = 0.62, dark = -0.3, folds = [], shades = [], lights = [], n = 1, grain = 0.35 } = {}) {
+      const ds = [].concat(d), each = () => ds.forEach((q) => this.fill(q, '#000', { r })); const m0 = this.canvas(); this.on(m0, each); const R = this.relief(m0); const ps = ds.flatMap((q) => this.P(q, 0).flat()), X = ps.map((q) => q[0]), Y = ps.map((q) => q[1]), box = [Math.min(...X), Math.min(...Y), Math.max(...X), Math.max(...Y)], area = (box[2] - box[0]) * (box[3] - box[1]); const D = typeof dir === 'function' ? dir : () => dir;
+      this.form(each, (c) => { c.fillStyle = css(pal[1]); c.fillRect(-100, -100, 1300, 1300);
+        this.dabs({ box, n: Math.round(area / 60 * n), len: 40, w: 6, dir: (x, y) => D(x, y) + 0.3 * fbm(x / 50, y / 50, seed), col: (x, y) => { const q = R(x, y); if (!q.d) return null; const e = clamp(1 - q.d / edge), v = q.light * e + grain * fbm(x / 40, y / 50, seed); return v > lit ? pal[2] : v < dark ? pal[0] : mix(pal[1], v > 0 ? pal[2] : pal[0], Math.abs(v) * 0.35); }, a: 0.7, dry: 0.3, jit: 0.014, seed });
+        shades.forEach((q, k) => this.fill(q, pal[0], { a: 0.85, r: 3, seed: seed + k })); lights.forEach((q, k) => this.fill(q, pal[2], { a: 0.9, r: 3, seed: seed + k }));
+        folds.forEach(([q, w, col], k) => this.pull(line(q), (t) => w * Math.sin(Math.PI * clamp(t * 0.92 + 0.06)) ** 0.7 + 0.3, col || pal[0], { a: 0.95, dry: 0.12, seed: seed + k, n: Math.max(5, Math.round(w * 1.6)) })); });
+    }
+    /** an organic limb grown from true stroke i: widths scaled, ends drawn out to tips */
+    limb(i, { grow = 8, w = () => 1, a = 0, b = 0, ta = 0.5, tb = 0.3, n = 60, t0 = 0, t1 = 1, bendA = 0, bendB = 0 } = {}) {
+      const L = [], Rr = [], f = this.rib(i); const sub = (t, s) => { const q = (s > 0 ? w(t, 1) : w(t, -1)); const p = this.at(i, t, s * q, grow); return p; };
+      for (let k = 0; k <= n; k++) { const t = lerp(t0, t1, k / n); L.push(sub(t, 1)); Rr.unshift(sub(t, -1)); }
+      const end = (t, len, bend, sg) => { const q = f[Math.round(clamp(t) * (f.length - 1))], p = this.at(i, t, 0); return [p[0] + sg * q.t[0] * len + q.n[0] * bend, p[1] + sg * q.t[1] * len + q.n[1] * bend]; };
+      const q3 = (p0, c, p1) => Array.from({ length: 8 }, (_, k) => { const u = (k + 1) / 9; return [0, 1].map((j) => (1 - u) ** 2 * p0[j] + 2 * u * (1 - u) * c[j] + u * u * p1[j]); });
+      const out = [...L]; if (b) { const tip = end(t1, b, bendB, 1), m = end(t1, b * tb, bendB * 0.2, 1); const o = [L.at(-1)[0] - this.at(i, t1, 0)[0], L.at(-1)[1] - this.at(i, t1, 0)[1]]; out.push(...q3(L.at(-1), [m[0] + o[0], m[1] + o[1]], tip), tip, ...q3(tip, [m[0] - o[0], m[1] - o[1]], Rr[0])); } out.push(...Rr);
+      if (a) { const tip = end(t0, a, bendA, -1), m = end(t0, a * ta, bendA * 0.2, -1), o = [L[0][0] - this.at(i, t0, 0)[0], L[0][1] - this.at(i, t0, 0)[1]]; out.push(...q3(Rr.at(-1), [m[0] - o[0], m[1] - o[1]], tip), tip, ...q3(tip, [m[0] + o[0], m[1] + o[1]], L[0])); } return [out];
+    }
     /** paper tooth and pigment settling over the finished card */
     finish(c, a = 1) { const im = c.getImageData(0, 0, this.px, this.px), d = im.data, k = this.px / 384; for (let y = 0; y < this.px; y++) for (let x = 0; x < this.px; x++) { const o = (y * this.px + x) * 4; if (!d[o + 3]) continue; const v = (noise(x / (1.5 * k), y / (1.5 * k), 5) * 3.2 + noise(x / (7 * k), y / (5 * k), 9) * 2.6 + noise(x / (46 * k), y / (34 * k), 11) * 3) * a; d[o] += v; d[o + 1] += v; d[o + 2] += v * 0.9; } c.putImageData(im, 0, 0); }
   }
