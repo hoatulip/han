@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import type { BossLevel, BrushLevel, LessonLevel, Locale } from '@/contract/types';
-import { allLevels, getGlyph, getSentence, getWord } from '@/content';
+import { allLevels, getGlyph, getSentence, getWord, glyphs } from '@/content';
+import { BOSSES } from '@/learn/bosses';
 import { adapt, answer, buildBoss, buildBrush, buildRecall, buildSession, currentStep, fromSoundAlone, glyphOf, historyBefore, isRetrieval, LOOKALIKES, orderOk, plain, progress, result, showsPicture, startRun, type History, type Step, type StepOf } from '@/learn/session';
 
-const CURR = ['日月山水', '人口大小', '火木林明', '我你好女', '子妈爸是', '不很家们', '一二三个', '吃喝米茶', '鱼有要吗', '马羊鸟狗', '手目耳心', '猫只爱看', '门车上下', '来去在中', '国学文回', '今天年生', '雨雪风的', '了会想和'].map((x) => [...x]);
+const CURR = ['日月山水', '人口大小', '火木林明', '你好女子', '我是妈爸', '不很家们', '一二三两个', '吃喝米茶', '鱼有要吗', '马羊鸟狗', '手目耳心', '猫只爱看', '门车上下', '来去在中', '国学文回', '今天年生', '雨雪风的', '了会想和'].map((x) => [...x].filter((c) => glyphs.some((g) => g.id === c)));
 const real = allLevels.filter((l): l is LessonLevel => l.kind === 'lesson');
 // Glyph-only lessons for the whole curriculum, so this lane's rules are tested even where the content is still arriving.
 const cases: { level: LessonLevel; h: (l: Locale) => History }[] = [
@@ -81,12 +82,16 @@ describe('lesson sessions, every lesson, both languages, 25 seeds', () => {
 });
 
 describe('boss, brush and recall', () => {
-  it('boss has at least 8 rounds with one character from memory and ends on the hardest thing', () => {
-    for (const l of allLevels.filter((x): x is BossLevel => x.kind === 'boss')) for (let seed = 1; seed < 60; seed++) {
-      const s = buildBoss(l, historyBefore(l, 'en'), seed); expect(s.length, l.id).toBeGreaterThanOrEqual(l.glyphs.length >= 8 ? 8 : 5);
-      expect(s.filter((x) => x.kind === 'write' && x.mode === 'memory')).toHaveLength(1); expect(s.every(isRetrieval)).toBe(true);
-      if (l.sentences.length) expect(s.at(-1)!.kind).toBe('order');
+  it('every boss spec makes a readable fight: one attack, one twist, a written finish', () => {
+    const level = allLevels.find((x): x is BossLevel => x.kind === 'boss')!, h = historyBefore(level, 'en');
+    for (const l of allLevels.filter((x): x is BossLevel => x.kind === 'boss')) for (const spec of [...Object.values(BOSSES), ...(['read', 'parts', 'cloze'] as const).map((attack) => ({ attack, twist: 'missing' as const, rounds: [4, 3] as [number, number] }))]) for (let seed = 1; seed < 20; seed++) {
+      const s = buildBoss(l, historyBefore(l, 'en'), seed, spec); expect(s.length, l.id).toBeGreaterThanOrEqual(8);
+      expect(s.at(-1)).toMatchObject({ kind: 'write', mode: 'memory', phase: 2 }); expect(s.every(isRetrieval)).toBe(true); expect(s.map((x) => x.phase)).toEqual([...s.map((x) => x.phase)].sort());
+      if (l.sentences.length) expect(s.some((x) => x.kind === 'order')).toBe(true);
     }
+    let run = startRun(buildBoss(level, h, 1)); const seen: Step[] = [];
+    for (let s = currentStep(run); s; s = currentStep(run)) { seen.push(s); run = answer(run, { correct: s.phase === 2, ms: 1, hinted: false, reviews: [] }); }
+    expect(seen.at(-1)).toMatchObject({ phase: 2 }); expect(seen.filter((x) => x.phase === 2)).toHaveLength(1);
   });
   it('brush goes trace, help, memory for every character', () => {
     for (const l of allLevels.filter((x): x is BrushLevel => x.kind === 'brush')) { const s = buildBrush(l, historyBefore(l, 'en'), 1) as StepOf<'write'>[]; for (const g of l.glyphs) expect(s.filter((x) => x.glyph === g).map((x) => x.mode)).toEqual(['trace', 'help', 'memory']); }

@@ -2,16 +2,17 @@
 // Rule numbers (R-01 ...) refer to docs/research/DESIGN-RULES.md.
 import type { BossLevel, BrushLevel, Glyph, LessonLevel, Level, Locale, ReviewEvent, Sentence, Skill, Word } from '@/contract/types';
 import { allLevels, getGlyph, getGrammar, getSentence, getWord, glyphs, sentences, words } from '@/content';
+import { BOSSES, type Attack, type BossSpec } from './bosses';
 
 export type ItemType = ReviewEvent['itemType'];
 export interface ItemRef { type: ItemType; id: string }
-type Base = { id: string; retry?: number };
+type Base = { id: string; retry?: number; /** boss fights: 0 attack, 1 twist, 2 finish */ phase?: 0 | 1 | 2; /** stays last */ pin?: boolean };
 export type Step = Base & (
-  | { kind: 'meet'; glyph: string; morph: boolean; onBoard: boolean }
+  | { kind: 'meet'; glyph: string; morph: boolean; onBoard: boolean; newParts: string[] }
   | { kind: 'write'; glyph: string; mode: 'trace' | 'help' | 'memory'; last?: boolean }
   | { kind: 'missing'; glyph: string; stroke: number }
   | { kind: 'tip'; grammar: string; example: string }
-  | { kind: 'choose'; item: ItemRef; ask: 'picture' | 'meaning' | 'char' | 'sound'; want: 'char' | 'meaning'; options: string[] }
+  | { kind: 'choose'; item: ItemRef; ask: 'oracle' | 'meaning' | 'char' | 'sound'; want: 'char' | 'meaning'; options: string[] }
   | { kind: 'tone'; glyph: string; options: (1 | 2 | 3 | 4)[] }
   | { kind: 'match'; glyphs: string[]; order: string[] }
   | { kind: 'parts'; glyph: string; options: string[] }
@@ -42,6 +43,8 @@ const uniq = <T,>(a: T[]) => [...new Set(a)];
 /** Characters learners mix up. Kept apart at first, then contrasted on purpose (R-12). */
 export const LOOKALIKES: string[][] = [['日', '目', '白'], ['大', '天'], ['人', '八', '大', '个'], ['木', '禾', '米', '林', '本'], ['马', '鸟'], ['子', '了', '好', '学'], ['手', '看'], ['爸', '爱'], ['妈', '吗'],
   ['门', '们'], ['车', '年'], ['今', '会'], ['日', '月', '明'], ['上', '下'], ['二', '三', '一'], ['山', '出'], ['水', '小', '木'], ['回', '国', '口'], ['狗', '猫'], ['雨', '雪'], ['吃', '喝', '吗'], ['我', '找'], ['不', '木'], ['火', '人'], ['和', '想'], ['来', '米'], ['去', '会'], ['在', '有'], ['是', '明']];
+/** Never offered against each other in a gap: in speech both can be right, or the difference needs a longer explanation. */
+const BOTH_FIT = [['个', '只'], ['二', '两'], ['会', '要', '想'], ['是', '很'], ['爱', '想', '要']];
 const look = (a: string, b: string) => LOOKALIKES.some((s) => s.includes(a) && s.includes(b));
 
 // ---------- history from the curriculum ----------
@@ -92,7 +95,7 @@ export class Maker {
   private old = (x: string) => this.h.glyphs.includes(x);
   setPool(p: string[]) { this.pool = p; }
 
-  glyph(id: string, ask: 'picture' | 'meaning' | 'char' | 'sound', want: 'char' | 'meaning', count = 4): Step | undefined {
+  glyph(id: string, ask: 'oracle' | 'meaning' | 'char' | 'sound', want: 'char' | 'meaning', count = 4): Step | undefined {
     const wrong = distractors(id, this.pool, count - 1, ask === 'sound' ? 'sound' : 'shape', (o) => this.old(o) || this.old(id), this.r);
     return wrong.length ? { id: this.id('c'), kind: 'choose', item: { type: 'glyph', id }, ask, want, options: shuffle([id, ...wrong], this.r) } : undefined;
   }
@@ -112,7 +115,9 @@ export class Maker {
     const g = getGlyph(glyph);
     // A picture morph only where the character really was a picture or a sign (R-15). Others are shown as parts joining.
     const morph = g.parts.length < 2 || ['pictograph', 'ideograph', 'loan'].includes(g.kind);
-    return { id: this.id('m'), kind: 'meet', glyph, morph, onBoard: onBoardBefore(glyph, this.level) };
+    // Parts nobody has introduced yet get their own short card first (R-13).
+    const known = new Set([...this.pool, ...this.pool.flatMap((x) => getGlyph(x).parts)]);
+    return { id: this.id('m'), kind: 'meet', glyph, morph, onBoard: onBoardBefore(glyph, this.level), newParts: uniq(g.parts).filter((x) => !known.has(x)) };
   }
   match(list: string[]): Step | undefined {
     const ok: string[] = [];
@@ -130,7 +135,7 @@ export class Maker {
   word(id: string, ask: 'meaning' | 'sound'): Step | undefined {
     const w = getWord(id);
     if (w.glyphs.length < 2) return undefined;
-    const wrong = distractors(w.glyphs[0], this.pool.filter((x) => !w.glyphs.includes(x)), 4 - Math.min(3, w.glyphs.length), 'shape', this.old, this.r);
+    const wrong = distractors(w.glyphs[0], this.pool.filter((x) => !w.glyphs.some((y) => y === x || getGlyph(y).pinyin === getGlyph(x).pinyin)), 4 - Math.min(3, w.glyphs.length), 'shape', this.old, this.r);
     return { id: this.id('wb'), kind: 'word', word: id, ask, options: shuffle([...w.glyphs, ...wrong], this.r) };
   }
   chooseWord(id: string, ask: 'meaning' | 'char' | 'sound', want: 'char' | 'meaning', among: string[]): Step | undefined {
@@ -160,7 +165,7 @@ export class Maker {
     if (t.length < 3 || !spots.length) return undefined;
     const gap = spots[Math.floor(this.r() * spots.length)];
     // Words of the same sentence are left out: they would make the gap a puzzle about the line, not the word.
-    const wrong = distractors(t[gap], this.pool.filter((x) => !t.join('').includes(x)), 2, 'shape', this.old, this.r);
+    const wrong = distractors(t[gap], this.pool.filter((x) => !t.join('').includes(x) && !BOTH_FIT.some((b) => b.includes(x) && b.includes(t[gap]))), 2, 'shape', this.old, this.r);
     return wrong.length ? { id: this.id('z'), kind: 'cloze', sentence: id, gap, options: shuffle([t[gap], ...wrong], this.r) } : undefined;
   }
 }
@@ -170,7 +175,7 @@ export const orderOk = (s: Sentence, tokens: string[]) => [s.tokens, ...(s.altOr
 // ---------- what a step asks of memory ----------
 export const isRetrieval = (s: Step) => !(s.kind === 'meet' || s.kind === 'tip' || (s.kind === 'write' && s.mode === 'trace'));
 export const fromSoundAlone = (s: Step) => s.kind === 'tone' || ('ask' in s && s.ask === 'sound');
-export const showsPicture = (s: Step) => s.kind === 'choose' && s.ask === 'picture';
+export const showsPicture = (s: Step) => s.kind === 'choose' && s.ask === 'oracle';
 /** The single glyph a step retrieves, if it is about one glyph. */
 export const glyphOf = (s: Step): string | undefined =>
   s.kind === 'choose' ? (s.item.type === 'glyph' ? s.item.id : undefined) : s.kind === 'tone' || s.kind === 'parts' || s.kind === 'write' || s.kind === 'missing' || s.kind === 'meet' ? s.glyph : undefined;
@@ -251,9 +256,10 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
   A.forEach(intro);
   let pictures = 0;
   const first = (g: string) => {
-    const pic = pictures < 2 && (mk.meet(g) as StepOf<'meet'>).morph && getGlyph(g).parts.length < 2;
+    // The old shape is a fair question only where an old shape is on record and really was a picture.
+    const pic = pictures < 2 && getGlyph(g).originConfidence === 'attested' && ['pictograph', 'ideograph'].includes(getGlyph(g).kind);
     if (pic) pictures++;
-    return mk.glyph(g, pic ? 'picture' : 'meaning', 'char', firstLesson && pool.length < 4 ? 2 : 3);
+    return mk.glyph(g, pic ? 'oracle' : 'meaning', 'char', firstLesson && pool.length < 4 ? 2 : 3);
   };
   shuffle(A, r).forEach((g) => { const s = first(g); if (s) head.push(s); });
   B.forEach(intro);
@@ -324,26 +330,30 @@ export function buildBrush(level: BrushLevel, h: History, seed: number): Step[] 
   return out;
 }
 
-export function buildBoss(level: BossLevel, h: History, seed: number): Step[] {
+/** A fight: rounds of the boss's attack, rounds of its twist, then one character from memory. Any kind of round that the level
+ *  cannot fill falls back to reading, so a boss always has its full length. */
+export function buildBoss(level: BossLevel, h: History, seed: number, spec: BossSpec = BOSSES[level.world]): Step[] {
   const r = rng(seed), pool = uniq([...h.glyphs, ...level.glyphs]), mk = new Maker(r, level, h, pool);
-  const G = shuffle(level.glyphs, r), W = shuffle(level.words, r), S = shuffle(level.sentences, r), items: { step: Step | undefined; tier: number }[] = [];
-  const allS = uniq([...h.sentences, ...level.sentences]), allW = uniq([...h.words, ...level.words]);
-  const paired = G.filter((g) => pool.some((o) => look(g, o))), next = (() => { const q = uniq([...paired.slice(0, 2), ...G]); return () => q.shift(); })();
-  const use = (f: (g: string) => Step | undefined, tier: number) => { const g = next(); if (g) items.push({ step: f(g), tier }); };
-  use((g) => mk.glyph(g, 'meaning', 'char', 4), 1);
-  use((g) => mk.glyph(g, 'sound', 'char', 4), 1.5);
-  use((g) => mk.parts(g) ?? mk.glyph(g, 'char', 'meaning', 4), 2);
-  if (W[0]) items.push({ step: mk.word(W[0], 'meaning') ?? mk.chooseWord(W[0], 'sound', 'meaning', allW), tier: 2.5 });
-  if (S[0]) items.push({ step: mk.understand(S[0], 'sound', allS) ?? mk.cloze(S[0]), tier: 2 });
-  if (S[1]) items.push({ step: mk.order(S[1], 'meaning'), tier: 3 });
-  const pen = G.filter((g) => getGlyph(g).strokes <= 8);
-  const w = pen.find((g) => !items.some((x) => x.step && glyphOf(x.step) === g)) ?? pen[0];
-  if (w) items.push({ step: mk.write(w, 'memory'), tier: 3.4 });
-  if (S[2]) items.push({ step: mk.cloze(S[2]) ?? mk.order(S[2], 'sound'), tier: 3.8 });
-  const fin = S[3] ?? S[0]; if (fin) items.push({ step: mk.order(fin, S[3] ? 'sound' : 'meaning'), tier: 9 });
-  const end = items[items.length - 1]?.tier === 9 ? items[items.length - 1].step : undefined;
-  while (items.filter((x) => x.step).length < 8) { const g = next(); if (!g) break; items.push({ step: mk.glyph(g, 'char', 'meaning', 4), tier: 2.2 }); }
-  return arrange([], items, r, end);
+  const S = uniq([...h.sentences, ...level.sentences]);
+  const wheel = <T,>(list: T[]) => { let q = shuffle(list, r); return (ok: (x: T) => boolean = () => true) => { const i = q.findIndex(ok); return i < 0 ? undefined : q.splice(i, 1)[0]; }; };
+  // Characters with a look-alike come first: a boss tests what is easy to mix up.
+  const G = (() => { const q = shuffle(level.glyphs, r).sort((a, b) => +pool.some((o) => look(b, o)) - +pool.some((o) => look(a, o))); return (ok: (x: string) => boolean = () => true) => { const i = q.findIndex(ok); return i < 0 ? undefined : q.splice(i, 1)[0]; }; })();
+  const own = wheel(level.sentences), anyW = wheel(level.words);
+  const finish = [spec.finish, ...level.glyphs].find((g): g is string => !!g && pool.includes(g) && getGlyph(g).strokes <= 9) ?? level.glyphs[0];
+  const read = (i: number): Step | undefined => { const g = G((x) => x !== finish) ?? level.glyphs[i % level.glyphs.length]; return mk.glyph(g, i % 2 ? 'char' : 'meaning', i % 2 ? 'meaning' : 'char', 4); };
+  const make = (a: Attack, i: number): Step | undefined => {
+    if (a === 'listen') { const s = i % 3 === 2 ? own() : undefined; const g = G((x) => x !== finish); return (s && mk.understand(s, 'sound', S)) || (g ? mk.glyph(g, 'sound', 'char', 4) : undefined); }
+    if (a === 'missing') { const g = G((x) => x !== finish && getGlyph(x).strokes > 2); return g ? mk.missing(g) : undefined; }
+    if (a === 'parts') { const g = G((x) => x !== finish && getGlyph(x).parts.length === 2); return g ? mk.parts(g) : undefined; }
+    if (a === 'cloze') { const s = own(); return s ? mk.cloze(s) : undefined; }
+    if (a === 'order') { const s = own(); if (s) return mk.order(s, i % 3 === 2 ? 'sound' : 'meaning'); const w = anyW(); return w ? mk.word(w, 'meaning') : undefined; }
+    return read(i);
+  };
+  const phase = (a: Attack, n: number, at: 0 | 1): Step[] => { const list = Array.from({ length: n }, (_, i) => make(a, i) ?? read(i)).filter((x): x is Step => !!x); return list.map((s) => ({ ...s, phase: at })); };
+  const one = phase(spec.attack, spec.rounds[0], 0), two = phase(spec.twist, spec.rounds[1], 1);
+  // Every fight builds at least one sentence, whatever the attacks are.
+  if (![...one, ...two].some((s) => s.kind === 'order') && level.sentences.length) { const s = mk.order(own() ?? level.sentences[0], 'meaning'); if (s) two.push({ ...s, phase: 1 }); }
+  return [...one, ...two, { ...mk.write(finish, 'memory', true), phase: 2, pin: true }];
 }
 
 export function buildRecall(all: { itemId: string; itemType: ItemType; skill: Skill }[], h: History, seed: number): Step[] {
@@ -381,7 +391,9 @@ export function answer(run: Run, a: Omit<Answer, 'step'>): Run {
   const queue = [...run.queue];
   if (!a.correct && isRetrieval(step) && (step.retry ?? 0) < RETRIES) {
     const again = again_(step);
-    queue.splice(Math.min(queue.length, run.at + 5), 0, again);
+    // The finishing move of a boss stays last.
+    const pin = queue.findIndex((s, i) => i > run.at && s.pin);
+    queue.splice(Math.min(queue.length, run.at + 5, pin < 0 ? Infinity : pin), 0, again);
   }
   return { ...run, queue, at: run.at + 1, answers: [...run.answers, { ...a, step }] };
 }
