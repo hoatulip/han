@@ -3,6 +3,9 @@
 import { render } from 'preact';
 import * as Art from '@/art';
 import { glyphOnPage } from '@/art/kit';
+import worlds from '@/content/data/worlds.json';
+// @ts-expect-error plain script, shared with the tests
+import { matrixOf } from './vision.mjs';
 
 const q = new URLSearchParams(location.search);
 const sheet = q.get('sheet') ?? 'ui';
@@ -39,13 +42,17 @@ function Spirits() {
     </div>)}</div>;
 }
 const all = '日月山水人口大小火木林明我你好女子妈爸是不很家们一二三两个吃喝米茶鱼有要吗马羊鸟狗手目耳心猫只爱看门车上下来去在中国学文回今天年生雨雪风的了会想和亻父巴宀豕尔乞八囗玉相禾云白勺彐彳艮犭句苗氵';
-/** Every tile large, then mock boards at 40 px as they appear in play. */
+const sets = (worlds as { levels: { kind: string; id: string; tiles?: string[]; size?: { cols: number; rows: number } }[] }[]).flatMap(w => w.levels.filter(l => l.kind === 'puzzle'));
+/** Every piece large, then each real board of the game at 48 px, and the same boards as red-green colour-blind players see them. */
 function Tiles() {
-  const boards = ['日月山水木人', '女子口马亻尔', '父巴宀豕门口', '口乞禾米一八', '犭句苗手目口', '囗玉口一大人', '雨彐人云相心', '禾口白勺彳艮'];
-  return <div style={{ padding: '12px', background: '#f3ecd6' }}>
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>{ids(all).map(id => <Art.TileArt id={id} size={+(q.get('size') ?? 84)} />)}</div>
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginTop: '14px' }}>{boards.map((b, k) => <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 44px)', gap: '1px', background: '#3c5a52', padding: '6px', borderRadius: '14px' }}>
-      {Array.from({ length: 49 }, (_, i) => <span style={{ display: 'grid', placeItems: 'center', height: '44px', background: '#ffffff14', borderRadius: '9px' }}><Art.TileArt id={[...b][(i * 7 + (i * i >> 2) + k + (i / 7 | 0)) % 6]} size={40} /></span>)}</div>)}</div></div>;
+  const only = q.get('only'), ground = q.get('ground') ?? '#d3dccb';
+  const board = (l: typeof sets[number], k: number) => <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 48px)', background: ground, padding: '4px', borderRadius: '6px' }}>
+    {Array.from({ length: 24 }, (_, i) => <span style={{ display: 'grid', placeItems: 'center', height: '48px' }}><Art.TileArt id={l.tiles![(i * 7 + (i * i >> 2) + k + (i / 6 | 0)) % l.tiles!.length]!} size={45} /></span>)}</div>;
+  const row = (eye: string) => <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '14px', filter: eye ? `url(#${eye})` : 'none' }}>{sets.map(board)}</div>;
+  return <div style={{ padding: '12px', background: '#efe6d0' }}>
+    <svg width="0" height="0" style={{ position: 'absolute' }}>{['deutan', 'protan'].map(e => <filter id={e} color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values={matrixOf(e)} /></filter>)}</svg>
+    {only !== 'boards' && <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', background: ground, padding: '10px' }}>{ids(all).map(id => <Art.TileArt id={id} size={+(q.get('size') ?? 84)} />)}</div>}
+    {only !== 'pieces' && <>{row('')}{row('deutan')}{q.get('protan') && row('protan')}</>}</div>;
 }
 const iconNames = ['back','close','sound','mute','star','lock','brush','puzzle','book','crown','settings','grove','map','hint','play','slow','check','redo','recall'] as Art.IconName[];
 function Icons() {
