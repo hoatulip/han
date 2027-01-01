@@ -23,14 +23,18 @@ export function peak(x, y, w, h, c, seed = 1, o = {}) {
   return `<clipPath id="${k}"><path d="${poly(out)}"/></clipPath>${d1}${d2}<path d="${poly(out)}" fill="${f1}"/><g clip-path="url(#${k})"><path d="${poly([...spine, [x + w, y + 20], [x + w, y - h - 20]])}" fill="${f2}"/>${cuts}${cap}</g>`;
 }
 export const mist = (x, y, rx, ry, c = '#fff4dc', a = .9) => { const k = id('q'); return `<radialGradient id="${k}"><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset=".55" stop-color="${c}" stop-opacity="${a * .6}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${k})"/>`; };
-/** Tall sunlit cloud, painted billow by billow from the back, each in flat tones. cols = [underside, shade, body, light]. (x,y) is the middle of the flat base. */
+/** Tall sunlit cloud in a few big masses. Each mass is one shape in three tones: crisp where the light strikes, lost into shade below.
+ *  cols = [underside, shade, body, light]. (x,y) is the middle of the flat base. o.lx: side of the light, -1 left, 1 right. */
 export function cumulus(x, y, w, h, seed, cols, o = {}) {
-  const r = rng(seed), b = [], n = o.n ?? 40;
-  for (let i = 0; i < n; i++) { const t = Math.pow(r(), .95), e = w / 2 * Math.pow(1 - t, .55), px = x + (r() * 2 - 1) * e + (o.lean ?? 0) * t * w, R = w * (.13 - .05 * t) * (.65 + r() * .7) * (o.size ?? 1); b.push([px, y - t * (h - R * .7) - R * .25, R, t + r() * .22]); }
-  b.sort((p, q) => q[3] - p[3]);
-  const bump = (X, Y, R, c, s) => { const q = rng(s); let d = `<circle cx="${n1(X)}" cy="${n1(Y)}" r="${n1(R)}"/>`; for (let i = 0; i < 7; i++) { const a = -3.1 + i * .5 + q() * .3; d += `<circle cx="${n1(X + Math.cos(a) * R * .8)}" cy="${n1(Y + Math.sin(a) * R * .8)}" r="${n1(R * (.26 + q() * .18))}"/>`; } return `<g fill="${c}">${d}</g>`; };
+  const r = rng(seed), m = [], n = Math.max(4, Math.round((o.n ?? 40) / 4.2)), lx = o.lx ?? -1, z = o.size ?? 1;
+  for (let i = 0; i < n; i++) { const t = i / (n - 1), T = 1 - Math.pow(t, .8), e = w / 2 * Math.pow(1 - T, .6), X = x + (i % 2 ? 1 : -1) * (.25 + .75 * r()) * e + (o.lean ?? 0) * T * w, R = w * (.2 - .07 * T) * (.6 + r() * .75) * z * .82; m.push([X, y - T * (h - R * .6) - R * .2, R, T]); }
   const k = id('u'), [dm, fm] = fade('#ffffff', y - h * .12, y + w * .035), box = `x="${x - w}" y="${y - h * 1.7}" width="${w * 2}" height="${h * 1.7 + w * .1}"`;
-  return `${dm}<mask id="${k}" maskUnits="userSpaceOnUse" ${box}><rect ${box} fill="${fm}"/></mask><g mask="url(#${k})">${b.map(([X, Y, R, t], i) => { const u = Math.min(1, t * 1.35), c = [mix(cols[0], cols[1], u), mix(cols[1], cols[2], u), mix(cols[2], cols[3], Math.min(1, .25 + u))]; return bump(X, Y, R, c[0], i + seed) + bump(X - R * .09, Y - R * .12, R * .88, c[1], i + seed) + bump(X - R * .24, Y - R * .28, R * .6, c[2], i + seed); }).join('')}</g>`;
+  const c3 = l => l.map(([a, b, q]) => `<circle cx="${n1(a)}" cy="${n1(b)}" r="${n1(q)}"/>`).join('');
+  const mass = ([X, Y, R, t]) => { const b = [[X, Y, R * .8]], N = 9; for (let i = 0; i < N; i++) { const a = -3.35 + i * 3.55 / (N - 1) + (r() - .5) * .25, d = R * (.72 + r() * .34), up = Math.max(0, -Math.sin(a)); b.push([X + Math.cos(a) * d * 1.16, Y + Math.sin(a) * d * .9, R * (.2 + .24 * up * r() + .12 * r())]); if (r() < .5) b.push([X + Math.cos(a) * d * 1.45, Y + Math.sin(a) * d * 1.02, R * (.08 + .1 * r())]); }
+    const u = Math.min(1, t * 1.2 + .1), g1 = id('m'), g2 = id('m'), dk = mix(cols[0], cols[1], u), md = mix(cols[1], cols[2], u), lt = mix(cols[2], cols[3], Math.min(1, .3 + u)), gr = (q, c, y0, y1) => `<linearGradient id="${q}" gradientUnits="userSpaceOnUse" x1="${n1(X + lx * R * .5)}" y1="${n1(y0)}" x2="${n1(X - lx * R * .25)}" y2="${n1(y1)}"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`;
+    const sh = (dx, dy, f) => b.map(([a, c, q]) => [a + lx * q * dx, c - q * dy, q * f]), low = b.filter((_, i) => i % 3 !== 1).map(([a, c, q]) => [a + lx * R * .2, c + R * .3, q * .5]);
+    return gr(g1, md, Y - R * 1.1, Y + R * .95) + gr(g2, lt, Y - R * 1.2, Y + R * .35) + `<g fill="${dk}">${c3(b)}</g><g fill="url(#${g1})">${c3(sh(.1, .13, .9))}</g><g fill="${md}" opacity=".7">${c3(low.slice(0, 3))}</g><g fill="url(#${g2})">${c3(sh(.24, .3, .72))}</g>`; };
+  return `${dm}<mask id="${k}" maskUnits="userSpaceOnUse" ${box}><rect ${box} fill="${fm}"/></mask><g mask="url(#${k})">${m.map(mass).join('')}</g>`;
 }
 /** Streak clouds drawn with a loaded brush. */
 export const streaks = (seed, n, x, y, w, h, c, a = .7, t = 1) => { const r = rng(seed); return Array.from({ length: n }, () => { const X = x + r() * w, Y = y + r() * h, l = w * (.14 + r() * .26); return ink(str([[X - l, Y + 3], [X - l * .2, Y - 5], [X + l * .4, Y + 2], [X + l, Y - 6]]), c, (7 + r() * 16) * t, `opacity="${n1(a * (.5 + r() * .5))}"`); }).join(''); };
