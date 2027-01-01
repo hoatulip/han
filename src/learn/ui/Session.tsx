@@ -5,7 +5,7 @@ import { Companion, Icon } from '@/art';
 import { Portrait, Scene } from '@/shell/parts';
 import { say, sfx, stopVoice, unlockAudio } from '@/audio';
 import type { WorldId } from '@/contract/types';
-import { getGlyph, getWord } from '@/content';
+import { getGlyph, getGrammar, getSentence, getWord } from '@/content';
 import { t, tl } from '@/i18n';
 import { probe } from '../probe';
 import { adapt, answer, coats, currentStep, glyphOf, isRetrieval, itemOf, LOOKALIKES, progress, skillOf, startRun, type Run, type Step } from '../session';
@@ -115,7 +115,7 @@ function Feedback({ step, o, place, onNext }: { step: Step; o: Outcome; place?: 
       {!o.skipped && <Why step={step} o={o} />}
       {then && <button class="lr-moment" data-moment={then.sentence.id} onClick={() => void say(then.sentence.id)}>
         <span class="lr-momentface" aria-hidden="true"><Portrait who={faceOf(then.who, then.world)} size={56} /></span>
-        <span><small>{t('learn.moment', { who: nameOf(then.who, then.world) })}</small><b lang="zh-Hans">{then.sentence.tokens.join('')}{then.sentence.end}</b><small>{tl(then.sentence.meaning)}</small></span><Icon name="sound" size={22} /></button>}
+        <span><small>{t('learn.moment', { who: nameOf(then.who, then.world) })}</small>{then.sentence.id !== it?.id && <><b lang="zh-Hans">{then.sentence.tokens.join('')}{then.sentence.end}</b><small>{tl(then.sentence.meaning)}</small></>}</span><Icon name="sound" size={22} /></button>}
       <button ref={btn} class={`hl-btn is-wide ${good ? 'is-good' : 'is-primary'}`} data-next onClick={onNext}>{t('learn.next')}</button>
     </div></div>;
 }
@@ -124,6 +124,8 @@ function Why({ step, o }: { step: Step; o: Outcome }) {
   if (step.kind === 'tone') { const n = getGlyph(step.glyph).tone; return <p class="lr-why"><Contour tone={n} w={56} /><span><b>{toneName(n)}.</b> {t(`learn.toneWhy${n}`)}</span></p>; }
   if (step.kind === 'parts') { const g = getGlyph(step.glyph); return <p class="lr-why">{t('learn.partsAre', { a: g.parts[0], b: g.parts[1], c: g.id })}</p>; }
   const it = itemOf(step), x = it && it.type !== 'glyph' ? info(it) : null;
+  // A missed sentence gets its pattern in one line. This is also how patterns without a card are met (B-008).
+  if (!o.correct && it?.type === 'sentence') { const g = getGrammar(getSentence(it.id).grammar); return <p class="lr-why lr-note"><span><b>{tl(g.title)}:</b> {typeof g.pattern === 'string' ? g.pattern : tl(g.pattern)}</span></p>; }
   if (o.correct) return x?.spoken && x.spoken !== x.pinyin ? <p class="lr-why">{t('learn.spokenNote', { p: x.spoken })}</p> : null;
   if ((step.kind === 'choose' || step.kind === 'cloze') && o.given) {
     const type = step.kind === 'cloze' ? 'glyph' : step.item.type, right = step.kind === 'cloze' ? solution(step) as string : step.item.id;
