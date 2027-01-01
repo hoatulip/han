@@ -28,7 +28,7 @@ const strokes = (seed, n, c, a = .5) => { const r = rng(seed); return Array.from
 const stand = list => list.sort((a, b) => a[0] - b[0]).map(q => q[1]).join('');
 const shadow = (x, y, w, c = '#1f4a42') => `<ellipse cx="${x + w * .18}" cy="${y}" rx="${w}" ry="${n1(w * .26)}" fill="${c}" opacity=".3"/>`;
 const rockAt = (x, y, s, c = '#8ba39a') => shadow(x, y + s * .3, s * 1.1) + at(shape('-20,10 -18,-8 -6,-20 8,-18 20,-4 20,10', c) + shape('4,-19 8,-18 20,-4 20,10 6,10 10,-6', lo(c, .3)) + ink('-12,-8 -4,-15 4,-15', hi(c, .5), 4), x, y, s / 20);
-const flowers = (seed, n, x0, x1, y0, y1, cols) => petals(seed, n, x0, x1, y0, y1, cols, 7);
+const flowers = (seed, n, x0, x1, y0, y1, cols) => petals(seed, n, x0, x1, y0, y1, cols, 5);
 export const maps = {
   w1() {
     const m = false, G = ['#2a6a52', '#4f9a55', '#a3cf62'], far = ['#3f8068', '#6aae68', '#b9d77e'], r = rng(12);
@@ -47,13 +47,12 @@ export const maps = {
       + edge(path(`M${bx - 34} 676L${bx + 30} 676L${bx + 40} 800L${bx - 24} 800Z`, '#6b4530') + Array.from({ length: 10 }, (_, i) => path(`M${bx - 32 + i * 1.1} ${680 + i * 12}h64v8h-64z`, i % 2 ? '#c08e5a' : '#d2a268')).join('') + [[-38, 672], [32, 672], [-28, 796], [44, 796]].map(([x, y]) => path(`M${bx + x - 4} ${y + 6}v-34h8v34z`, '#8a3b2e') + disc(bx + x, y - 29, 5.5, '#cf4630')).join('') + ink(`${bx - 38},650 ${bx - 36},720 ${bx - 28},772`, '#a84a36', 5) + ink(`${bx + 32},650 ${bx + 34},720 ${bx + 44},772`, '#a84a36', 5))
       + edge(stand([...woodsAt,
         // the village on the open side of the first bend
-        ...[0, 1, 2, 3].map(i => [1000 + i, ink(`${196 + i * 6},${1004 + i * 17} ${250},${996 + i * 17} ${322 - i * 4},${1006 + i * 17}`, i % 2 ? '#cfe58a' : '#e6df86', 11) + ink(`${200 + i * 6},${1012 + i * 17} ${254},${1004 + i * 17} ${320 - i * 4},${1013 + i * 17}`, '#4f8f56', 4)]),
         [880, shadow(286, 882, 62) + house(286, 880, .95, { roof: '#b8583c' })], [846, shadow(212, 848, 50) + house(212, 846, .78, { roof: '#5b7f88' })], [930, tree(232, 930, 96, G, 4)], [938, rockAt(330, 936, 12)],
         // rice terraces, pond, tea pavilion on the other side
         [470, paint(path('M470 420C530 396 620 404 640 436C650 470 560 486 510 478C470 472 446 446 470 420Z', '#6fbcc4') + path('M484 428C540 408 610 414 624 436C630 458 560 470 516 464C484 458 466 444 484 428Z', '#a9dcd6')) + ink('500,440 540,434 576,438', '#eefaf0', 5)], [404, shadow(590, 404, 40) + at(shape('-50,0! -50,-9! 50,-9! 50,0!', '#9a8a72') + [-36, -12, 12, 36].map(a => path(`M${a - 3} -8v-44h6v44z`, '#6b3530')).join('') + shape('-64,-44! -38,-54 -18,-80! 18,-80! 38,-54 64,-44! 0,-52', '#b8402c') + shape('4,-80! 18,-80! 38,-54 64,-44! 10,-51', '#7f2c2a') + shape('-6,-80! 0,-98! 6,-80!', '#b8402c'), 590, 404, 1)], [500, rockAt(480, 496, 15) + rockAt(636, 470, 20)],
         [596, shadow(570, 596, 30) + tree(566, 596, 104, G, 9)], [1100, tree(250, 1104, 100, G, 12)], [1150, rockAt(276, 1152, 16)], [1180, tree(560, 1184, 110, G, 15)], [1110, rockAt(530, 1110, 12)], [300, tree(262, 300, 84, far, 21)], [250, tree(560, 246, 78, far, 23)], [330, rockAt(300, 330, 12)],
         ...[[236, 640], [300, 618], [560, 860], [618, 900]].map(([x, y], i) => [y, grass(60 + i, 26, x - 34, x + 34, y - 8, y + 8, 24, G)])]))
-      + flowers(31, 46, 200, 600, 200, 1290, ['#fff3c4', '#f6e08a', '#f2b0a0', '#ffffff']) + edge(grass(33, 150, 190, 610, 150, 1310, 15, [lo('#86ba62', .25), '#c3e07e', '#5fa055']))
+      + flowers(31, 34, 200, 600, 200, 1290, ['#fff3c4', '#f6e08a', '#f2b0a0', '#ffffff']) + edge(grass(33, 150, 190, 610, 150, 1310, 15, [lo('#86ba62', .25), '#c3e07e', '#5fa055']))
       + mist(400, 20, 560, 110, '#fff3d2', .85) + mist(90, 486, 240, 24, '#fff6e0', .7) + mist(720, 326, 240, 24, '#fff6e0', .7) + mist(700, 842, 240, 22, '#fff6e0', .6) + mist(130, 1030, 240, 22, '#eef6dc', .55) + `<rect x="-30" y="-30" width="860" height="520" fill="url(#gold)"/><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></linearGradient>`;
   },
 };
