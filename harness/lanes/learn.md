@@ -6,7 +6,7 @@
 - `src/learn/session.ts`: seeded lessons, brush, boss and recall. The research rules are property tests over every lesson, both languages, 25 seeds.
 - CR-03 `WritePad`, CR-06 guardians as fights, CR-08 pale cards, CR-10 back to the moment and varied recall. B-001, B-002, B-003, B-008.
 - `skillLevel(card)` 1 to 4, asked for by the shell.
-- Played in Chromium with touch strokes: lessons w1-l1, w1-l2, w2-l3 (vi, 30% wrong), w3-l3 (keys only, reduced motion), all guardians except w3, brush w1-b1 with bad strokes, recall. Opening steps of w1-l3 at 320x568, 740x360, 820x1180 and 1280x800. No errors, no layout faults.
+- Played in Chromium with touch strokes: lessons w1-l1, w1-l2, w2-l3 (vi, 30% wrong), w3-l3 (keys only, reduced motion), all six guardians, brush w1-b1 with bad strokes, recall. Opening steps of w1-l3 at 320x568, 740x360, 820x1180 and 1280x800. No errors, no layout faults.
 - Lesson, brush, boss and recall screens. `src/learn/tools/play-level.mjs` plays any level in Chromium with real touch strokes.
 
 ## Decided
