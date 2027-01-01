@@ -1,5 +1,5 @@
 // Content API. Owned by the content lane. The signatures are the contract; the data behind them grows.
-import type { Glyph, GrammarPoint, Level, Sentence, Word, World, WorldId } from '@/contract/types';
+import type { Glyph, GrammarPoint, L10n, Level, Sentence, Word, World, WorldId } from '@/contract/types';
 import glyphData from './data/glyphs.json';
 import wordData from './data/words.json';
 import sentenceData from './data/sentences.json';
@@ -33,3 +33,30 @@ export const getLevel = (id: string) => {
 /** The glyph made by joining these parts, in either order, or undefined. */
 export const fusionOf = (a: string, b: string) =>
   glyphs.find((x) => x.parts.length === 2 && ((x.parts[0] === a && x.parts[1] === b) || (x.parts[0] === b && x.parts[1] === a)));
+
+const HAN = /\p{Script=Han}/gu;
+/** Only the characters of a tile or text: "大，" gives ["大"]. Use it before looking anything up. */
+export const tokenGlyphs = (token: string): string[] => token.match(HAN) ?? [];
+/** The whole sentence as printed, with its commas and final mark: "山大，人小。" */
+export const sentenceText = (x: Sentence): string => x.tokens.join('') + x.end;
+
+/** How much help the sound part still gives today. Only play the part's sound as a hint when this is 'clear' or 'rough'. */
+const SOUND_CLUE: Record<string, 'clear' | 'rough' | 'lost'> = {
+  妈: 'clear', 爸: 'clear', 们: 'clear', 吗: 'clear', 想: 'clear', 和: 'clear',
+  猫: 'rough', 很: 'rough', 狗: 'rough', 吃: 'rough', 你: 'lost', 的: 'lost', 家: 'lost',
+};
+export const soundClue = (id: string) => SOUND_CLUE[id];
+
+/** One honest line for the moment two parts join: what each part does, or that only today's shape matches. */
+export function joinNote(id: string): L10n | undefined {
+  const x = getGlyph(id);
+  if (x.parts.length !== 2 || !x.partRoles) return undefined;
+  if (x.partRoles.includes('shape')) return { en: 'These parts match today\'s shape. The history is different.', vi: 'Hai phần này khớp với hình chữ ngày nay. Lịch sử của chữ thì khác.' };
+  const clue = SOUND_CLUE[id];
+  if (!clue) return { en: 'Two meanings together.', vi: 'Hai phần nghĩa ghép lại.' };
+  const si = x.partRoles.findIndex((r) => r === 'sound' || r === 'both');
+  const s = getGlyph(x.parts[si]!), m = x.parts[1 - si]!;
+  if (clue === 'clear') return { en: `${m} gives the meaning. ${s.id} (${s.pinyin}) gives the sound: ${x.pinyin}.`, vi: `${m} chỉ nghĩa. ${s.id} (${s.pinyin}) chỉ âm: ${x.pinyin}.` };
+  if (clue === 'rough') return { en: `${m} gives the meaning. ${s.id} (${s.pinyin}) sounds only a little like ${x.pinyin} today.`, vi: `${m} chỉ nghĩa. ${s.id} (${s.pinyin}) nay chỉ còn hơi giống ${x.pinyin}.` };
+  return { en: `${s.id} gave the sound long ago. You can no longer hear it.`, vi: `${s.id} từng chỉ âm từ rất lâu. Nay không còn nghe ra nữa.` };
+}

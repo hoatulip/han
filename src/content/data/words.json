@@ -140,6 +140,7 @@
  {
   "id": "口水",
   "pinyin": "kǒu shuǐ",
+  "spoken": "kóu shuǐ",
   "meaning": {
    "en": "saliva, drool",
    "vi": "nước miếng, nước dãi"
@@ -195,6 +196,21 @@
   "lesson": 3
  },
  {
+  "id": "林木",
+  "pinyin": "lín mù",
+  "meaning": {
+   "en": "trees of a forest",
+   "vi": "cây rừng"
+  },
+  "hanViet": "lâm mộc",
+  "glyphs": [
+   "林",
+   "木"
+  ],
+  "world": "w1",
+  "lesson": 3
+ },
+ {
   "id": "明月",
   "pinyin": "míng yuè",
   "meaning": {
@@ -208,19 +224,6 @@
   ],
   "world": "w1",
   "lesson": 3
- },
- {
-  "id": "我",
-  "pinyin": "wǒ",
-  "meaning": {
-   "en": "I, me",
-   "vi": "tôi, mình"
-  },
-  "glyphs": [
-   "我"
-  ],
-  "world": "w2",
-  "lesson": 1
  },
  {
   "id": "你",
@@ -251,6 +254,7 @@
  {
   "id": "你好",
   "pinyin": "nǐ hǎo",
+  "spoken": "ní hǎo",
   "meaning": {
    "en": "hello",
    "vi": "xin chào"
@@ -258,6 +262,20 @@
   "glyphs": [
    "你",
    "好"
+  ],
+  "world": "w2",
+  "lesson": 1
+ },
+ {
+  "id": "好人",
+  "pinyin": "hǎo rén",
+  "meaning": {
+   "en": "good person",
+   "vi": "người tốt"
+  },
+  "glyphs": [
+   "好",
+   "人"
   ],
   "world": "w2",
   "lesson": 1
@@ -278,18 +296,46 @@
   "lesson": 1
  },
  {
-  "id": "好人",
-  "pinyin": "hǎo rén",
+  "id": "子女",
+  "pinyin": "zǐ nǚ",
+  "spoken": "zí nǚ",
   "meaning": {
-   "en": "good person",
-   "vi": "người tốt"
+   "en": "sons and daughters, children",
+   "vi": "con cái"
   },
   "glyphs": [
-   "好",
-   "人"
+   "子",
+   "女"
   ],
   "world": "w2",
   "lesson": 1
+ },
+ {
+  "id": "日子",
+  "pinyin": "rì zi",
+  "meaning": {
+   "en": "day; days, life",
+   "vi": "ngày; cuộc sống"
+  },
+  "glyphs": [
+   "日",
+   "子"
+  ],
+  "world": "w2",
+  "lesson": 1
+ },
+ {
+  "id": "我",
+  "pinyin": "wǒ",
+  "meaning": {
+   "en": "I, me",
+   "vi": "tôi, mình"
+  },
+  "glyphs": [
+   "我"
+  ],
+  "world": "w2",
+  "lesson": 2
  },
  {
   "id": "是",
@@ -342,20 +388,6 @@
   "glyphs": [
    "爸",
    "妈"
-  ],
-  "world": "w2",
-  "lesson": 2
- },
- {
-  "id": "日子",
-  "pinyin": "rì zi",
-  "meaning": {
-   "en": "day; days, life",
-   "vi": "ngày; cuộc sống"
-  },
-  "glyphs": [
-   "日",
-   "子"
   ],
   "world": "w2",
   "lesson": 2
@@ -458,6 +490,7 @@
  {
   "id": "很好",
   "pinyin": "hěn hǎo",
+  "spoken": "hén hǎo",
   "meaning": {
    "en": "very good; fine",
    "vi": "rất tốt; khỏe"
@@ -465,20 +498,6 @@
   "glyphs": [
    "很",
    "好"
-  ],
-  "world": "w2",
-  "lesson": 3
- },
- {
-  "id": "不是",
-  "pinyin": "bù shì",
-  "meaning": {
-   "en": "is not; no",
-   "vi": "không phải"
-  },
-  "glyphs": [
-   "不",
-   "是"
   ],
   "world": "w2",
   "lesson": 3
@@ -538,6 +557,19 @@
   "lesson": 1
  },
  {
+  "id": "两",
+  "pinyin": "liǎng",
+  "meaning": {
+   "en": "two (of something)",
+   "vi": "hai (khi đếm đồ vật, người)"
+  },
+  "glyphs": [
+   "两"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
   "id": "个",
   "pinyin": "gè",
   "meaning": {
@@ -553,12 +585,27 @@
  {
   "id": "一个",
   "pinyin": "yī gè",
+  "spoken": "yí gè",
   "meaning": {
    "en": "one (of something)",
    "vi": "một cái, một chiếc"
   },
   "glyphs": [
    "一",
+   "个"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "两个",
+  "pinyin": "liǎng gè",
+  "meaning": {
+   "en": "two (of something)",
+   "vi": "hai cái, hai chiếc"
+  },
+  "glyphs": [
+   "两",
    "个"
   ],
   "world": "w3",
@@ -595,6 +642,7 @@
  {
   "id": "一个人",
   "pinyin": "yī gè rén",
+  "spoken": "yí gè rén",
   "meaning": {
    "en": "one person; alone",
    "vi": "một người; một mình"
@@ -610,6 +658,7 @@
  {
   "id": "一家人",
   "pinyin": "yī jiā rén",
+  "spoken": "yì jiā rén",
   "meaning": {
    "en": "one family",
    "vi": "người một nhà"
@@ -692,6 +741,7 @@
  {
   "id": "小米",
   "pinyin": "xiǎo mǐ",
+  "spoken": "xiáo mǐ",
   "meaning": {
    "en": "millet",
    "vi": "hạt kê"
@@ -828,6 +878,7 @@
  {
   "id": "不要",
   "pinyin": "bù yào",
+  "spoken": "bú yào",
   "meaning": {
    "en": "don't want; don't",
    "vi": "không muốn; đừng"
@@ -848,20 +899,6 @@
   },
   "glyphs": [
    "好",
-   "吗"
-  ],
-  "world": "w3",
-  "lesson": 3
- },
- {
-  "id": "是吗",
-  "pinyin": "shì ma",
-  "meaning": {
-   "en": "really?; is that so?",
-   "vi": "thế à?; vậy sao?"
-  },
-  "glyphs": [
-   "是",
    "吗"
   ],
   "world": "w3",
@@ -922,6 +959,7 @@
  {
   "id": "小狗",
   "pinyin": "xiǎo gǒu",
+  "spoken": "xiáo gǒu",
   "meaning": {
    "en": "puppy, little dog",
    "vi": "chó con, cún con"
@@ -936,6 +974,7 @@
  {
   "id": "小鸟",
   "pinyin": "xiǎo niǎo",
+  "spoken": "xiáo niǎo",
   "meaning": {
    "en": "little bird",
    "vi": "chim nhỏ"
@@ -1019,6 +1058,7 @@
  {
   "id": "水手",
   "pinyin": "shuǐ shǒu",
+  "spoken": "shuí shǒu",
   "meaning": {
    "en": "sailor",
    "vi": "thủy thủ"
@@ -1026,20 +1066,6 @@
   "hanViet": "thủy thủ",
   "glyphs": [
    "水",
-   "手"
-  ],
-  "world": "w4",
-  "lesson": 2
- },
- {
-  "id": "二手",
-  "pinyin": "èr shǒu",
-  "meaning": {
-   "en": "second-hand",
-   "vi": "đồ cũ, đã qua sử dụng"
-  },
-  "glyphs": [
-   "二",
    "手"
   ],
   "world": "w4",
@@ -1056,21 +1082,6 @@
   "glyphs": [
    "木",
    "耳"
-  ],
-  "world": "w4",
-  "lesson": 2
- },
- {
-  "id": "好心",
-  "pinyin": "hǎo xīn",
-  "meaning": {
-   "en": "kind-hearted",
-   "vi": "tốt bụng"
-  },
-  "hanViet": "hảo tâm",
-  "glyphs": [
-   "好",
-   "心"
   ],
   "world": "w4",
   "lesson": 2
@@ -1130,6 +1141,7 @@
  {
   "id": "一只",
   "pinyin": "yī zhī",
+  "spoken": "yì zhī",
   "meaning": {
    "en": "one (animal)",
    "vi": "một con"
@@ -1374,6 +1386,20 @@
   "lesson": 2
  },
  {
+  "id": "在家",
+  "pinyin": "zài jiā",
+  "meaning": {
+   "en": "at home",
+   "vi": "ở nhà"
+  },
+  "glyphs": [
+   "在",
+   "家"
+  ],
+  "world": "w5",
+  "lesson": 2
+ },
+ {
   "id": "中心",
   "pinyin": "zhōng xīn",
   "meaning": {
@@ -1542,6 +1568,20 @@
   "glyphs": [
    "回",
    "来"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "回去",
+  "pinyin": "huí qù",
+  "meaning": {
+   "en": "to go back",
+   "vi": "quay về, trở về"
+  },
+  "glyphs": [
+   "回",
+   "去"
   ],
   "world": "w5",
   "lesson": 3
@@ -1870,8 +1910,8 @@
   "id": "会",
   "pinyin": "huì",
   "meaning": {
-   "en": "can, know how to; will",
-   "vi": "biết (làm); sẽ"
+   "en": "will; can, know how to",
+   "vi": "sẽ; biết (làm)"
   },
   "glyphs": [
    "会"
@@ -1883,8 +1923,8 @@
   "id": "想",
   "pinyin": "xiǎng",
   "meaning": {
-   "en": "to think; would like to; to miss",
-   "vi": "nghĩ; muốn; nhớ"
+   "en": "would like to; to think",
+   "vi": "muốn; nghĩ"
   },
   "glyphs": [
    "想"
@@ -1906,15 +1946,15 @@
   "lesson": 3
  },
  {
-  "id": "想家",
-  "pinyin": "xiǎng jiā",
+  "id": "想要",
+  "pinyin": "xiǎng yào",
   "meaning": {
-   "en": "to be homesick",
-   "vi": "nhớ nhà"
+   "en": "to want, would like",
+   "vi": "muốn có, muốn"
   },
   "glyphs": [
    "想",
-   "家"
+   "要"
   ],
   "world": "w6",
   "lesson": 3
@@ -1929,6 +1969,20 @@
   "glyphs": [
    "学",
    "会"
+  ],
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "好了",
+  "pinyin": "hǎo le",
+  "meaning": {
+   "en": "done; that's enough; all better",
+   "vi": "xong rồi; được rồi; khỏi rồi"
+  },
+  "glyphs": [
+   "好",
+   "了"
   ],
   "world": "w6",
   "lesson": 3
