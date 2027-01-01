@@ -63,7 +63,7 @@ export function ResultScreen({ level, result: r, news, onRetry }: { level: Level
 
   return (
     <main class="screen result" data-world={level.world}>
-      <Scene world={level.world} dim faded={fadedness(save.value, getWorld(level.world).levels, [])} />
+      <Scene world={level.world} dim faded={fadedness(save.value, getWorld(level.world).levels)} />
       {r.passed && <Petals />}
       <div class="result-scroll">
         <div class="result-in">

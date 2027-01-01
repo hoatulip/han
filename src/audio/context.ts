@@ -63,7 +63,9 @@ export function duckMusic(on: boolean) {
   try { if (live) for (const d of live.ducks) d.gain.setTargetAtTime(on ? DUCK : 1, live.ctx.currentTime, on ? 0.06 : 0.35); } catch { /* no audio */ }
 }
 
-let bound = false, blessed = false;
+let bound = false, blessed = false, tapped = 0;
+/** True just after a gesture, while the system is still opening the output. A sound asked for now plays a moment later. */
+export const waking = () => Date.now() - tapped < 600;
 const hidden = () => typeof document !== 'undefined' && document.visibilityState === 'hidden';
 
 /** Resume whenever the system has stopped us: first gesture, phone call, Siri, other app, tab return. */
@@ -87,6 +89,7 @@ export function unlock() {
     if (!blessed) { // older iOS opens the output only when a buffer starts inside the gesture
       const b = m.ctx.createBufferSource(); b.buffer = m.ctx.createBuffer(1, 1, 22050); b.connect(m.ctx.destination); b.start(0); blessed = true;
     }
+    if (m.ctx.state !== 'running') tapped = Date.now();
     void resume();
     if (bound) return; bound = true;
     const again = () => { if (m.ctx.state !== 'running') void resume(); };

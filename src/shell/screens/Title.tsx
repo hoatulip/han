@@ -73,8 +73,8 @@ function FirstCast() {
       <Scene world={world} faded={1} />
       <div class="first-colour" aria-hidden="true"><Scene world={world} faded={0} /></div>
       {phase === 'write' && <>
-        <p class="first-ask" aria-live="polite"><b>{t('shell.firstBlank')}</b><span>{t('shell.firstAsk')}</span></p>
-        <div class="first-write" style={{ width: `${size}px`, height: `${size}px` }}>{mod ? <Write char={FIRST} help="trace" look="air" size={size} skipLabel={t('shell.firstSkip')} onDone={(o) => sunUp(o.how)} /> : <Waiting failed={failed} retry={retry} />}</div>
+        <p class="first-ask plate" aria-live="polite"><b>{t('shell.firstBlank')}</b><span>{t('shell.firstAsk')}</span></p>
+        <div class="first-write" style={{ width: `${size}px`, height: `${size}px` }}>{mod ? <Write char={FIRST} help="trace" look="paper" size={size} skipLabel={t('shell.firstSkip')} onDone={(o) => sunUp(o.how)} /> : <Waiting failed={failed} retry={retry} />}</div>
         {/* The real pad carries its own way out. */}
         {!real && <button class="first-skip hl-btn is-quiet is-small" onClick={() => sunUp('skipped')}>{t('shell.firstSkip')}</button>}
       </>}
@@ -112,7 +112,7 @@ function Join({ onDone }: { onDone: () => void }) {
   };
   return (
     <div class="join">
-      <p class="first-ask" aria-live="polite"><b>{t('shell.joinAsk')}</b><span>{t('shell.joinHow')}</span></p>
+      <p class="first-ask plate" aria-live="polite"><b>{t('shell.joinAsk')}</b><span>{t('shell.joinHow')}</span></p>
       <div class="join-row">
         <button class="join-sun" ref={sun} aria-label={t('shell.joinLabel')} onClick={join}
           onPointerDown={(e) => { if (over.current) return; from.current = { x: e.clientX, y: e.clientY }; e.currentTarget.setPointerCapture(e.pointerId); e.currentTarget.style.transition = 'none'; }}
