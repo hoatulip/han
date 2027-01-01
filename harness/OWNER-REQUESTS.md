@@ -17,3 +17,4 @@ Every visible design choice traces to a line here. Intent is paraphrased.
 | O-12 | Take inspiration from Viki Learn Mode and its drama quiz, the AI language tools talk, and Arch Chinese. | In progress (docs/research/REFERENCES.md) |
 | O-13 | It is a game first. A chief game designer designs it properly, with match-three, platform adventure and bite-sized course references. | In progress (docs/GDD.md) |
 | O-14 | A running ledger for features, chapters, research, documents, lanes, panel reviews, bugs and patches. Keep improving the coordination. | Done: `harness/LEDGER.md` (generated), `harness/COORDINATION.md` |
+| O-15 | Hand-painted storybook film look, with the feel of a round, friendly platform RPG, and one coherent style across all lanes. Creative direction reviews the drawings as they are made. | In progress (docs/ART-DIRECTION.md, reviewer P8) |

@@ -15,3 +15,4 @@ Each entry: what went wrong or slowly, what changed, and whether it helped. Revi
 | 0 | The first puzzle had no fusion under the teaching rule. The content lane asked instead of guessing. | D-010, sent to the three affected lanes at once | Open |
 | 0 | The design lane started after the building lanes, so designs arrive as changes instead of plans. | Design requests capped at 14, and checked against existing code first. Next project: design before fan-out | Open |
 | 0 | The hand-written ledger could not keep up with eight lanes. | Generated ledger with validation | Open |
+| 0 | Art was specified in words, and the first drawings came back in a different style from the one intended. | The coordinator looks at rendered sheets after the first dozen pieces of any visual set, before the rest are made | Open |

@@ -1,5 +1,10 @@
 [
  {
+  "path": "docs/ART-DIRECTION.md",
+  "lane": "coordinator",
+  "what": "One look for the whole game"
+ },
+ {
   "path": "docs/research/EVIDENCE.md",
   "lane": "research",
   "what": "What works, with sources"
