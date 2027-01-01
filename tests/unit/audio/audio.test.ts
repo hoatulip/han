@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { existsSync, readdirSync } from 'node:fs';
-import { audioSettings, hasVoice, music, preloadVoice, say, sfx, stopVoice, unlockAudio } from '@/audio';
+import { audioSettings, castSfx, fuseSfx, hasVoice, music, preloadVoice, say, sfx, stopVoice, unlockAudio } from '@/audio';
 import { CHORDS, SCORES, parseTune } from '@/audio/scores';
 import { step } from '@/audio/sfx';
 import { partialsData, pluckData } from '@/audio/synth';
@@ -17,7 +17,7 @@ const pitchOf = (x: Float32Array, sr: number, f: number) => {
 
 describe('audio without a sound device (jsdom has none)', () => {
   it('never throws and never rejects', async () => {
-    unlockAudio(); unlockAudio(); sfx('fuse', 3); sfx('cascade', 99); sfx('tap', Number.NaN); music.play('w1'); music.play('nope' as never); music.stop(); stopVoice();
+    unlockAudio(); unlockAudio(); sfx('fuse', 3); sfx('cascade', 99); sfx('tap', Number.NaN); castSfx('水', true); castSfx(''); fuseSfx('林'); music.play('w1'); music.play('nope' as never); music.stop(); stopVoice();
     preloadVoice(['日', 'nope', 'constructor']);
     await expect(say('日')).resolves.toBeUndefined(); await expect(say('no such id', { slow: true })).resolves.toBeUndefined(); await expect(say('toString')).resolves.toBeUndefined();
   });
@@ -47,7 +47,8 @@ describe('scores', () => {
   });
   it('every tune sits where its instrument sounds good', () => {
     for (const [id, s] of Object.entries(SCORES)) for (const p of s.form) for (const n of parseTune(s.sections[p.sec].tune).bars.flat()) {
-      const midi = s.key + n.semi + (p.oct ?? 0); expect(midi, `${id} ${p.sec} ${p.lead}`).toBeGreaterThanOrEqual(53); expect(midi, `${id} ${p.sec} ${p.lead}`).toBeLessThanOrEqual(88);
+      const midi = s.key + n.semi + (p.oct ?? 0); if (!p.lead) continue;
+      expect(midi, `${id} ${p.sec} ${p.lead}`).toBeGreaterThanOrEqual(p.lead === 'dizi' ? 57 : 53); expect(midi, `${id} ${p.sec} ${p.lead}`).toBeLessThanOrEqual(88);
     }
   });
 });

@@ -4,7 +4,7 @@ import type { SfxName, WorldId } from '@/contract/types';
 import { audioSettings, liveMixer, mixer, unlock } from './context';
 import { current, halt, start, tuning } from './music';
 import { SCORES, type TrackId } from './scores';
-import { renderSfx } from './sfx';
+import { castLevel, fuseLevel, renderSfx } from './sfx';
 import { hasClip, preload, speak, stopVoice as stopSpeech } from './voice';
 
 export { audioSettings };
@@ -20,7 +20,8 @@ export function preloadVoice(ids: string[]): void { try { preload(ids); } catch 
 export const hasVoice = (id: string): boolean => hasClip(id);
 
 const last = new Map<string, number>();
-/** level: step for match, cascade, strokeOk and star; element for fuse (0 wood, 1 fire, 2 earth, 3 metal, 4 water). */
+/** level: step for match, cascade, strokeOk, ink and star; element for fuse (0 wood, 1 fire, 2 earth, 3 metal, 4 water);
+ *  for cast, 1 is the 大 version and castSfx picks the element from the character. */
 export function sfx(name: SfxName, level = 0): void {
   try {
     const s = audioSettings.value; if (s.muted || !(s.sfx > 0)) return;
@@ -29,6 +30,11 @@ export function sfx(name: SfxName, level = 0): void {
     renderSfx(m, name, level, now + 0.004, tuning());
   } catch { /* silence */ }
 }
+
+/** The right sound for casting this character, for example castSfx('水', true) for 大水. */
+export function castSfx(id: string, big = false): void { sfx('cast', castLevel(id, big)); }
+/** The fusion sound with the element that suits the new character. */
+export function fuseSfx(id: string): void { sfx('fuse', fuseLevel(id)); }
 
 let wanted: TrackId | null = null;
 function syncMusic() {
@@ -40,7 +46,7 @@ function syncMusic() {
 let watching = false;
 export const music = {
   /** Loops a track until another is asked for. Asking for the one already playing changes nothing. */
-  play(track: WorldId | 'home' | 'boss' | 'title' | 'scholar'): void {
+  play(track: WorldId | 'home' | 'boss' | 'title' | 'scholar' | 'ending'): void {
     if (!Object.hasOwn(SCORES, track)) return; wanted = track; syncMusic();
     if (!watching) { watching = true; audioSettings.subscribe(() => syncMusic()); }
   },

@@ -7,12 +7,12 @@ const server = await createServer({ server: { port: 8192, strictPort: false, hmr
 const url = server.resolvedUrls.local[0]; const browser = await chromium.launch(); const page = await browser.newPage(); page.on('pageerror', (e) => console.error(e.message));
 await page.route('**/blank', (r) => r.fulfill({ contentType: 'text/html', body: '<p>mix</p>' })); await page.goto(url + 'blank');
 const jobs = [];
-for (const n of ['tap', 'swap', 'badSwap', 'match', 'special', 'correct', 'wrong', 'strokeMiss', 'charDone', 'win', 'lose', 'unlock', 'page']) jobs.push(['sfx', n, 0]);
+for (const n of ['tap', 'swap', 'badSwap', 'match', 'special', 'correct', 'wrong', 'strokeMiss', 'charDone', 'win', 'lose', 'unlock', 'page', 'ink', 'tell']) jobs.push(['sfx', n, 0]);
 for (const l of [0, 2, 4, 7, 11]) jobs.push(['sfx', 'cascade', l]); for (const l of [0, 1, 2, 3, 4]) jobs.push(['sfx', 'fuse', l]);
-for (const l of [0, 3, 7]) jobs.push(['sfx', 'strokeOk', l]); for (const l of [0, 1, 2]) jobs.push(['sfx', 'star', l]);
-for (const t of ['title', 'home', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'boss', 'scholar']) jobs.push(['music', t, 0]);
+for (const l of [0, 1, 2, 3, 4, 5, 6, 7, 8]) jobs.push(['sfx', 'cast', l]); for (const l of [0, 3, 7]) jobs.push(['sfx', 'strokeOk', l]); for (const l of [0, 1, 2]) jobs.push(['sfx', 'star', l]);
+for (const t of ['title', 'home', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'boss', 'scholar', 'ending']) jobs.push(['music', t, 0]);
 for (const [kind, name, l] of jobs) {
-  const id = `${kind}-${name}${kind === 'sfx' && ['cascade', 'fuse', 'strokeOk', 'star'].includes(name) ? l : ''}`; if (!filter.test(id)) continue;
+  const id = `${kind}-${name}${kind === 'sfx' && ['cascade', 'cast', 'fuse', 'strokeOk', 'star'].includes(name) ? l : ''}`; if (!filter.test(id)) continue;
   const r = await page.evaluate(async ([kind, name, l]) => {
     const c = await import('/src/audio/context.ts'), sr = 44100;
     let secs = 3, draw;

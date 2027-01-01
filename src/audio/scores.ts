@@ -4,9 +4,9 @@
 //
 // Hero motif: a fourth up from the low fifth, two steps, a leap to six, a fall to five.   5, 1 2 3 | 6 5
 // It opens the title, sleeps in the home theme, turns fierce in the boss theme, and the Pale Scholar has a hollow copy
-// that climbs the same way but never makes the leap.
+// that climbs the same way but never makes the leap, until the ending gives it back in major.
 
-export type TrackId = 'title' | 'home' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6' | 'boss' | 'scholar';
+export type TrackId = 'title' | 'home' | 'w1' | 'w2' | 'w3' | 'w4' | 'w5' | 'w6' | 'boss' | 'scholar' | 'ending';
 export type Lead = 'dizi' | 'erhu' | 'xiao' | 'pale' | 'zheng' | 'pipa' | 'piano' | 'wood' | '';
 /** Layers: a arpeggio, b bass, p pad, d drums, s sparkle on bar lines, e echo of the tune an octave up on a bell. */
 export interface Pass { sec: string; lead: Lead; layers: string; oct?: number }
@@ -32,7 +32,7 @@ export const SCORES: Record<TrackId, Score> = {
       A: { chords: 'I6 IV9 I Vs vi7 iii ii7 V', tune: '5,:1 1:1.5 2:.5 3:1 | 6:2 5:2 | 3:1 2:.5 1:.5 5,:2 | 2:3 0:1 | 3:1 6,:1 1:1 3:1 | 5:2 3:2 | 2:1 1:1 6,:1 1:1 | 2:3 0:1' },
       B: { chords: 'IV9 V iii vi7 IV9 I6 Vs I', tune: '6:1 5:1 1\':2 | 5:1 3:1 2:2 | 3:1.5 5:.5 5:2 | 6:1 3:1 1:2 | 6,:1 1:1 6:2 | 5:1 3:1 1:2 | 2:1.5 3:.5 5,:2 | 1:3 0:1' },
     },
-    form: [P('A', 'piano', 'ap'), P('A', 'xiao', 'abp', -12), P('B', 'zheng', 'abps'), P('A', 'piano', 'bp'), P('B', 'xiao', 'abp', -12)],
+    form: [P('A', 'piano', 'ap'), P('A', 'xiao', 'abp'), P('B', 'zheng', 'abps'), P('A', 'piano', 'bp'), P('B', 'xiao', 'abp')],
   },
   w1: {
     key: 65, bpm: 88, beats: 3, arp: 'zheng', pattern: [0, 3, 4, 5, 4, 3], drums: 'o.....t...t.', gain: 1,
@@ -65,7 +65,7 @@ export const SCORES: Record<TrackId, Score> = {
       A: { chords: 'ii7 V ii7 V IV9 I6 ii7 V', tune: '2:1.5 3:.5 5:2 | 6:1 5:1 2:2 | 2:1.5 3:.5 6:1 1\':1 | 5:3 0:1 | 6:1.5 5:.5 3:1 1:1 | 2:.5 3:.5 5:1 3:2 | 6,:1 1:1 2:1 3:1 | 2:3 0:1' },
       B: { chords: 'IV9 I6 vi7 ii7 IV9 I V I', tune: '1\':2 6:1 5:1 | 3:3 5:1 | 6:1 1\':1 3\':1 1\':1 | 2\':3 0:1 | 1\':1.5 6:.5 5:1 6:1 | 5:1 3:1 1:2 | 2:1 3:.5 2:.5 5,:2 | 1:3 0:1' },
     },
-    form: [P('A', 'xiao', 'a', -12), P('A', 'xiao', 'abpd', -12), P('B', 'zheng', 'abps', -12), P('A', 'erhu', 'abpd', -12), P('B', 'dizi', 'abpd', 0)],
+    form: [P('A', 'xiao', 'a'), P('A', 'xiao', 'abpd'), P('B', 'zheng', 'abps', -12), P('A', 'erhu', 'abpd'), P('B', 'dizi', 'abpd')],
   },
   w5: {
     key: 64, bpm: 102, beats: 4, arp: 'zheng', pattern: [0, 4, 5, 4, 3, 4, 5, 4], drums: 'O.t.o.t.O.t.oot.', gain: 0.95,
@@ -92,12 +92,20 @@ export const SCORES: Record<TrackId, Score> = {
     },
     form: [P('I', '', 'bd'), P('A', 'erhu', 'bd'), P('A', 'pipa', 'abpd'), P('B', 'dizi', 'abpd'), P('I', '', 'd'), P('A', 'erhu', 'abpde'), P('B', 'erhu', 'abpd')],
   },
-  scholar: {
+  scholar: { // Master Bai: the motif low and bare, over fifths with no third, never reaching the leap
     key: 65, bpm: 56, beats: 4, arp: 'piano', pattern: [0, -1, -1, 2, -1, -1, 3, -1], gain: 1,
     sections: {
       A: { chords: 'vi5 iii5 vi5 ii5 vi5 ii5 iii5 vi5', tune: '3,:1 6,:1.5 1:.5 2:1 | 3:3 0:1 | 3,:1 6,:1.5 1:.5 2:1 | 6,:3 0:1 | 0:4 | 3:1 2:1.5 1:.5 6,:1 | 3,:3 0:1 | 0:4' },
     },
     form: [P('A', 'pale', 'p'), P('A', '', 'aps'), P('A', 'pale', 'aps')],
+  },
+  ending: { // the same low tune, now in major. It makes the leap at last, and the hero motif answers it
+    key: 65, bpm: 66, beats: 4, arp: 'zheng', pattern: [0, 2, 4, 5, 6, 5, 4, 2], drums: 'O.......O...o...', gain: 1.05,
+    sections: {
+      A: { chords: 'I IV9 vi7 V I iii IV9 I', tune: '5,:1 1:1.5 2:.5 3:1 | 6:3 5:1 | 3:1 5:1.5 3:.5 2:1 | 2:3 0:1 | 5,:1 1:1.5 2:.5 3:1 | 5:2 6:1 5:1 | 3:1 2:1.5 3:.5 2:1 | 1:3 0:1' },
+      B: { chords: 'IV9 V iii vi7 ii7 V I6 I', tune: '1\':2 6:1 1\':1 | 2\':2 1\':1 6:1 | 5:1.5 6:.5 3:2 | 6:1 5:1 3:2 | 2:1 3:1 6:1.5 5:.5 | 5:2 2:1 3:1 | 1:1 2:1 3:1 2:1 | 1:3 0:1' },
+    },
+    form: [P('A', 'xiao', 'p'), P('A', 'erhu', 'abp'), P('B', 'dizi', 'abpds'), P('A', 'erhu', 'abpde'), P('B', 'piano', 'ap')],
   },
 };
 

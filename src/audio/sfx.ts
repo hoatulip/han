@@ -3,6 +3,12 @@ import type { SfxName } from '@/contract/types';
 import type { Mixer } from './context';
 import { BELL, breezeData, custom, dropData, hz, noise, note, partialsData, play, type Inst } from './synth';
 
+/** Which element answers when a character is made or cast. Everything else is plain. Play, not etymology. */
+const FAMILIES: [string, number, number][] = [['水雨雪喝茶鱼', 1, 4], ['火', 2, 1], ['山', 3, 2], ['明日月', 4, 3]];
+const family = (id: string) => FAMILIES.find(([set]) => id !== '' && [...id].some((c) => set.includes(c)));
+export const castLevel = (id: string, big: boolean) => (family(id)?.[1] ?? 0) * 2 + (big ? 1 : 0);
+export const fuseLevel = (id: string) => family(id)?.[2] ?? 0;
+
 /** Five-note scale, in semitones. Every rising sequence walks along it, so nothing can clash. */
 const PENTA = [0, 2, 4, 7, 9];
 export const step = (n: number) => PENTA[((n % 5) + 5) % 5] + 12 * Math.floor(n / 5);
@@ -59,7 +65,30 @@ export function renderSfx(m: Out, name: SfxName, lvl: number, t: number, root: n
       [[-5, 0], [0, 0.24], [2, 0.54], [0, 0.8]].forEach(([s, at]) => n('piano', root + s, at, 0.24, 0.5, 0, 1400)); air('fade', 0.5, 0.1, 1, 1400, 500, 0.9, 0.3, 0.5); break;
     case 'unlock': air('gate', 0, 0.2, 0.7, 300, 1500, 1, 0.5, 0.4); n('drum', 43, 0.02, 0.36, 0.3);
       [0, 7, 12, 16, 21, 19].forEach((s, i) => n('zheng', root + s, 0.2 + 0.085 * i, 0.2, 0.5, -0.25 + 0.1 * i)); n('bell', root + 19, 0.64, 0.2, 0.6); break;
+    case 'ink': { const k = root + 12 + step(L % 5); drop(hz(k - 12), 0, 0.26, 0.2, 0.3); n('jade', k, 0.05, 0.06, 0.5); break; } // one drop into the well
+    case 'tell': // the boss breathes in: air drawn upward, a low string drawn tight, then a held silence
+      play(ctx, custom(ctx, 'inhale', 0.6, (sr) => breezeData(sr, 0.75, 320, 2300, 1.3, 0.86, 9)), out, t, 0.36, { room, send: 0.35 });
+      n('drum', 36, 0, 0.3, 0.3); [0, 0.24, 0.42, 0.55, 0.64].forEach((at, i) => n('pipa', root - 12 + (i > 2 ? 1 : 0), at, 0.1 + 0.025 * i, 0.25, 0, 1500)); break;
+    case 'cast': cast(lvl >> 1, (lvl & 1) === 1); break;
     case 'page': air('page', 0, 0.22, 0.24, 1800, 4200, 0.8, 0.3, 0.12, 0.7); air('page2', 0.11, 0.11, 0.13, 3600, 2000, 0.9, 0.2, 0.1, 0.8); break;
+  }
+
+  /** A written character leaves the brush. Family: 0 plain, 1 water, 2 fire, 3 earth, 4 light. Big is the 大 version: lower, longer, wider. */
+  function cast(family: number, big: boolean) {
+    const T = 0.16, G = big ? 1.25 : 1, k = root + 12 - (big ? 5 : 0), tail = big ? 0.65 : 0.5;
+    air('flick', 0, 0.3 * G, 0.3, 700, 3600, 0.9, 0.5, 0.3); n('zheng', k - 5, 0.02, 0.14, 0.4); n('drum', big ? 38 : 45, T, 0.34 * G, tail * 0.6); if (big) n('drum', 33, T + 0.02, 0.4, 0.4);
+    if (family === 1) {
+      air(big ? 'flood' : 'pour', T - 0.04, 0.34 * G, big ? 1.3 : 0.9, 1700, 320, 1, 0.2, tail, 0.45);
+      (big ? [7, 5, 4, 2, 1, 0, -2] : [5, 4, 2, 1, 0]).forEach((i, j) => drop(hz(k + step(i)), T + 0.07 * j, 0.2, 0.16, tail, 0.3 - 0.1 * j)); n('zheng', k, T + 0.1, 0.2, tail);
+    } else if (family === 2) {
+      air(big ? 'inferno' : 'flame', T - 0.05, 0.4 * G, big ? 1.2 : 0.8, 300, big ? 1500 : 2100, 0.8, 0.2, tail, 0.35);
+      play(ctx, custom(ctx, 'crackle', 0.55, (sr) => crackle(sr)), out, t + T, 0.2 * G, { room, send: 0.25 }); [0, 4, 7].forEach((x, j) => n('pipa', k + x, T + 0.03 * j, 0.2, tail));
+    } else if (family === 3) {
+      air(big ? 'landslide' : 'rumble', T, 0.34 * G, big ? 1.3 : 0.85, 240, 120, 1.1, 0.12, tail, 0.6); n('drum', big ? 29 : 34, T + 0.01, 0.45 * G, tail);
+      [0, 1, 2, 3].forEach((i, j) => n('wood', k - 12 + step(i), T + 0.07 * j, 0.24, 0.3)); n('bass', k - 24, T, 0.3, 0.3); n('zheng', k, T + 0.28, 0.2, tail);
+    } else if (family === 4) {
+      air('beam', T - 0.05, 0.13, 0.9, 2400, 6000, 1.2, 0.3, tail, 0.5); [0, 2, 3, 5, 7, 8].forEach((i, j) => n('bell', k + step(i), T + 0.04 * j, 0.13, 0.6, -0.4 + 0.15 * j)); n('zheng', k, T, 0.24, 0.6); n('zheng', k + 7, T, 0.18, 0.6);
+    } else { n('zheng', k, T, 0.25, tail); n('pipa', k + 7, T + 0.03, 0.2, tail); n('jade', k + 12, T + 0.06, 0.13, 0.5); }
   }
 
   /** The signature sound. Two strings a fifth apart lean in to one note, then the element answers. */
