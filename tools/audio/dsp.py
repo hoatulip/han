@@ -112,9 +112,16 @@ def tone_check(c, tone, ref):
     core = c[2:-1]; slope = float(np.mean(c[-4:-1]) - np.mean(c[1:4])); m = dict(level=round(float(np.mean(r[2:-1])), 2), change=round(slope, 1),
         rise=round(float(c[-4:].max() - c[:8].min()), 1), fall=round(float(c[:6].max() - c[-4:].min()), 1), low=round(float(r.min()), 2),
         range=round(float(core.max() - core.min()), 1))
+    lo = int(np.argmin(c)); m['drop'] = round(float(c[:4].max() - c.min()), 1); m['at'] = lo
     if tone == 1: ok = m['level'] > 0.15 and abs(slope) < 3 and m['range'] < 4
-    elif tone == 2: ok = m['rise'] >= 2.5 and slope > 1.5 and int(np.argmin(c)) <= 7
-    elif tone == 3: ok = m['level'] < -0.2 and m['low'] < -0.5 and slope < 3.5
+    elif tone == 2: ok = m['rise'] >= 2.5 and slope > 1.5 and lo <= 7 and m['drop'] < 4
+    elif tone == 3: ok = m['low'] < -0.1 and m['drop'] >= 1.8 and lo >= 3 and c[-1] - c[:3].max() < 3.5  # falls to the floor of the voice, may rise after
     elif tone == 4: ok = m['fall'] >= 4 and slope < -2.5 and int(np.argmax(c)) <= 5 and r[:5].max() > 0
-    else: ok = True
+    else: ok = m['level'] < 0.75 and m['range'] < 9  # neutral: short and unremarkable, length is checked by the caller
     return bool(ok), m
+
+
+def tone_in_context(c, tone, ref):
+    """Looser test for a syllable inside a word, where neighbours bend the contour. Only clear contradictions fail."""
+    mid, span = ref; lev = float(np.mean(c[2:-1]) - mid) / (span / 2); s = float(np.mean(c[-4:-1]) - np.mean(c[1:4]))
+    return {1: lev > -0.25 and s > -4, 2: s > -0.8 or c[-3:].max() - c.min() > 1.5, 3: lev < 0.25 and s < 5, 4: s < -0.8 or lev > 0.3 and s < 1.5}.get(tone, True)
