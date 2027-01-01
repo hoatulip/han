@@ -732,24 +732,6 @@
   "lesson": 3
  },
  {
-  "id": "w3-s20",
-  "tokens": [
-   "鱼",
-   "很",
-   "好吃"
-  ],
-  "end": "。",
-  "pinyin": "Yú hěn hǎo chī.",
-  "spoken": "Yú hén hǎo chī.",
-  "meaning": {
-   "en": "The fish is delicious.",
-   "vi": "Món cá này ngon."
-  },
-  "grammar": "hen-adj",
-  "world": "w3",
-  "lesson": 3
- },
- {
   "id": "w4-s01",
   "tokens": [
    "狗",
@@ -1778,26 +1760,42 @@
  {
   "id": "w6-s18",
   "tokens": [
-   "你",
+   "我",
    "想",
-   "不",
-   "想",
-   "吃",
-   "鱼"
+   "回",
+   "家"
   ],
-  "end": "？",
-  "pinyin": "Nǐ xiǎng bù xiǎng chī yú?",
-  "spoken": "Ní xiǎng bu xiǎng chī yú?",
+  "end": "。",
+  "pinyin": "Wǒ xiǎng huí jiā.",
+  "spoken": "Wó xiǎng huí jiā.",
   "meaning": {
-   "en": "Would you like to eat fish?",
-   "vi": "Bạn có muốn ăn cá không?"
+   "en": "I would like to go home.",
+   "vi": "Tôi muốn về nhà."
   },
-  "grammar": "a-not-a",
+  "grammar": "hui-xiang",
   "world": "w6",
   "lesson": 3
  },
  {
   "id": "w6-s19",
+  "tokens": [
+   "我",
+   "不",
+   "会"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ bù huì.",
+  "spoken": "Wǒ bú huì.",
+  "meaning": {
+   "en": "I don't know how.",
+   "vi": "Tôi không biết làm."
+  },
+  "grammar": "hui-xiang",
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "w6-s20",
   "tokens": [
    "明年",
    "我",
@@ -1825,7 +1823,7 @@
   "lesson": 3
  },
  {
-  "id": "w6-s20",
+  "id": "w6-s21",
   "tokens": [
    "我",
    "和",
@@ -1853,7 +1851,7 @@
   "lesson": 3
  },
  {
-  "id": "w6-s21",
+  "id": "w6-s22",
   "tokens": [
    "我",
    "有",
@@ -1886,7 +1884,7 @@
   "lesson": 3
  },
  {
-  "id": "w6-s22",
+  "id": "w6-s23",
   "tokens": [
    "我",
    "学",
@@ -1906,7 +1904,7 @@
   "lesson": 3
  },
  {
-  "id": "w6-s23",
+  "id": "w6-s24",
   "tokens": [
    "我",
    "学会",

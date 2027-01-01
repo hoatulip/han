@@ -65,8 +65,8 @@
   },
   "pattern": "不 + Verb / Adjective",
   "explain": {
-   "en": "Put 不 right before the verb or adjective. Chinese has no helper like \"do\" or \"does\": 我不喝茶。 is word for word \"I not drink tea\". With 是 it makes 不是, \"is not\".",
-   "vi": "不 đứng ngay trước động từ hoặc tính từ, giống \"không\": 我不喝茶。 là \"Tôi không uống trà\". Với 是 chỉ cần 不是, không thêm chữ nào cho \"phải\" trong \"không phải là\"."
+   "en": "Put 不 right before the verb or adjective: 我不是大人, 我家不大. Chinese has no helper like \"do\" or \"does\", so \"I don't\", \"he isn't\" and \"it's not\" all use the same 不.",
+   "vi": "不 đứng ngay trước động từ hoặc tính từ, giống \"không\": 我家不大 là \"Nhà tôi không to\". Với 是 chỉ cần 不是, không thêm chữ nào cho \"phải\" trong \"không phải là\"."
   }
  },
  {
@@ -107,8 +107,8 @@
   },
   "pattern": "Subject + Verb + Object",
   "explain": {
-   "en": "Same order as English: 我喝茶。 The verb never changes its form. One surprise: how you do it comes before the verb. \"I drink tea by myself\" is 我一个人喝茶。",
-   "vi": "Trật tự giống tiếng Việt: 我喝茶。 Nhưng cách thức phải đứng trước động từ: \"Tôi uống trà một mình\" là 我一个人喝茶。, \"một mình\" nhảy lên trước \"uống\"."
+   "en": "Same order as English: 我喝茶. The verb never changes its form. One surprise: how you do it comes before the verb. \"I drink tea by myself\" is 我一个人喝茶。",
+   "vi": "Trật tự giống tiếng Việt: 我喝茶. Nhưng cách thức phải đứng trước động từ: \"Tôi uống trà một mình\" là 我一个人喝茶, \"một mình\" nhảy lên trước \"uống\"."
   }
  },
  {
@@ -121,8 +121,8 @@
   },
   "pattern": "Statement + 吗？",
   "explain": {
-   "en": "Say the statement and add 吗. The word order does not move and there is no \"do\": 你喝茶。 becomes 你喝茶吗？ Use 吗 or the A 不 A pattern, never both.",
-   "vi": "Giữ nguyên câu kể, thêm 吗 vào cuối, gần giống \"à?\" nhưng trung tính. \"Bạn có uống trà không?\" là 你喝茶吗？, không cần chữ nào cho \"có\". Đã hỏi kiểu 喝不喝 thì không thêm 吗."
+   "en": "Say the statement and add 吗. The word order does not move and there is no \"do\": 你喝茶 becomes 你喝茶吗？ Use 吗 or the A 不 A pattern, never both.",
+   "vi": "Giữ nguyên câu kể, thêm 吗 vào cuối, gần giống \"à?\" nhưng trung tính. \"Bạn có uống trà không?\" là 你喝茶吗？ Không cần chữ nào cho \"có\". Đã hỏi kiểu 喝不喝 thì không thêm 吗."
   }
  },
  {
@@ -136,7 +136,7 @@
   "pattern": "Someone + 有 + Thing",
   "explain": {
    "en": "有 is \"have\": 我家有三口人。 (口 counts the people in a household.) With nobody in front it is \"there is\": 有人吗？ For \"not have\", 有 takes 没, never 不. You will meet 没 later.",
-   "vi": "有 giống \"có\", cả sở hữu (我家有三口人。) lẫn tồn tại (有人吗？). 口 là lượng từ đếm người trong nhà. Nhưng \"có\" trong \"Bạn có uống trà không?\" không dịch là 有. Phủ định của 有 dùng 没, không dùng 不."
+   "vi": "有 giống \"có\", cả sở hữu (我家有三口人) lẫn tồn tại (有人吗？). 口 là lượng từ đếm người trong nhà. Nhưng \"có\" trong \"Bạn có uống trà không?\" không dịch là 有. Phủ định của 有 dùng 没, không dùng 不."
   }
  },
  {
@@ -149,8 +149,8 @@
   },
   "pattern": "Subject + 要 / 爱 + Verb",
   "explain": {
-   "en": "Put 要 (want) straight before another verb. English needs \"to\", Chinese does not: 我要喝茶。 爱 (love) works the same way: 猫爱吃鱼。 要 is direct, closer to \"I want\" than \"I would like\".",
-   "vi": "Giống tiếng Việt: ghép thẳng hai động từ. 我要喝茶。 là \"Tôi muốn uống trà\". 爱 trước động từ nghĩa là \"thích, hay\": 猫爱吃鱼。 là \"Mèo thích ăn cá\". 要 nghe khá dứt khoát."
+   "en": "Put 要 (want) straight before another verb. English needs \"to\", Chinese does not: 我要喝茶。 爱 (love) works the same way: 我爱喝茶。 要 is direct, closer to \"I want\" than \"I would like\".",
+   "vi": "Giống tiếng Việt: ghép thẳng hai động từ. 我要喝茶 là \"Tôi muốn uống trà\". 爱 (yêu) trước động từ nghĩa là \"rất thích\": 我爱喝茶 là \"Tôi rất thích uống trà\". 要 nghe khá dứt khoát."
   }
  },
  {
@@ -256,13 +256,13 @@
   "tier": "intermediate",
   "world": "w6",
   "title": {
-   "en": "Will, would like to",
-   "vi": "Sẽ, muốn"
+   "en": "Will, can, would like to",
+   "vi": "Sẽ, biết làm, muốn"
   },
   "pattern": "会 / 想 + Verb",
   "explain": {
-   "en": "会 before a verb says what will happen: 明天会下雨。 想 says what you would like to do: 我想去中国。 It is softer than 要. Both have other meanings that you will meet later.",
-   "vi": "会 trước động từ giống \"sẽ\": 明天会下雨。 想 là \"muốn\", nhẹ nhàng hơn 要: 我想去中国。 Hai chữ này còn nghĩa khác (\"biết làm\", \"nhớ\"), bạn sẽ gặp sau."
+   "en": "会 before a verb says what will happen: 明天会下雨。 For a skill it means \"know how to\": 我不会。 \"I don't know how.\" 想 says what you would like to do, softer than 要: 我想去中国。",
+   "vi": "会 trước động từ giống \"sẽ\": 明天会下雨。 Nói về kỹ năng thì 会 là \"biết làm\": 我不会。 \"Tôi không biết làm.\" 想 là \"muốn\", nhẹ nhàng hơn 要: 我想去中国。"
   }
  },
  {

@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { glyphs, grammar, joinNote, sentenceText, sentences, soundClue, tokenGlyphs, words, worlds } from '../../src/content/index';
-import type { L10n, Locale, WorldId } from '../../src/contract/types';
+import type { L10n, Locale } from '../../src/contract/types';
 import { spokenOf } from './spoken';
 
 export interface Report { errors: string[]; warnings: string[]; counts: Record<string, number> }
@@ -11,8 +11,8 @@ export interface Report { errors: string[]; warnings: string[]; counts: Record<s
 const LOCALES: Locale[] = ['en', 'vi'];
 const LIMIT = { meaning: 50, story: 130, origin: 210, title: 32, explain: 240, sentence: 60, name: 26, blurb: 95, guardian: 42 };
 const LEVEL_ORDER = ['l1', 'p1', 'l2', 'p2', 'l3', 'b1', 'p3', 'boss'];
-/** Characters an explanation may mention before they are taught, always introduced as "later". */
-const PREVIEW = new Set(['没']);
+/** Characters an explanation may mention before their lesson, always with their meaning next to them. */
+const PREVIEW: Record<string, string> = { 'you-have': '没', 'verb-verb': '爱' };
 /** Word parts with no word of their own inside our list: met as parts, and glossed "in compounds". */
 const NO_WORD_NEEDED = new Set(['目']);
 /** Real chunks that are not vocabulary entries: number + measure. 二 is left out on purpose (K-1). */
@@ -221,10 +221,11 @@ export function validateContent(): Report {
     const at = `grammar ${g.id}`, mine = sentences.filter((s) => s.grammar === g.id);
     text(`${at} title`, g.title, LIMIT.title);
     text(`${at} explain`, g.explain, LIMIT.explain);
+    for (const l of LOCALES) if (/[。？][,.)]|。 (là|is|becomes) /.test(g.explain[l].replace(/？\)/g, ''))) err(at, `${l} has two marks in a row`);
     if (!mine.some((s) => s.world === g.world)) { err(at, 'has no sentence in its own world'); continue; }
-    const lastWorld = mine.map((s) => s.world).sort().at(-1) as WorldId, until = lessonNo(lastWorld, 3);
+    const until = lessonNo(g.world, 3);
     for (const c of tokenGlyphs(g.pattern + LOCALES.map((l) => g.title[l] + g.explain[l]).join(''))) {
-      if (!PREVIEW.has(c) && (taughtAt.get(c) ?? 999) > until) err(at, `mentions ${c}, which is not taught by the end of ${lastWorld}`);
+      if (!PREVIEW[g.id]?.includes(c) && (taughtAt.get(c) ?? 999) > until) err(at, `mentions ${c}, which is not taught by the end of ${g.world}`);
     }
   }
 

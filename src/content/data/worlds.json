@@ -502,7 +502,7 @@
   },
   "blurb": {
    "en": "Steam, lights and sizzling pans. Count the stalls, then count the dumplings.",
-   "vi": "Hơi nước nghi ngút, đèn sáng trưng, chảo xèo xèo. Đếm quầy hàng xong thì đếm há cảo."
+   "vi": "Hơi nước nghi ngút, đèn sáng trưng, chảo xèo xèo. Đếm quầy hàng xong thì đếm sủi cảo."
   },
   "guardian": {
    "en": "Captain Ladle, the soup-cooking carp",
@@ -670,8 +670,7 @@
      "w3-s16",
      "w3-s17",
      "w3-s18",
-     "w3-s19",
-     "w3-s20"
+     "w3-s19"
     ]
    },
    {
@@ -1212,8 +1211,8 @@
      "车",
      "上",
      "来",
-     "国",
-     "学"
+     "学",
+     "回"
     ]
    },
    {
@@ -1263,7 +1262,7 @@
      "去",
      "在",
      "国",
-     "学"
+     "回"
     ],
     "words": [
      "火车",
@@ -1471,7 +1470,8 @@
      "w6-s20",
      "w6-s21",
      "w6-s22",
-     "w6-s23"
+     "w6-s23",
+     "w6-s24"
     ]
    },
    {
@@ -1483,7 +1483,7 @@
      "年",
      "雨",
      "风",
-     "的",
+     "会",
      "想"
     ]
    },
@@ -1556,8 +1556,8 @@
      "w6-s02",
      "w6-s10",
      "w6-s16",
-     "w6-s21",
-     "w6-s23"
+     "w6-s22",
+     "w6-s24"
     ]
    }
   ]
