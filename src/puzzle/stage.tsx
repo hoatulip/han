@@ -25,6 +25,7 @@ const LAND = 'cubic-bezier(.45,.05,.85,.62)', POP = 'cubic-bezier(.3,1.6,.5,1)',
 export class Stage {
   cell = 48; hurry = false;
   private sprites = new Map<number, Sprite>();
+  private veils = new Map<Cell, HTMLElement>();
   private dead = false;
   constructor(private host: HTMLElement, private cols: number, private rows: number, private fx: Fx, private calm: () => boolean, private on: StageHooks) {}
 
@@ -66,7 +67,23 @@ export class Stage {
     if (!s) return;
     this.sprites.delete(k); render(null, s.body); s.el.remove();
   }
-  resize(cell: number) { if (cell === this.cell) return; this.cell = cell; for (const s of this.sprites.values()) this.paint(s); }
+  /** The Blank lies on the cells, not on the tiles, so it stays where it is when they fall. */
+  private veil(c: Cell, left: number) {
+    let el = this.veils.get(c);
+    if (!left) {
+      if (!el) return;
+      this.veils.delete(c);
+      const [x, y] = this.center(c), gone = el;
+      this.fx.burst(x, y, ['#fffdf5', '#e9e6dc', '#bfe3c4'], 7, 0.7);
+      this.anim(gone, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: this.calm() ? 'none' : 'scale(1.5) rotate(20deg)' }], 320, 'ease-out');
+      setTimeout(() => gone.remove(), 300);
+      return;
+    }
+    if (!el) { el = document.createElement('i'); this.veils.set(c, el); this.host.append(el); }
+    const [x, y] = this.xy(c);
+    el.className = `hp-veil is-${left}`; el.style.cssText = `width:${this.cell}px;height:${this.cell}px;left:${x}px;top:${y}px`;
+  }
+  resize(cell: number) { if (cell === this.cell) return; this.cell = cell; for (const s of this.sprites.values()) this.paint(s); for (const [c, el] of this.veils) this.veil(c, el.classList.contains('is-2') ? 2 : 1); }
   destroy() { this.dead = true; for (const k of [...this.sprites.keys()]) this.remove(k); }
 
   private anim(el: HTMLElement, frames: Keyframe[], ms: number, easing = 'ease', delay = 0) {
@@ -78,6 +95,8 @@ export class Stage {
   /** Shows a board at once, with tiles dropping in. */
   deal(s: PuzzleState) {
     for (const k of [...this.sprites.keys()]) this.remove(k);
+    for (const el of this.veils.values()) el.remove();
+    this.veils.clear(); s.mist.forEach((left, c) => { if (left) this.veil(c, left); });
     s.board.forEach((t, c) => {
       if (!t) return;
       const sp = this.add(t, c), delay = (this.rows - Math.floor(c / this.cols)) * 34 + (c % this.cols) * 22;
@@ -155,6 +174,7 @@ export class Stage {
         }
         case 'power': await this.power(e, events[i + 1]?.type === 'power'); break;
         case 'cast': await this.on.cast(e); await this.magic(e); break;
+        case 'mist': for (const c of e.cells) this.veil(c.cell, c.left); break;
         case 'wake': this.on.wake(e.id); break;
         case 'ink': this.on.ink(e.have); break;
         case 'turn': {

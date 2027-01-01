@@ -1,11 +1,12 @@
 // Ink and charms below the board, and the moment of writing a character into the air.
-import type { ComponentType, JSX } from 'preact';
-import { useState } from 'preact/hooks';
-import { Icon } from '@/art';
+import type { JSX } from 'preact';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { Icon, Spirit } from '@/art';
+import { say } from '@/audio';
 import { getGlyph } from '@/content';
 import type { ReviewEvent } from '@/contract/types';
 import { t } from '@/i18n';
-import * as learn from '@/learn';
+import { WritePad, type WriteOutcome } from '@/learn';
 import type { Cast, PuzzleState } from './engine';
 import { Ink, Line, Pinyin, short } from './panels';
 import { BIG, BRUSHFUL, elementOf, PAINT, powers } from './powers';
@@ -13,12 +14,16 @@ import { BIG, BRUSHFUL, elementOf, PAINT, powers } from './powers';
 const paint = (id: string) => { const [core, edge, spark] = PAINT[elementOf(id)]; return { '--core': core, '--edge': edge, '--spark': spark } as Record<string, string>; };
 
 /** A paper tag on a red cord. Ink rises in it; full means ready. Asleep until its character is first made on this board. */
-export function Charm({ id, s, big, on, onTap }: { id: string; s: PuzzleState; big: boolean; on: boolean; onTap: () => void }): JSX.Element {
+export function Charm({ id, s, big, on, onTap, onHold }: { id: string; s: PuzzleState; big: boolean; on: boolean; onTap: () => void; onHold: () => void }): JSX.Element {
   const h = s.helpers.find((x) => x.id === id)!, need = BRUSHFUL * (id === BIG || (big && powers[id]?.big) ? 2 : 1), full = h.awake && s.ink >= need;
   const state = !h.awake ? t('puzzle.charmAsleep') : full ? t('puzzle.charmReady') : t('puzzle.charmInk', { n: need - s.ink });
+  const hold = useRef(0), held = useRef(false), stop = () => clearTimeout(hold.current);
+  useEffect(() => stop, []);
   return (
     <button class={`hp-charm${h.awake ? '' : ' is-asleep'}${full ? ' is-ready' : ''}${on ? ' is-on' : ''}${big && !powers[id]?.big && id !== BIG ? ' is-dim' : ''}`} data-charm={id} style={paint(id)}
-      aria-pressed={on} aria-label={`${id}, ${getGlyph(id).pinyin}, ${short(id)}. ${state}`} onClick={onTap}>
+      aria-pressed={on} aria-label={`${id}, ${getGlyph(id).pinyin}, ${short(id)}. ${state}. ${t('puzzle.holdCharm')}`} onClick={() => { if (held.current) held.current = false; else onTap(); }}
+      onPointerDown={() => { held.current = false; stop(); hold.current = window.setTimeout(() => { held.current = true; onHold(); }, 420); }} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop}
+      onContextMenu={(e) => e.preventDefault()} onKeyDown={(e) => { if (e.key === '?') { e.preventDefault(); onHold(); } }}>
       <span class="hp-paper"><span class="hp-fill" style={{ transform: `scaleY(${h.awake ? Math.min(1, s.ink / need) : 0})` }} />
       <Ink id={id} size={34} />
       {!h.awake && <i class="hp-doze">z</i>}</span>
@@ -33,32 +38,37 @@ export function InkDrops({ s }: { s: PuzzleState }): JSX.Element {
   })}</span>;
 }
 
-interface Written { char: string; ok: boolean; hinted: boolean; ms: number; skipped: boolean; misses: number }
-type Writer = ComponentType<{ char: string; mode: 'trace' | 'help' | 'memory'; canSkip?: boolean; onDone: (r: Written) => void }>;
-/** The learn lane's writing square. Until it is there the character is shown and only the Cast button works. */
-const WriteCast = (learn as unknown as { WriteCast?: Writer }).WriteCast;
-
-/** Writing 大火 means writing 大, then 火. The last stroke sets it off. Cast does the same without writing. */
+/** Writing 大火 means writing 大, then 火. The last stroke sets it off. The Cast button does the same without writing. */
 export function CastPad({ id, big, known, onCast, onBack }: { id: string; big: boolean; known: (id: string) => boolean; onCast: (how: Cast['written'], reviews: ReviewEvent[]) => void; onBack: () => void }): JSX.Element {
-  const word = big ? [BIG, id] : [id], [at, setAt] = useState(0), [done, setDone] = useState<Written[]>([]);
-  const wrote = (r: Written) => {
-    if (r.skipped) { onCast('skipped', []); return; }
-    const all = [...done, r];
+  const word = big ? [BIG, id] : [id], [done, setDone] = useState<WriteOutcome[]>([]), c = word[done.length] ?? id;
+  const host = useRef<HTMLDivElement>(null);
+  useEffect(() => { host.current?.querySelector<HTMLElement>('[data-writer]')?.focus({ preventScroll: true }); }, [c]);
+  const size = useMemo(() => Math.round(Math.max(200, Math.min(innerWidth - 56, innerHeight - 300, 380))), []);
+  const wrote = (o: WriteOutcome) => {
+    if (o.how === 'skipped') { onCast('skipped', done.flatMap((x) => x.review ?? [])); return; }
+    const all = [...done, o];
     setDone(all);
-    if (at + 1 < word.length) { setAt(at + 1); return; }
-    const reviews = all.map((x): ReviewEvent => ({ itemId: x.char, itemType: 'glyph', skill: 'write', correct: x.ok, hinted: x.hinted || !known(x.char), ms: Math.round(x.ms) }));
-    onCast(all.every((x) => x.ok && !x.hinted && known(x.char)) ? 'memory' : 'helped', reviews);
+    if (all.length === word.length) onCast(all.every((x) => x.how === 'memory') ? 'memory' : 'helped', all.flatMap((x) => x.review ?? []));
   };
-  const c = word[at]!;
   return (
-    <div class="hp-pad" role="dialog" aria-modal="true" aria-label={t('puzzle.writeIt', { c: word.join('') })} style={paint(id)}>
-      <div class="hp-pad-in">
-        <p class="hp-pad-title">{big ? <Line k="puzzle.writeIt" zh={{ c: word.join('') }} /> : <Line k="puzzle.writeIt" zh={{ c: id }} />} <Pinyin id={c} /></p>
-        <div class="hp-pad-box">{WriteCast ? <WriteCast key={`${at}${c}`} char={c} mode={known(c) ? 'memory' : 'help'} canSkip={false} onDone={wrote} /> : <div class="hp-flare"><i /><Ink id={c} size={170} /></div>}</div>
-        <div class="hp-pad-acts">
-          <button class="hl-btn" onClick={onBack}>{t('puzzle.notNow')}</button>
-          <button class="hl-btn is-sun" data-cast onClick={() => onCast('skipped', [])}><Icon name="brush" size={22} />{t('puzzle.castNow')}</button>
-        </div>
+    <div class="hp-pad" role="dialog" aria-modal="true" aria-label={t('puzzle.writeIt', { c: word.join('') })} style={paint(id)} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); onBack(); } }}>
+      <div class="hp-pad-in" ref={host}>
+        <p class="hp-pad-title">{known(c) ? t('puzzle.writeIt', { c: '' }).trim() : <Line k="puzzle.writeIt" zh={{ c }} />} <Pinyin id={c} /> <small>{short(c)}</small></p>
+        {done.length < word.length && <WritePad key={done.length} char={c} help={known(c) ? 'none' : 'outline'} look="air" size={size} skipLabel={t('puzzle.castNow')} onDone={wrote} onCancel={onBack} />}
+      </div>
+    </div>);
+}
+/** Hold a charm: its picture, sound and meaning, and what it does here. */
+export function CharmCard({ id, onClose }: { id: string; onClose: () => void }): JSX.Element {
+  const btn = useRef<HTMLButtonElement>(null);
+  useEffect(() => { btn.current?.focus({ preventScroll: true }); void say(id); }, []);
+  return (
+    <div class="hp-pad" role="dialog" aria-modal="true" aria-label={short(id)} style={paint(id)} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}>
+      <div class="hp-lore">
+        <div class="hp-lore-pic"><Spirit id={id} size={116} /><Ink id={id} size={92} /></div>
+        <div class="hp-lore-name"><button class="hl-btn is-round" aria-label={t('puzzle.listen')} onClick={() => void say(id)}><Icon name="sound" size={22} /></button><Pinyin id={id} /><b>{short(id)}</b></div>
+        <p><Line k={id === BIG ? 'puzzle.bigNeeds' : `puzzle.power${id}`} zh={{ c: id, a: '日', b: '月' }} /></p>
+        <button ref={btn} class="hl-btn is-sun" onClick={onClose}>{t('puzzle.gotIt')}</button>
       </div>
     </div>);
 }

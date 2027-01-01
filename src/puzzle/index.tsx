@@ -7,7 +7,7 @@ import { say, sfx, unlockAudio } from '@/audio';
 import { allLevels, getGlyph, words } from '@/content';
 import { t } from '@/i18n';
 import { addMoves, adjacent, aimed, apply, cast, castProblem, createGame, finale, LANTERN, starsFor, type Applied, type Board, type Cast, type Cell, type Move, type PuzzleState } from './engine';
-import { CastPad, Charm, InkDrops } from './casting';
+import { CastPad, Charm, CharmCard, InkDrops } from './casting';
 import { Fx } from './fx';
 import { GoalChip, Line, LostSheet, MadeCard, RecipeCard, RecipeMini, short, soundPart, WonFlourish, type Celebration } from './panels';
 import { bestCast, bestMove, type Legal } from './players';
@@ -55,6 +55,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
   const [big, setBig] = useState(false);                  // 大 is waiting for the character it will make big
   const [aim, setAim] = useState<{ id: string; at: Cell } | null>(null);
   const [pad, setPad] = useState<{ id: string; at: Cell | null; big: boolean } | null>(null);
+  const [lore, setLore] = useState<string | null>(null);
   const aiming = useRef<{ id: string; at: Cell; big: boolean } | null>(null), noted = useRef<ReviewEvent[]>([]);
   const bumps = useRef<Record<number, number>>({});
   const firstPuzzle = allLevels.find((l) => l.kind === 'puzzle')?.id === level.id;
@@ -369,7 +370,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
   const describe = (c: Cell) => {
     const s = game.current, x = s.board[c]!, lamp = x.id === LANTERN;
     const extra = x.sp === 'bloom' ? t('puzzle.withBloom') : x.sp && !lamp ? t('puzzle.withStroke') : '';
-    return t('puzzle.cellLabel', { g: lamp ? t('puzzle.lantern') : x.id, m: lamp ? '' : [short(x.id), extra].filter(Boolean).join(', '), r: Math.floor(c / s.cols) + 1, c: (c % s.cols) + 1 }).replace(', ,', ',');
+    return t('puzzle.cellLabel', { g: lamp ? t('puzzle.lantern') : x.id, m: lamp ? '' : [short(x.id), extra, s.mist[c] ? t('puzzle.onBlank') : ''].filter(Boolean).join(', '), r: Math.floor(c / s.cols) + 1, c: (c % s.cols) + 1 }).replace(', ,', ',');
   };
   const key = (e: KeyboardEvent) => {
     const dir = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, [number, number]>)[e.key];
@@ -412,7 +413,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
   return (
     <div class="hp hl" data-world={level.world} ref={root}>
       <Scene world={level.world} dim />
-      <div class="hp-col" inert={over === 'lost' || !!pad || party?.way === 'discovery'}>
+      <div class="hp-col" inert={over === 'lost' || !!pad || !!lore || party?.way === 'discovery'}>
         <header class="hp-top">
           <button class="hl-btn is-round" onClick={onExit} aria-label={t('puzzle.back')}><Icon name="back" size={24} /></button>
           <div class="hp-goals">{chips.map(({ g, i }) => <GoalChip key={i} g={g} bump={bumps.current[i] ?? 0} covered={!!g.id && !!r.wordOnly[g.id]} onPeek={() => { sfx('tap'); setRecall(uncover(recall.current, g.id!)); }} />)}</div>
@@ -434,7 +435,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
         <footer class={`hp-foot${magic ? ' has-charms' : ''}${guide.current === 'cast' ? ' is-guide' : ''}`}>
           <span class={`hp-pal is-${mood.m}`} key={mood.n}><Companion mood={mood.m} size={72} /></span>
           {(!magic || tip || guide.current) ? <p class="hp-say" role="status"><Line {...(tip ?? standing())} /></p> : null}
-          {magic && <div class="hp-charms"><InkDrops s={s} />{s.helpers.map((h) => <Charm key={h.id} id={h.id} s={s} big={big} on={aim?.id === h.id || (h.id === BIG && big)} onTap={() => tapCharm(h.id)} />)}</div>}
+          {magic && <div class="hp-charms"><InkDrops s={s} />{s.helpers.map((h) => <Charm key={h.id} id={h.id} s={s} big={big} on={aim?.id === h.id || (h.id === BIG && big)} onTap={() => tapCharm(h.id)} onHold={() => { stopAim(); setTip(null); setLore(h.id); }} />)}</div>}
           {aim ? <button class="hl-btn is-round hp-hint" onClick={() => { stopAim(); setTip(null); point(); }} aria-label={t('puzzle.notNow')}><Icon name="close" size={24} /></button>
             : <button class="hl-btn is-sun is-round hp-hint" onClick={onHint} aria-label={t('puzzle.hint')}><Icon name="hint" size={26} /></button>}
         </footer>
@@ -442,6 +443,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
       <p class="hp-sr" aria-live="polite">{heard}</p>
       <canvas class="hp-fx" ref={canvas} aria-hidden="true" />
       {party && <MadeCard c={party} />}
+      {lore && <CharmCard id={lore} onClose={() => { setLore(null); point(); }} />}
       {pad && <CastPad id={pad.id} big={pad.big} known={taughtBefore} onCast={castIt} onBack={() => { setPad(null); stopAim(); setTip(null); point(); }} />}
       {over === 'lost' && <LostSheet s={s} made={Object.keys(r.tally)} losses={losing.get(level.id) ?? 1} extra={EXTRA} onRetry={restart} onExtra={carryOn} onMoveOn={() => onDone(result(true, 1, game.current))} onLeave={() => onDone(result(false, 0, game.current))} />}
       {over && over !== 'lost' && <WonFlourish stars={over.stars} onSkip={() => skipWin.current()} />}

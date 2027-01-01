@@ -14,6 +14,7 @@ export function moveValue(before: PuzzleState, done: Applied): number {
   for (const e of done.events) {
     if (e.type === 'make') v += e.tile.sp === 'lantern' ? 9 : e.tile.sp === 'bloom' ? 6 : 4;
     else if (e.type === 'clear') v += 0.25 * e.tiles.length;
+    else if (e.type === 'mist') { const g = before.goals.find((x) => x.kind === 'mist'); if (g && g.have < g.count) v += (50 / g.count) * e.cells.filter((c) => c.left).length; }
   }
   return v;
 }

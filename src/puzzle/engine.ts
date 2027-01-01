@@ -42,6 +42,8 @@ export interface PuzzleState {
   collected: Record<string, number>;
   ink: number; gear: [held: number, start: number, back: number];
   helpers: Helper[];
+  /** The Blank lying on the cells: 0 clear, 1 thin, 2 thick. Empty when the level has none. */
+  mist: number[];
   status: 'playing' | 'won' | 'lost';
 }
 export interface Cast { id: string; at: Cell | null; big: boolean; written: 'memory' | 'helped' | 'skipped' }
@@ -59,6 +61,7 @@ export type PuzzleEvent =
   | { type: 'clear'; tiles: { cell: Cell; k: number; id: string }[]; chain: number; points: number }
   | { type: 'power'; id: string; at: Cell; effect: Effect; cells: Cell[]; strong: boolean }
   | { type: 'cast'; id: string; big: boolean; at: Cell | null; cells: Cell[] }
+  | { type: 'mist'; cells: { cell: Cell; left: number }[] }
   | { type: 'wake'; id: string }
   | { type: 'ink'; have: number; gained: number }
   | { type: 'turn'; tiles: { cell: Cell; tile: Tile }[] }
@@ -232,6 +235,10 @@ export function levelProblems(level: Board, recipes: Recipe[]): string[] {
     if (g.kind === 'fuse' && g.id && !level.fusions.includes(g.id)) p.push(`goal fuses ${g.id}, which is not in fusions`);
     if (g.kind === 'fuse' && !level.fusions.length) p.push('goal asks for a fusion but there are none');
   }
+  const veiled = (level.mist ?? []).filter(Boolean).length;
+  if (level.mist && level.mist.length !== level.size.cols * level.size.rows) p.push('mist does not fit the board');
+  if (level.mist?.some((x) => x !== 0 && x !== 1 && x !== 2)) p.push('mist is 0, 1 or 2');
+  for (const g of level.goals) if (g.kind === 'mist' && g.count > veiled) p.push(`goal clears ${g.count} cells of the Blank, there are ${veiled}`);
   for (const h of level.helpers ?? []) {
     if (h === BIG) { if (!level.helpers!.some((x) => powers[x]?.big)) p.push('大 has nothing to make big'); continue; }
     const w = powers[h];
@@ -284,7 +291,7 @@ export function createGame(level: Board, recipes: Recipe[], opts: { seed?: numbe
     rng: (opts.seed ?? level.seed) | 0, nextK: 1, movesLeft: level.moves, movesUsed: 0, score: 0,
     goals: level.goals.map((g) => ({ ...g, have: 0 })), call: 0, fused: {}, collected: {},
     gear: [...(GEAR[level.world as WorldId] ?? GEAR.w1)], ink: 0,
-    helpers: (level.helpers ?? []).map((id) => ({ id, awake: !level.fusions.includes(id) })),
+    helpers: (level.helpers ?? []).map((id) => ({ id, awake: !level.fusions.includes(id) })), mist: [...(level.mist ?? [])],
     status: 'playing',
   };
   s.ink = s.helpers.length ? Math.min(s.gear[1], s.gear[0]) : 0;
@@ -336,7 +343,7 @@ function bump(s: PuzzleState, ev: PuzzleEvent[], amount: (g: GoalState) => numbe
 function addScore(s: PuzzleState, points: number): void { s.score += points; }
 
 /** Removes cells, sets off specials, places what the groups earned, and counts everything toward the goals. */
-function clear(s: PuzzleState, start: Iterable<Cell>, groups: Group[], prefer: Cell[], chain: number, spent: Set<number>, ev: PuzzleEvent[]): void {
+function clear(s: PuzzleState, start: Iterable<Cell>, groups: Group[], prefer: Cell[], chain: number, spent: Set<number>, ev: PuzzleEvent[], light = 1): void {
   const cells = new Set<Cell>([...start].filter((c) => s.board[c]));
   setOff(s, cells, spent, ev);
   const gone = [...cells].map((cell) => ({ cell, k: s.board[cell]!.k, id: s.board[cell]!.id }));
@@ -344,6 +351,9 @@ function clear(s: PuzzleState, start: Iterable<Cell>, groups: Group[], prefer: C
   addScore(s, points);
   ev.push({ type: 'clear', tiles: gone, chain, points });
   for (const c of cells) s.board[c] = null;
+  const veiled = [...cells].filter((c) => s.mist[c]);
+  for (const c of veiled) s.mist[c] = Math.max(0, s.mist[c]! - light);
+  if (veiled.length) ev.push({ type: 'mist', cells: veiled.map((cell) => ({ cell, left: s.mist[cell]! })) });
   const count: Record<string, number> = {};
   for (const t of gone) if (t.id !== LANTERN) { count[t.id] = (count[t.id] ?? 0) + 1; s.collected[t.id] = (s.collected[t.id] ?? 0) + 1; }
   for (const g of groups) {
@@ -355,7 +365,7 @@ function clear(s: PuzzleState, start: Iterable<Cell>, groups: Group[], prefer: C
     s.board[at] = tile;
     ev.push({ type: 'make', cell: at, tile });
   }
-  bump(s, ev, (g) => (g.kind === 'collect' ? (g.id ? count[g.id] ?? 0 : gone.length) : 0));
+  bump(s, ev, (g) => (g.kind === 'collect' ? (g.id ? count[g.id] ?? 0 : gone.length) : g.kind === 'mist' ? veiled.filter((c) => !s.mist[c]).length : 0));
 }
 
 function drop(s: PuzzleState, refill: boolean, ev: PuzzleEvent[]): void {
@@ -395,7 +405,7 @@ function settle(s: PuzzleState, refill: boolean, ev: PuzzleEvent[], spent: Set<n
 
 const copy = (s: PuzzleState): PuzzleState => ({
   ...s, board: [...s.board], goals: s.goals.map((g) => ({ ...g })), fused: { ...s.fused }, collected: { ...s.collected },
-  helpers: s.helpers.map((h) => ({ ...h })),
+  helpers: s.helpers.map((h) => ({ ...h })), mist: [...s.mist],
 });
 
 /** Lets a character act out its meaning at a spot: what it clears goes at once, what it changes stays and may fall into lines. */
@@ -540,7 +550,7 @@ export function cast(state: PuzzleState, c: Cast, refill = true): Applied {
   ev.push({ type: 'ink', have: s.ink, gained: 0 });
   const middle = Math.floor(s.rows / 2) * s.cols + Math.floor(s.cols / 2), cells = reach(s, e, c.at ?? middle);
   ev.push({ type: 'cast', id: c.id, big: c.big, at: c.at, cells });
-  clear(s, cells, [], [], 1, spent, ev);
+  clear(s, cells, [], [], 1, spent, ev, p.bright ? 2 : 1);
   settle(s, refill, ev, spent);
   if (c.written === 'memory') { const was = s.ink; s.ink = Math.min(s.gear[0], was + s.gear[2]); ev.push({ type: 'ink', have: s.ink, gained: s.ink - was }); }
   return wrapUp(s, refill, ev);

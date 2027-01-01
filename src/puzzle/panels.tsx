@@ -18,7 +18,7 @@ export const Ink = ({ id, size }: { id: string; size: number }) => <span class="
 /** Puts marked-up characters into a translated sentence: {a} becomes a large readable character. */
 export function Line({ k, zh = {}, vars = {} }: { k: string; zh?: Record<string, string>; vars?: Record<string, string> }): JSX.Element {
   const keep = Object.fromEntries(Object.keys(zh).map((x) => [x, `\u0001${x}\u0001`]));
-  const parts: ComponentChildren[] = t(k, { ...vars, ...keep }).split('\u0001').map((x, i) => (i % 2 ? <Zh id={zh[x]!} /> : x));
+  const parts: ComponentChildren[] = t(k, { ...vars, ...keep }).split('\u0001').map((x, i) => (i % 2 ? <Zh id={zh[x]!} /> : x.split(/(\p{Script=Han}+)/u).map((y, j) => (j % 2 ? <Zh id={y} /> : y))));
   return <span>{parts}</span>;
 }
 export const Pinyin = ({ id }: { id: string }) => { const g = getGlyph(id); return <span class="hl-pinyin" data-tone={g.tone}>{g.pinyin}</span>; };
@@ -34,7 +34,7 @@ function FocusBtn(p: { class: string; onClick?: () => void; children: ComponentC
 export function GoalChip({ g, covered, bump, onPeek }: { g: GoalState; covered: boolean; bump: number; onPeek: () => void }): JSX.Element {
   const left = g.count - g.have, done = left <= 0;
   if (g.kind === 'fuse') return <span class={`hp-goal${done ? ' is-done' : ''}`} data-goal="fuse-any"><Icon name="puzzle" size={22} /><span class="hp-goal-n is-text" key={left}>{done ? <Icon name="check" size={20} /> : t('puzzle.anyFuse', { n: left })}</span></span>;
-  const what = g.kind === 'score' ? t('puzzle.points') : g.id ? (covered ? short(g.id) : `${g.id} ${short(g.id)}`) : t('puzzle.anyTiles');
+  const what = g.kind === 'score' ? t('puzzle.points') : g.kind === 'mist' ? t('puzzle.mist') : g.id ? (covered ? short(g.id) : `${g.id} ${short(g.id)}`) : t('puzzle.anyTiles');
   const label = done ? t('puzzle.goalDone', { what }) : t('puzzle.goalLeft', { what, n: left });
   const body = <>
     {g.id && !covered ? <TileArt id={g.id} size={34} /> : <span class="hp-goal-word">{what}</span>}

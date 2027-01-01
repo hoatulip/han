@@ -326,3 +326,37 @@ describe('around the edges of a game', () => {
     expect(apply(more, bestMove(more)!).state.movesLeft).toBe(4);
   });
 });
+
+describe('the Blank on the cells', () => {
+  const rows = ['日月山水', '山水日月', '火火山火', '水日月山'];
+  const veiled = (mist: number[], count: number, helpers: string[] = []) => boardOf(rows, {}, { mist, helpers, goals: [{ kind: 'mist', count }] });
+  const at = (cells: Record<number, number>) => Array.from({ length: 16 }, (_, c) => cells[c] ?? 0);
+
+  it('stays on its cell while tiles fall, and thins one layer for each tile cleared there', () => {
+    const s = veiled(at({ 8: 1, 9: 2, 0: 1 }), 3), done = apply(s, { a: 10, b: 11 }), first = ofType(done.events, 'mist')[0]!;
+    expect(first.cells.sort((x, y) => x.cell - y.cell)).toEqual([{ cell: 8, left: 0 }, { cell: 9, left: 1 }]);
+    expect(s.mist[8]).toBe(1);                              // the state before is untouched
+    expect(done.state.mist.length).toBe(16);
+  });
+  it('fire lifts it whole, water one layer, and only bare cells count for the goal', () => {
+    const go = (id: string) => { const s = { ...veiled(at({ 4: 2, 5: 2 }), 2, [id]), ink: 10 }; return cast(s, { id, at: 4, big: false, written: 'skipped' }, false).state; };
+    expect(go('火').mist.slice(4, 6)).toEqual([0, 0]); expect(go('火').status).toBe('won');
+    expect(go('水').mist.slice(4, 6)).toEqual([1, 2]); expect(go('水').goals[0]!.have).toBe(0);
+  });
+  it('is checked before the game starts', () => {
+    const l: Board = { ...levels[0]!, mist: [1, 0], goals: [{ kind: 'mist', count: 3 }] };
+    expect(levelProblems(l, recipes).join()).toMatch(/does not fit.*3 cells of the Blank, there are 1/);
+  });
+  it('the goal always equals the cells laid bare, over hundreds of games', () => {
+    for (let seed = 1; seed <= 300; seed++) {
+      const mist = Array.from({ length: 42 }, (_, c) => (c % 5 === seed % 5 ? 1 + (c % 2) : 0)), r = rnd(seed), total = mist.filter(Boolean).length;
+      let s = createGame({ ...levels[1]!, helpers: ['水', '火', '明'], mist, goals: [{ kind: 'mist', count: total }] }, recipes, { seed });
+      for (let i = 0; i < 60 && s.status === 'playing'; i++) {
+        const c = legalCasts(s), m = legalMoves(s);
+        s = (c.length && (r() < 0.4 || s.movesLeft <= 0) ? cast(s, c[Math.floor(r() * c.length)]!) : apply(s, m[Math.floor(r() * m.length)]!)).state;
+        expect(s.goals[0]!.have).toBe(total - s.mist.filter(Boolean).length);
+      }
+      expect(s.status === 'won').toBe(!s.mist.some(Boolean));
+    }
+  });
+});

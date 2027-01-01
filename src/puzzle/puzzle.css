@@ -79,6 +79,11 @@ button.hp-goal { cursor: pointer; box-shadow: inset 0 0 0 2px #b99a5e, 0 3px 0 #
 .hp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 .hp-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; }
 
+/* the Blank on a cell: unpainted paper laid over the tile, two sheets when thick */
+.hp-veil { position: absolute; z-index: 2; pointer-events: none; box-sizing: border-box; }
+.hp-veil::before, .hp-veil.is-2::after { content: ''; position: absolute; inset: 0; background: #fffdf6; opacity: .58; border-radius: 22% 30% 26% 34%; box-shadow: inset 0 0 0 2px #d9d3c3; }
+.hp-veil.is-2::after { inset: 9%; opacity: .62; transform: rotate(5deg); }
+
 /* charms: paper tags on a red cord, filling with ink */
 .hp-foot.has-charms { position: relative; grid-template-columns: auto minmax(0, 1fr) auto; }
 .has-charms .hp-say { position: absolute; z-index: 4; left: 52px; right: 4px; bottom: calc(100% + 2px); border-radius: 18px 17px 18px 5px; box-shadow: inset 0 0 0 2px #b99a5e, 0 3px 0 #8a7038; animation: hp-rise .2s both; pointer-events: none; }
@@ -104,8 +109,11 @@ button.hp-goal { cursor: pointer; box-shadow: inset 0 0 0 2px #b99a5e, 0 3px 0 #
 .hp-pad { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; background: #121d28cc; color: #fffaf0; animation: hp-fade .18s both; }
 .hp-pad-in { display: grid; gap: 10px; justify-items: center; width: min(100%, 420px); padding: 12px; box-sizing: border-box; }
 .hp .hp-pad-title { margin: 0; font: 800 24px/1.2 var(--font-display, system-ui); color: #fffaf0; } .hp-pad-title .hl-pinyin { margin-left: 6px; font-size: 22px; color: #ffe7ae; }
-.hp-pad-box { width: min(100%, 320px, 56vh); min-height: 196px; display: grid; justify-items: center; }
-.hp-pad-acts { display: flex; gap: 12px; }
+.hp-pad-title small { font-size: 17px; font-weight: 700; color: #e8dfc8; margin-left: 4px; }
+.hp-pad .lr-tools { gap: 10px; } .hp-pad .lr-write .lr-tools .hl-btn { text-decoration: none; text-shadow: none; }
+.hp-pad .lr-write .lr-tools [data-skip] { background: var(--sun, #ffc93c); color: #24343a; box-shadow: 0 4px 0 #b57a0f; border-radius: 18px; padding-inline: 20px; }
+.hp-lore { display: grid; gap: 10px; justify-items: center; width: min(310px, 100% - 48px); padding: 18px 18px 20px; border-radius: 26px 24px 28px 23px; background: #fffaf0; color: #24343a; box-shadow: inset 0 0 0 4px var(--edge), 0 6px 0 #0006; animation: hp-rise .22s both; }
+.hp-lore-pic { display: flex; align-items: center; gap: 12px; } .hp-lore-name { display: flex; align-items: center; gap: 10px; font: 800 21px/1.2 var(--font-display, system-ui); } .hp-lore p { margin: 0; text-align: center; font-size: 17px; line-height: 1.4; text-wrap: balance; }
 .hp-sounds { display: inline-flex; gap: 8px; }
 
 /* a character is made: it stands large and flares in its element */

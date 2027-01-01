@@ -26,15 +26,17 @@ export interface Power {
   does: Effect;
   /** With 大 in front, if that is a real thing to say: 大火, 大水. */
   big?: Effect;
+  /** Light and fire lift the Blank all at once. */
+  bright?: boolean;
   /** For verbs: what they can be done to. */
   targets?: string[];
 }
 export const BIG = '大';
 export const powers: Record<string, Power> = {
   水: { aim: 'cell', does: { kind: 'flow' }, big: { kind: 'flow', width: 1 } },                // runs down and pools
-  火: { aim: 'cell', does: { kind: 'row' }, big: { kind: 'row', width: 1 } },                  // burns along
+  火: { aim: 'cell', does: { kind: 'row' }, big: { kind: 'row', width: 1 }, bright: true },                  // burns along
   山: { aim: 'cell', does: { kind: 'peak', rows: 3 }, big: { kind: 'peak' } },                 // rises from its base
-  明: { aim: 'none', does: { kind: 'tiles', ids: ['日', '月'] } },                             // its parts are what it lights
+  明: { aim: 'none', does: { kind: 'tiles', ids: ['日', '月'] }, bright: true },                             // its parts are what it lights
   吃: { aim: 'kind', does: { kind: 'copies' }, targets: ['鱼'] },                              // eat food
   喝: { aim: 'kind', does: { kind: 'copies' }, targets: ['茶', '水'] },                        // drink a drink
   去: { aim: 'kind', does: { kind: 'copies' } },                                               // off they go
