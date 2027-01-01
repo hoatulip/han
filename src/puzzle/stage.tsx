@@ -15,7 +15,6 @@ export interface StageHooks {
   call(index: number): void;
   chain(n: number): void;
   make(sp: NonNullable<Tile['sp']>): void;
-  gift(): void;
   reshuffle(): void;
 }
 const LAND = 'cubic-bezier(.45,.05,.85,.62)', POP = 'cubic-bezier(.3,1.6,.5,1)', SOFT = 'cubic-bezier(.3,.7,.2,1)';
@@ -163,7 +162,6 @@ export class Stage {
           await this.wait(300);
           break;
         }
-        case 'gift': this.on.gift(); break;
         case 'clear': {
           const makes: Ev<'make'>[] = [], goals: Ev<'goal'>[] = [];
           for (let j = i + 1; events[j]?.type === 'make' || events[j]?.type === 'goal'; j++) (events[j].type === 'make' ? makes : goals).push(events[j] as never);
@@ -217,7 +215,7 @@ export class Stage {
     const k = e.effect, [core, edge, spark] = PAINT[elementOf(e.id)], from = this.center(e.at);
     this.host.style.setProperty('--core', core); this.host.style.setProperty('--edge', edge); this.host.style.setProperty('--spark', spark);
     if (e.strong && !this.calm()) this.anim(this.host, [{ translate: '0 0' }, { translate: '3px -4px' }, { translate: '-4px 3px' }, { translate: '2px 2px' }, { translate: '0 0' }], 260);
-    if (k.kind === 'moves' || k.kind === 'mix') return;
+    if (k.kind === 'mix') return;
     sfx('special', 1);
     const [x, y] = this.xy(e.at), row = (r: number, w = 1) => this.stroke(false, r * this.cell, w, x), col = (w = 1) => this.stroke(true, x, w, y);
     const wide = 'width' in k && k.width ? 1 + 2 * k.width : 1;

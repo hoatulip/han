@@ -10,7 +10,6 @@ import { addMoves, adjacent, apply, createGame, finale, LANTERN, starsFor, type 
 import { Fx } from './fx';
 import { GoalChip, Line, LostSheet, MadeCard, RecipeCard, RecipeMini, short, soundPart, WonFlourish, type Celebration } from './panels';
 import { bestMove, type Legal } from './players';
-import { withPower } from './powers';
 import { clueOf, isDiscovery, made, retryRecall, reveal, reviewsOf, startRecall, uncover, type Recall } from './recall';
 import { Stage } from './stage';
 import { paintOf } from './tile';
@@ -32,7 +31,7 @@ type Guide = 'fuse' | 'match' | null;
 
 export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>): JSX.Element {
   const attempt = useRef(0);
-  const recipes = () => level.fusions.map((id) => withPower(getGlyph(id)));
+  const recipes = () => level.fusions.map((id) => ({ id, parts: getGlyph(id).parts as [string, string] }));
   const deal = () => createGame(level, recipes(), { seed: level.seed + attempt.current * 7907 });
   const game = useRef<PuzzleState>(null as never);
   if (!game.current) game.current = deal();
@@ -229,7 +228,6 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
       },
       chain: (n) => { feel('happy'); setCallout({ zh: n === 3 ? '好！' : n === 4 ? '很好！' : '太好了！', k: n === 3 ? 'praise3' : n === 4 ? 'praise4' : 'praise5', n: Date.now() }); },
       make: (sp) => { feel('wow'); once(sp === 'lantern' ? 'puzzle.tipLantern' : sp === 'bloom' ? 'puzzle.tipBloom' : 'puzzle.tipStroke'); },
-      gift: () => { setShown((x) => ({ ...x, movesLeft: game.current.movesLeft })); flash({ k: 'puzzle.gift' }); },
       reshuffle: () => flash({ k: 'puzzle.reshuffled' }),
     }));
     const fit = () => {

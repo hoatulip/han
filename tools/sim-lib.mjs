@@ -3,14 +3,13 @@ import { readFileSync } from 'node:fs';
 import { register } from 'tsx/esm/api';
 register();
 const engine = await import('../src/puzzle/engine.ts');
-const { withPower } = await import('../src/puzzle/powers.ts');
 const { moveValue } = await import('../src/puzzle/players.ts');
 export const { createGame, apply, preview, legalMoves, levelProblems, starsFor } = engine;
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 export function loadContent(dir = new URL('../src/content/data/', import.meta.url).pathname) {
   const glyphs = read(`${dir}/glyphs.json`), worlds = read(`${dir}/worlds.json`);
-  const recipes = glyphs.filter((g) => g.parts.length === 2).map(withPower);
+  const recipes = glyphs.filter((g) => g.parts.length === 2).map((g) => ({ id: g.id, parts: g.parts }));
   return { recipes, levels: worlds.flatMap((w) => w.levels).filter((l) => l.kind === 'puzzle') };
 }
 export function rng(seed) {
