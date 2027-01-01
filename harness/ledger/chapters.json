@@ -1,0 +1,32 @@
+[
+ {
+  "world": "w1",
+  "title": "Valley of First Light",
+  "domain": "Nature"
+ },
+ {
+  "world": "w2",
+  "title": "Lantern Village",
+  "domain": "People, greetings"
+ },
+ {
+  "world": "w3",
+  "title": "Night Market",
+  "domain": "Food, numbers"
+ },
+ {
+  "world": "w4",
+  "title": "Whisker Woods",
+  "domain": "Animals, body"
+ },
+ {
+  "world": "w5",
+  "title": "Cloud Station",
+  "domain": "Places, movement"
+ },
+ {
+  "world": "w6",
+  "title": "Moon Festival",
+  "domain": "Time, weather, plans"
+ }
+]

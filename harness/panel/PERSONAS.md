@@ -11,6 +11,7 @@ on-screen interface only. `window.__han` test helpers are for the harness, not f
 | P5 Ruth | 67, retired, mild low vision, uses larger text and reduced motion | English | Legibility, targets, calm, keyboard |
 | P6 Teacher Chen | Mandarin teacher for children and adults, 15 years | English and Chinese | Accuracy of everything; reads the content data as well as playing |
 | P7 Critic | Harsh but fair designer and engineer, **keeps memory**, reads code and tests | English | Regressions, mounting polish over weak foundations |
+| P8 Iris | Creative director from painted animation and adventure games, blunt | English | Scores `docs/ART-DIRECTION.md` art gate on real screenshots; coherence across screens; originality |
 
 Each review is `harness/cycles/cycle-N/<ID>.md`: a chronological account of playing, the closed-book recall test, the score table, findings with
 severity and steps to reproduce, and an answer to "would you open it tomorrow, and why". It ends with a JSON block of the scores.

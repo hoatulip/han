@@ -32,6 +32,7 @@ request in your lane log and the coordinator routes it.
 - **Stroke order is never wrong and never skipped.** Writing is taught from real stroke data, in order, with direction.
 - **Origin and story are different things.** `origin` is what scholarship supports, with a confidence label. `story` is play.
   Never present an invented picture as the historical source of a character.
+- **One look.** Anything visual follows `docs/ART-DIRECTION.md`: matte paint, natural materials, an adventure in a place.
 - **Original art only.** Hand-painted, warm, storybook feeling. Never copy or name another studio's or product's characters,
   logos, illustrations or music anywhere in the product.
 - **No dark patterns.** No paid moves, no lives that lock learning, no guilt notifications. Children play this.
