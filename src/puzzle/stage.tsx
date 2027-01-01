@@ -275,6 +275,8 @@ export class Stage {
     if (!this.calm()) this.anim(this.host, [{ translate: '0 0' }, { translate: '4px -5px' }, { translate: '-5px 4px' }, { translate: '3px 2px' }, { translate: '0 0' }], e.big ? 420 : 280);
     await this.wait((this.calm() ? 0 : last) + 190);
   }
+  /** Darkens the board while a character stands in front of it. */
+  hush(on: boolean) { this.host.classList.toggle('is-hush', on); }
   /** Shows where a cast would land. */
   aim(cells: Cell[] | null, at: Cell | null = null, id = '') {
     this.host.querySelectorAll('.hp-aim').forEach((x) => x.remove());
