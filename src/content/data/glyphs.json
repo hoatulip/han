@@ -12,8 +12,8 @@
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "Oracle bones show the outline of the sun with a dot or short line inside. Curves were hard to carve, so the circle became a box.",
-   "vi": "Chữ giáp cốt vẽ mặt trời với một chấm hoặc nét ngắn bên trong. Khắc trên xương khó uốn cong nên hình tròn hóa vuông. Âm Hán Việt \"nhật\" có trong \"sinh nhật\"."
+   "en": "Oracle bones, carved over 3,000 years ago, show the outline of the sun with a dot or short line inside. Curves were hard to carve, so the circle became a box.",
+   "vi": "Chữ giáp cốt (khắc trên mai rùa, xương thú hơn 3.000 năm trước) vẽ mặt trời có một chấm bên trong. Khắc nét cong khó nên hình tròn hóa vuông. Âm Hán Việt \"nhật\" có trong \"sinh nhật\"."
   },
   "originConfidence": "attested",
   "story": {
@@ -105,7 +105,7 @@
   "parts": [],
   "origin": {
    "en": "Oracle bones show a person standing, seen from the side, with one arm and one leg.",
-   "vi": "Chữ giáp cốt vẽ một người đứng nhìn từ bên cạnh, thấy một tay và một chân. Âm Hán Việt \"nhân\" có trong \"nhân dân\"."
+   "vi": "Chữ giáp cốt vẽ dáng một người đứng nghiêng, thấy một tay và một chân. Âm Hán Việt \"nhân\" có trong \"nhân dân\"."
   },
   "originConfidence": "attested",
   "story": {
@@ -174,7 +174,7 @@
   "parts": [],
   "origin": {
    "en": "Oracle bones show three or so tiny dots, perhaps grains of sand, to suggest smallness.",
-   "vi": "Chữ giáp cốt chỉ là vài chấm li ti, có lẽ là hạt cát, để gợi ý nhỏ bé. Âm Hán Việt \"tiểu\" có trong \"tiểu học\"."
+   "vi": "Chữ giáp cốt chỉ là vài chấm li ti, có lẽ là hạt cát, để gợi sự nhỏ bé. Âm Hán Việt \"tiểu\" có trong \"tiểu học\"."
   },
   "originConfidence": "attested",
   "story": {
@@ -310,7 +310,7 @@
   ],
   "origin": {
    "en": "A late character from the Tang era: 亻 (person) added to 尔, an old word for \"you\". 尔 also gave the sound, but you can no longer hear it.",
-   "vi": "Chữ có từ thời Đường: thêm 亻 (người) vào 尔, một từ cổ nghĩa là \"ngươi\". 尔 từng chỉ cả âm, nhưng nay nghe không còn giống."
+   "vi": "Chữ có từ thời Đường: thêm 亻 (người) vào 尔, một từ cổ nghĩa là \"ngươi\". 尔 từng chỉ cả âm, nhưng nay nghe không còn giống. Tiếng Việt không dùng âm \"nhĩ\"."
   },
   "originConfidence": "later-form",
   "story": {
@@ -462,7 +462,7 @@
   ],
   "origin": {
    "en": "A later character. 女 (woman) gives the meaning and 马 (mǎ, horse) gives only the sound.",
-   "vi": "Chữ ra đời muộn. 女 (nữ) chỉ nghĩa, còn 马 (mǎ, ngựa) chỉ để ghi âm. Nghe rất gần với \"má\" trong tiếng Việt."
+   "vi": "Chữ ra đời muộn. 女 (nữ) chỉ nghĩa, còn 马 (mǎ, ngựa) chỉ để ghi âm. Gần với \"má\" trong tiếng Việt, nhưng giọng giữ cao và ngang, không đi lên."
   },
   "originConfidence": "later-form",
   "story": {
@@ -492,12 +492,12 @@
   ],
   "origin": {
    "en": "A later character. 父 (father) gives the meaning and 巴 (bā) gives the sound.",
-   "vi": "Chữ ra đời muộn. 父 (phụ, cha) chỉ nghĩa, 巴 (bā) chỉ âm. Nghe rất gần với \"ba\" trong tiếng Việt."
+   "vi": "Chữ ra đời muộn. 父 (phụ, cha) chỉ nghĩa, 巴 (bā) chỉ âm. Gần với \"ba\" trong tiếng Việt, nhưng giọng rơi nhanh từ cao xuống. Pinyin viết \"bà\" mà không đọc như \"bà\" trong \"bà ngoại\"."
   },
   "originConfidence": "later-form",
   "story": {
    "en": "Dad 父 stands with arms crossed, and a snake kite 巴 lies coiled at his feet. The kite lends its sound: bā, bà.",
-   "vi": "Bố 父 đứng khoanh tay, dưới chân là con diều rắn 巴 cuộn tròn. Con diều góp âm: bā, bà."
+   "vi": "Bố 父 đứng khoanh tay, dưới chân là con diều hình rắn 巴 cuộn tròn. Con diều góp âm: bā, bà."
   },
   "world": "w2"
  },
@@ -550,7 +550,7 @@
   "originConfidence": "later-form",
   "story": {
    "en": "Short steps 彳 up a very long stair. The climber turns to look back 艮, and the village is very, very small.",
-   "vi": "Những bước ngắn 彳 trên bậc thang rất dài. Người leo ngoái nhìn lại 艮, ngôi làng đã rất, rất nhỏ."
+   "vi": "Những bước ngắn 彳 trên dãy bậc thang rất dài. Người leo ngoái nhìn lại 艮, ngôi làng đã rất, rất nhỏ."
   },
   "world": "w2"
  },
@@ -750,7 +750,7 @@
   ],
   "origin": {
    "en": "口 (mouth) gives the meaning and 乞 (qǐ) gave the sound. \"To eat\" used to be written 喫, and 吃 took over.",
-   "vi": "口 (miệng) chỉ nghĩa, 乞 (qǐ) vốn chỉ âm. Trước kia \"ăn\" thường viết là 喫, về sau 吃 thay thế."
+   "vi": "口 (miệng) chỉ nghĩa, 乞 (qǐ) vốn chỉ âm. Trước kia \"ăn\" thường viết là 喫, về sau 吃 thay thế. Tiếng Việt không dùng âm \"ngật\"."
   },
   "originConfidence": "later-form",
   "story": {
@@ -773,7 +773,7 @@
   "parts": [],
   "origin": {
    "en": "口 (mouth) gives the meaning, and 曷 (hé) on the right gives the sound. \"To drink\" is a late use. The early meaning is disputed.",
-   "vi": "口 (miệng) chỉ nghĩa, 曷 (hé) bên phải chỉ âm. Nghĩa \"uống\" có khá muộn, nghĩa ban đầu còn tranh luận."
+   "vi": "口 (miệng) chỉ nghĩa, 曷 (hé) bên phải chỉ âm. Nghĩa \"uống\" có khá muộn, nghĩa đầu còn tranh luận. Âm Hán Việt \"hát\" không dùng với nghĩa \"uống\"."
   },
   "originConfidence": "later-form",
   "story": {
@@ -1091,7 +1091,7 @@
   "originConfidence": "attested",
   "story": {
    "en": "A tall ear listens at the forest wall: two folds inside, and one long edge that hangs below the rest.",
-   "vi": "Vành tai cao lắng nghe bên vách rừng: bên trong có hai nếp gấp, mép bên phải buông dài xuống."
+   "vi": "Vành tai cao lắng nghe bên bìa rừng: bên trong có hai nếp gấp, mép bên phải buông dài xuống."
   },
   "world": "w4"
  },
@@ -1154,7 +1154,7 @@
   "tone": 1,
   "meaning": {
    "en": "(measure word for animals)",
-   "vi": "con (lượng từ)"
+   "vi": "(đếm con vật)"
   },
   "hanViet": "chích",
   "strokes": 5,
@@ -1421,7 +1421,7 @@
   "tone": 2,
   "meaning": {
    "en": "country",
-   "vi": "nước, quốc gia"
+   "vi": "đất nước, quốc gia"
   },
   "hanViet": "quốc",
   "strokes": 8,
@@ -1436,7 +1436,7 @@
   ],
   "origin": {
    "en": "The older form is 國: a border 囗 around 或, which gave the sound. The modern form swaps in 玉 (jade) as a shortcut.",
-   "vi": "Dạng cũ là 國: vòng vây 囗 bao quanh 或, phần chỉ âm. Chữ nay thay bằng 玉 (ngọc) cho gọn. Âm Hán Việt \"quốc\" có trong \"quốc gia\"."
+   "vi": "Dạng cũ là 國: khung 囗 bao quanh 或, phần chỉ âm. Chữ nay thay bằng 玉 (ngọc) cho gọn. Âm Hán Việt \"quốc\" có trong \"quốc gia\"."
   },
   "originConfidence": "later-form",
   "story": {
@@ -1692,7 +1692,7 @@
   "originConfidence": "attested",
   "story": {
    "en": "Wind fills the tall frame of the gate, and two ribbons cross and snap in the middle of it.",
-   "vi": "Gió lùa căng khung cổng cao, hai dải lụa bắt chéo, bay phần phật ở giữa."
+   "vi": "Gió lùa đầy khung cổng cao, hai dải lụa bắt chéo nhau bay phần phật ở giữa."
   },
   "world": "w6"
  },
@@ -1717,7 +1717,7 @@
   ],
   "origin": {
    "en": "It first meant \"bright\": 日, later 白 (white), with 勺 for the sound. The small linking word borrowed it, and the sound no longer fits.",
-   "vi": "Ban đầu nghĩa là \"sáng\": 日, về sau là 白 (trắng), đi với 勺 chỉ âm. Trợ từ này mượn chữ, nên âm không còn khớp. Âm Hán Việt \"đích\" có trong \"mục đích\"."
+   "vi": "Ban đầu nghĩa là \"sáng\": một bên là 日, sau đổi thành 白 (trắng), bên kia là 勺 chỉ âm. Về sau chữ được mượn để ghi trợ từ nên âm không còn khớp. Âm Hán Việt \"đích\" có trong \"mục đích\"."
   },
   "originConfidence": "later-form",
   "story": {
@@ -1785,7 +1785,7 @@
   "tone": 3,
   "meaning": {
    "en": "would like to; to think",
-   "vi": "muốn; nghĩ"
+   "vi": "mong muốn; nghĩ"
   },
   "hanViet": "tưởng",
   "strokes": 13,
@@ -1945,7 +1945,7 @@
   "parts": [],
   "origin": {
    "en": "Oracle bones show a pig from the side, with its belly, legs and tail.",
-   "vi": "Chữ giáp cốt vẽ con lợn nhìn ngang, có bụng, chân và đuôi."
+   "vi": "Chữ giáp cốt vẽ con lợn theo chiều nghiêng, có bụng, chân và đuôi."
   },
   "originConfidence": "attested",
   "story": {
@@ -1959,7 +1959,7 @@
   "pinyin": "ěr",
   "tone": 3,
   "meaning": {
-   "en": "you (old word)",
+   "en": "thou, you (old word)",
    "vi": "ngươi, mày (từ cổ)"
   },
   "hanViet": "nhĩ",
