@@ -38,7 +38,7 @@ function Spirits() {
         : <svg viewBox="0 0 200 200" width="34" style={{ position: 'absolute', right: 0, top: 0 }} dangerouslySetInnerHTML={{ __html: glyphOnPage(id, '#24343a') }} />}
     </div>)}</div>;
 }
-const all = '日月山水人口大小火木林明我你好女子妈爸是不很家们一二三个吃喝米茶鱼有要吗马羊鸟狗手目耳心猫只爱看门车上下来去在中国学文回今天年生雨雪风的了会想和亻父巴宀豕尔乞八囗玉相禾云白勺彐彳艮犭句苗氵';
+const all = '日月山水人口大小火木林明我你好女子妈爸是不很家们一二三两个吃喝米茶鱼有要吗马羊鸟狗手目耳心猫只爱看门车上下来去在中国学文回今天年生雨雪风的了会想和亻父巴宀豕尔乞八囗玉相禾云白勺彐彳艮犭句苗氵';
 /** Every tile large, then mock boards at 40 px as they appear in play. */
 function Tiles() {
   const boards = ['日月山水木人', '女子口马亻尔', '父巴宀豕门口', '口乞禾米一八', '犭句苗手目口', '囗玉口一大人', '雨彐人云相心', '禾口白勺彳艮'];
@@ -47,6 +47,11 @@ function Tiles() {
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginTop: '14px' }}>{boards.map((b, k) => <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 44px)', gap: '1px', background: '#3c5a52', padding: '6px', borderRadius: '14px' }}>
       {Array.from({ length: 49 }, (_, i) => <span style={{ display: 'grid', placeItems: 'center', height: '44px', background: '#ffffff14', borderRadius: '9px' }}><Art.TileArt id={[...b][(i * 7 + (i * i >> 2) + k + (i / 7 | 0)) % 6]} size={40} /></span>)}</div>)}</div></div>;
 }
-const sheets: Record<string, () => any> = { ui: Ui, spirits: Spirits, tiles: Tiles };
+const iconNames = ['back','close','sound','mute','star','lock','brush','puzzle','book','crown','settings','grove','map','hint','play','slow','check','redo','recall'] as Art.IconName[];
+function Icons() {
+  return <div class="hl" style={{ padding: '16px', background: '#f4ead3', color: '#2c3148' }}>{[72, 32, 20].map(n => <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginBottom: '16px' }}>{iconNames.map(x => <Art.Icon name={x} size={n} />)}</div>)}
+    <div style={{ display: 'flex', gap: '12px', padding: '10px', background: '#b8402c', color: '#fff6e0' }}>{iconNames.map(x => <Art.Icon name={x} size={24} />)}</div></div>;
+}
+const sheets: Record<string, () => any> = { ui: Ui, spirits: Spirits, tiles: Tiles, icons: Icons };
 const S = sheets[sheet];
 render(<S />, document.getElementById('app')!);
