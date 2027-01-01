@@ -1,7 +1,8 @@
 // World 1, Valley of First Light: dawn gold and fresh green. 1080 x 1920. `back` is opaque, `front` floats above it for parallax.
 import { at, ink, path, ridge, shape } from './kit.mjs';
-import { bird, cumulus, disc, edge, grass, halo, house, leaves, mist, oldPine, paint, peak, petals, pines, range, ripples, sky, streaks, wash, woods } from './land.mjs';
+import { bird, cumulus, current, disc, edge, grass, halo, house, leaves, mist, oldPine, paint, peak, petals, pines, range, ripples, sky, streaks, wash, woods } from './land.mjs';
 export const green = ['#2a6a52', '#4f9a55', '#a3cf62'];
+const STONES = [[430, 1500, 22], [470, 1530, 15], [576, 1596, 24], [380, 1660, 26], [430, 1700, 17]];
 const cloud = ['#9aa9cc', '#d3c2cd', '#fbe3cb', '#fffaf0'];
 export const back = () => {
   const hillA = x => 1236 - 60 * Math.exp(-(((x - 60) / 260) ** 2)) - 90 * Math.exp(-(((x - 1060) / 300) ** 2)) + 10 * Math.sin(x / 60);
@@ -19,8 +20,8 @@ export const back = () => {
     + mist(540, 1262, 520, 40, '#fff6dc', .8)
     + paint(path(along(hillB, 1940), '#a5cc68') + [[0, 1420, 420, 20], [60, 1470, 360, 16], [700, 1430, 420, 20], [760, 1490, 360, 16], [20, 1530, 300, 16], [830, 1560, 280, 16]].map(([x, y, w, t], i) => ink(`${x},${y} ${x + w * .4},${y - 24} ${x + w},${y + 6}`, i % 2 ? '#86b85a' : '#c9de7c', t)).join(''))
     + edge(house(232, 1352, .92, { roof: '#5b7f88' }) + house(134, 1376, 1.12, { roof: '#b8583c' }) + house(906, 1364, .86, { roof: '#5b7f88' }) + pines(3, [[60, 1380, 96], [318, 1372, 74], [826, 1380, 88], [986, 1376, 110], [1040, 1390, 84]], '#35705a', '#5d9a68'))
-    + paint(wash('M508 1262C560 1272 636 1290 612 1326C580 1370 452 1390 448 1450C446 1520 640 1560 716 1640C790 1720 770 1830 740 1960H270C330 1850 356 1770 300 1690C240 1610 190 1560 214 1480C240 1400 420 1376 470 1330C500 1304 480 1276 470 1262Z', '#fff3cb', '#3f97ab', 1262, 1920) + `<g opacity=".9">${ripples(5, 64, 330, 640, 1400, 1900, ['#fffbe4', '#e2f6ea', '#5fb0bd'])}</g>`)
-    + edge([[430, 1500, 22], [470, 1530, 15], [576, 1596, 24], [330, 1660, 26], [380, 1700, 17]].map(([x, y, r]) => shape(`${x - r},${y + r * .5} ${x - r * .7},${y - r * .4} ${x},${y - r * .7} ${x + r * .8},${y - r * .3} ${x + r},${y + r * .5}`, '#8aa39a') + shape(`${x},${y - r * .6} ${x + r * .8},${y - r * .3} ${x + r},${y + r * .5} ${x + r * .2},${y + r * .4}`, '#5f7f80')).join(''))
+    + paint(wash('M508 1262C560 1272 636 1290 612 1326C580 1370 452 1390 448 1450C446 1520 640 1560 716 1640C790 1720 770 1830 740 1960H270C330 1850 356 1770 300 1690C240 1610 190 1560 214 1480C240 1400 420 1376 470 1330C500 1304 480 1276 470 1262Z', '#fff3cb', '#3f97ab', 1262, 1920) + `<clipPath id="bed"><path d="M508 1262C560 1272 636 1290 612 1326C580 1370 452 1390 448 1450C446 1520 640 1560 716 1640C790 1720 770 1830 740 1960H270C330 1850 356 1770 300 1690C240 1610 190 1560 214 1480C240 1400 420 1376 470 1330C500 1304 480 1276 470 1262Z"/></clipPath><g clip-path="url(#bed)">${current(5, '489,1262 540,1310 440,1390 332,1460 360,1560 500,1660 540,1780 505,1960', [16, 64, 76, 112, 150, 196, 224, 236], 120, ['#fffbe4', '#dff4ea', '#7cc6cb', '#2f8297'], STONES)}</g>`)
+    + edge(STONES.map(([x, y, r]) => shape(`${x - r},${y + r * .5} ${x - r * .7},${y - r * .4} ${x},${y - r * .7} ${x + r * .8},${y - r * .3} ${x + r},${y + r * .5}`, '#8aa39a') + shape(`${x},${y - r * .6} ${x + r * .8},${y - r * .3} ${x + r},${y + r * .5} ${x + r * .2},${y + r * .4}`, '#5f7f80')).join(''))
     + bird(430, 560, 1.5, '#3f6a78') + bird(486, 530, 1.1, '#3f6a78') + bird(392, 606, 1, '#3f6a78');
 };
 export const front = () => {

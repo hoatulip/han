@@ -137,7 +137,8 @@
   "title": "Grammar card time-first says time always stands before the verb. Wrong for how long (我学了一年中文). English has the same gap",
   "foundBy": "independent Vietnamese editor",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "lane/content e5fdbaa; second independent reading due in panel cycle 1"
  },
  {
   "id": "B-016",
@@ -146,16 +147,17 @@
   "title": "Origins of 妈 and 爸 compare with má and ba, which teaches the wrong tones",
   "foundBy": "independent Vietnamese editor",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "lane/content e5fdbaa; second independent reading due in panel cycle 1"
  },
  {
   "id": "B-017",
   "severity": "major",
-  "lane": "content",
+  "lane": "learn",
   "title": "Nobody tells Vietnamese learners that pinyin marks are not Vietnamese tone marks",
   "foundBy": "independent Vietnamese editor",
   "cycle": 0,
-  "status": "open"
+  "status": "fixing"
  },
  {
   "id": "B-018",
@@ -164,7 +166,8 @@
   "title": "Board labels: 国 and 水 both show \"nước\", 只 and 子 both show \"con\"",
   "foundBy": "independent Vietnamese editor",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "lane/content e5fdbaa; second independent reading due in panel cycle 1"
  },
  {
   "id": "B-019",
@@ -173,7 +176,8 @@
   "title": "Greetings are filed under the comparison pattern, so a miss gets the wrong explanation",
   "foundBy": "independent Vietnamese editor",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "lane/content e5fdbaa; second independent reading due in panel cycle 1"
  },
  {
   "id": "B-020",
@@ -190,6 +194,24 @@
   "lane": "learn",
   "title": "On landscape phones the hint and skip buttons sit below the fold while writing",
   "foundBy": "learn lane",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-022",
+  "severity": "minor",
+  "lane": "surface",
+  "title": "The hint bubble covers the last row of the board at 375x629",
+  "foundBy": "coordinator, screenshots",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-023",
+  "severity": "minor",
+  "lane": "shell",
+  "title": "On desktop the painted map ends in plain beige at both sides",
+  "foundBy": "coordinator, screenshots",
   "cycle": 0,
   "status": "open"
  }
