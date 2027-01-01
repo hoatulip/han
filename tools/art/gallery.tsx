@@ -2,6 +2,7 @@
 // Sheets render one component family at a time so tools/art/shoot.mjs can photograph them.
 import { render } from 'preact';
 import * as Art from '@/art';
+import { glyphOnPage } from '@/art/kit';
 
 const q = new URLSearchParams(location.search);
 const sheet = q.get('sheet') ?? 'ui';
@@ -25,6 +26,27 @@ function Ui() {
     <div style={{ display: 'flex', gap: '22px', alignItems: 'center', padding: '14px' }}><button class="hl-node">1</button><button class="hl-node is-now">2</button><button class="hl-node is-locked"><Art.Icon name="lock" /></button><button class="hl-node is-boss"><Art.Icon name="crown" size={34} /></button></div>
   </div>;
 }
-const sheets: Record<string, () => any> = { ui: Ui };
+const ids = (d: string) => [...(q.get('ids') ?? d)];
+const size = +(q.get('size') ?? 180);
+/** Portraits with the modern character small beside them, or laid over them with over=1. */
+function Spirits() {
+  const mood = (q.get('mood') ?? 'idle') as Art.Mood;
+  return <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', padding: '14px', background: q.get('bg') ?? '#f3ecd6' }}>
+    {ids('日月山水人口大小火木林明').map(id => <div style={{ position: 'relative', width: `${size}px`, height: `${size}px` }}>
+      <Art.Spirit id={id} size={size} mood={mood} />
+      {q.get('over') ? <svg viewBox="0 0 200 200" style={{ position: 'absolute', inset: 0 }} dangerouslySetInnerHTML={{ __html: glyphOnPage(id, '#e00060', .55) }} />
+        : <svg viewBox="0 0 200 200" width="34" style={{ position: 'absolute', right: 0, top: 0 }} dangerouslySetInnerHTML={{ __html: glyphOnPage(id, '#24343a') }} />}
+    </div>)}</div>;
+}
+const all = '日月山水人口大小火木林明我你好女子妈爸是不很家们一二三个吃喝米茶鱼有要吗马羊鸟狗手目耳心猫只爱看门车上下来去在中国学文回今天年生雨雪风的了会想和亻父巴宀豕尔乞八囗玉相禾云白勺彐彳艮犭句苗氵';
+/** Every tile large, then mock boards at 40 px as they appear in play. */
+function Tiles() {
+  const boards = ['日月山水木人', '女子口马亻尔', '父巴宀豕门口', '口乞禾米一八', '犭句苗手目口', '囗玉口一大人', '雨彐人云相心', '禾口白勺彳艮'];
+  return <div style={{ padding: '12px', background: '#f3ecd6' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>{ids(all).map(id => <Art.TileArt id={id} size={+(q.get('size') ?? 84)} />)}</div>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', marginTop: '14px' }}>{boards.map((b, k) => <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 44px)', gap: '1px', background: '#3c5a52', padding: '6px', borderRadius: '14px' }}>
+      {Array.from({ length: 49 }, (_, i) => <span style={{ display: 'grid', placeItems: 'center', height: '44px', background: '#ffffff14', borderRadius: '9px' }}><Art.TileArt id={[...b][(i * 7 + (i * i >> 2) + k + (i / 7 | 0)) % 6]} size={40} /></span>)}</div>)}</div></div>;
+}
+const sheets: Record<string, () => any> = { ui: Ui, spirits: Spirits, tiles: Tiles };
 const S = sheets[sheet];
 render(<S />, document.getElementById('app')!);
