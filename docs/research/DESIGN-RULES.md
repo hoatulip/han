@@ -1,5 +1,5 @@
 # Design rules from the research lane
-Version 1. Reasons and sources are in `EVIDENCE.md` (arriving next); contrastive detail in `L1-NOTES.md`; origins in `ETYMOLOGY-AUDIT.md`.
+Version 2 (changes at the end). Reasons and sources are in `EVIDENCE.md`; contrastive detail in `L1-NOTES.md`; origins in `ETYMOLOGY-AUDIT.md`.
 
 How to read this:
 - **Evidence** is how well research supports the *direction* of the rule. **The numbers are our starting settings** unless a row says "(study value)".
@@ -20,6 +20,10 @@ Not opinions: a teacher would mark these. Owner: content, with coordinator for t
 | K-6 | 你好, 很好, 我很好, 不是, 不大, 一个, 一只 change tone in speech. The data holds one citation pinyin. | Keep citation tones in `pinyin` (dictionary practice), but the **audio** must be the spoken form, and the learner gets one line about it. See R-15. |
 | K-7 | 会 means "know how to" and "will"; 想 means "want to" and "miss/think"; 要 means "want" and "will". | One sense per introduction. Second sense only in a later lesson with its own sentence. |
 | K-8 | 吗, 们, 的, 了 are particles with the neutral tone. | `tone: 0`; never use them as the target of a tone-identification item. |
+| K-9 | 的 arrives in w6, but it is the most frequent character in Chinese, and in one proposed learning order 的 phrases come before measure words (which we teach in w3). Learners cannot say "my" with a normal noun for five worlds. | Option for the coordinator: swap 的 (w6) with 们 (w2). Until then use only 我妈, 你爸, 我家, where 的 is naturally left out. Never write 我狗 or 我茶. Our confidence: moderate. |
+| K-10 | Parts are needed before they are taught: 好 (w2 lesson 1) needs 子 (lesson 2); 妈 and 吗 (w2, w3) need 马 (w4); 们 (w2) needs 门 (w5). | Move 子 into w2 lesson 1 in place of 好, or hold the 好 fusion until the second puzzle. For 马 and 门, show a part card with the sound on first use. |
+| K-11 | Six fusions are only today's shape, not the history: 只 国 回 天 雪 会. Thirteen of 23 are meaning plus sound, and for 你 的 家 the sound part no longer helps. | Use the four classes in `ETYMOLOGY-AUDIT.md`. The fuse card must not say "this is why" for the six. |
+| K-12 | 明 has two attested old forms, and "sun plus moon" is not the whole story. 有 is a hand with meat, not the moon. 来 was wheat. 我 was a weapon. 是 and 不 are disputed. | Take `kind`, `origin` and `originConfidence` from `ETYMOLOGY-AUDIT.md`. |
 
 ## Learning engine
 | Id | Rule | Number | Who | Evidence | Lane | Harness check |
@@ -42,7 +46,7 @@ Not opinions: a teacher would mark these. Owner: content, with coordinator for t
 |---|---|---|---|---|---|---|
 | R-13 | Parts before wholes. | Both parts have been introduced (name plus meaning or sound) before the first fusion that needs them. | All, biggest gain for beginners | Moderate | content, puzzle | Validator: for every fusion, parts seen earlier or introduced on that level's first card. |
 | R-14 | Say what each part *does*: meaning or sound. Most characters are meaning plus sound, and the game must not teach that they are all pictures. | 100% of fused characters have `partRoles`. On a sound part, play part then whole (巴 bā, 爸 bà). Sound hints in simplified characters are imperfect: say "sounds a bit like", never "sounds like". | All; C from about 7 | Moderate | content, puzzle, audio | Validator: partRoles length equals parts length; fuse event triggers audio. |
-| R-15 | Pictures help first meeting, then must fade. | Picture morph only for real pictographs and ideographs. By the 3rd retrieval the glyph appears alone. At most 1 in 4 reading items may show the spirit before the answer. | All | Moderate short-term, weak long-term (an early study found *faster* forgetting after mnemonics than rote) | art, learn | Count items with a picture visible before the response. |
+| R-15 | Pictures help the first meeting, then must fade. | Picture morph only for real pictographs and ideographs. By the 3rd retrieval the glyph appears alone. At most 1 in 4 reading items may show the spirit before the answer. | All | Moderate short-term, weak long-term (an early study found *faster* forgetting after mnemonics than rote) | art, learn | Count items with a picture visible before the response. |
 | R-16 | History is labelled as history, play as play. | 100% of glyphs have `originConfidence`; `story` never contains "originally", "ancient", "comes from" or the Vietnamese equivalents. | All | Accuracy rule | content, art | String check on `story` in both locales. |
 | R-17 | Every taught character is used in real words or sentences. | At least 2 words and 2 sentences containing each glyph by the end of the next world. | All | Moderate | content | Validator count. |
 
@@ -61,7 +65,7 @@ Not opinions: a teacher would mark these. Owner: content, with coordinator for t
 |---|---|---|---|---|---|---|
 | R-24 | Understand, then build. | Each pattern: 2 or more understood examples (read plus heard) before the first ordering task. | All | Moderate | learn | Step order test. |
 | R-25 | One new pattern at a time, no unknown characters. | At most 1 new pattern per lesson, 0 untaught glyphs, 3 to 6 tokens in w1 to w3, 4 to 8 later. Every other correct order listed in `altOrders`. | All | Moderate | content | Validator. |
-| R-26 | Explanations fit age and language. | Adults: one-sentence rule contrasted with their own language, after 2 examples. Children: example only, rule behind a tap. Vietnamese: do not explain measure words or topic order from zero; they have both. | C/A, EN/VI | Moderate | content, learn | Review of `explain` per locale; max 140 characters. |
+| R-26 | Explanations fit age and language. | Adults: one-sentence rule contrasted with their own language, after 2 examples. Children: example only, rule behind a tap. Vietnamese: do not explain what a measure word is, only that Mandarin *requires* it; spend the time on modifier before noun (大山, not núi lớn order). | C/A, EN/VI | Moderate | content, learn | Review of `explain` per locale; max 140 characters. |
 
 ## Game and motivation
 | Id | Rule | Number | Who | Evidence | Lane | Harness check |
@@ -70,3 +74,15 @@ Not opinions: a teacher would mark these. Owner: content, with coordinator for t
 | R-28 | Count only real decisions as learning. | A plain match-3 emits **no** `ReviewEvent`. A fusion made without the recipe on screen emits `read`; one made with the recipe or a hint emits `hinted: true`. | All | Moderate | puzzle, learn | Unit test on emitted events. |
 | R-29 | Short levels with clean stopping points. | Lesson 3 to 5 min, puzzle 2 to 4 min, recall 3 min or less. Child mode suggests a break after 15 min. No autoplay into the next level. | C shorter, A free | Weak | shell, learn, puzzle | Simulated durations; browser check for no auto-advance. |
 | R-30 | Praise skill, do not buy effort, never punish absence. | Feedback names what was learned. Rewards shown after, not promised before. No consecutive-day streak, no broken or lost state; show total days and characters kept. Nothing expires. | All; strongest for C | Strong (promised tangible rewards lower later interest; broken streaks lower engagement) | shell | Text search for streak, lose, miss, expire; absence simulation shows welcome back and due items only. |
+
+## If you read only five
+1. **K-1** add 两. 2. **R-27** knowledge must win the puzzle. 3. **R-05** end in writing from memory. 4. **R-14** parts carry sound, not only pictures. 5. **R-21** voice the spoken tones.
+
+## Vietnamese extra, outside the cap
+Hán Việt tone key: in our list, hỏi or ngã goes with tone 3 in 18 of 20 characters, and sắc or nặng (not ending in p, t, c, ch) with tone 4 in 12 of 13. Offer it as a "good guess" card. See `L1-NOTES.md` section 5.
+
+## Claims the product must not make
+- "Stroke order improves memory" (no study found). "Characters are pictures" (26 of our 72 are). "Proven to teach" (nobody has tested this game). "Match-three helps you learn" (no study found).
+
+## Changes
+- v2: added K-9 to K-12, tightened R-26 after finding that Vietnamese learners do drop measure words. Rule numbers did not move.

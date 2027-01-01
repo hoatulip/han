@@ -39,7 +39,7 @@
 - **So we build:** R-06, R-07. Never tell users "stroke order improves memory".
 
 ## 5. Components (radicals). Moderate, beginners
-- Complete beginners recalled better when told about components **before or at first meeting** (Taft & Chung 1999) [S, 16].
+- Complete beginners recalled better when told about components **before or at first meeting** (Taft & Chung 1999) [A, 16].
 - Beginners learned characters that share a radical better **in groups**; for intermediate learners it made no difference (Xu, Chang & Perfetti 2014) [A, 17].
 - It does not help with characters whose parts do not show the meaning (Chen & Feng 2020) [A, 18].
 - Most characters are meaning plus sound, about 80% by common estimates [S, 19]. But the sound part is fully regular in only about 31 to 41% of school characters, ignoring tone [S, 20].
@@ -126,7 +126,7 @@ All five can be answered cheaply in a beta: log item accuracy at 1, 7 and 30 day
 13. Hou & Jiang 2022, Frontiers in Psychology. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9403612/
 14. Is animation always better for learning Chinese characters? https://www.benjamins.com/catalog/csl.22005.yan ; 14b. https://www.academia.edu/111709798/
 15. Naka 1998. https://link.springer.com/content/pdf/10.3758%2FBF03211399.pdf
-16. Taft & Chung 1999, as summarised in search results of radical instruction studies, for example https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2017.01846/pdf
+16. Taft & Chung 1999, Psychologia 42(4). https://cogpsy.educ.kyoto-u.ac.jp/psychologia/ab/4245.htm
 17. Xu, Chang & Perfetti 2014, Modern Language Journal 98. https://www.lrdc.pitt.edu/perfettilab/pubpdfs/ChineseRadicalBasedGrouping.pdf
 18. Chen & Feng 2020, SAGE Open. https://doaj.org/article/0481ce65bd28440e802d3c961fb5846d
 19. Figure attributed to Shu et al. 2003 and Chen et al. 1996, via https://studycli.org/learn-chinese-characters/ and other summaries
@@ -142,10 +142,10 @@ All five can be answered cheaply in a beta: log item accuracy at 1, 7 and 30 day
 29. https://pmc.ncbi.nlm.nih.gov/articles/PMC7954216 and related results
 30. National Taiwan University study. https://scholars.lib.ntu.edu.tw/entities/publication/1e599d15-9c1f-4767-b745-1ebb240efa3c/details
 31. Tone 3 teaching comparison, University of Florida. https://slam.lin.ufl.edu/wp-content/uploads/sites/106/2020/03/paper10.pdf
-32. Knell & West 2017 (venue not confirmed), early versus delayed characters. https://ora.ox.ac.uk/objects/uuid:438d7161-d897-4118-91a6-2ee36359846a/files/djh343t12g
+32. Knell & West 2017, Foreign Language Annals 50(3). https://zendy.io/title/10.1111/flan.12281
 33. Krashen 2017. https://mail.sdkrashen.com/content/articles/2017_early_vs_delayed_.pdf
 34. Packard 1990, as summarised in later studies of delayed character instruction, for example https://scholarworks.gsu.edu/alesl_diss/21
-35. Orthographic input and Mandarin words, pinyin and character groups. https://mail.sprosig.org/tal2018/180620_oral_session_9/TAL_2018_paper_15.pdf (the search did not make certain which listed paper this came from)
+35. Orthographic input and Mandarin words, 17 advanced, 29 intermediate, 21 new learners. https://www.cambridge.org/core/journals/applied-psycholinguistics/article/effect-of-secondlanguage-orthographic-input-on-the-phonological-encoding-of-mandarin-words/2EBEFD0811B23383FA496616F598566D ; conference version https://mail.sprosig.org/tal2018/180620_oral_session_9/TAL_2018_paper_15.pdf
 36. Victoria University of Wellington thesis on processability in Chinese. https://ir.wgtn.ac.nz/handle/123456789/23893
 37. Jun Da character frequency list, as shipped in the open `hanzi` npm package
 38. Lichtman 2016, Journal of Child Language. https://www.cambridge.org/core/product/457C069A5339D656788E7E8D217B2A3A
