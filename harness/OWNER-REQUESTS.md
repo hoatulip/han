@@ -21,3 +21,5 @@ Every visible design choice traces to a line here. Intent is paraphrased.
 | O-16 | The drawings are too ugly. Character-as-picture, elemental martial fantasy, painted anime look. | Benchmark drawn (docs/art/benchmark), art lane to match |
 | O-17 | A panel of the different users we should cover, with rubrics designed for them. | Done: 12 people, coverage table, art rubric (harness/panel) |
 | O-18 | A story with coherent progress, protagonist, antagonist, and bosses. | In progress (docs/STORY.md) |
+| O-19 | The picture must fit the character's shape, not sit behind it. A linguist who knows oracle bone script and a creative director iterate until panel, linguist and style checks reach 95 percent. | In progress (harness/panel/ART-LOOP.md) |
+| O-20 | Publish the first beta as a GitHub Pages site. | Workflow ready on the shell lane, waiting for the gate |

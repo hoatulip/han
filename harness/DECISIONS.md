@@ -56,3 +56,11 @@ Declined for now: swapping 的 and 们 (the lane was only moderately sure, and �
 
 **D-018 Panel widened to 12 people, art rubric, story dimension, and a separate beauty threshold.** Made before the first panel, so no score is affected.
 Stricter than before, not looser.
+
+**D-019 The picture fits the strokes, and art passes at 95 percent.** Owner correction: illustration behind a character is not enough. New art loop with a
+linguist who knows oracle bone script, a creative director and a blind panel (`harness/panel/ART-LOOP.md`). Checks are yes or no and partly measured by a
+tool, so that 95 percent cannot be reached by generous scoring.
+
+**D-020 Art is split in two lanes.** `art` keeps cast, worlds, map, tiles, interface. New `cards` lane draws the character cards and evolutions.
+
+**D-021 The beta is published on GitHub Pages**, as the owner asked. It goes live when the beta gate passes.
