@@ -19,7 +19,7 @@ export interface Glyph {
   strokes: number;
   kind: GlyphKind;
   parts: string[];            // component glyph ids, [] when it cannot be usefully split
-  partRoles?: ('meaning' | 'sound' | 'both')[];
+  partRoles?: ('meaning' | 'sound' | 'both' | 'shape')[]; // shape: matches today's form only, claim nothing historical
   origin: L10n;               // what scholarship says about the oldest form, one or two sentences
   originConfidence: 'attested' | 'debated' | 'later-form'; // later-form: no oracle bone form, earliest is bronze/seal/modern
   story: L10n;                // memory story told through the spirit; clearly playful, never passed off as history
@@ -28,7 +28,8 @@ export interface Glyph {
 
 export interface Word {
   id: string;                 // the word, "你好"
-  pinyin: string;
+  pinyin: string;             // dictionary tones
+  spoken?: string;            // as said, when tone change applies: "ní hǎo"
   meaning: L10n;
   hanViet?: string;           // when a useful Sino-Vietnamese cognate exists, "sơn thủy"
   glyphs: string[];
@@ -50,6 +51,7 @@ export interface Sentence {
   tokens: string[];           // chunks the learner orders: ["我", "很", "好"]
   end: '。' | '？' | '！';
   pinyin: string;
+  spoken?: string;
   meaning: L10n;
   altOrders?: string[][];     // other token orders that are also correct
   grammar: string;            // GrammarPoint id
