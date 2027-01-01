@@ -12,7 +12,7 @@ import { calm } from '../probe';
 import { itemOf, orderOk, plain, skillOf, type Step, type StepOf } from '../session';
 import { WriteCast, type WriteCastResult } from '../strokes/WriteCast';
 import { PaleCard } from './PaleCard';
-import { canHear, Contour, info, Pinyin, Say, toneName, useSay } from './bits';
+import { canHear, Contour, info, patternText, Pinyin, Say, toneName, useSay } from './bits';
 
 export interface Outcome { correct: boolean; hinted: boolean; /** what was chosen, for the explanation */ given?: string; reviews?: ReviewEvent[]; skipped?: boolean; ms?: number }
 export interface StepProps<S extends Step = Step> {
@@ -249,7 +249,7 @@ function Tip({ step, onNext }: StepProps<StepOf<'tip'>>): JSX.Element {
   useSay(s.id, step.id, 500);
   return <><Body class="lr-center"><div class="lr-card lr-tip">
     <h2 class="hl-h2">{tl(g.title)}</h2>
-    <p class="lr-pattern">{g.pattern}</p>
+    <p class="lr-pattern">{patternText(g.pattern)}</p>
     <div class="lr-example"><Hanzi char={s.tokens.join('') + s.end} size={Math.min(46, 280 / (s.tokens.join('').length + 0.6))} /><Pinyin>{s.spoken ?? s.pinyin}</Pinyin><span class="lr-mean">{tl(s.meaning)}</span><Say id={s.id} label={t('learn.listen')} /></div>
     <p class="hl-body">{tl(g.explain)}</p>
   </div></Body><Foot><button class="hl-btn is-primary is-wide" data-primary onClick={onNext}>{t('learn.tipGot')}</button></Foot></>;

@@ -258,6 +258,13 @@ function place(before: Step[], items: Item[], r: Rng, noise: number): Step[] {
 }
 
 // ---------- sessions ----------
+/** Sentence patterns that get a card in this lesson: new to the learner, belonging to this world, at most two (B-008).
+ *  Those with most sentences here win. The others are learned from use, with a note after a miss. */
+export const cardsOf = (level: LessonLevel, h: History): string[] => {
+  const all = level.sentences.map((x) => getSentence(x).grammar), n = (g: string) => all.filter((x) => x === g).length;
+  return uniq(all).filter((g) => !h.grammar.includes(g) && getGrammar(g).world === level.world).sort((a, b) => n(b) - n(a)).slice(0, 2);
+};
+
 export function buildSession(level: LessonLevel, h: History, seed: number): Step[] {
   const r = rng(seed), G = level.glyphs, mk = new Maker(r, level, h, h.glyphs);
   const firstLesson = h.lessons === 0;
@@ -289,12 +296,15 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
   const memory = [...G].sort((a, b) => getGlyph(a).strokes - getGlyph(b).strokes || (a < b ? -1 : 1)).slice(0, 2);
   const byHeart = memory[Math.floor(r() * memory.length)];
   const second = new Map(G.map((g) => [g, add(mk.glyph(g, 'sound', 'char', 4), 2, [seenFirst.get(g)])]));
+  let glimpse = 0;
   G.forEach((g) => {
     const canJoin = getGlyph(g).parts.length === 2 && getGlyph(g).parts.every((p) => pool.includes(p) || getGlyph(p).world === null);
-    add((canJoin && mk.parts(g)) || mk.glyph(g, 'char', 'meaning', 4), 3.2, [second.get(g)]);
+    const plainly = mk.glyph(g, 'char', 'meaning', 4);
+    // Every other one is a glimpse: the same question, with a little more game in it.
+    add((canJoin && mk.parts(g)) || (plainly?.kind === 'choose' && !firstLesson && glimpse++ % 2 === 0 ? { ...plainly, peek: true } : plainly), 3.2, [second.get(g)]);
   });
   const gapGlyph = shuffle(G.filter((g) => g !== byHeart && getGlyph(g).strokes > 2), r)[0];
-  if (gapGlyph) add(mk.missing(gapGlyph), 2.9, [second.get(gapGlyph)], 3);
+  if (gapGlyph) add(mk.missing(gapGlyph), 2.9, [second.get(gapGlyph)], 1);
   const heart = add(mk.write(byHeart, 'memory'), 4.3);
   // One direct contrast with a look-alike from an earlier lesson.
   const twin = G.map((g) => [g, shuffle(h.glyphs.filter((o) => look(g, o)), r)[0]]).find(([, o]) => o);
@@ -314,18 +324,19 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
 
   // Sentences: two understood examples of a new pattern, the tip, then building (R-24, R-26).
   const S = level.sentences.map(getSentence), among = [...h.sentences, ...level.sentences];
-  const builds: string[] = [];
+  const builds: string[] = [], cards = cardsOf(level, h), fresh: string[] = [];
   for (const gr of uniq(S.map((s) => s.grammar))) {
     const list = S.filter((s) => s.grammar === gr);
-    if (h.grammar.includes(gr)) { builds.push(...list.map((s) => s.id)); continue; }
+    if (!cards.includes(gr)) { if (h.grammar.includes(gr)) builds.push(...list.map((s) => s.id)); else fresh.push(...list.slice(0, 1).map((s) => s.id)); continue; }
     const one = add(mk.understand(list[0].id, 'char', among), 3), two = add(mk.understand((list[1] ?? list[0]).id, 'sound', among), 3.1, [one]);
     const tip = add(mk.tip(gr, list[0].id), 3.6, [one, two]);
     const todo = (list.length > 2 ? [list[2], list[0]] : [list[1] ?? list[0], list[0]]).filter((x, i, a) => a.indexOf(x) === i);
     todo.forEach((s, i) => add(mk.order(s.id, i ? 'sound' : 'meaning'), 4.4 + i * 0.6, [tip], i ? 1 : undefined));
     const gapIn = list[list.length - 1]; if (list.length > 1) add(mk.cloze(gapIn.id), 4.1, [tip], 3.5);
   }
-  builds.slice(0, 3).forEach((id, i) => { const u = i === 0 ? add(mk.understand(id, 'sound', among), 3) : undefined; add(mk.order(id, i % 2 ? 'sound' : 'meaning'), 4.4 + i * 0.4, [u], i ? 3 + i : undefined); });
-  add(mk.match(G), 3.6, [...seenFirst.values()], 4);
+  // A new pattern without a card is understood before it is built, like any other.
+  [...fresh, ...builds].slice(0, 3).forEach((id, i) => { const u = i === 0 || i < fresh.length ? add(mk.understand(id, 'sound', among), 3) : undefined; add(mk.order(id, i % 2 ? 'sound' : 'meaning'), 4.4 + i * 0.4, [u], i ? 3 + i : undefined); });
+  add(mk.match(G), 3.6, [...seenFirst.values()], 2);
 
   // Ends on something made by the learner: a sentence, or a character from memory.
   const end = items.filter((x) => x.step?.kind === 'order').sort((a, b) => b.tier - a.tier)[0]?.step ?? heart;
@@ -347,6 +358,9 @@ export function buildBrush(level: BrushLevel, h: History, seed: number): Step[] 
     const pair = level.glyphs.slice(i, i + 2);
     for (const mode of ['trace', 'help', 'memory'] as const) for (const g of pair) out.push(mk.write(g, mode, mode === 'memory'));
   }
+  // One round of forms: a character from the first pair comes back with a single stroke gone, as far from its writing as the level allows.
+  const back = [...level.glyphs.slice(0, 2)].sort((a, b) => getGlyph(b).strokes - getGlyph(a).strokes)[0], gone = back && mk.missing(back);
+  if (gone && level.glyphs.length > 2) out.splice(out.length - 2, 0, gone);
   return out;
 }
 

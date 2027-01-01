@@ -88,7 +88,7 @@ export const learn: Record<string, L10n> = {
   watch: s('Watch', 'Xem mẫu'),
   hint: s('Hint', 'Gợi ý'),
   strokeOf: s('Stroke {i} of {n}', 'Nét {i} trên {n}'),
-  skipWrite: s("I can't draw now", 'Giờ mình không viết được'),
+  skipWrite: s("I can't draw now", 'Giờ không viết được'),
   castPlain: s('Cast without writing', 'Dùng luôn, không viết'),
   skipped: s('No problem. Write it later at a brush level.', 'Không sao. Bạn có thể viết chữ này sau ở màn Bút lông.'),
   writeArea: s('Writing square for {c}. {s}. Arrow keys draw: press the way the stroke starts.', 'Ô viết chữ {c}. {s}. Dùng phím mũi tên: bấm theo hướng nét bắt đầu.'),
