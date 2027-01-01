@@ -20,5 +20,5 @@ if (process.argv[1].endsWith('render.mjs')) {
     for (const c of chars) { const k = window.Cards[c]; const e = fig ? window.figView(c) : k.card; e.style.borderRadius = px * 0.08 + 'px'; g.append(e); }
     if (small) { const r = document.createElement('div'); r.style.cssText = 'display:flex;gap:10px;padding-top:14px'; for (const s of [64, 40]) for (const c of chars) { const i = new Image(); i.src = window.Cards[c].card.toDataURL(); i.width = i.height = s; i.style.borderRadius = s * 0.16 + 'px'; r.append(i); } document.body.append(r); }
   }, [chars, px, cols, has('small'), has('fig')]);
-  await page.waitForTimeout(200); await (await page.$('body')).screenshot({ path: out }); await close();
+  await page.waitForTimeout(200); await page.setViewportSize({ width: cols * (px + 14) + 14, height: 200 }); await (await page.$('body')).screenshot({ path: out }); await close();
 }
