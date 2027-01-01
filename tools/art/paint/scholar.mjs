@@ -1,6 +1,6 @@
 // The Pale Scholar: he scrapes words off the world so nothing can be lost again. Tall, courteous, hollow.
 // Page 900 x 900, facing left by default toward the hero (draw with fx = -1 to turn him).
-import { at, form, hi, ink, line, lo, mix, rib, rng, shape } from './kit.mjs';
+import { at, form, hi, ink, line, lo, mix, rib, rng, shape, paper } from './kit.mjs';
 const C = { robe: '#ece4d4', robeD: '#b3aabb', in: '#3b3947', inD: '#25222f', skin: '#eadfd6', skinD: '#b9a9b4', hair: '#f4f0ea', hairD: '#bdb6c6', hat: '#2f2c39', seal: '#c8402f', ash: '#8f8798' };
 const R = { dark: C.robeD, line: '#6f6679' };
 /** Long narrow face, three-quarter, facing right in local units; chin near (16,66). */
@@ -27,13 +27,13 @@ const scraps = (seed, n, x0, y0, w, h) => { const r = rng(seed); return Array.fr
 const hand = (x, y, r, f = 1) => at([['4,-4 14,-20 16,-42', 7], ['9,-2 22,-16 28,-36', 7], ['12,3 27,-7 36,-22', 6.4]].map(([p, w]) => form(rib(p, [w, w * .9, w * .4]), C.skin, { dark: C.skinD, line: '#6f5f72', sh: [-2, -1], ln: 1.3 })).join('') + form('-10,-8 4,-10 15,0 12,11 -6,12', C.skin, { dark: C.skinD, line: '#6f5f72', sh: [-3, -3] }) + form(rib('-4,-6 -4,-18 2,-30', [7, 6, 3]), C.skin, { dark: C.skinD, line: '#6f5f72', sh: [-1, -1], ln: 1.3 }), x, y, 1, r, f);
 /** Bamboo-slip scraper: the small ring-ended knife scribes used to shave off mistakes. */
 const knife = (x, y, r) => at(`<circle cx="0" cy="40" r="11" fill="none" stroke="#6b6474" stroke-width="5.5"/>` + form('-5,30 5,30 6,-20 -6,-20', C.in, { dark: C.inD, sh: [-4, 0] }) + form('-7,-20 7,-20 9,-96 2,-128! -8,-100', '#dfe5ea', { dark: '#9aa3b5', line: '#565b70', sh: [-7, 0] }), x, y, 1, r);
-export function scholar(mood = 'calm') {
+export function scholar(mood = 'calm', o = {}) {
   const a = mood === 'angry', h = mood === 'hurt';
   // facing left: body is drawn mirrored for the head only
   const robe = '396,300 372,356 352,430 340,520 322,620 296,720 268,800 236,856! 286,838 318,856! 344,824 376,852! 410,826 452,858! 486,826 530,850! 560,820 620,846! 604,760 586,660 572,560 560,450 548,360 524,300 460,276';
   return scraps(4, 16, 120, 500, 660, 360)
     // blank scroll unrolling around him
-    + form(rib(a ? '620,330 720,300 800,360 780,470 680,520 640,610 720,690 810,700' : '600,420 690,400 770,450 760,550 670,600 640,690 720,760 820,750', [34, 62, 74, 78, 74, 70, 62, 40], 0), '#f7f1e3', { dark: '#cfc5cb', line: '#8f8798', sh: [-10, -14], in: '' })
+    + (o.bare ? '' : paper(a ? '600,340 720,260 830,330 790,460 680,540 690,680 830,720 890,640' : '600,430 690,380 790,430 780,560 680,640 700,760 820,800 890,740', 96, { turns: 2.3, phase: .5 }))
     // back sleeve, hanging, hand behind
     + form(a ? '520,310 600,300 680,262 742,210! 760,300 748,400 700,470 640,420 560,410' : '524,312 580,360 628,430 660,520! 680,600 640,664 590,640 556,540 530,430', mix(C.robe, C.robeD, .5), { ...R, dark: lo(C.robeD, .18), sh: [-12, -14], in: ink(a ? '560,350 640,350 700,300' : '570,400 600,480 620,580', C.ash, 6) })
     + (a ? hand(748, 214, 30) : '')

@@ -14,7 +14,7 @@ export const clipStrokes = (id, c, i) => `<clipPath id="${id}">${(i == null ? gl
 export const defs = defs0.replace('</defs>', `
 <filter id="edge" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
 <filter id="b2"><feGaussianBlur stdDeviation="2"/></filter><filter id="b7" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
-<filter id="figgrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".014 .07" numOctaves="4" seed="8" result="n"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .84  0 .34 0 0 -.15" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter></defs>`);
+<filter id="figgrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".022 .05" numOctaves="4" seed="8" result="n"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .84  0 .22 0 0 -.1" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter></defs>`);
 
 const f1 = n => Math.round(n * 10) / 10;
 export const P = s => typeof s !== 'string' ? s : s.trim().split(/\s+/).map(t => { const c = t.endsWith('!'), [x, y] = (c ? t.slice(0, -1) : t).split(',').map(Number); return { x, y, c }; });
@@ -54,3 +54,15 @@ export function form(p, c, o = {}) {
 export const g = (s, t = '', x = '') => `<g ${t ? `transform="${t}"` : ''} ${x}>${s}</g>`;
 export const at = (s, x, y, k = 1, r = 0, fx = 1) => g(s, `translate(${x} ${y})${r ? ` rotate(${r})` : ''} scale(${k * fx} ${k})`);
 export const svg = (w, h, body, d = '') => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${defs}${d}${body}</svg>`;
+
+/** Smooth samples along points, for anything that flows. */
+export const flow = (pts, n = 60) => { const q = P(pts), out = []; for (let i = 0; i < n; i++) { const t = i / (n - 1) * (q.length - 1), a = Math.min(q.length - 2, Math.floor(t)), u = t - a, G = j => q[Math.max(0, Math.min(q.length - 1, j))], f = k => { const [p0, p1, p2, p3] = [G(a - 1), G(a), G(a + 1), G(a + 2)].map(z => z[k]); return .5 * (2 * p1 + (p2 - p0) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (3 * p1 - p0 - 3 * p2 + p3) * u * u * u); }; out.push([f('x'), f('y')]); } return out; };
+/** A strip of paper in the wind: it turns as it goes, so we see its face, its edge, then its back. */
+export function paper(pts, w, { turns = 1.5, phase = 0, face = '#f8f2e4', back = '#c9bfce', shade = '#ddd3d6', edgeC = '#8f8798', n = 90 } = {}) {
+  const c = flow(pts, n), L = [], R = [], S = [];
+  c.forEach(([x, y], i) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, t = i / (n - 1), ph = phase + t * turns * Math.PI, W = w * (.45 + .55 * Math.sin(Math.min(1, t * 1.25) * Math.PI * .62)) / 2, s = Math.cos(ph), sk = Math.sin(ph) * .35; const ox = (-dy / l) * s + dx / l * sk, oy = dx / l * s + dy / l * sk; L.push([x + ox * W, y + oy * W]); R.push([x - ox * W, y - oy * W]); S.push(s); });
+  const poly = (i, j, k0, k1) => { const at2 = (i, k) => [L[i][0] + (R[i][0] - L[i][0]) * k, L[i][1] + (R[i][1] - L[i][1]) * k].map(v => v.toFixed(1)).join(' '); const A = [], B = []; for (let m = i; m <= j; m++) { A.push(at2(m, k0)); B.unshift(at2(m, k1)); } return 'M' + [...A, ...B].join('L') + 'Z'; };
+  const runs = []; let i0 = 0; for (let i = 1; i < n; i++) if (Math.sign(S[i]) !== Math.sign(S[i0]) || i === n - 1) { runs.push([i0, i, S[i0] > 0]); i0 = i; }
+  runs.sort((a, b) => a[2] - b[2]);
+  return runs.map(([i, j, f]) => `<path d="${poly(i, j, 0, 1)}" fill="${f ? face : back}" stroke="${edgeC}" stroke-width="1.6" stroke-linejoin="round"/>` + `<path d="${poly(i, j, f ? .68 : 0, f ? 1 : .3)}" fill="${f ? shade : lo(back, .16)}"/>`).join('');
+}
