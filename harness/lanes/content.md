@@ -28,7 +28,7 @@
 ## Requests
 - **audio:** record `spoken ?? pinyin`. New: 大火 大水 大雨 大雪 我不会 我想回家. Gone: 木马 中心 想要 鱼很好吃 你想不想吃鱼. Dates keep yī.
 - **learn, puzzle:** use `joinNote(id)` when parts join, `soundClue(id)` before playing a part's sound. w2-l3, w3-l3 and w6-l3 carry five or six patterns: show a grammar card only for the points new in that world.
-- **puzzle:** goals are 5 to 9 fusions of one kind. If that feels long by hand, lower count and moves together.
+- **puzzle:** goals are 3 to 9 fusions of one kind. If that feels long by hand, lower count and moves together.
 - **shell:** `speakerName` gives the name for the speech box.
 - **coordinator:** the GDD still quotes 人小，口大. CR-09 (`mist` on boards) is P1 and not in the data yet.
 
