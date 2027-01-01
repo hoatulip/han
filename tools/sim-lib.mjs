@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { register } from 'tsx/esm/api';
 register();
 const engine = await import('../src/puzzle/engine.ts');
-const { moveValue, bestCast } = await import('../src/puzzle/players.ts');
-export const { createGame, apply, cast, preview, legalMoves, levelProblems, starsFor } = engine;
+const { moveValue } = await import('../src/puzzle/players.ts');
+export const { createGame, apply, cast, legalCasts, preview, legalMoves, levelProblems, starsFor } = engine;
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 export function loadContent(dir = new URL('../src/content/data/', import.meta.url).pathname) {
@@ -16,29 +16,43 @@ export function rng(seed) {
   let a = seed | 0;
   return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-/** see: chance of noticing each available move. fuse: chance of recognising that a pair makes a character. cast: chance, each turn, of thinking of the charms. */
+/** A person does not see a whole board at once. Each turn the eyes rest on one patch of it.
+ *  look: side of that patch in tiles (0: any legal move, blindly; 99: everything). fuse: chance of recognising that a pair makes a character.
+ *  judge: how far off an estimate of a move can be. cast: chance, each turn, of thinking of the charms. aims: places tried before casting. */
 export const PLAYERS = {
-  random: { see: 0, fuse: 1, cast: 0 },               // any legal move, blindly
-  ignores: { see: 0.5, fuse: 0, cast: 0 },            // a fair match-three player who never uses a character
-  novice: { see: 0.25, fuse: 0.4, cast: 0.3 },          // misses most moves and many characters
-  knows: { see: 0.5, fuse: 1, cast: 1 },              // the same eyes as `ignores`, but knows the characters
-  expert: { see: 1, fuse: 1, cast: 1 },               // sees everything
+  random: { look: 0, fuse: 1, judge: 0, cast: 0, aims: 0 },
+  ignores: { look: 4, fuse: 0, judge: 0.3, cast: 0, aims: 0 },        // a fair match-three player who never uses a character
+  novice: { look: 3, fuse: 0.4, judge: 0.3, cast: 0.3, aims: 2 },     // sees less and misses 6 characters in 10
+  learner: { look: 4, fuse: 0.65, judge: 0.3, cast: 0.6, aims: 3 },   // did the lessons, forgets a character in three
+  knows: { look: 4, fuse: 1, judge: 0.3, cast: 1, aims: 6 },          // the same eyes as `ignores`, but knows the characters
+  expert: { look: 99, fuse: 1, judge: 0, cast: 1, aims: 999 },        // sees everything, like the hint button
 };
 const shuffled = (list, r) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+const inPatch = (s, side, r) => {
+  const y = Math.floor(r() * Math.max(1, s.rows - side + 1)), x = Math.floor(r() * Math.max(1, s.cols - side + 1));
+  return (c) => { const R = Math.floor(c / s.cols), C = c % s.cols; return R >= y && R < y + side && C >= x && C < x + side; };
+};
 export function choose(s, p, r) {
-  let moves = legalMoves(s);
-  if (p.see === 0) { const m = moves[Math.floor(r() * moves.length)]; return m && { a: m.a, b: m.b }; }
-  const noticed = moves.filter((m) => r() < p.see && (m.kind !== 'fuse' || r() < p.fuse));
-  // Nobody stares for ever: the player finds something, and the hint shows a fusion when that is all there is.
-  if (!noticed.length) noticed.push(...shuffled(moves.filter((m) => m.kind !== 'fuse' || p.fuse), r).slice(0, 1));
-  if (!noticed.length) noticed.push(moves[Math.floor(r() * moves.length)]);
-  let best = noticed[0], top = -1;
+  const moves = legalMoves(s), any = () => moves[Math.floor(r() * moves.length)];
+  if (!p.look) { const m = any(); return { a: m.a, b: m.b, value: 0 }; }
+  let noticed = [];
+  // Nothing there: look elsewhere a few times, then take the hint. The hint shows a fusion only when that is all there is.
+  for (let i = 0; i < 4 && !noticed.length; i++) { const here = inPatch(s, p.look, r); noticed = moves.filter((m) => here(m.a) && here(m.b) && (m.kind !== 'fuse' || r() < p.fuse)); }
+  if (!noticed.length) { const plain = moves.filter((m) => m.kind !== 'fuse' || p.fuse); noticed = [plain.length ? plain[Math.floor(r() * plain.length)] : any()]; }
+  let best = null, top = -1;
   for (const m of noticed) for (const way of m.kind === 'match' ? [m] : [m, { a: m.b, b: m.a }]) {
-    const v = moveValue(s, preview(s, way)) + r() * 0.01;
+    const v = moveValue(s, preview(s, way)) * (1 + p.judge * (2 * r() - 1)) + r() * 0.01;
     if (v > top) { top = v; best = way; }
   }
   return { a: best.a, b: best.b, value: top };
+}
+/** The best of the few places a player tries out with the charms. */
+function aim(s, p, r) {
+  const all = legalCasts(s), some = all.length > p.aims ? shuffled(all, r).slice(0, p.aims || 1) : all;
+  let best = null;
+  for (const c of some) { const value = moveValue(s, cast(s, c, false)) * (1 + p.judge * (2 * r() - 1)); if (!best || value > best.value) best = { cast: c, value }; }
+  return best;
 }
 /** Plays one game. With `endless`, moves do not run out, so the result says how many moves this player needs. */
 export function playGame(level, recipes, p, seed, { endless = 0 } = {}) {
@@ -49,7 +63,7 @@ export function playGame(level, recipes, p, seed, { endless = 0 } = {}) {
     const legal = legalMoves(s);
     out.options += legal.length; out.fuseOptions += legal.filter((m) => m.kind === 'fuse').length;
     // A cast is worth it when it beats the best swap this player sees by a fifth. Nobody lets the last brushful go to waste.
-    const move = s.movesLeft > 0 ? choose(s, p, r) : null, magic = p.cast && (!move || r() < p.cast) ? bestCast(s) : s.movesLeft > 0 ? null : bestCast(s);
+    const move = s.movesLeft > 0 ? choose(s, p, r) : null, magic = !move || r() < p.cast ? aim(s, p, r) : null;
     const casting = magic && (!move || magic.value > 1.2 * (move.value ?? 0));
     const done = casting ? cast(s, magic.cast) : apply(s, move);
     if (casting) out.casts++;
