@@ -232,3 +232,4 @@ html[data-motion='less'] .first .first-colour { transition: none; }
 @media (max-height: 480px) { .title-mid { min-height: 90px; } .title-mid > * { max-height: 110px; } .logo-latin { font-size: 46px; } .title-line { margin-top: 6px; } }
 @media (max-height: 640px) { .title-in { padding-top: calc(var(--safe-t) + 16px); } .logo-latin { font-size: 56px; } }
 @media (max-width: 350px) { .hud-stars { padding: 0 9px; } .sheet-scroll { padding-inline: 14px; } }
+.buddy svg, .friend svg { pointer-events: none; }

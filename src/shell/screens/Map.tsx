@@ -126,11 +126,11 @@ export function MapScreen() {
         <div class="map-land" style={{ height: px(map.height) }}>
           {map.sections.map((x, w) => <WorldPart key={x.world.id} x={x} u={u} near={Math.abs(w - seen) <= 1} now={now} top={w === map.sections.length - 1} open={open} />)}
           <div class="walkers" ref={group} style={{ zIndex: 20, '--u': u } as never}>
-            <button class="buddy" tabIndex={-1} aria-hidden="true" style={{ left: left(spot.x - side * 8), bottom: px(spot.y - 12) }} onClick={() => open(now)}>
+            <button class="buddy" tabIndex={-1} aria-hidden="true" style={{ left: left(spot.x - side * 20), bottom: px(spot.y - 14) }} onClick={() => open(now)}>
               {!isPassed(s, allLevels[now]!.id) && <span class="buddy-say">{t(now === 0 ? 'shell.start' : 'shell.next')}</span>}
               <Hero pose="stand" size={Math.round(92 * u)} />
             </button>
-            <span class="friend" aria-hidden="true" style={{ left: left(spot.x - side * 56), bottom: px(spot.y - 16) }}><Companion size={Math.round(48 * u)} /></span>
+            <span class="friend" aria-hidden="true" style={{ left: left(spot.x - side * 66), bottom: px(spot.y - 20) }}><Companion size={Math.round(48 * u)} /></span>
           </div>
         </div>
       </div>
