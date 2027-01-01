@@ -27,3 +27,9 @@ voices vary and a wrong tone teaches a wrong tone.
 
 **D-009 Vietnamese ships in the beta as a preview.** English is gated first, as requested. Vietnamese needs a native reviewer before it
 loses the preview label.
+
+**D-010 Discovery fusions.** A puzzle may offer a character that is not taught yet if both parts are taught and it is taught later in the
+same world. So 明 appears in the very first puzzle and lesson 3 names a spirit the player already made. Alternative: gather-only boards
+until lesson 3. Rejected because the core mechanic would be missing from the first ten minutes. Raised by the content lane.
+
+**D-011 Commas live on sentence tiles** ("大，"). Helpers strip them for lookup.
