@@ -37,8 +37,11 @@ export const puzzle: Record<string, L10n> = {
   reshuffled: { en: 'No moves left, so the board mixed itself.', vi: 'Hết nước đi rồi, nên bàn chơi tự xáo lại.' },
 
   discovered: { en: 'You discovered a character!', vi: 'Bạn vừa khám phá một chữ mới!' },
+  roleMeaning: { en: 'meaning', vi: 'nghĩa' },
+  roleSound: { en: 'sound', vi: 'âm' },
+  gift: { en: 'It gave you a move back!', vi: 'Bạn được tặng thêm một lượt!' },
   whyBoth: { en: 'Two meanings together.', vi: 'Hai nghĩa ghép lại.' },
-  whySound: { en: '{a} {p} lends its sound.', vi: '{a} {p} cho biết âm đọc.' },
+  whySound: { en: 'One side hints at the meaning. {a} {p} gives the sound.', vi: 'Một bên gợi nghĩa. Bên {a} {p} cho biết âm đọc.' },
   whyOld: { en: '{a} gave the sound long ago. It has drifted since.', vi: '{a} từng cho biết âm đọc. Ngày nay âm đã khác đi.' },
   whyShape: { en: 'This is how it is written today.', vi: 'Đây là cách viết ngày nay.' },
   hanViet: { en: 'Hán Việt: {h}', vi: 'Âm Hán Việt: {h}' },

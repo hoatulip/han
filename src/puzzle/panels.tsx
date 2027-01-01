@@ -1,17 +1,20 @@
 // The pieces around the board: goals, recipes, the discovery card and the two endings.
 import type { ComponentChildren, JSX } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
-import { Companion, Icon, Spirit, TileArt } from '@/art';
+import { Companion, Icon, TileArt } from '@/art';
 import { say } from '@/audio';
 import { getGlyph } from '@/content';
 import { locale, t, tl } from '@/i18n';
 import { Hanzi } from '@/learn';
 import type { GoalState, PuzzleState, Recipe } from './engine';
+import { elementOf, PAINT } from './powers';
 import { clueOf, type Recall } from './recall';
 
 /** The first, shortest sense: "sun, day" becomes "sun", "(question word)" becomes "question word". */
 export const short = (id: string) => { const m = tl(getGlyph(id).meaning); return (m.startsWith('(') ? m.slice(1).split(')')[0]! : m.split(/[,;(]/)[0]!).trim(); };
 export const Zh = ({ id }: { id: string }) => <b lang="zh-Hans" class="hp-zh">{id}</b>;
+/** A character from its true outlines, at any size. */
+const Ink = ({ id, size }: { id: string; size: number }) => <span class="hp-ink" style={{ fontSize: `${Math.round(size * 0.92)}px` }}><Hanzi char={id} size={size} /></span>;
 /** Puts marked-up characters into a translated sentence: {a} becomes a large readable character. */
 export function Line({ k, zh = {}, vars = {} }: { k: string; zh?: Record<string, string>; vars?: Record<string, string> }): JSX.Element {
   const keep = Object.fromEntries(Object.keys(zh).map((x) => [x, `\u0001${x}\u0001`]));
@@ -59,13 +62,13 @@ function Clue({ r, id, big }: { r: Recall; id: string; big?: boolean }) {
   const clue = clueOf(r, id);
   if (clue === 'meaning') return <span class="hp-clue-word">{short(id)}</span>;
   if (clue === 'sound') return <span class="hp-clue-sound"><Icon name="sound" size={big ? 22 : 18} /><Pinyin id={id} /></span>;
-  return <span class="hp-clue-char"><Hanzi char={id} size={big ? 38 : 30} />{big && <small>{short(id)}</small>}</span>;
+  return <span class="hp-clue-char"><Ink id={id} size={big ? 38 : 32} />{big && <small>{short(id)}</small>}</span>;
 }
-export function RecipeCard({ s, r, recipe, onPeek }: { s: PuzzleState; r: Recall; recipe: Recipe; onPeek: () => void }): JSX.Element {
+export function RecipeCard({ s, r, recipe, tight, onPeek }: { s: PuzzleState; r: Recall; recipe: Recipe; tight: boolean; onPeek: () => void }): JSX.Element {
   const clue = clueOf(r, recipe.id), calling = s.recipes[s.call]?.id === recipe.id, [a, b] = recipe.parts;
   const name = clue === 'meaning' ? short(recipe.id) : clue === 'sound' ? getGlyph(recipe.id).pinyin : recipe.id;
   return (
-    <div class={`hp-recipe${calling ? ' is-calling' : ''}`} role="group" aria-label={t('puzzle.recipeLabel', { c: name })} key={recipe.id}>
+    <div class={`hp-recipe${calling ? ' is-calling' : ''}${tight ? ' is-tight' : ''}`} role="group" aria-label={t('puzzle.recipeLabel', { c: name })} key={recipe.id}>
       <span class="hp-tag">{calling ? t('puzzle.calling') : t('puzzle.recipe')}</span>
       <div class="hp-sum">
         <Slot id={clue === 'full' || clue === 'half' ? a : null} /><i>+</i><Slot id={clue === 'full' ? b : null} /><i>=</i>
@@ -73,7 +76,7 @@ export function RecipeCard({ s, r, recipe, onPeek }: { s: PuzzleState; r: Recall
           ? <button class="hp-clue-btn" aria-label={t('puzzle.listen')} onClick={() => void say(recipe.id)}><Clue r={r} id={recipe.id} big /></button>
           : <Clue r={r} id={recipe.id} big />}
       </div>
-      {clue !== 'full' && <button class="hp-peek" onClick={onPeek}><Icon name="hint" size={18} />{t('puzzle.peek')}</button>}
+      {clue !== 'full' && <button class="hp-peek" onClick={onPeek} aria-label={t('puzzle.peek')}><Icon name="hint" size={tight ? 22 : 18} />{!tight && t('puzzle.peek')}</button>}
       <Count s={s} id={recipe.id} />
     </div>);
 }
@@ -92,31 +95,34 @@ export function soundPart(id: string): string | null {
 /** One true sentence about how the parts work. Shapes that only meet in today's writing are called just that. */
 function Why({ id }: { id: string }): JSX.Element {
   const g = getGlyph(id), roles = g.partRoles, live = soundPart(id), i = roles?.findIndex((r) => r === 'sound' || r === 'both') ?? -1;
-  if (!roles) return <Line k="puzzle.whyShape" />;
+  if (!roles || roles.includes('shape')) return <Line k="puzzle.whyShape" />;
   if (live) return <Line k="puzzle.whySound" zh={{ a: live }} vars={{ p: getGlyph(live).pinyin }} />;
   if (i >= 0) return <Line k="puzzle.whyOld" zh={{ a: g.parts[i]! }} />;
   return <Line k="puzzle.whyBoth" />;
 }
-export interface Celebration { id: string; parts: [string, string]; discovery: boolean; done: () => void }
-export function MadeCard({ c }: { c: Celebration }): JSX.Element {
-  const g = getGlyph(c.id), [a, b] = c.parts;
+/** brief: a flash over the board that never stops play. told: the first time in a level. discovery: waits for the learner. */
+export interface Celebration { id: string; parts: [string, string]; way: 'brief' | 'told' | 'discovery'; done: () => void }
+/** What a part brings. A sound part is introduced by its sound, a meaning part by its meaning, a mere shape claims nothing. */
+function Part({ of, at }: { of: string; at: 0 | 1 }): JSX.Element {
+  const g = getGlyph(of), id = g.parts[at]!, role = g.partRoles?.[at], sounds = role === 'sound' || (role === 'both' && soundPart(of) === id);
   return (
-    <div class={`hp-made${c.discovery ? ' is-new' : ''}`} role={c.discovery ? 'dialog' : 'status'} aria-modal={c.discovery || undefined} aria-label={`${a} + ${b} = ${c.id}, ${g.pinyin}, ${short(c.id)}`} onClick={c.done}>
-      <div class="hp-rays" aria-hidden="true" />
+    <span class={`hp-part is-${at ? 'b' : 'a'}`}><TileArt id={id} size={72} />
+      <small>{sounds ? getGlyph(id).pinyin : short(id)}</small>
+      {role && role !== 'shape' && <em class={sounds ? 'is-sound' : ''}>{sounds && <Icon name="sound" size={13} />}{t(sounds ? 'puzzle.roleSound' : 'puzzle.roleMeaning')}</em>}
+    </span>);
+}
+export function MadeCard({ c }: { c: Celebration }): JSX.Element {
+  const g = getGlyph(c.id), [core, edge, spark] = PAINT[elementOf(c.id)], full = c.way !== 'brief', fresh = c.way === 'discovery';
+  return (
+    <div class={`hp-made is-${c.way}`} style={{ '--core': core, '--edge': edge, '--spark': spark }} role={fresh ? 'dialog' : 'status'} aria-modal={fresh || undefined}
+      aria-label={`${g.parts.join(' + ')} = ${c.id}, ${g.pinyin}, ${short(c.id)}`} onClick={full ? c.done : undefined}>
       <div class="hp-made-in">
-        {c.discovery && <p class="hp-made-title hl-onscene">{t('puzzle.discovered')}</p>}
-        <div class="hp-join" aria-hidden="true">
-          <span class="hp-part is-a"><TileArt id={a} size={76} /><small>{short(a)}</small></span>
-          <i>+</i>
-          <span class="hp-part is-b"><TileArt id={b} size={76} /><small>{short(b)}</small></span>
-        </div>
-        <div class="hp-born"><Spirit id={c.id} size={c.discovery ? 150 : 120} mood="wow" title={c.id} /></div>
-        <div class="hp-name">
-          <Hanzi char={c.id} size={60} />
-          <span><Pinyin id={c.id} /><b>{tl(g.meaning)}</b>{locale.value === 'vi' && g.hanViet && <small>{t('puzzle.hanViet', { h: g.hanViet })}</small>}</span>
-        </div>
-        <p class="hp-why hl-onscene"><Why id={c.id} /></p>
-        {c.discovery && <FocusBtn class="hl-btn is-sun hp-go">{t('puzzle.carryOn')}</FocusBtn>}
+        {fresh && <p class="hp-made-title">{t('puzzle.discovered')}</p>}
+        {full && <div class="hp-join"><Part of={c.id} at={0} /><i>+</i><Part of={c.id} at={1} /></div>}
+        <div class="hp-flare"><i /><Ink id={c.id} size={full ? 176 : 190} /></div>
+        <div class="hp-name"><Pinyin id={c.id} /><b>{full ? tl(g.meaning) : short(c.id)}</b>{full && locale.value === 'vi' && g.hanViet && <small>{t('puzzle.hanViet', { h: g.hanViet })}</small>}</div>
+        {full && <p class="hp-why"><Why id={c.id} /></p>}
+        {fresh && <FocusBtn class="hl-btn is-sun hp-go">{t('puzzle.carryOn')}</FocusBtn>}
       </div>
     </div>);
 }
@@ -125,7 +131,7 @@ export function MadeCard({ c }: { c: Celebration }): JSX.Element {
 const Learned = ({ ids }: { ids: string[] }) => (
   <div class="hp-learned">{ids.map((id) => (
     <button key={id} class="hl-option" onClick={() => void say(id)} aria-label={`${id}, ${getGlyph(id).pinyin}, ${short(id)}. ${t('puzzle.listen')}`}>
-      <Hanzi char={id} size={34} /><span><Pinyin id={id} /><small>{short(id)}</small></span><Icon name="sound" size={18} />
+      <Ink id={id} size={34} /><span><Pinyin id={id} /><small>{short(id)}</small></span><Icon name="sound" size={18} />
     </button>))}</div>);
 
 export function WonFlourish({ stars, onSkip }: { stars: number; onSkip: () => void }): JSX.Element {

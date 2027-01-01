@@ -3,17 +3,19 @@ import { render } from 'preact';
 import { sfx } from '@/audio';
 import type { Cell, PuzzleEvent, PuzzleState, Tile } from './engine';
 import type { Fx } from './fx';
+import { elementOf, PAINT } from './powers';
 import { paintOf, TileFace } from './tile';
 
 interface Sprite { el: HTMLElement; body: HTMLElement; tile: Tile; cell: Cell }
 type Ev<T extends PuzzleEvent['type']> = Extract<PuzzleEvent, { type: T }>;
 export interface StageHooks {
   /** Shows the character being made. Resolves when play may go on. */
-  fuse(e: Ev<'fuse'>, at: [number, number]): Promise<void>;
+  fuse(e: Ev<'fuse'>): Promise<void>;
   goal(e: Ev<'goal'>, from: { at: [number, number]; id: string }[]): void;
   call(index: number): void;
   chain(n: number): void;
   make(sp: NonNullable<Tile['sp']>): void;
+  gift(): void;
   reshuffle(): void;
 }
 const LAND = 'cubic-bezier(.45,.05,.85,.62)', POP = 'cubic-bezier(.3,1.6,.5,1)', SOFT = 'cubic-bezier(.3,.7,.2,1)';
@@ -133,7 +135,7 @@ export class Stage {
         case 'fuse': {
           const at = this.center(e.at);
           this.fx.burst(at[0], at[1], ['#ffd35c', '#fffaf0', '#f5a8b4'], 20, 1.2);
-          await this.on.fuse(e, at);
+          await this.on.fuse(e);
           break;
         }
         case 'match': {
@@ -149,6 +151,19 @@ export class Stage {
           await this.wait(110);
           break;
         }
+        case 'power': await this.power(e, events[i + 1]?.type === 'power'); break;
+        case 'turn': {
+          sfx('page');
+          for (const t of e.tiles) {
+            const s = this.sprites.get(t.tile.k);
+            if (!s) continue;
+            s.tile = t.tile; this.paint(s);
+            this.anim(s.body, this.calm() ? [{ opacity: 0 }, { opacity: 1 }] : [{ transform: 'scale(.2) rotate(-40deg)' }, { transform: 'scale(1.18) rotate(5deg)', offset: 0.65 }, { transform: 'none' }], 320, 'ease-out');
+          }
+          await this.wait(300);
+          break;
+        }
+        case 'gift': this.on.gift(); break;
         case 'clear': {
           const makes: Ev<'make'>[] = [], goals: Ev<'goal'>[] = [];
           for (let j = i + 1; events[j]?.type === 'make' || events[j]?.type === 'goal'; j++) (events[j].type === 'make' ? makes : goals).push(events[j] as never);
@@ -197,22 +212,39 @@ export class Stage {
     if (!ok) { console.warn('board redrawn'); this.deal(s); }
   }
 
+  /** A character acts out its meaning: lines are swept, the near is ringed, the far is reached by streaks. */
+  private async power(e: Ev<'power'>, more: boolean) {
+    const k = e.effect, [core, edge, spark] = PAINT[elementOf(e.id)], from = this.center(e.at);
+    this.host.style.setProperty('--core', core); this.host.style.setProperty('--edge', edge); this.host.style.setProperty('--spark', spark);
+    if (e.strong && !this.calm()) this.anim(this.host, [{ translate: '0 0' }, { translate: '3px -4px' }, { translate: '-4px 3px' }, { translate: '2px 2px' }, { translate: '0 0' }], 260);
+    if (k.kind === 'moves' || k.kind === 'mix') return;
+    sfx('special', 1);
+    const [x, y] = this.xy(e.at), row = (r: number, w = 1) => this.stroke(false, r * this.cell, w, x), col = (w = 1) => this.stroke(true, x, w, y);
+    const wide = 'width' in k && k.width ? 1 + 2 * k.width : 1;
+    if (k.kind === 'row' || k.kind === 'cross') row(y / this.cell, wide);
+    if (k.kind === 'col' || k.kind === 'cross') col(wide);
+    if (k.kind === 'sky') for (let r = 0; r < k.rows; r++) row(r);
+    if (k.kind === 'ground') for (let r = 0; r < k.rows; r++) row(this.rows - 1 - r);
+    if (k.kind === 'plus') this.ring(e.at, 2.9, spark); else if (k.kind === 'area') this.ring(e.at, 2 * k.r + 1.7, spark);
+    if (k.kind === 'tiles' || k.kind === 'scatter' || k.kind === 'turn') for (const c of e.cells) this.fx.beam(from, this.center(c), k.kind === 'turn' ? edge : spark);
+    this.fx.burst(from[0], from[1], [core, edge, spark], e.strong ? 22 : 12, 1.1);
+    await this.wait(more ? 120 : 190);
+  }
+  /** One brush stroke across the board, opening from `origin` along its length. */
+  private stroke(col: boolean, line: number, wide: number, origin: number) {
+    const d = document.createElement('i'), t = this.cell * wide * 0.84, mid = line + this.cell / 2 - t / 2, len = (col ? this.rows : this.cols) * this.cell, o = (origin + this.cell / 2) / len * 100;
+    d.className = 'hp-stroke';
+    d.style.cssText = `width:${len}px;height:${t}px;left:0;top:0;transform-origin:0 0;transform:${col ? `translate(${mid + t}px,0) rotate(90deg)` : `translate(0,${mid}px)`}`;
+    this.host.append(d);
+    this.anim(d, this.calm() ? [{ opacity: 0.8 }, { opacity: 0 }] : [{ clipPath: `inset(0 ${100 - o}% 0 ${o}%)`, opacity: 1 }, { clipPath: 'inset(0 0% 0 0%)', opacity: 1, offset: 0.55 }, { clipPath: 'inset(0 0% 0 0%)', opacity: 0 }], 420, 'ease-out');
+    setTimeout(() => d.remove(), 430);
+  }
   private sweep(e: Ev<'special'> | Ev<'combo'>) {
-    const [x, y] = this.xy(e.at), kinds = e.type === 'combo' ? e.kinds : [e.sp], w = this.cols * this.cell, h = this.rows * this.cell;
-    const both = e.type === 'combo' && !kinds.includes('lantern') && !(kinds[0] === 'bloom' && kinds[1] === 'bloom');
-    const wide = kinds.includes('bloom') && both;
-    const stroke = (col: boolean) => {
-      const d = document.createElement('i'), t = this.cell * (wide ? 3 : 1) * 0.8;
-      d.className = 'hp-stroke';
-      const mid = (col ? x : y) + this.cell / 2 - t / 2, len = col ? h : w;
-      d.style.cssText = `width:${len}px;height:${t}px;left:0;top:0;transform-origin:0 0;transform:${col ? `translate(${mid + t}px,0) rotate(90deg)` : `translate(0,${mid}px)`}`;
-      const o = ((col ? y : x) + this.cell / 2) / len * 100;
-      this.host.append(d);
-      const a = this.anim(d, this.calm() ? [{ opacity: 0.8 }, { opacity: 0 }] : [{ clipPath: `inset(0 ${100 - o}% 0 ${o}%)`, opacity: 1 }, { clipPath: 'inset(0 0% 0 0%)', opacity: 1, offset: 0.55 }, { clipPath: 'inset(0 0% 0 0%)', opacity: 0 }], 420, 'ease-out');
-      setTimeout(() => d.remove(), a ? 430 : 0);
-    };
-    if (both || kinds.includes('row')) if (!kinds.includes('lantern')) stroke(false);
-    if (both || kinds.includes('col')) if (!kinds.includes('lantern')) stroke(true);
+    const [x, y] = this.xy(e.at), kinds = e.type === 'combo' ? e.kinds : [e.sp];
+    for (const v of ['--core', '--edge', '--spark']) this.host.style.removeProperty(v);
+    const both = e.type === 'combo' && !kinds.includes('lantern') && !(kinds[0] === 'bloom' && kinds[1] === 'bloom'), wide = kinds.includes('bloom') && both ? 3 : 1;
+    if (both || (kinds.length === 1 && kinds[0] === 'row')) this.stroke(false, y, wide, x);
+    if (both || (kinds.length === 1 && kinds[0] === 'col')) this.stroke(true, x, wide, y);
     if (kinds.includes('lantern')) { const from = this.center(e.at); for (const c of e.cells.slice(0, 40)) this.fx.beam(from, this.center(c), '#ffb43c'); }
     else if (kinds.includes('bloom')) this.ring(e.at, kinds.length === 2 ? 5.4 : 3.3, '#f5a8b4');
   }

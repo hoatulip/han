@@ -7,13 +7,13 @@ import type { PuzzleState } from './engine';
 export const CLUES = ['full', 'half', 'whole', 'meaning', 'sound'] as const;
 export type Clue = (typeof CLUES)[number];
 
-export interface Tally { clean: number; guided: number; helped: number; ms: number[] }
+/** `read` counts the times it was made from its meaning or sound alone, with the character itself out of sight. */
+export interface Tally { clean: number; guided: number; helped: number; read: number; ms: number[] }
 export interface Recall {
   stage: Record<string, number>;     // recipe id -> index in CLUES
   open: Record<string, boolean>;     // recipes uncovered until next made
   tally: Record<string, Tally>;      // every attempt at this level together
   wordOnly: Record<string, boolean>; // collect goals shown by meaning alone: tile id -> still covered
-  matched: Record<string, number>;   // tiles the learner lined up on purpose
 }
 
 const puzzlesBefore = (levels: Level[], levelId: string) => {
@@ -28,7 +28,7 @@ export function isDiscovery(levels: Level[], levelId: string, glyph: string): bo
 
 export function startRecall(s: PuzzleState, levels: Level[]): Recall {
   const earlier = puzzlesBefore(levels, s.levelId);
-  const r: Recall = { stage: {}, open: {}, tally: {}, wordOnly: {}, matched: {} };
+  const r: Recall = { stage: {}, open: {}, tally: {}, wordOnly: {} };
   for (const x of s.recipes) r.stage[x.id] = Math.min(3, earlier.filter((l) => l.fusions.includes(x.id)).length * 2);
   for (const g of s.goals) if (g.kind === 'collect' && g.id) r.wordOnly[g.id] = earlier.some((l) => l.tiles.includes(g.id!));
   return r;
@@ -45,20 +45,19 @@ export const uncover = (r: Recall, tile: string): Recall => ({ ...r, wordOnly: {
 
 /** Call when the learner makes a character. Unaided, the recipe gives less help next time; aided, it stays where it was. */
 export function made(r: Recall, id: string, ms: number): Recall {
-  const was = r.tally[id] ?? { clean: 0, guided: 0, helped: 0, ms: [] }, stage = r.stage[id] ?? 0;
+  const was = r.tally[id] ?? { clean: 0, guided: 0, helped: 0, read: 0, ms: [] }, stage = r.stage[id] ?? 0;
   const t: Tally = { ...was, ms: [...was.ms, ms] };
-  if (r.open[id]) t.helped++; else if (stage === 0) t.guided++; else t.clean++;
+  if (r.open[id]) t.helped++; else if (stage === 0) t.guided++; else { t.clean++; if (stage >= 3) t.read++; }
   // At the top it alternates between meaning and sound.
   const next = r.open[id] ? stage : stage >= 4 ? 3 : stage + 1;
   return { ...r, open: { ...r.open, [id]: false }, stage: { ...r.stage, [id]: next }, tally: { ...r.tally, [id]: t } };
 }
-export const lined = (r: Recall, ids: string[]): Recall => ({ ...r, matched: ids.reduce((m, id) => ({ ...m, [id]: (m[id] ?? 0) + 1 }), r.matched) });
 
 const middle = (x: number[]) => [...x].sort((a, b) => a - b)[Math.floor(x.length / 2)] ?? 0;
 /**
- * One review per character, not one per fusion.
+ * One review per character, not one per fusion. Plain matches never count as learning.
  * build: made from memory = correct. Made only from the full recipe = correct but hinted. Needed it uncovered, or a goal
- * that was never made = not yet known. read: found a tile from its meaning alone and lined it up.
+ * that was never made = not yet known. read: made from its meaning or its sound, without seeing it.
  */
 export function reviewsOf(r: Recall, s: PuzzleState): ReviewEvent[] {
   const out: ReviewEvent[] = [];
@@ -66,9 +65,11 @@ export function reviewsOf(r: Recall, s: PuzzleState): ReviewEvent[] {
     out.push({ itemId, itemType: 'glyph', skill, correct, hinted, ms: Math.round(ms) });
   for (const x of s.recipes) {
     const t = r.tally[x.id];
-    if (t) glyph(x.id, 'build', t.clean > 0 || t.helped === 0, t.clean === 0, middle(t.ms));
+    if (t) {
+      glyph(x.id, 'build', t.clean > 0 || t.helped === 0, t.clean === 0, middle(t.ms));
+      if (t.read) glyph(x.id, 'read', true, false, middle(t.ms));
+    }
     else if (s.goals.some((g) => g.kind === 'fuse' && g.id === x.id)) glyph(x.id, 'build', false, true, 0);
   }
-  for (const [id, covered] of Object.entries(r.wordOnly)) if (covered && (r.matched[id] ?? 0) > 0) glyph(id, 'read', true, false, 0);
   return out;
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Level } from '@/contract/types';
 import { createGame } from '@/puzzle/engine';
-import { clueOf, isDiscovery, lined, made, retryRecall, reveal, reviewsOf, startRecall, uncover } from '@/puzzle/recall';
+import { clueOf, isDiscovery, made, retryRecall, reveal, reviewsOf, startRecall, uncover } from '@/puzzle/recall';
 import { levels, recipes } from './fixtures';
 
 const [first, second] = levels, s1 = createGame(first, recipes), s2 = createGame(second, recipes), all = [first, second] as Level[];
@@ -37,11 +37,19 @@ describe('reviews', () => {
     expect(build(made(made(r, '明', 9), '明', 9))).toEqual([['明', true, false]]);
     expect(build(made(reveal(startRecall(s2, all), '明'), '明', 9), s2)).toEqual([['明', false, true], ['林', false, true]]);
   });
-  it('counts reading only when the tile was found from its meaning', () => {
-    const r = startRecall(s2, all), read = (x: typeof r) => reviewsOf(x, s2).filter((e) => e.skill === 'read').map((e) => e.itemId);
-    expect(r.wordOnly).toEqual({ 水: true });
+  it('counts reading only when it was made from its meaning or sound', () => {
+    const read = (x: ReturnType<typeof startRecall>) => reviewsOf(x, s1).filter((e) => e.skill === 'read').map((e) => e.itemId);
+    let r = startRecall(s1, all);
+    for (let i = 0; i < 3; i++) r = made(r, '明', 9);
+    expect(clueOf(r, '明')).toBe('meaning');
     expect(read(r)).toEqual([]);
-    expect(read(lined(r, ['水']))).toEqual(['水']);
-    expect(read(uncover(lined(r, ['水']), '水'))).toEqual([]);
+    expect(read(made(reveal(r, '明'), '明', 9))).toEqual([]);
+    expect(read(made(r, '明', 9))).toEqual(['明']);
+  });
+  it('lets a tile that was only named be uncovered', () => {
+    const r = startRecall(s2, all);
+    expect(r.wordOnly).toEqual({ 水: true });
+    expect(uncover(r, '水').wordOnly).toEqual({ 水: false });
+    expect(reviewsOf(r, s2).some((e) => e.itemId === '水')).toBe(false); // plain matches never count
   });
 });
