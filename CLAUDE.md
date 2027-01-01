@@ -19,6 +19,7 @@ Vite, TypeScript, Preact, Vitest, Playwright. No backend, no tracking, no extern
 | `docs/research` | research |
 | `src/content`, `docs/LOCALIZATION.md`, `tools/content` | content |
 | `src/art`, `tools/art`, `docs/ART.md` | art |
+| `src/cards`, `tools/cards`, `docs/CARDS.md` | cards |
 | `src/audio`, `tools/audio`, `public/voice`, `docs/AUDIO.md` | audio |
 | `src/puzzle`, `tools/sim*`, `docs/PUZZLE.md` | puzzle |
 | `src/learn`, `docs/LEARN.md` | learn |
