@@ -6,6 +6,7 @@ import { music, say, sfx } from '@/audio';
 import { glyphs, words, worlds } from '@/content';
 import { locale, t, tl } from '@/i18n';
 import { cardFade, glyphGrowth, madeWith, skillGrowth, skills } from '../growth';
+import { gloss } from '../levels';
 import { CharCard, Scene } from '../parts';
 import { calm } from '../prefs';
 import { back, go, route } from '../router';
@@ -58,7 +59,7 @@ function Card({ g, met }: { g: Glyph; met: boolean }) {
         else toast(t('shell.unmetTap', { world: tl(worlds.find((w) => w.id === g.world)!.name) }));
       }}>
         <CharCard id={g.id} size={100} faded={cardFade[grown]} />
-        <span class="char-foot" aria-hidden="true">{met ? <><b>{tl(g.meaning)}</b><GrowthMark n={grown} size={22} /></> : <b>?</b>}</span>
+        <span class="char-foot" aria-hidden="true">{met ? <><b>{gloss(tl(g.meaning))}</b><GrowthMark n={grown} size={22} /></> : <b>?</b>}</span>
       </button>
     </li>
   );
