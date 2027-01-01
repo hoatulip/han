@@ -12,13 +12,13 @@
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "A drawing of the sun with a mark inside.",
-   "vi": "Hình vẽ mặt trời có một nét bên trong."
+   "en": "Oracle bones show the outline of the sun with a dot or short line inside. Curves were hard to carve, so the circle became a box.",
+   "vi": "Chữ giáp cốt vẽ mặt trời với một chấm hoặc nét ngắn bên trong. Khắc trên xương khó uốn cong nên hình tròn hóa vuông. Âm Hán Việt \"nhật\" có trong \"sinh nhật\"."
   },
   "originConfidence": "attested",
   "story": {
-   "en": "Seed data.",
-   "vi": "Dữ liệu mẫu."
+   "en": "The sun fills a square window at dawn. One line of cloud crosses the middle.",
+   "vi": "Mặt trời choán trọn ô cửa sổ vuông lúc bình minh. Một vệt mây vắt ngang ở giữa."
   },
   "world": "w1"
  },
@@ -35,13 +35,13 @@
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "A drawing of a crescent moon.",
-   "vi": "Hình vẽ trăng khuyết."
+   "en": "Oracle bones show a crescent moon. A month is one cycle of the moon, so the same character means both.",
+   "vi": "Chữ giáp cốt vẽ vầng trăng khuyết. Một tháng là một vòng trăng nên chữ này có cả hai nghĩa. Âm Hán Việt \"nguyệt\" có trong \"nguyệt thực\"."
   },
   "originConfidence": "attested",
   "story": {
-   "en": "Seed data.",
-   "vi": "Dữ liệu mẫu."
+   "en": "A tall moon leans over the clouds, its left edge trailing down. Two thin bands of mist cross its face.",
+   "vi": "Vầng trăng cao nghiêng mình trên biển mây, mép trái buông dài. Hai dải sương mỏng vắt ngang mặt trăng."
   },
   "world": "w1"
  },
@@ -58,13 +58,13 @@
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "Three peaks.",
-   "vi": "Ba đỉnh núi."
+   "en": "Oracle bones show three peaks side by side.",
+   "vi": "Chữ giáp cốt vẽ ba đỉnh núi đứng cạnh nhau. Âm Hán Việt \"sơn\" có trong \"sơn thủy\"."
   },
   "originConfidence": "attested",
   "story": {
-   "en": "Seed data.",
-   "vi": "Dữ liệu mẫu."
+   "en": "Three peaks rise from the mist. The tallest stands in the middle, and one long ridge joins them below.",
+   "vi": "Ba đỉnh núi vươn lên khỏi màn sương. Đỉnh cao nhất đứng giữa, bên dưới một dải núi nối liền cả ba."
   },
   "world": "w1"
  },
@@ -81,36 +81,59 @@
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "A flowing stream.",
-   "vi": "Dòng nước chảy."
+   "en": "Oracle bones show a winding stream with drops or ripples on both sides.",
+   "vi": "Chữ giáp cốt vẽ dòng nước uốn lượn, hai bên có giọt nước hoặc gợn sóng. Âm Hán Việt \"thủy\" có trong \"thủy triều\"."
   },
   "originConfidence": "attested",
   "story": {
-   "en": "Seed data.",
-   "vi": "Dữ liệu mẫu."
+   "en": "A waterfall drops straight down the middle, and spray leaps off the rocks to the left and the right.",
+   "vi": "Thác nước đổ thẳng xuống ở giữa, bọt nước tung lên từ những tảng đá hai bên."
   },
   "world": "w1"
  },
  {
-  "id": "木",
-  "pinyin": "mù",
-  "tone": 4,
+  "id": "人",
+  "pinyin": "rén",
+  "tone": 2,
   "meaning": {
-   "en": "tree, wood",
-   "vi": "cây, gỗ"
+   "en": "person",
+   "vi": "người"
   },
-  "hanViet": "mộc",
-  "strokes": 4,
+  "hanViet": "nhân",
+  "strokes": 2,
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "A tree with roots and branches.",
-   "vi": "Cây có rễ và cành."
+   "en": "Oracle bones show a person standing, seen from the side, with one arm and one leg.",
+   "vi": "Chữ giáp cốt vẽ một người đứng nhìn từ bên cạnh, thấy một tay và một chân. Âm Hán Việt \"nhân\" có trong \"nhân dân\"."
   },
   "originConfidence": "attested",
   "story": {
-   "en": "Seed data.",
-   "vi": "Dữ liệu mẫu."
+   "en": "A traveller in mid-stride: one leg pushes off, the other reaches far ahead down the road.",
+   "vi": "Một lữ khách đang sải bước: chân sau đạp đất, chân trước vươn dài trên đường."
+  },
+  "world": "w1"
+ },
+ {
+  "id": "口",
+  "pinyin": "kǒu",
+  "tone": 3,
+  "meaning": {
+   "en": "mouth",
+   "vi": "miệng"
+  },
+  "hanViet": "khẩu",
+  "strokes": 3,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show an open mouth. Later the curved lips were written as a square.",
+   "vi": "Chữ giáp cốt vẽ cái miệng đang mở. Về sau đường môi cong được viết thành hình vuông. Âm Hán Việt \"khẩu\" có trong \"khẩu trang\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A square cave mouth in the cliff. Call into it, and your own voice calls back.",
+   "vi": "Miệng hang vuông vức giữa vách đá. Gọi một tiếng, hang vọng lại đúng tiếng của bạn."
   },
   "world": "w1"
  },
@@ -127,13 +150,112 @@
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "A person with arms spread.",
-   "vi": "Người dang tay."
+   "en": "Oracle bones show a grown person seen from the front.",
+   "vi": "Chữ giáp cốt vẽ một người lớn nhìn từ phía trước. Âm Hán Việt \"đại\" có trong \"đại dương\"."
   },
   "originConfidence": "attested",
   "story": {
-   "en": "Seed data.",
-   "vi": "Dữ liệu mẫu."
+   "en": "A fighter drops into a wide stance, feet planted, arms level from fingertip to fingertip. Try to push them over!",
+   "vi": "Một võ sĩ xuống tấn thật rộng, hai chân bám đất, hai tay dang ngang. Thử xô ngã xem!"
+  },
+  "world": "w1"
+ },
+ {
+  "id": "小",
+  "pinyin": "xiǎo",
+  "tone": 3,
+  "meaning": {
+   "en": "small",
+   "vi": "nhỏ, bé"
+  },
+  "hanViet": "tiểu",
+  "strokes": 3,
+  "kind": "ideograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show three or so tiny dots, perhaps grains of sand, to suggest smallness.",
+   "vi": "Chữ giáp cốt chỉ là vài chấm li ti, có lẽ là hạt cát, để gợi ý nhỏ bé. Âm Hán Việt \"tiểu\" có trong \"tiểu học\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "One thin bamboo shoot stands on the wide plain, with a single pebble on either side.",
+   "vi": "Một mầm tre mảnh mai đứng giữa cánh đồng mênh mông, mỗi bên chỉ có một viên sỏi."
+  },
+  "world": "w1"
+ },
+ {
+  "id": "火",
+  "pinyin": "huǒ",
+  "tone": 3,
+  "meaning": {
+   "en": "fire",
+   "vi": "lửa"
+  },
+  "hanViet": "hỏa",
+  "strokes": 4,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show flames rising from a fire. The shape then looked a lot like 山, mountain.",
+   "vi": "Chữ giáp cốt vẽ ngọn lửa bốc lên, thời đó trông khá giống chữ 山 (núi). Âm Hán Việt \"hỏa\" có trong \"cứu hỏa\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Flames climb from two logs that lean together, and a spark flies off each side into the dark.",
+   "vi": "Ngọn lửa bốc cao từ hai khúc củi chống vào nhau, mỗi bên bắn ra một tia lửa giữa đêm tối."
+  },
+  "world": "w1"
+ },
+ {
+  "id": "木",
+  "pinyin": "mù",
+  "tone": 4,
+  "meaning": {
+   "en": "tree, wood",
+   "vi": "cây, gỗ"
+  },
+  "hanViet": "mộc",
+  "strokes": 4,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a tree with branches above and roots below.",
+   "vi": "Chữ giáp cốt vẽ cái cây, trên có cành, dưới có rễ. Âm Hán Việt \"mộc\" có trong \"thợ mộc\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "An old tree on the hill: one straight trunk, one long branch across, and two great roots gripping the earth.",
+   "vi": "Cây cổ thụ trên đồi: một thân thẳng, một cành lớn vươn ngang, hai rễ to bám chặt vào đất."
+  },
+  "world": "w1"
+ },
+ {
+  "id": "林",
+  "pinyin": "lín",
+  "tone": 2,
+  "meaning": {
+   "en": "woods, forest",
+   "vi": "rừng"
+  },
+  "hanViet": "lâm",
+  "strokes": 8,
+  "kind": "compound",
+  "parts": [
+   "木",
+   "木"
+  ],
+  "partRoles": [
+   "meaning",
+   "meaning"
+  ],
+  "origin": {
+   "en": "Two trees side by side, already on oracle bones: many trees together.",
+   "vi": "Hai cái cây đứng cạnh nhau, đã có từ chữ giáp cốt: nhiều cây thành rừng. Âm Hán Việt \"lâm\" có trong \"lâm nghiệp\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Two trees 木 grow so close that the left one pulls in a root. Step between them and you are in the forest.",
+   "vi": "Hai cái cây 木 mọc sát nhau, cây bên trái phải thu bớt rễ lại. Bước vào giữa là bạn đã ở trong rừng."
   },
   "world": "w1"
  },
@@ -152,41 +274,2059 @@
    "日",
    "月"
   ],
+  "partRoles": [
+   "meaning",
+   "meaning"
+  ],
   "origin": {
-   "en": "Sun or window beside the moon.",
-   "vi": "Mặt trời hoặc cửa sổ cạnh mặt trăng."
+   "en": "Old writing had two versions: sun and moon together, and moonlight at a window.",
+   "vi": "Chữ cổ có hai dạng: mặt trời đi với mặt trăng, và ánh trăng bên cửa sổ. Âm Hán Việt \"minh\" có trong \"thông minh\"."
   },
-  "originConfidence": "attested",
+  "originConfidence": "debated",
   "story": {
-   "en": "Seed data.",
-   "vi": "Dữ liệu mẫu."
+   "en": "Day on the left, night on the right. Sun 日 and moon 月 share one sky, and every shadow is gone.",
+   "vi": "Bên trái là ngày, bên phải là đêm. Mặt trời 日 và mặt trăng 月 chung một bầu trời, chẳng còn góc nào tối."
   },
   "world": "w1"
  },
  {
-  "id": "林",
-  "pinyin": "lín",
-  "tone": 2,
+  "id": "你",
+  "pinyin": "nǐ",
+  "tone": 3,
   "meaning": {
-   "en": "forest",
-   "vi": "rừng"
+   "en": "you",
+   "vi": "bạn"
   },
-  "hanViet": "lâm",
-  "strokes": 8,
-  "kind": "compound",
+  "hanViet": "nhĩ",
+  "strokes": 7,
+  "kind": "phono-semantic",
   "parts": [
-   "木",
-   "木"
+   "亻",
+   "尔"
+  ],
+  "partRoles": [
+   "meaning",
+   "both"
   ],
   "origin": {
-   "en": "Two trees.",
-   "vi": "Hai cây."
+   "en": "A late character from the Tang era: 亻 (person) added to 尔, an old word for \"you\". 尔 also gave the sound, but you can no longer hear it.",
+   "vi": "Chữ có từ thời Đường: thêm 亻 (người) vào 尔, một từ cổ nghĩa là \"ngươi\". 尔 từng chỉ cả âm, nhưng nay nghe không còn giống."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "A traveller 亻 stops on the bridge. Across it, someone under a wide hat lifts both hands 尔: \"Is that you?\"",
+   "vi": "Người đi đường 亻 dừng lại trên cầu. Phía trước, ai đó đội nón rộng giơ cả hai tay 尔: \"Bạn đấy à?\""
+  },
+  "world": "w2"
+ },
+ {
+  "id": "好",
+  "pinyin": "hǎo",
+  "tone": 3,
+  "meaning": {
+   "en": "good",
+   "vi": "tốt"
+  },
+  "hanViet": "hảo",
+  "strokes": 6,
+  "kind": "compound",
+  "parts": [
+   "女",
+   "子"
+  ],
+  "partRoles": [
+   "meaning",
+   "meaning"
+  ],
+  "origin": {
+   "en": "Oracle bones show a woman and a child together. Why this came to mean \"good\" is not certain.",
+   "vi": "Chữ giáp cốt vẽ người phụ nữ cùng đứa trẻ. Vì sao hình này mang nghĩa \"tốt\" thì chưa chắc chắn. Âm Hán Việt \"hảo\" có trong \"hoàn hảo\"."
   },
   "originConfidence": "attested",
   "story": {
-   "en": "Seed data.",
-   "vi": "Dữ liệu mẫu."
+   "en": "A woman 女 and a child 子 share one cloak while the snow falls outside. All is well.",
+   "vi": "Người mẹ 女 và đứa con 子 khoác chung một tấm áo choàng giữa trời tuyết. Thế là tốt rồi."
   },
-  "world": "w1"
+  "world": "w2"
+ },
+ {
+  "id": "女",
+  "pinyin": "nǚ",
+  "tone": 3,
+  "meaning": {
+   "en": "woman, female",
+   "vi": "nữ, phụ nữ"
+  },
+  "hanViet": "nữ",
+  "strokes": 3,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a woman kneeling with her arms crossed in front of her.",
+   "vi": "Chữ giáp cốt vẽ người phụ nữ quỳ, hai tay bắt chéo phía trước. Âm Hán Việt \"nữ\" rất quen: \"phụ nữ\", \"nữ sinh\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A dancer crosses her ankles in the lantern light, and her long sleeves sweep out level to both sides.",
+   "vi": "Một vũ công bắt chéo chân dưới ánh đèn lồng, hai ống tay áo dài quét ngang sang hai bên."
+  },
+  "world": "w2"
+ },
+ {
+  "id": "子",
+  "pinyin": "zǐ",
+  "tone": 3,
+  "meaning": {
+   "en": "child",
+   "vi": "con, đứa trẻ"
+  },
+  "hanViet": "tử",
+  "strokes": 3,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a baby with a big head, arms out and legs wrapped.",
+   "vi": "Chữ giáp cốt vẽ em bé đầu to, hai tay dang ra, chân được quấn lại. Âm Hán Việt \"tử\" có trong \"phụ tử\" (cha con)."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A small child holds out both arms to be lifted, feet tucked together in a curl of blanket.",
+   "vi": "Một em bé dang hai tay đòi bế, đôi chân cuộn gọn trong tấm chăn."
+  },
+  "world": "w2"
+ },
+ {
+  "id": "我",
+  "pinyin": "wǒ",
+  "tone": 3,
+  "meaning": {
+   "en": "I, me",
+   "vi": "tôi, mình"
+  },
+  "hanViet": "ngã",
+  "strokes": 7,
+  "kind": "loan",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a weapon with a toothed blade. The drawing was borrowed to write \"I\" because the two words sounded alike.",
+   "vi": "Chữ giáp cốt vẽ một thứ vũ khí có lưỡi răng cưa. Hình này được mượn để ghi từ \"tôi\" vì âm đọc gần nhau. Âm Hán Việt \"ngã\" có trong \"bản ngã\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Dusk on the village wall. I raise my left hand, and my right holds a long hooked lantern pole. \"Me! I am here.\"",
+   "vi": "Chạng vạng trên tường làng. Tay trái tôi giơ lên, tay phải cầm cây sào treo đèn có móc. \"Tôi đây!\""
+  },
+  "world": "w2"
+ },
+ {
+  "id": "是",
+  "pinyin": "shì",
+  "tone": 4,
+  "meaning": {
+   "en": "to be",
+   "vi": "là"
+  },
+  "hanViet": "thị",
+  "strokes": 9,
+  "kind": "loan",
+  "parts": [],
+  "origin": {
+   "en": "The earliest forms are on bronzes, and what they pictured is unclear. It meant \"this\" before it meant \"is\".",
+   "vi": "Dạng sớm nhất nằm trên đồ đồng, vẽ gì thì chưa rõ. Ban đầu nghĩa là \"này\", sau mới là \"là\". Âm Hán Việt \"thị\" có trong \"đích thị\"."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "The sun 日 stands right above a signpost, and a runner sets off below it. Yes, this is the way.",
+   "vi": "Mặt trời 日 đứng ngay trên cột chỉ đường, bên dưới có người chạy theo hướng ấy. Đúng, chính là lối này."
+  },
+  "world": "w2"
+ },
+ {
+  "id": "妈",
+  "pinyin": "mā",
+  "tone": 1,
+  "meaning": {
+   "en": "mum",
+   "vi": "mẹ, má"
+  },
+  "hanViet": "ma",
+  "strokes": 6,
+  "kind": "phono-semantic",
+  "parts": [
+   "女",
+   "马"
+  ],
+  "partRoles": [
+   "meaning",
+   "sound"
+  ],
+  "origin": {
+   "en": "A later character. 女 (woman) gives the meaning and 马 (mǎ, horse) gives only the sound.",
+   "vi": "Chữ ra đời muộn. 女 (nữ) chỉ nghĩa, còn 马 (mǎ, ngựa) chỉ để ghi âm. Nghe rất gần với \"má\" trong tiếng Việt."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "Mum 女 waits by the road with her horse 马. The horse only lends its sound: mǎ, mā.",
+   "vi": "Mẹ 女 đứng đợi bên đường cùng con ngựa 马. Ngựa chỉ góp âm thôi: mǎ, mā."
+  },
+  "world": "w2"
+ },
+ {
+  "id": "爸",
+  "pinyin": "bà",
+  "tone": 4,
+  "meaning": {
+   "en": "dad",
+   "vi": "bố, ba"
+  },
+  "hanViet": "ba",
+  "strokes": 8,
+  "kind": "phono-semantic",
+  "parts": [
+   "父",
+   "巴"
+  ],
+  "partRoles": [
+   "meaning",
+   "sound"
+  ],
+  "origin": {
+   "en": "A later character. 父 (father) gives the meaning and 巴 (bā) gives the sound.",
+   "vi": "Chữ ra đời muộn. 父 (phụ, cha) chỉ nghĩa, 巴 (bā) chỉ âm. Nghe rất gần với \"ba\" trong tiếng Việt."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "Dad 父 stands with arms crossed, and a snake kite 巴 lies coiled at his feet. The kite lends its sound: bā, bà.",
+   "vi": "Bố 父 đứng khoanh tay, dưới chân là con diều rắn 巴 cuộn tròn. Con diều góp âm: bā, bà."
+  },
+  "world": "w2"
+ },
+ {
+  "id": "不",
+  "pinyin": "bù",
+  "tone": 4,
+  "meaning": {
+   "en": "not, no",
+   "vi": "không"
+  },
+  "hanViet": "bất",
+  "strokes": 4,
+  "kind": "loan",
+  "parts": [],
+  "origin": {
+   "en": "Common on oracle bones, but scholars disagree on the picture: roots, or part of a flower. It was borrowed to write \"not\".",
+   "vi": "Rất phổ biến trên giáp cốt, nhưng hình gốc còn tranh luận: rễ cây hoặc một phần bông hoa. Được mượn để ghi từ \"không\". Âm Hán Việt \"bất\" có trong \"bất công\"."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "A flat slab of stone seals the passage. Only three roots hang below it. Not this way.",
+   "vi": "Một phiến đá phẳng bịt kín lối đi. Bên dưới chỉ có ba cái rễ thòng xuống. Không qua được đâu."
+  },
+  "world": "w2"
+ },
+ {
+  "id": "很",
+  "pinyin": "hěn",
+  "tone": 3,
+  "meaning": {
+   "en": "very",
+   "vi": "rất"
+  },
+  "hanViet": "ngận",
+  "strokes": 9,
+  "kind": "phono-semantic",
+  "parts": [
+   "彳",
+   "艮"
+  ],
+  "partRoles": [
+   "meaning",
+   "sound"
+  ],
+  "origin": {
+   "en": "彳 (to step) hints at the meaning and 艮 (gèn) gives the sound. It first meant \"to disobey\". The use as \"very\" came much later.",
+   "vi": "彳 (bước đi) gợi nghĩa, 艮 (gèn) chỉ âm. Ban đầu nghĩa là \"trái lời\", mãi sau mới dùng với nghĩa \"rất\". Tiếng Việt không dùng âm \"ngận\"."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "Short steps 彳 up a very long stair. The climber turns to look back 艮, and the village is very, very small.",
+   "vi": "Những bước ngắn 彳 trên bậc thang rất dài. Người leo ngoái nhìn lại 艮, ngôi làng đã rất, rất nhỏ."
+  },
+  "world": "w2"
+ },
+ {
+  "id": "家",
+  "pinyin": "jiā",
+  "tone": 1,
+  "meaning": {
+   "en": "home, family",
+   "vi": "nhà, gia đình"
+  },
+  "hanViet": "gia",
+  "strokes": 10,
+  "kind": "phono-semantic",
+  "parts": [
+   "宀",
+   "豕"
+  ],
+  "partRoles": [
+   "meaning",
+   "both"
+  ],
+  "origin": {
+   "en": "Oracle bones show a roof over a pig. The pig part probably also gave the sound, so the full reason is debated.",
+   "vi": "Chữ giáp cốt vẽ mái nhà trên con lợn. Phần con lợn có lẽ còn chỉ âm đọc, nên lý do đầy đủ vẫn còn tranh luận. Âm Hán Việt \"gia\" có trong \"gia đình\"."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "Snow on the roof 宀, the lamp lit, and a fat pig 豕 asleep by the stove. You are home.",
+   "vi": "Mái nhà 宀 phủ tuyết, đèn đã thắp, con lợn béo 豕 ngủ cạnh bếp. Về đến nhà rồi."
+  },
+  "world": "w2"
+ },
+ {
+  "id": "们",
+  "pinyin": "men",
+  "tone": 0,
+  "meaning": {
+   "en": "(plural for people)",
+   "vi": "(số nhiều chỉ người)"
+  },
+  "hanViet": "môn",
+  "strokes": 5,
+  "kind": "phono-semantic",
+  "parts": [
+   "亻",
+   "门"
+  ],
+  "partRoles": [
+   "meaning",
+   "sound"
+  ],
+  "origin": {
+   "en": "A late character for a spoken ending. 亻 (person) gives the meaning and 门 (mén) gives the sound.",
+   "vi": "Chữ ra đời muộn để ghi một đuôi từ trong khẩu ngữ. 亻 (người) chỉ nghĩa, 门 (mén) chỉ âm. Vai trò gần giống \"chúng\" trong \"chúng tôi\"."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "One traveller 亻 holds the gate 门 open, and the others come hurrying through. Now there are many of us.",
+   "vi": "Một người 亻 giữ cho cánh cổng 门 mở, những người khác ùa vào. Giờ chúng ta đã đông."
+  },
+  "world": "w2"
+ },
+ {
+  "id": "一",
+  "pinyin": "yī",
+  "tone": 1,
+  "meaning": {
+   "en": "one",
+   "vi": "một"
+  },
+  "hanViet": "nhất",
+  "strokes": 1,
+  "kind": "ideograph",
+  "parts": [],
+  "origin": {
+   "en": "One line for one, unchanged since oracle bones.",
+   "vi": "Một nét là một, từ giáp cốt đến nay không đổi. Âm Hán Việt \"nhất\" có trong \"thứ nhất\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "One plank across the stream. One is enough.",
+   "vi": "Một tấm ván bắc qua suối. Một là đủ."
+  },
+  "world": "w3"
+ },
+ {
+  "id": "二",
+  "pinyin": "èr",
+  "tone": 4,
+  "meaning": {
+   "en": "two",
+   "vi": "hai"
+  },
+  "hanViet": "nhị",
+  "strokes": 2,
+  "kind": "ideograph",
+  "parts": [],
+  "origin": {
+   "en": "Two lines for two, already on oracle bones. They were once equal in length.",
+   "vi": "Hai nét là hai, đã có từ giáp cốt. Ngày trước hai nét dài bằng nhau. Âm Hán Việt \"nhị\" có trong \"đệ nhị\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Two bridges over the river: the short one is far away, the long one is close.",
+   "vi": "Hai cây cầu bắc qua sông: cây ngắn ở xa, cây dài ở gần."
+  },
+  "world": "w3"
+ },
+ {
+  "id": "三",
+  "pinyin": "sān",
+  "tone": 1,
+  "meaning": {
+   "en": "three",
+   "vi": "ba"
+  },
+  "hanViet": "tam",
+  "strokes": 3,
+  "kind": "ideograph",
+  "parts": [],
+  "origin": {
+   "en": "Three lines for three, already on oracle bones.",
+   "vi": "Ba nét là ba, đã có từ giáp cốt. Âm Hán Việt \"tam\" có trong \"tam giác\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Three shelves in a market stall. The middle one is the shortest, and the long one at the bottom holds the weight.",
+   "vi": "Ba tầng kệ trong quầy chợ. Tầng giữa ngắn nhất, tầng dưới cùng dài nhất, đỡ hết hàng hóa."
+  },
+  "world": "w3"
+ },
+ {
+  "id": "两",
+  "pinyin": "liǎng",
+  "tone": 3,
+  "meaning": {
+   "en": "two (of something)",
+   "vi": "hai (khi đếm đồ vật, người)"
+  },
+  "hanViet": "lưỡng",
+  "strokes": 7,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Early script seems to show a matching pair, perhaps the double yoke of a chariot. The details are debated. Short form of 兩.",
+   "vi": "Chữ cổ có vẻ vẽ một cặp đối xứng, có thể là đôi ách trên cỗ xe. Chi tiết còn tranh luận. Phồn thể là 兩. Âm Hán Việt \"lưỡng\" có trong \"lưỡng lự\"."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "One long beam, one narrow stall, and two cooks 人 inside it, shoulder to shoulder. Always a pair.",
+   "vi": "Một xà nhà dài, một quầy hàng hẹp, bên trong hai người 人 đứng nấu sát vai nhau. Lúc nào cũng có đôi."
+  },
+  "world": "w3"
+ },
+ {
+  "id": "个",
+  "pinyin": "gè",
+  "tone": 4,
+  "meaning": {
+   "en": "(general measure word)",
+   "vi": "cái, chiếc (lượng từ)"
+  },
+  "hanViet": "cá",
+  "strokes": 3,
+  "kind": "loan",
+  "parts": [],
+  "origin": {
+   "en": "A short form of 箇, a word for counting bamboo stalks. It is usually explained as one half of 竹 (bamboo).",
+   "vi": "Dạng viết gọn của 箇, vốn là từ để đếm thân tre. Thường được giải là một nửa của chữ 竹 (tre). Âm Hán Việt \"cá\" có trong \"cá nhân\"."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "A market umbrella: one wide top, one straight pole. One for this stall, one for that stall. Keep counting.",
+   "vi": "Chiếc ô ngoài chợ: tán xòe rộng, một cán thẳng. Quầy này một chiếc, quầy kia một chiếc, cứ thế mà đếm."
+  },
+  "world": "w3"
+ },
+ {
+  "id": "吃",
+  "pinyin": "chī",
+  "tone": 1,
+  "meaning": {
+   "en": "to eat",
+   "vi": "ăn"
+  },
+  "hanViet": "ngật",
+  "strokes": 6,
+  "kind": "phono-semantic",
+  "parts": [
+   "口",
+   "乞"
+  ],
+  "partRoles": [
+   "meaning",
+   "sound"
+  ],
+  "origin": {
+   "en": "口 (mouth) gives the meaning and 乞 (qǐ) gave the sound. \"To eat\" used to be written 喫, and 吃 took over.",
+   "vi": "口 (miệng) chỉ nghĩa, 乞 (qǐ) vốn chỉ âm. Trước kia \"ăn\" thường viết là 喫, về sau 吃 thay thế."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "A mouth 口 opens over the steaming bowl, and one long noodle 乞 is still swinging in the air.",
+   "vi": "Cái miệng 口 há ra bên bát mì nghi ngút khói, một sợi mì dài 乞 còn đung đưa giữa không trung."
+  },
+  "world": "w3"
+ },
+ {
+  "id": "喝",
+  "pinyin": "hē",
+  "tone": 1,
+  "meaning": {
+   "en": "to drink",
+   "vi": "uống"
+  },
+  "hanViet": "hát",
+  "strokes": 12,
+  "kind": "phono-semantic",
+  "parts": [],
+  "origin": {
+   "en": "口 (mouth) gives the meaning, and 曷 (hé) on the right gives the sound. \"To drink\" is a late use. The early meaning is disputed.",
+   "vi": "口 (miệng) chỉ nghĩa, 曷 (hé) bên phải chỉ âm. Nghĩa \"uống\" có khá muộn, nghĩa ban đầu còn tranh luận."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "A mouth 口 at the rim of a gourd. On the right the sun 日 beats down on the curved road. One long sip.",
+   "vi": "Cái miệng 口 kề bên quả bầu đựng nước. Bên phải, mặt trời 日 chói chang trên con đường cong. Uống một hơi dài."
+  },
+  "world": "w3"
+ },
+ {
+  "id": "米",
+  "pinyin": "mǐ",
+  "tone": 3,
+  "meaning": {
+   "en": "rice (uncooked)",
+   "vi": "gạo"
+  },
+  "hanViet": "mễ",
+  "strokes": 6,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show grains above and below a line. The line may be a sieve.",
+   "vi": "Chữ giáp cốt vẽ những hạt gạo nằm trên và dưới một nét ngang, nét ấy có thể là cái sàng. Âm Hán Việt là \"mễ\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "The sheaf comes down in a cross, and rice grains fly out to all four corners.",
+   "vi": "Bó lúa đập xuống thành hình chữ thập, hạt gạo bắn tung ra cả bốn góc."
+  },
+  "world": "w3"
+ },
+ {
+  "id": "茶",
+  "pinyin": "chá",
+  "tone": 2,
+  "meaning": {
+   "en": "tea",
+   "vi": "trà, chè"
+  },
+  "hanViet": "trà",
+  "strokes": 9,
+  "kind": "phono-semantic",
+  "parts": [],
+  "origin": {
+   "en": "First written 荼, the name of a bitter plant. Around the Tang dynasty one stroke was dropped to give tea its own character.",
+   "vi": "Ban đầu viết là 荼, tên một loại cây vị đắng. Khoảng đời Đường người ta bỏ bớt một nét để trà có chữ riêng. Cả \"trà\" lẫn \"chè\" đều cùng gốc với từ này."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "Young leaves above, a picker 人 beneath them, and the little tea tree below, still wet with dew.",
+   "vi": "Lá non ở trên, người hái 人 ở giữa, dưới cùng là cây trà nhỏ còn đọng sương."
+  },
+  "world": "w3"
+ },
+ {
+  "id": "鱼",
+  "pinyin": "yú",
+  "tone": 2,
+  "meaning": {
+   "en": "fish",
+   "vi": "cá"
+  },
+  "hanViet": "ngư",
+  "strokes": 8,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a whole fish with scales, fins and a tail. In the modern form the tail is a single line.",
+   "vi": "Chữ giáp cốt vẽ nguyên con cá có vảy, vây và đuôi. Ở chữ giản thể, cái đuôi chỉ còn một nét ngang. Âm Hán Việt \"ngư\" có trong \"ngư dân\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A carp leaps straight up: pointed head, a square of bright scales, and its tail spread flat below.",
+   "vi": "Con cá chép phóng thẳng lên: đầu nhọn, mảng vảy vuông lấp lánh, cái đuôi xòe ngang bên dưới."
+  },
+  "world": "w3"
+ },
+ {
+  "id": "有",
+  "pinyin": "yǒu",
+  "tone": 3,
+  "meaning": {
+   "en": "to have; there is",
+   "vi": "có"
+  },
+  "hanViet": "hữu",
+  "strokes": 6,
+  "kind": "phono-semantic",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones wrote only a hand. Later forms add meat (肉) below it, which now looks exactly like 月 (moon) but is not.",
+   "vi": "Giáp cốt chỉ viết một bàn tay. Về sau thêm miếng thịt (肉) ở dưới, nay trông y hệt 月 (trăng) nhưng không phải trăng. Âm Hán Việt \"hữu\" có trong \"sở hữu\"."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "An arm reaches over the grill and lifts out a slab of meat with two pale stripes. Yes, we have some!",
+   "vi": "Một cánh tay vươn qua bếp than, nhấc lên miếng thịt có hai vệt mỡ trắng. Có đây, còn thịt đây!"
+  },
+  "world": "w3"
+ },
+ {
+  "id": "要",
+  "pinyin": "yào",
+  "tone": 4,
+  "meaning": {
+   "en": "to want; to need",
+   "vi": "muốn, cần"
+  },
+  "hanViet": "yếu",
+  "strokes": 9,
+  "kind": "loan",
+  "parts": [],
+  "origin": {
+   "en": "Early forms seem to show two hands at a woman's waist, and it first meant \"waist\". \"To want\" was borrowed for its sound.",
+   "vi": "Dạng cổ có vẻ vẽ hai tay đặt ngang eo người phụ nữ, nghĩa ban đầu là \"eo\". Nghĩa \"muốn\" là mượn âm. Âm Hán Việt \"yếu\" có trong \"chủ yếu\"."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "A woman 女 walks through the market with a full basket on her head. She stops and points: I want that one.",
+   "vi": "Người phụ nữ 女 đi giữa chợ, đầu đội chiếc giỏ đầy. Bà dừng lại, chỉ tay: tôi muốn cái kia."
+  },
+  "world": "w3"
+ },
+ {
+  "id": "吗",
+  "pinyin": "ma",
+  "tone": 0,
+  "meaning": {
+   "en": "(question word)",
+   "vi": "(à, không?)"
+  },
+  "hanViet": "ma",
+  "strokes": 6,
+  "kind": "phono-semantic",
+  "parts": [
+   "口",
+   "马"
+  ],
+  "partRoles": [
+   "meaning",
+   "sound"
+  ],
+  "origin": {
+   "en": "A late character for a spoken question ending. 口 (mouth) marks it as speech, 马 (mǎ) gives the sound.",
+   "vi": "Chữ ra đời muộn để ghi tiếng hỏi cuối câu. 口 (miệng) cho biết đây là tiếng nói, 马 (mǎ) chỉ âm. Vai trò gần giống \"không?\" cuối câu tiếng Việt."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "A mouth 口 has just asked something, and a horse 马 tilts its head for the answer. It lends its sound: mǎ, ma?",
+   "vi": "Cái miệng 口 vừa hỏi một câu, con ngựa 马 nghiêng đầu chờ câu trả lời. Ngựa góp âm: mǎ, ma?"
+  },
+  "world": "w3"
+ },
+ {
+  "id": "马",
+  "pinyin": "mǎ",
+  "tone": 3,
+  "meaning": {
+   "en": "horse",
+   "vi": "ngựa"
+  },
+  "hanViet": "mã",
+  "strokes": 3,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a horse with its mane. The modern form is shortened from 馬.",
+   "vi": "Chữ giáp cốt vẽ con ngựa có bờm. Chữ nay là dạng giản thể của 馬. Âm Hán Việt \"mã\" có trong \"mã lực\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A horse at full gallop: head up, one long bent back, and a flat streak of dust beneath.",
+   "vi": "Con ngựa phi nước đại: đầu ngẩng cao, lưng uốn cong, bên dưới là một vệt bụi dài."
+  },
+  "world": "w4"
+ },
+ {
+  "id": "羊",
+  "pinyin": "yáng",
+  "tone": 2,
+  "meaning": {
+   "en": "sheep, goat",
+   "vi": "cừu, dê"
+  },
+  "hanViet": "dương",
+  "strokes": 6,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show the head of a sheep or goat from the front, with curling horns. The one character covers both animals.",
+   "vi": "Chữ giáp cốt vẽ đầu con cừu hoặc dê nhìn thẳng, có cặp sừng cong. Một chữ chỉ chung cả hai loài. Âm Hán Việt \"dương\" có trong \"sơn dương\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A ram faces you on the ridge: two horns, three bands of heavy wool, and one straight line down to the rock.",
+   "vi": "Con cừu đực trên sườn núi nhìn thẳng vào bạn: hai chiếc sừng, ba lớp lông dày, một đường thẳng xuống tảng đá."
+  },
+  "world": "w4"
+ },
+ {
+  "id": "鸟",
+  "pinyin": "niǎo",
+  "tone": 3,
+  "meaning": {
+   "en": "bird",
+   "vi": "chim"
+  },
+  "hanViet": "điểu",
+  "strokes": 5,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a bird with its tail. The modern form is shortened from 鳥.",
+   "vi": "Chữ giáp cốt vẽ con chim có đuôi. Chữ nay là dạng giản thể của 鳥. Âm Hán Việt \"điểu\" có trong \"đà điểu\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A bird folds its wing over a flat branch. One crest feather on top, one dark dot for the eye.",
+   "vi": "Con chim khép cánh trên cành cây ngang. Trên đầu một chỏm lông, một chấm đen là con mắt."
+  },
+  "world": "w4"
+ },
+ {
+  "id": "狗",
+  "pinyin": "gǒu",
+  "tone": 3,
+  "meaning": {
+   "en": "dog",
+   "vi": "chó"
+  },
+  "hanViet": "cẩu",
+  "strokes": 8,
+  "kind": "phono-semantic",
+  "parts": [
+   "犭",
+   "句"
+  ],
+  "partRoles": [
+   "meaning",
+   "sound"
+  ],
+  "origin": {
+   "en": "犭 (dog) gives the meaning. 句 gave the sound, which has drifted since. The older word for dog is 犬.",
+   "vi": "犭 (chó) chỉ nghĩa. 句 vốn chỉ âm, nay nghe không còn giống lắm. Từ cổ hơn chỉ con chó là 犬 (khuyển). Âm Hán Việt \"cẩu\" có trong \"hải cẩu\"."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "A dog 犭 rears up on the left. On the right its pup is curled up tight 句, mouth 口 open in a bark.",
+   "vi": "Bên trái, con chó 犭 chồm dậy. Bên phải, chú cún con cuộn tròn 句, miệng 口 há ra sủa."
+  },
+  "world": "w4"
+ },
+ {
+  "id": "手",
+  "pinyin": "shǒu",
+  "tone": 3,
+  "meaning": {
+   "en": "hand",
+   "vi": "tay"
+  },
+  "hanViet": "thủ",
+  "strokes": 4,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Bronze forms show a hand with five fingers. The top stroke is the bent middle finger.",
+   "vi": "Chữ trên đồ đồng vẽ bàn tay năm ngón. Nét trên cùng là ngón giữa gập lại. Âm Hán Việt \"thủ\" có trong \"thủ công\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "An open hand held up to the light: fingers across, and one long line running down to the wrist.",
+   "vi": "Bàn tay giơ lên trong nắng: các ngón xòe ngang, một đường dài chạy xuống tới cổ tay."
+  },
+  "world": "w4"
+ },
+ {
+  "id": "目",
+  "pinyin": "mù",
+  "tone": 4,
+  "meaning": {
+   "en": "eye (in compounds)",
+   "vi": "mắt (trong từ ghép)"
+  },
+  "hanViet": "mục",
+  "strokes": 5,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show an eye, later turned on its side. In speech today the word for eye is 眼睛.",
+   "vi": "Chữ giáp cốt vẽ con mắt, về sau xoay dựng đứng. Khi nói chuyện, người ta gọi mắt là 眼睛. Âm Hán Việt \"mục\" có trong \"mục tiêu\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "An eye, turned on end, watches between two trees. The two lines inside are the edges of the iris.",
+   "vi": "Con mắt dựng đứng nhìn qua khe giữa hai thân cây. Hai nét bên trong là viền tròng mắt."
+  },
+  "world": "w4"
+ },
+ {
+  "id": "耳",
+  "pinyin": "ěr",
+  "tone": 3,
+  "meaning": {
+   "en": "ear",
+   "vi": "tai"
+  },
+  "hanViet": "nhĩ",
+  "strokes": 6,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show an ear.",
+   "vi": "Chữ giáp cốt vẽ một cái tai. Âm Hán Việt \"nhĩ\" có trong \"màng nhĩ\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A tall ear listens at the forest wall: two folds inside, and one long edge that hangs below the rest.",
+   "vi": "Vành tai cao lắng nghe bên vách rừng: bên trong có hai nếp gấp, mép bên phải buông dài xuống."
+  },
+  "world": "w4"
+ },
+ {
+  "id": "心",
+  "pinyin": "xīn",
+  "tone": 1,
+  "meaning": {
+   "en": "heart",
+   "vi": "tim, lòng"
+  },
+  "hanViet": "tâm",
+  "strokes": 4,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a simple drawing of a heart.",
+   "vi": "Chữ giáp cốt vẽ trái tim bằng vài nét đơn giản. Âm Hán Việt \"tâm\" có trong \"trung tâm\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A curved valley holds the warmth, and three sparks jump above it, out of step, like a heartbeat.",
+   "vi": "Thung lũng cong ôm lấy hơi ấm, ba đốm lửa nảy lên bên trên, thình thịch như nhịp tim."
+  },
+  "world": "w4"
+ },
+ {
+  "id": "猫",
+  "pinyin": "māo",
+  "tone": 1,
+  "meaning": {
+   "en": "cat",
+   "vi": "mèo"
+  },
+  "hanViet": "miêu",
+  "strokes": 11,
+  "kind": "phono-semantic",
+  "parts": [
+   "犭",
+   "苗"
+  ],
+  "partRoles": [
+   "meaning",
+   "sound"
+  ],
+  "origin": {
+   "en": "犭 (animal) gives the meaning and 苗 (miáo) gives the sound, which is a little like a miaow. An older form is 貓.",
+   "vi": "犭 (loài thú) chỉ nghĩa, 苗 (miáo) chỉ âm, nghe hơi giống tiếng mèo kêu. Dạng cũ hơn là 貓. Âm Hán Việt là \"miêu\"."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "A cat 犭 crouches beside the field of seedlings 苗. Nothing moves but the whiskers. Miáo, māo.",
+   "vi": "Con mèo 犭 nép bên ruộng mạ non 苗. Không gì động đậy, trừ bộ ria mép. Miáo, māo."
+  },
+  "world": "w4"
+ },
+ {
+  "id": "只",
+  "pinyin": "zhī",
+  "tone": 1,
+  "meaning": {
+   "en": "(measure word for animals)",
+   "vi": "con (lượng từ)"
+  },
+  "hanViet": "chích",
+  "strokes": 5,
+  "kind": "loan",
+  "parts": [
+   "口",
+   "八"
+  ],
+  "partRoles": [
+   "shape",
+   "shape"
+  ],
+  "origin": {
+   "en": "The measure word was written 隻: a hand holding one bird. 只 is a different, older word that lent its simple shape.",
+   "vi": "Lượng từ này vốn viết là 隻: bàn tay cầm một con chim. 只 là một chữ khác, được mượn hình cho gọn. \"Chiếc\" trong tiếng Việt là họ hàng của 隻."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "One small creature on a rock: a square head 口 and two short legs 八. Count it: one.",
+   "vi": "Một con vật nhỏ trên tảng đá: cái đầu vuông 口, hai chân ngắn 八. Đếm nào: một con."
+  },
+  "world": "w4"
+ },
+ {
+  "id": "爱",
+  "pinyin": "ài",
+  "tone": 4,
+  "meaning": {
+   "en": "to love",
+   "vi": "yêu"
+  },
+  "hanViet": "ái",
+  "strokes": 10,
+  "kind": "phono-semantic",
+  "parts": [],
+  "origin": {
+   "en": "The full form 愛 has a heart 心 in the middle. The modern form replaced the lower part, heart included, with 友 (friend).",
+   "vi": "Dạng phồn thể 愛 có trái tim 心 ở giữa. Dạng nay thay phần dưới, cả trái tim, bằng 友 (bạn). Âm Hán Việt \"ái\" có trong \"thân ái\"."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "A hand shelters a small roof, and under it two friends 友 sit close. Nobody is cold tonight.",
+   "vi": "Một bàn tay che trên mái lều nhỏ, bên dưới hai người bạn 友 ngồi sát nhau. Đêm nay không ai thấy lạnh."
+  },
+  "world": "w4"
+ },
+ {
+  "id": "看",
+  "pinyin": "kàn",
+  "tone": 4,
+  "meaning": {
+   "en": "to look, to watch",
+   "vi": "nhìn, xem"
+  },
+  "hanViet": "khán",
+  "strokes": 9,
+  "kind": "compound",
+  "parts": [
+   "手",
+   "目"
+  ],
+  "partRoles": [
+   "meaning",
+   "meaning"
+  ],
+  "origin": {
+   "en": "Seal script shows a hand above an eye, shading it to look far.",
+   "vi": "Chữ triện vẽ bàn tay che trên con mắt để nhìn ra xa. Âm Hán Việt \"khán\" có trong \"khán giả\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A scout lifts one hand 手 over the eye 目 and looks out across the whole green valley.",
+   "vi": "Người trinh sát đưa tay 手 che trên mắt 目, nhìn ra khắp thung lũng xanh."
+  },
+  "world": "w4"
+ },
+ {
+  "id": "门",
+  "pinyin": "mén",
+  "tone": 2,
+  "meaning": {
+   "en": "door, gate",
+   "vi": "cửa, cổng"
+  },
+  "hanViet": "môn",
+  "strokes": 3,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a gate with two door leaves. The modern form is shortened from 門.",
+   "vi": "Chữ giáp cốt vẽ cổng có hai cánh cửa. Chữ nay là dạng giản thể của 門. Âm Hán Việt \"môn\" có trong \"chuyên môn\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A tall gate stands open above the clouds. A lantern hangs at the upper left, and the way through is clear.",
+   "vi": "Cánh cổng cao mở ra trên biển mây. Góc trên bên trái treo một chiếc đèn, lối đi thông suốt."
+  },
+  "world": "w5"
+ },
+ {
+  "id": "车",
+  "pinyin": "chē",
+  "tone": 1,
+  "meaning": {
+   "en": "car, vehicle",
+   "vi": "xe"
+  },
+  "hanViet": "xa",
+  "strokes": 4,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a chariot with two wheels and a shaft. The modern form comes from fast handwriting of 車.",
+   "vi": "Chữ giáp cốt vẽ cỗ xe có hai bánh và càng xe. Chữ nay bắt nguồn từ lối viết nhanh của 車. Âm Hán Việt \"xa\" có trong \"xa lộ\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A cart climbs the zigzag road: a bent shaft in front, a flat bed, and one axle straight through.",
+   "vi": "Chiếc xe leo con đường gấp khúc: càng xe cong phía trước, sàn xe phẳng, một trục xuyên thẳng ở giữa."
+  },
+  "world": "w5"
+ },
+ {
+  "id": "上",
+  "pinyin": "shàng",
+  "tone": 4,
+  "meaning": {
+   "en": "up, on; to go up",
+   "vi": "trên; lên"
+  },
+  "hanViet": "thượng",
+  "strokes": 3,
+  "kind": "ideograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a short mark above a long line: above.",
+   "vi": "Chữ giáp cốt là một nét ngắn nằm trên một nét dài, ý là \"ở trên\". Âm Hán Việt \"thượng\" có trong \"thượng lưu\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A watchtower rises from the ground line, one flag held out at its side. Look up.",
+   "vi": "Tháp canh dựng lên từ mặt đất, một lá cờ chìa sang bên. Nhìn lên nào."
+  },
+  "world": "w5"
+ },
+ {
+  "id": "下",
+  "pinyin": "xià",
+  "tone": 4,
+  "meaning": {
+   "en": "down, under; to go down",
+   "vi": "dưới; xuống"
+  },
+  "hanViet": "hạ",
+  "strokes": 3,
+  "kind": "ideograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a short mark below a long line: below.",
+   "vi": "Chữ giáp cốt là một nét ngắn nằm dưới một nét dài, ý là \"ở dưới\". Âm Hán Việt \"hạ\" có trong \"hạ lưu\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A ladder hangs from the edge of the platform, with one foothold at the side. The only way is down.",
+   "vi": "Chiếc thang buông xuống từ mép sân ga, bên cạnh có một chỗ đặt chân. Chỉ còn đường đi xuống."
+  },
+  "world": "w5"
+ },
+ {
+  "id": "来",
+  "pinyin": "lái",
+  "tone": 2,
+  "meaning": {
+   "en": "to come",
+   "vi": "đến, tới"
+  },
+  "hanViet": "lai",
+  "strokes": 7,
+  "kind": "loan",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a wheat plant. The drawing was borrowed for \"come\" because the words sounded alike. Short form of 來.",
+   "vi": "Chữ giáp cốt vẽ cây lúa mì, được mượn để ghi từ \"đến\" vì âm gần nhau. Dạng phồn thể là 來. Âm Hán Việt \"lai\" có trong \"tương lai\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Someone comes towards you out of the wheat, and two heavy ears bounce at their shoulders with every step.",
+   "vi": "Có người từ ruộng lúa mì đi về phía bạn, hai bông lúa nặng nảy trên vai theo từng bước chân."
+  },
+  "world": "w5"
+ },
+ {
+  "id": "去",
+  "pinyin": "qù",
+  "tone": 4,
+  "meaning": {
+   "en": "to go",
+   "vi": "đi"
+  },
+  "hanViet": "khứ",
+  "strokes": 5,
+  "kind": "compound",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a person (大) above 口. It may be someone leaving an opening, but readings differ.",
+   "vi": "Chữ giáp cốt vẽ một người (大) ở trên 口. Có thể là người rời khỏi cửa hang, nhưng ý kiến còn khác nhau. Âm Hán Việt \"khứ\" có trong \"quá khứ\"."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "A runner leaps off the earth 土, and a curl of dust still spins where the feet were. Gone.",
+   "vi": "Một người chạy bật khỏi mặt đất 土, chỗ chân vừa đạp còn cuộn lên một vòng bụi. Đi mất rồi."
+  },
+  "world": "w5"
+ },
+ {
+  "id": "在",
+  "pinyin": "zài",
+  "tone": 4,
+  "meaning": {
+   "en": "to be at, in",
+   "vi": "ở"
+  },
+  "hanViet": "tại",
+  "strokes": 6,
+  "kind": "phono-semantic",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones wrote this word as 才. A second sound part, 士, was added later and slipped into 土 (earth).",
+   "vi": "Giáp cốt viết từ này là 才. Về sau thêm 士, cũng để chỉ âm, rồi dần viết lệch thành 土 (đất). Âm Hán Việt \"tại\" có trong \"hiện tại\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A traveller leans on a staff beside a mound of earth 土. The tent is up. This is the place.",
+   "vi": "Người lữ hành tựa vào cây gậy bên ụ đất 土. Lều đã dựng xong. Ở ngay đây."
+  },
+  "world": "w5"
+ },
+ {
+  "id": "中",
+  "pinyin": "zhōng",
+  "tone": 1,
+  "meaning": {
+   "en": "middle, centre",
+   "vi": "giữa, trong"
+  },
+  "hanViet": "trung",
+  "strokes": 4,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a flagpole, often with streamers. What the middle part is, perhaps a drum or a frame, is debated.",
+   "vi": "Chữ giáp cốt vẽ cột cờ, thường có dải cờ bay. Phần ở giữa là cái trống hay cái khung thì còn tranh luận. Âm Hán Việt là \"trung\", như trong \"trung tâm\"."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "One arrow flies straight through the centre of the frame. Dead middle.",
+   "vi": "Một mũi tên bay xuyên thẳng qua giữa khung. Trúng ngay chính giữa."
+  },
+  "world": "w5"
+ },
+ {
+  "id": "国",
+  "pinyin": "guó",
+  "tone": 2,
+  "meaning": {
+   "en": "country",
+   "vi": "nước, quốc gia"
+  },
+  "hanViet": "quốc",
+  "strokes": 8,
+  "kind": "phono-semantic",
+  "parts": [
+   "囗",
+   "玉"
+  ],
+  "partRoles": [
+   "meaning",
+   "shape"
+  ],
+  "origin": {
+   "en": "The older form is 國: a border 囗 around 或, which gave the sound. The modern form swaps in 玉 (jade) as a shortcut.",
+   "vi": "Dạng cũ là 國: vòng vây 囗 bao quanh 或, phần chỉ âm. Chữ nay thay bằng 玉 (ngọc) cho gọn. Âm Hán Việt \"quốc\" có trong \"quốc gia\"."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "High walls 囗 on all four sides, and in the middle a jade seal 玉 glows on its stand. A whole country trusts it.",
+   "vi": "Tường cao 囗 bốn phía, ở giữa là ấn ngọc 玉 tỏa sáng trên giá. Cả đất nước đặt niềm tin vào đó."
+  },
+  "world": "w5"
+ },
+ {
+  "id": "学",
+  "pinyin": "xué",
+  "tone": 2,
+  "meaning": {
+   "en": "to study, to learn",
+   "vi": "học"
+  },
+  "hanViet": "học",
+  "strokes": 8,
+  "kind": "phono-semantic",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show two hands and crossed lines, which gave the sound, at a building. The child 子 was added later. Short form of 學.",
+   "vi": "Chữ giáp cốt vẽ hai bàn tay và các nét chéo (chỉ âm) bên một ngôi nhà. Đứa trẻ 子 được thêm sau. Phồn thể là 學. Âm Hán Việt chính là \"học\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Three sparks rise from the lamp on the roof, and under it a child 子 is still writing, long after dark.",
+   "vi": "Ba đốm sáng bay lên từ ngọn đèn trên mái, bên dưới đứa trẻ 子 vẫn miệt mài viết dù trời đã khuya."
+  },
+  "world": "w5"
+ },
+ {
+  "id": "文",
+  "pinyin": "wén",
+  "tone": 2,
+  "meaning": {
+   "en": "writing, language",
+   "vi": "chữ, văn"
+  },
+  "hanViet": "văn",
+  "strokes": 4,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a person with a marked or painted chest. First it meant \"pattern\", then \"writing\".",
+   "vi": "Chữ giáp cốt vẽ một người có hoa văn trên ngực. Nghĩa đầu tiên là \"hoa văn\", sau thành \"chữ viết\". Âm Hán Việt \"văn\" có trong \"văn học\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A scholar in a flat hat bends over the page. Two brushstrokes cross, and the line has a meaning.",
+   "vi": "Một học giả đội mũ phẳng cúi xuống trang giấy. Hai nét bút bắt chéo nhau, và thế là thành chữ."
+  },
+  "world": "w5"
+ },
+ {
+  "id": "回",
+  "pinyin": "huí",
+  "tone": 2,
+  "meaning": {
+   "en": "to return",
+   "vi": "về, trở lại"
+  },
+  "hanViet": "hồi",
+  "strokes": 6,
+  "kind": "pictograph",
+  "parts": [
+   "囗",
+   "口"
+  ],
+  "partRoles": [
+   "shape",
+   "shape"
+  ],
+  "origin": {
+   "en": "Early script shows a spiral, something turning round. It was later squared into two boxes.",
+   "vi": "Chữ cổ vẽ một vòng xoáy, thứ gì đó đang quay tròn. Về sau viết vuông lại thành hai khung. Âm Hán Việt \"hồi\" có trong \"hồi hương\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A walled town 囗 with a square well 口 in the centre. Walk the whole wall and you are back where you began.",
+   "vi": "Tòa thành 囗 có giếng vuông 口 ở giữa. Đi hết một vòng tường là về lại chỗ cũ."
+  },
+  "world": "w5"
+ },
+ {
+  "id": "今",
+  "pinyin": "jīn",
+  "tone": 1,
+  "meaning": {
+   "en": "now, this",
+   "vi": "nay, hiện nay"
+  },
+  "hanViet": "kim",
+  "strokes": 4,
+  "kind": "loan",
+  "parts": [],
+  "origin": {
+   "en": "What the oracle bone form pictured is unclear. Some see a closed mouth, drawn upside down. \"Now\" was borrowed for its sound.",
+   "vi": "Dạng giáp cốt vẽ gì thì chưa rõ, có người cho là cái miệng khép, vẽ ngược. Nghĩa \"nay\" là mượn âm. Âm Hán Việt \"kim\" có trong \"cổ kim\"."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "Under the steep temple roof, one drop falls from the water clock. That drop is now.",
+   "vi": "Dưới mái đền dốc, một giọt nước rơi khỏi đồng hồ nước. Giọt ấy chính là lúc này."
+  },
+  "world": "w6"
+ },
+ {
+  "id": "天",
+  "pinyin": "tiān",
+  "tone": 1,
+  "meaning": {
+   "en": "sky, day",
+   "vi": "trời, ngày"
+  },
+  "hanViet": "thiên",
+  "strokes": 4,
+  "kind": "ideograph",
+  "parts": [
+   "一",
+   "大"
+  ],
+  "partRoles": [
+   "shape",
+   "shape"
+  ],
+  "origin": {
+   "en": "Oracle bones show a person with a large head. It first meant \"top of the head\", then \"sky\".",
+   "vi": "Chữ giáp cốt vẽ một người có cái đầu thật to. Nghĩa đầu tiên là \"đỉnh đầu\", sau thành \"trời\". Âm Hán Việt \"thiên\" có trong \"thiên nhiên\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A giant 大 stands with arms wide, and one long line of cloud 一 rests on the top of the head. That is the sky.",
+   "vi": "Người khổng lồ 大 dang rộng hai tay, trên đỉnh đầu là một dải mây dài 一. Đó là bầu trời."
+  },
+  "world": "w6"
+ },
+ {
+  "id": "年",
+  "pinyin": "nián",
+  "tone": 2,
+  "meaning": {
+   "en": "year",
+   "vi": "năm"
+  },
+  "hanViet": "niên",
+  "strokes": 6,
+  "kind": "compound",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a person under ripe grain: the harvest. One harvest, one year.",
+   "vi": "Chữ giáp cốt vẽ một người dưới bông lúa chín: mùa gặt. Mỗi mùa gặt là một năm. Âm Hán Việt \"niên\" có trong \"thiếu niên\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A farmer walks home under sheaf upon sheaf of rice, all tied to one tall pole. The year's harvest is in.",
+   "vi": "Bác nông dân mang lúa về, bó này chồng lên bó kia, buộc vào một cây sào cao. Thế là trọn một năm."
+  },
+  "world": "w6"
+ },
+ {
+  "id": "生",
+  "pinyin": "shēng",
+  "tone": 1,
+  "meaning": {
+   "en": "to be born; life",
+   "vi": "sinh, sống"
+  },
+  "hanViet": "sinh",
+  "strokes": 5,
+  "kind": "compound",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a sprout coming up out of the ground.",
+   "vi": "Chữ giáp cốt vẽ mầm cây nhú lên khỏi mặt đất. Âm Hán Việt \"sinh\" có trong \"sinh nhật\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A shoot splits the dry earth 土 and lifts its first leaf to the left, into the light.",
+   "vi": "Một mầm cây tách mặt đất khô 土, nghiêng chiếc lá đầu tiên sang trái đón ánh sáng."
+  },
+  "world": "w6"
+ },
+ {
+  "id": "雨",
+  "pinyin": "yǔ",
+  "tone": 3,
+  "meaning": {
+   "en": "rain",
+   "vi": "mưa"
+  },
+  "hanViet": "vũ",
+  "strokes": 8,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show drops falling from above. The top line for the cloud came later.",
+   "vi": "Chữ giáp cốt vẽ những giọt nước rơi xuống. Nét ngang phía trên được thêm sau. Âm Hán Việt \"vũ\" có trong \"phong vũ biểu\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A wide cloud leans over the valley, and four drops hang in the air beneath it.",
+   "vi": "Đám mây rộng phủ trên thung lũng, bên dưới bốn giọt nước còn lơ lửng."
+  },
+  "world": "w6"
+ },
+ {
+  "id": "雪",
+  "pinyin": "xuě",
+  "tone": 3,
+  "meaning": {
+   "en": "snow",
+   "vi": "tuyết"
+  },
+  "hanViet": "tuyết",
+  "strokes": 11,
+  "kind": "phono-semantic",
+  "parts": [
+   "雨",
+   "彐"
+  ],
+  "partRoles": [
+   "meaning",
+   "shape"
+  ],
+  "origin": {
+   "en": "雨 (rain) marks the weather. Below it stood 彗 (broom), which gave the sound. Only 彐 is left of it today.",
+   "vi": "雨 (mưa) cho biết đây là thời tiết. Bên dưới vốn là 彗 (cái chổi) để chỉ âm, nay chỉ còn lại 彐. Âm Hán Việt chính là \"tuyết\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "The rain 雨 slows and turns white. A hand 彐 reaches out below to catch the first flakes.",
+   "vi": "Mưa 雨 rơi chậm lại rồi hóa trắng. Bên dưới, một bàn tay 彐 chìa ra hứng những bông tuyết đầu tiên."
+  },
+  "world": "w6"
+ },
+ {
+  "id": "风",
+  "pinyin": "fēng",
+  "tone": 1,
+  "meaning": {
+   "en": "wind",
+   "vi": "gió"
+  },
+  "hanViet": "phong",
+  "strokes": 4,
+  "kind": "loan",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones borrowed the drawing of a phoenix for \"wind\", because the words sounded alike. Short form of 風.",
+   "vi": "Giáp cốt mượn hình chim phượng để ghi từ \"gió\" vì hai từ đọc giống nhau. Phồn thể là 風. Âm Hán Việt \"phong\" có trong \"phong cảnh\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Wind fills the tall frame of the gate, and two ribbons cross and snap in the middle of it.",
+   "vi": "Gió lùa căng khung cổng cao, hai dải lụa bắt chéo, bay phần phật ở giữa."
+  },
+  "world": "w6"
+ },
+ {
+  "id": "的",
+  "pinyin": "de",
+  "tone": 0,
+  "meaning": {
+   "en": "(links owner and thing)",
+   "vi": "của; (trợ từ)"
+  },
+  "hanViet": "đích",
+  "strokes": 8,
+  "kind": "loan",
+  "parts": [
+   "白",
+   "勺"
+  ],
+  "partRoles": [
+   "meaning",
+   "sound"
+  ],
+  "origin": {
+   "en": "It first meant \"bright\": 日, later 白 (white), with 勺 for the sound. The small linking word borrowed it, and the sound no longer fits.",
+   "vi": "Ban đầu nghĩa là \"sáng\": 日, về sau là 白 (trắng), đi với 勺 chỉ âm. Trợ từ này mượn chữ, nên âm không còn khớp. Âm Hán Việt \"đích\" có trong \"mục đích\"."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "A white 白 bowl and its ladle 勺 hang from one hook. This one belongs with that one.",
+   "vi": "Chiếc bát trắng 白 và cái muôi 勺 của nó treo chung một móc. Cái này là của cái kia."
+  },
+  "world": "w6"
+ },
+ {
+  "id": "了",
+  "pinyin": "le",
+  "tone": 0,
+  "meaning": {
+   "en": "(done; something changed)",
+   "vi": "rồi"
+  },
+  "hanViet": "liễu",
+  "strokes": 2,
+  "kind": "loan",
+  "parts": [],
+  "origin": {
+   "en": "Seal script is usually read as a child with arms wrapped. The link to \"finished\" is probably only its sound.",
+   "vi": "Chữ triện thường được hiểu là đứa trẻ bị quấn kín tay. Liên hệ với nghĩa \"xong\" có lẽ chỉ là mượn âm. Âm Hán Việt \"liễu\" có trong \"kết liễu\"."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "The last stroke on the scroll: a turn at the top, one long pull, a small hook to close. Done.",
+   "vi": "Nét cuối cùng trên cuộn giấy: gập ở trên, kéo một đường dài, hất móc nhỏ khép lại. Xong rồi."
+  },
+  "world": "w6"
+ },
+ {
+  "id": "会",
+  "pinyin": "huì",
+  "tone": 4,
+  "meaning": {
+   "en": "will; can, know how to",
+   "vi": "sẽ; biết (làm)"
+  },
+  "hanViet": "hội",
+  "strokes": 6,
+  "kind": "phono-semantic",
+  "parts": [
+   "人",
+   "云"
+  ],
+  "partRoles": [
+   "shape",
+   "shape"
+  ],
+  "origin": {
+   "en": "The full form 會 is about things meeting, and its middle part is disputed. 会 comes from fast handwriting, so 人 and 云 are only its shape.",
+   "vi": "Phồn thể là 會, nghĩa gốc là \"gặp, hợp lại\". 会 bắt nguồn từ lối viết nhanh, nên 人 và 云 chỉ là hình dạng ngày nay. Âm Hán Việt \"hội\" có trong \"hội họp\"."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "A traveller 人 stands above a sea of cloud 云 and reads the sky. Tomorrow it will be clear.",
+   "vi": "Một người 人 đứng trên biển mây 云 nhìn trời mà đoán. Ngày mai trời sẽ quang."
+  },
+  "world": "w6"
+ },
+ {
+  "id": "想",
+  "pinyin": "xiǎng",
+  "tone": 3,
+  "meaning": {
+   "en": "would like to; to think",
+   "vi": "muốn; nghĩ"
+  },
+  "hanViet": "tưởng",
+  "strokes": 13,
+  "kind": "phono-semantic",
+  "parts": [
+   "相",
+   "心"
+  ],
+  "partRoles": [
+   "sound",
+   "meaning"
+  ],
+  "origin": {
+   "en": "心 (heart) gives the meaning and 相 (xiāng) gives the sound.",
+   "vi": "心 (trái tim) chỉ nghĩa, 相 (xiāng) chỉ âm. Âm Hán Việt \"tưởng\" có trong \"tư tưởng\"."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "Eyes on a tree far away 相, and the heart 心 below is already walking there. I would like to go.",
+   "vi": "Mắt nhìn cái cây phía xa 相, còn trái tim 心 bên dưới đã lên đường rồi. Tôi muốn đi."
+  },
+  "world": "w6"
+ },
+ {
+  "id": "和",
+  "pinyin": "hé",
+  "tone": 2,
+  "meaning": {
+   "en": "and, with",
+   "vi": "và, với"
+  },
+  "hanViet": "hòa",
+  "strokes": 8,
+  "kind": "phono-semantic",
+  "parts": [
+   "禾",
+   "口"
+  ],
+  "partRoles": [
+   "sound",
+   "meaning"
+  ],
+  "origin": {
+   "en": "口 (mouth) gives the meaning and 禾 (hé) gives the sound. It was first about voices in harmony.",
+   "vi": "口 (miệng) chỉ nghĩa, 禾 (hé) chỉ âm. Ban đầu nói về những giọng hát hòa vào nhau. Âm Hán Việt \"hòa\" có trong \"hòa bình\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Ripe grain 禾 and a hungry mouth 口 at one table under the moon. You and I, rice and soup.",
+   "vi": "Bông lúa chín 禾 và cái miệng đói 口 bên cùng một mâm cơm dưới trăng. Bạn và tôi, cơm và canh."
+  },
+  "world": "w6"
+ },
+ {
+  "id": "亻",
+  "pinyin": "rén",
+  "tone": 2,
+  "meaning": {
+   "en": "person (side form)",
+   "vi": "người (bộ nhân đứng)"
+  },
+  "hanViet": "nhân",
+  "strokes": 2,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "The form 人 takes on the left side of a character.",
+   "vi": "Dạng của 人 khi đứng bên trái một chữ, tiếng Việt gọi là bộ nhân đứng."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "The traveller 人 turns sideways and keeps to the left edge, leaving room for company.",
+   "vi": "Lữ khách 人 nghiêng mình đi sát mép trái, chừa chỗ cho bạn đồng hành."
+  },
+  "world": null
+ },
+ {
+  "id": "父",
+  "pinyin": "fù",
+  "tone": 4,
+  "meaning": {
+   "en": "father",
+   "vi": "cha"
+  },
+  "hanViet": "phụ",
+  "strokes": 4,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "Old forms show a hand holding a tool, often explained as a stone axe.",
+   "vi": "Dạng cổ vẽ bàn tay cầm một dụng cụ, thường được giải là cái rìu đá. Âm Hán Việt \"phụ\" có trong \"phụ tử\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A father stands with his arms crossed over his chest, two stern brows above.",
+   "vi": "Người cha đứng khoanh tay trước ngực, phía trên là hai hàng lông mày nghiêm nghị."
+  },
+  "world": null
+ },
+ {
+  "id": "巴",
+  "pinyin": "bā",
+  "tone": 1,
+  "meaning": {
+   "en": "to hope for; (sound part)",
+   "vi": "mong; (phần chỉ âm)"
+  },
+  "hanViet": "ba",
+  "strokes": 4,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "The early shape is debated. Old dictionaries call it a kind of snake. Here it lends its sound.",
+   "vi": "Hình gốc còn tranh luận. Sách xưa cho là một loài rắn. Ở đây chữ này chỉ dùng để ghi âm."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "A great snake coils on a rock, head raised, tail curling up behind.",
+   "vi": "Con rắn lớn cuộn mình trên tảng đá, đầu ngóc cao, đuôi cong lên phía sau."
+  },
+  "world": null
+ },
+ {
+  "id": "宀",
+  "pinyin": "mián",
+  "tone": 2,
+  "meaning": {
+   "en": "roof (top form)",
+   "vi": "mái nhà (bộ miên)"
+  },
+  "hanViet": "miên",
+  "strokes": 3,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "Old forms show the outline of a house with a roof and walls.",
+   "vi": "Dạng cổ vẽ đường viền ngôi nhà có mái và tường. Tiếng Việt gọi là bộ miên."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A wide roof against the snow, with a small chimney at the peak.",
+   "vi": "Mái nhà rộng che tuyết, trên nóc có ống khói nhỏ."
+  },
+  "world": null
+ },
+ {
+  "id": "豕",
+  "pinyin": "shǐ",
+  "tone": 3,
+  "meaning": {
+   "en": "pig (old word)",
+   "vi": "lợn, heo (từ cổ)"
+  },
+  "hanViet": "thỉ",
+  "strokes": 7,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a pig from the side, with its belly, legs and tail.",
+   "vi": "Chữ giáp cốt vẽ con lợn nhìn ngang, có bụng, chân và đuôi."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A wild pig charges through the brush: flat back, short legs, tail flying behind.",
+   "vi": "Con lợn rừng lao qua bụi rậm: lưng phẳng, mấy cái chân ngắn, đuôi vung phía sau."
+  },
+  "world": null
+ },
+ {
+  "id": "尔",
+  "pinyin": "ěr",
+  "tone": 3,
+  "meaning": {
+   "en": "you (old word)",
+   "vi": "ngươi, mày (từ cổ)"
+  },
+  "hanViet": "nhĩ",
+  "strokes": 5,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "Short form of 爾, an old word for \"you\". What its first shape pictured is debated.",
+   "vi": "Dạng giản thể của 爾, một từ cổ nghĩa là \"ngươi, mày\". Hình gốc vẽ gì còn tranh luận."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "Someone under a tilted hat lifts both hands on the far bank. You, over there!",
+   "vi": "Ai đó đội nón nghiêng giơ cả hai tay bên kia sông. Này, bạn ơi!"
+  },
+  "world": null
+ },
+ {
+  "id": "乞",
+  "pinyin": "qǐ",
+  "tone": 3,
+  "meaning": {
+   "en": "to beg",
+   "vi": "xin, cầu xin"
+  },
+  "hanViet": "khất",
+  "strokes": 3,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "It began as the same character as 气 (vapour) and later lost a stroke. It was borrowed for \"to beg\".",
+   "vi": "Vốn cùng một chữ với 气 (hơi), về sau bớt đi một nét và được mượn để ghi từ \"xin\". Âm Hán Việt \"khất\" có trong \"hành khất\"."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "A bent figure holds out a long curved bowl.",
+   "vi": "Một dáng người cúi thấp, chìa ra chiếc bát dài cong cong."
+  },
+  "world": null
+ },
+ {
+  "id": "八",
+  "pinyin": "bā",
+  "tone": 1,
+  "meaning": {
+   "en": "eight",
+   "vi": "tám"
+  },
+  "hanViet": "bát",
+  "strokes": 2,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show two strokes turning away from each other, probably \"to divide\". It was borrowed for the number eight.",
+   "vi": "Chữ giáp cốt là hai nét quay lưng vào nhau, có lẽ nghĩa là \"chia ra\". Được mượn để ghi số tám. Âm Hán Việt là \"bát\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A path splits in two, one way left, one way right.",
+   "vi": "Con đường tách làm đôi, một lối sang trái, một lối sang phải."
+  },
+  "world": null
+ },
+ {
+  "id": "囗",
+  "pinyin": "wéi",
+  "tone": 2,
+  "meaning": {
+   "en": "enclosure (outer form)",
+   "vi": "khung vây (bộ vi)"
+  },
+  "hanViet": "vi",
+  "strokes": 3,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "An outline that marks a closed-in area. It is always written around something, and is bigger than 口 (mouth).",
+   "vi": "Đường viền đánh dấu một vùng khép kín. Luôn bao quanh phần khác và to hơn 口 (miệng). Tiếng Việt gọi là bộ vi."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Four walls, closed all the way round. Whatever stands inside is kept safe.",
+   "vi": "Bốn bức tường khép kín một vòng. Thứ gì ở bên trong đều được giữ an toàn."
+  },
+  "world": null
+ },
+ {
+  "id": "玉",
+  "pinyin": "yù",
+  "tone": 4,
+  "meaning": {
+   "en": "jade",
+   "vi": "ngọc"
+  },
+  "hanViet": "ngọc",
+  "strokes": 5,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show pieces of jade on a string. The dot was added later to tell it apart from 王 (king).",
+   "vi": "Chữ giáp cốt vẽ những miếng ngọc xâu trên sợi dây. Dấu chấm được thêm sau để phân biệt với 王 (vua). Âm Hán Việt là \"ngọc\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Three jade discs on one cord, and a spark of light at the lower right.",
+   "vi": "Ba miếng ngọc xâu trên một sợi dây, góc dưới bên phải lóe lên một đốm sáng."
+  },
+  "world": null
+ },
+ {
+  "id": "相",
+  "pinyin": "xiāng",
+  "tone": 1,
+  "meaning": {
+   "en": "each other",
+   "vi": "lẫn nhau"
+  },
+  "hanViet": "tương",
+  "strokes": 9,
+  "kind": "component",
+  "parts": [
+   "木",
+   "目"
+  ],
+  "partRoles": [
+   "meaning",
+   "meaning"
+  ],
+  "origin": {
+   "en": "Oracle bones show an eye looking at a tree: to examine.",
+   "vi": "Chữ giáp cốt vẽ con mắt đang nhìn cái cây, nghĩa là xem xét. Âm Hán Việt \"tương\" có trong \"tương tự\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "An eye 目 studies a tree 木, and the tree seems to look back.",
+   "vi": "Con mắt 目 ngắm cái cây 木, và cái cây dường như cũng nhìn lại."
+  },
+  "world": null
+ },
+ {
+  "id": "禾",
+  "pinyin": "hé",
+  "tone": 2,
+  "meaning": {
+   "en": "grain plant",
+   "vi": "cây lúa"
+  },
+  "hanViet": "hòa",
+  "strokes": 5,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a grain plant with its ripe head bending over.",
+   "vi": "Chữ giáp cốt vẽ cây lúa trĩu bông cúi xuống. Âm Hán Việt là \"hòa\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A stalk so heavy with grain that its tip bends over to the left.",
+   "vi": "Thân lúa trĩu hạt đến nỗi cái ngọn ngả sang trái."
+  },
+  "world": null
+ },
+ {
+  "id": "云",
+  "pinyin": "yún",
+  "tone": 2,
+  "meaning": {
+   "en": "cloud",
+   "vi": "mây"
+  },
+  "hanViet": "vân",
+  "strokes": 4,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "Oracle bones show a curling cloud below the sky. 雲 added rain on top. The modern standard went back to 云.",
+   "vi": "Chữ giáp cốt vẽ đám mây cuộn dưới bầu trời. 雲 thêm bộ mưa ở trên, chữ giản thể ngày nay quay về dạng 云. Âm Hán Việt là \"vân\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Two flat layers of cloud, and a curl of wind beneath them.",
+   "vi": "Hai lớp mây phẳng, bên dưới là một cuộn gió."
+  },
+  "world": null
+ },
+ {
+  "id": "白",
+  "pinyin": "bái",
+  "tone": 2,
+  "meaning": {
+   "en": "white",
+   "vi": "trắng"
+  },
+  "hanViet": "bạch",
+  "strokes": 5,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "The oracle bone form is clear but its picture is debated: an acorn, a thumb and a flame have all been suggested.",
+   "vi": "Dạng giáp cốt khá rõ nhưng hình gốc còn tranh luận: có người cho là quả sồi, ngón tay cái hoặc ngọn lửa. Âm Hán Việt là \"bạch\"."
+  },
+  "originConfidence": "debated",
+  "story": {
+   "en": "The sun 日 clears the ridge, and one ray stands on top of it. Everything turns white.",
+   "vi": "Mặt trời 日 vượt qua sống núi, một tia sáng vút lên trên. Vạn vật trắng xóa."
+  },
+  "world": null
+ },
+ {
+  "id": "勺",
+  "pinyin": "sháo",
+  "tone": 2,
+  "meaning": {
+   "en": "spoon, ladle",
+   "vi": "cái muôi, cái thìa"
+  },
+  "hanViet": "thược",
+  "strokes": 3,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "Old forms show a ladle with something in it.",
+   "vi": "Dạng cổ vẽ cái muôi có đựng thứ gì đó bên trong."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "A curved ladle, with one drop of broth held inside.",
+   "vi": "Chiếc muôi cong, bên trong còn đọng một giọt nước dùng."
+  },
+  "world": null
+ },
+ {
+  "id": "彐",
+  "pinyin": "jì",
+  "tone": 4,
+  "meaning": {
+   "en": "hand, snout (part)",
+   "vi": "bàn tay, mõm (bộ kệ)"
+  },
+  "hanViet": "kệ",
+  "strokes": 3,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "A modern part with several sources. In 雪 it is what is left of 彗 (broom).",
+   "vi": "Một bộ phận chữ hiện đại có nhiều nguồn gốc. Trong 雪, đây là phần còn lại của 彗 (cái chổi)."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "Three fingers reach to the left out of a wide sleeve.",
+   "vi": "Ba ngón tay chìa sang trái từ ống tay áo rộng."
+  },
+  "world": null
+ },
+ {
+  "id": "彳",
+  "pinyin": "chì",
+  "tone": 4,
+  "meaning": {
+   "en": "small step (left form)",
+   "vi": "bước ngắn (bộ xích)"
+  },
+  "hanViet": "xích",
+  "strokes": 3,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "The left half of 行, which pictured a crossroads. It marks walking and roads.",
+   "vi": "Nửa bên trái của 行, vốn vẽ ngã tư đường. Bộ này chỉ việc đi lại, đường sá."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Footprints at the left of the road: two short steps, then one long stride.",
+   "vi": "Dấu chân bên trái con đường: hai bước ngắn, rồi một bước dài."
+  },
+  "world": null
+ },
+ {
+  "id": "艮",
+  "pinyin": "gèn",
+  "tone": 4,
+  "meaning": {
+   "en": "to stop; to look back",
+   "vi": "dừng lại; ngoái nhìn"
+  },
+  "hanViet": "cấn",
+  "strokes": 6,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "Old forms show a person with a big eye looking back.",
+   "vi": "Dạng cổ vẽ một người có con mắt to đang ngoái lại phía sau. Âm Hán Việt \"cấn\" là tên một quẻ trong bát quái."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A walker halts on the stair and turns to look back.",
+   "vi": "Người đi bộ dừng trên bậc thang, ngoái đầu nhìn lại."
+  },
+  "world": null
+ },
+ {
+  "id": "犭",
+  "pinyin": "quǎn",
+  "tone": 3,
+  "meaning": {
+   "en": "animal (left form)",
+   "vi": "loài thú (bộ khuyển)"
+  },
+  "hanViet": "khuyển",
+  "strokes": 3,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "The form 犬 (dog) takes on the left side. It marks dogs and many other animals.",
+   "vi": "Dạng của 犬 (chó) khi đứng bên trái, dùng cho chó và nhiều loài thú khác. Tiếng Việt gọi là bộ khuyển."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "A wild animal rears up at the left edge, back arched, whiskers flying.",
+   "vi": "Con thú hoang chồm lên ở mép trái, lưng cong, ria bay."
+  },
+  "world": null
+ },
+ {
+  "id": "句",
+  "pinyin": "jù",
+  "tone": 4,
+  "meaning": {
+   "en": "sentence",
+   "vi": "câu"
+  },
+  "hanViet": "cú",
+  "strokes": 5,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "Old forms show a mouth 口 with hook shapes around it. It meant \"bent, hooked\", read gōu. \"Sentence\" came later.",
+   "vi": "Dạng cổ vẽ cái miệng 口 có những nét móc quấn quanh, nghĩa là \"cong, móc\", đọc gōu. Nghĩa \"câu\" có sau. Âm Hán Việt \"cú\" có trong \"cú pháp\"."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "An arm curls round an open mouth 口 and brings the words to a stop.",
+   "vi": "Một cánh tay vòng quanh cái miệng 口 đang mở, cho lời nói dừng lại."
+  },
+  "world": null
+ },
+ {
+  "id": "苗",
+  "pinyin": "miáo",
+  "tone": 2,
+  "meaning": {
+   "en": "sprout",
+   "vi": "mầm cây"
+  },
+  "hanViet": "miêu",
+  "strokes": 8,
+  "kind": "component",
+  "parts": [],
+  "origin": {
+   "en": "Plants 艹 above a field 田: young shoots coming up.",
+   "vi": "Cỏ cây 艹 ở trên ruộng 田: mầm non đang mọc. Âm Hán Việt là \"miêu\"."
+  },
+  "originConfidence": "later-form",
+  "story": {
+   "en": "Two young shoots stand over a square field crossed by its paths.",
+   "vi": "Hai mầm non vươn trên thửa ruộng vuông có bờ chia ngang dọc."
+  },
+  "world": null
  }
 ]
