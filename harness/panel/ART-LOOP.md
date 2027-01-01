@@ -22,6 +22,12 @@ the flame, the tree. Target: `docs/art/benchmark/fit.jpg` (rough, but the right 
 **Style checks**
 - S1 The strokes are the picture. S2 Matte painted finish in the one agreed hand. S3 Beautiful enough to keep. S4 Reads at 64 px. S5 Recalls no specific existing work.
 
+**Anime and painted-film checks** (owner request; cards, cast, worlds, map, board and bosses all take them)
+- F1 Backgrounds look painted by hand: soft brush edges, layered depth, tall lit clouds or real atmosphere. F2 Light tells the time of day and the mood.
+- F3 People and animals have anime clarity: strong line of action, clean two-tone shading, expressive calm faces, cloth and hair that move.
+- F4 Nature feels alive and a little magical. F5 Elements move like ink and breath, with martial flow.
+- F6 Shown beside the rest of the game, it belongs to the same film. F7 Warm and quiet, not glossy, not mascot-cute.
+
 ## Passing
 - A card passes when it passes M1 to M3 and L1, and at least 95% of all its other judgements.
 - A set passes when at least 95% of all judgements pass. Failing cards are redrawn even when the set passes.

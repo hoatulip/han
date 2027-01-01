@@ -1921,5 +1921,23 @@
   "grammar": "le-new",
   "world": "w6",
   "lesson": 3
+ },
+ {
+  "id": "w6-s24",
+  "tokens": [
+   "我",
+   "不",
+   "会"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ bù huì.",
+  "meaning": {
+   "en": "I can't. I don't know how.",
+   "vi": "Tôi không biết làm."
+  },
+  "world": "w6",
+  "lesson": 3,
+  "grammar": "hui-xiang",
+  "spoken": "Wǒ bú huì."
  }
 ]

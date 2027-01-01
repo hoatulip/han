@@ -1,10 +1,11 @@
 // Content API. Owned by the content lane. The signatures are the contract; the data behind them grows.
-import type { Glyph, GrammarPoint, L10n, Level, Sentence, Word, World, WorldId } from '@/contract/types';
+import type { BossSpec, StoryBeat, Glyph, GrammarPoint, L10n, Level, Sentence, Word, World, WorldId } from '@/contract/types';
 import glyphData from './data/glyphs.json';
 import wordData from './data/words.json';
 import sentenceData from './data/sentences.json';
 import grammarData from './data/grammar.json';
 import worldData from './data/worlds.json';
+import storyData from './data/story.json';
 
 export const glyphs = glyphData as unknown as Glyph[];
 export const words = wordData as unknown as Word[];
@@ -60,3 +61,14 @@ export function joinNote(id: string): L10n | undefined {
   if (clue === 'rough') return { en: `${m} gives the meaning. ${s.id} (${s.pinyin}) sounds only a little like ${x.pinyin} today.`, vi: `${m} chỉ nghĩa. ${s.id} (${s.pinyin}) nay chỉ còn hơi giống ${x.pinyin}.` };
   return { en: `${s.id} gave the sound long ago. You can no longer hear it.`, vi: `${s.id} từng chỉ âm từ rất lâu. Nay không còn nghe ra nữa.` };
 }
+
+/** Story beats and guardian fights. See docs/STORY.md. */
+export const storyBeats = storyData.beats as unknown as StoryBeat[];
+export const beatAt = (world: WorldId, when: StoryBeat['when']) => storyBeats.find((b) => b.world === world && b.when === when);
+export const bossSpec = (world: WorldId): BossSpec => {
+  const b = (storyData.bosses as unknown as BossSpec[]).find((x) => x.world === world);
+  if (!b) throw new Error(`No guardian for ${world}`);
+  return b;
+};
+/** The beat in which a sentence is spoken, so a missed item can lead back to its moment. */
+export const storyOf = (sentenceId: string) => storyBeats.find((b) => b.lines.some((l) => l.zh === sentenceId));
