@@ -4996,12 +4996,17 @@
    "en": "The Stationmaster has lost 回, the word for going back.",
    "first": "Trưởng ga mất chữ 回, nghĩa là quay về.",
    "firstScore": null,
-   "post": "Trưởng ga mất chữ 回 rồi. 回 là quay về đấy.",
+   "post": "Trưởng ga mất chữ 回 rồi, cái chữ nghĩa là quay về ấy.",
    "postScore": null,
    "revisions": [
     {
      "en": "The Stationmaster has lost 回, to go back.",
      "text": "Trưởng ga mất chữ 回, nghĩa là quay về.",
+     "score": null
+    },
+    {
+     "en": "The Stationmaster has lost 回, the word for going back.",
+     "text": "Trưởng ga mất chữ 回 rồi. 回 là quay về đấy.",
      "score": null
     }
    ]
