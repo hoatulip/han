@@ -16,6 +16,9 @@ export interface StageHooks {
   chain(n: number): void;
   make(sp: NonNullable<Tile['sp']>): void;
   reshuffle(): void;
+  cast(e: Ev<'cast'>): Promise<void>;
+  wake(id: string): void;
+  ink(have: number): void;
 }
 const LAND = 'cubic-bezier(.45,.05,.85,.62)', POP = 'cubic-bezier(.3,1.6,.5,1)', SOFT = 'cubic-bezier(.3,.7,.2,1)';
 
@@ -151,6 +154,9 @@ export class Stage {
           break;
         }
         case 'power': await this.power(e, events[i + 1]?.type === 'power'); break;
+        case 'cast': await this.on.cast(e); await this.magic(e); break;
+        case 'wake': this.on.wake(e.id); break;
+        case 'ink': this.on.ink(e.have); break;
         case 'turn': {
           sfx('page');
           for (const t of e.tiles) {
@@ -212,8 +218,7 @@ export class Stage {
 
   /** A character acts out its meaning: lines are swept, the near is ringed, the far is reached by streaks. */
   private async power(e: Ev<'power'>, more: boolean) {
-    const k = e.effect, [core, edge, spark] = PAINT[elementOf(e.id)], from = this.center(e.at);
-    this.host.style.setProperty('--core', core); this.host.style.setProperty('--edge', edge); this.host.style.setProperty('--spark', spark);
+    const k = e.effect, [core, edge, spark] = this.dye(e.id), from = this.center(e.at);
     if (e.strong && !this.calm()) this.anim(this.host, [{ translate: '0 0' }, { translate: '3px -4px' }, { translate: '-4px 3px' }, { translate: '2px 2px' }, { translate: '0 0' }], 260);
     if (k.kind === 'mix') return;
     sfx('special', 1);
@@ -227,6 +232,41 @@ export class Stage {
     if (k.kind === 'tiles' || k.kind === 'scatter' || k.kind === 'turn') for (const c of e.cells) this.fx.beam(from, this.center(c), k.kind === 'turn' ? edge : spark);
     this.fx.burst(from[0], from[1], [core, edge, spark], e.strong ? 22 : 12, 1.1);
     await this.wait(more ? 120 : 190);
+  }
+  /** A cast character at work: its colour washes over each tile it reaches, in the order its meaning would. */
+  private async magic(e: Ev<'cast'>) {
+    const [core, edge, spark] = this.dye(e.id), at = e.at ?? Math.floor(this.rows / 2) * this.cols + Math.floor(this.cols / 2), [ax, ay] = this.xy(at);
+    const flows = e.id === '水', falls = e.id === '雨' || e.id === '雪', rises = e.id === '山';
+    let last = 0;
+    for (const c of e.cells) {
+      const [x, y] = this.xy(c), d = Math.hypot(x - ax, y - ay) / this.cell;
+      const delay = flows || falls ? (y / this.cell) * 42 + (falls ? (x / this.cell % 3) * 40 : 0) : rises ? (this.rows - y / this.cell) * 45 : d * 42;
+      last = Math.max(last, delay);
+      const w = document.createElement('i');
+      w.className = 'hp-wash'; w.style.cssText = `width:${this.cell}px;height:${this.cell}px;left:${x}px;top:${y}px`;
+      this.host.append(w);
+      const from = flows || falls ? `translateY(${-this.cell * (falls ? 2.5 : 1)}px) scale(.8,1.5)` : rises ? `translateY(${this.cell}px) scale(1,.3)` : 'scale(.2)';
+      this.anim(w, this.calm() ? [{ opacity: 0 }, { opacity: 0.9 }, { opacity: 0 }] : [{ transform: from, opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.45 }, { transform: 'scale(1)', opacity: 0.75, offset: 0.75 }, { transform: 'scale(.7)', opacity: 0 }], 430, 'ease-out', this.calm() ? 0 : delay);
+      setTimeout(() => w.remove(), 440 + delay);
+      if (e.at === null && !falls) this.fx.beam(this.center(at), this.center(c), spark);
+    }
+    const mid = this.center(at);
+    this.fx.burst(mid[0], mid[1], [core, edge, spark], e.big ? 34 : 20, 1.3);
+    if (!this.calm()) this.anim(this.host, [{ translate: '0 0' }, { translate: '4px -5px' }, { translate: '-5px 4px' }, { translate: '3px 2px' }, { translate: '0 0' }], e.big ? 420 : 280);
+    await this.wait((this.calm() ? 0 : last) + 190);
+  }
+  /** Shows where a cast would land. */
+  aim(cells: Cell[] | null, at: Cell | null = null, id = '') {
+    this.host.querySelectorAll('.hp-aim').forEach((x) => x.remove());
+    this.host.classList.toggle('is-aiming', !!cells);
+    if (!cells) return;
+    this.dye(id);
+    for (const c of cells) { const [x, y] = this.xy(c), d = document.createElement('i'); d.className = `hp-aim${c === at ? ' is-at' : ''}`; d.style.cssText = `width:${this.cell}px;height:${this.cell}px;left:${x}px;top:${y}px`; this.host.append(d); }
+  }
+  private dye(id: string): [string, string, string] {
+    const p = PAINT[elementOf(id)];
+    ['--core', '--edge', '--spark'].forEach((v, i) => this.host.style.setProperty(v, p[i]!));
+    return p;
   }
   /** One brush stroke across the board, opening from `origin` along its length. */
   private stroke(col: boolean, line: number, wide: number, origin: number) {

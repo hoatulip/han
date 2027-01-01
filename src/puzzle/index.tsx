@@ -1,21 +1,23 @@
 // Fusion board. The rules are in engine.ts; this file turns touches into moves and events into pictures.
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { JSX } from 'preact';
-import type { LevelResult, PuzzleLevel, ScreenProps } from '@/contract/types';
+import type { LevelResult, PuzzleLevel, ReviewEvent, ScreenProps } from '@/contract/types';
 import { Companion, Icon, Scene, type Mood } from '@/art';
 import { say, sfx, unlockAudio } from '@/audio';
-import { allLevels, getGlyph } from '@/content';
+import { allLevels, getGlyph, words } from '@/content';
 import { t } from '@/i18n';
-import { addMoves, adjacent, apply, createGame, finale, LANTERN, starsFor, type Cell, type Move, type PuzzleState } from './engine';
+import { addMoves, adjacent, aimed, apply, cast, castProblem, createGame, finale, LANTERN, starsFor, type Applied, type Board, type Cast, type Cell, type Move, type PuzzleState } from './engine';
+import { CastPad, Charm, InkDrops } from './casting';
 import { Fx } from './fx';
 import { GoalChip, Line, LostSheet, MadeCard, RecipeCard, RecipeMini, short, soundPart, WonFlourish, type Celebration } from './panels';
-import { bestMove, type Legal } from './players';
+import { bestCast, bestMove, type Legal } from './players';
+import { BIG, BRUSHFUL, powers } from './powers';
 import { clueOf, isDiscovery, made, retryRecall, reveal, reviewsOf, startRecall, uncover, type Recall } from './recall';
 import { Stage } from './stage';
 import { paintOf } from './tile';
 import './puzzle.css';
 
-export interface PuzzleHook { readonly state: PuzzleState; readonly busy: boolean; readonly over: boolean; bestMove(): Legal | null; center(c: Cell): [number, number] }
+export interface PuzzleHook { readonly state: PuzzleState; readonly busy: boolean; readonly over: boolean; bestMove(): Legal | null; bestCast(): Cast | null; center(c: Cell): [number, number] }
 declare global { interface Window { __hanPuzzle?: PuzzleHook } }
 
 const EXTRA = 5, IDLE_MS = 8000;
@@ -27,12 +29,12 @@ const calm = () => {
 };
 const pause = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
 type Tip = { k: string; zh?: Record<string, string>; vars?: Record<string, string> };
-type Guide = 'fuse' | 'match' | null;
+type Guide = 'fuse' | 'cast' | 'match' | null;
 
 export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>): JSX.Element {
   const attempt = useRef(0);
   const recipes = () => level.fusions.map((id) => ({ id, parts: getGlyph(id).parts as [string, string] }));
-  const deal = () => createGame(level, recipes(), { seed: level.seed + attempt.current * 7907 });
+  const deal = () => createGame(level as Board, recipes(), { seed: level.seed + attempt.current * 7907 });
   const game = useRef<PuzzleState>(null as never);
   if (!game.current) game.current = deal();
   const recall = useRef<Recall>(null as never);
@@ -50,6 +52,10 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
   const [heard, setHeard] = useState('');
   const [mood, setMood] = useState<{ m: Mood; n: number }>({ m: 'idle', n: 0 });
   const [guided, setGuided] = useState<[string, string] | null>(null); // the two tiles the hand is pointing at
+  const [big, setBig] = useState(false);                  // 大 is waiting for the character it will make big
+  const [aim, setAim] = useState<{ id: string; at: Cell } | null>(null);
+  const [pad, setPad] = useState<{ id: string; at: Cell | null; big: boolean } | null>(null);
+  const aiming = useRef<{ id: string; at: Cell; big: boolean } | null>(null), noted = useRef<ReviewEvent[]>([]);
   const bumps = useRef<Record<number, number>>({});
   const firstPuzzle = allLevels.find((l) => l.kind === 'puzzle')?.id === level.id;
   const guide = useRef<Guide>(firstPuzzle && !losing.has(level.id) ? 'fuse' : null);
@@ -76,7 +82,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
     const s = game.current;
     stage.current.hand(null); stage.current.nudge(null);
     if (ended.current || s.status !== 'playing') return;
-    if (guide.current) {
+    if (guide.current && guide.current !== 'cast') {
       const want = guide.current, m = bestMove(s, (x) => x.kind === want);
       if (m) { stage.current.nudge(m); stage.current.hand(m); setGuided([s.board[m.a]!.id, s.board[m.b]!.id]); return; }
     }
@@ -84,7 +90,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
     idle.current = window.setTimeout(() => { if (!busy.current) stage.current.nudge(bestMove(game.current, canShow)); }, IDLE_MS);
   };
   const onHint = () => {
-    if (busy.current || ended.current) return;
+    if (busy.current || ended.current || aiming.current) return;
     const s = game.current, call = s.recipes[s.call]?.id;
     const m = bestMove(s, (x) => x.kind === 'fuse' && fusedBy(x) === call) ?? bestMove(s);
     if (!m) return;
@@ -114,12 +120,73 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
     await stage.current.play(done.events, done.state);
     if (!alive.current) return;
     setShown(done.state);
-    if (guide.current === 'fuse' && fuse) { guide.current = 'match'; setTip(null); }
+    if (guide.current === 'fuse' && fuse) { guide.current = done.state.helpers.some((h) => h.awake) && done.state.ink >= BRUSHFUL ? 'cast' : 'match'; setTip(null); }
     else if (guide.current === 'match' && line) { guide.current = null; flash({ k: 'puzzle.guideFree' }); }
+    await settled(done);
+  };
+  const settled = async (done: Applied) => {
     settledAt.current = performance.now();
     busy.current = false;
     if (done.state.status !== 'playing') await finish();
+    else if (done.state.movesLeft <= 0) flash({ k: 'puzzle.lastBrush' }, 9000);
   };
+
+  // ---------- casting ----------
+  const taughtBefore = (id: string) => getGlyph(id).world !== null && getGlyph(id).world! < level.world;
+  const stopAim = () => { aiming.current = null; setAim(null); stage.current.aim(null); };
+  const aimAt = (id: string, at: Cell, large: boolean) => { aiming.current = { id, at, big: large }; setAim({ id, at }); stage.current.aim(aimed(game.current, id, at, large), at, id); };
+  const tapCharm = (id: string) => {
+    if (ended.current) return;
+    unlockAudio(); sfx('tap');
+    if (busy.current) { wanted.current = id; return; }
+    const s = game.current, h = s.helpers.find((x) => x.id === id)!, p = powers[id], was = aiming.current?.id;
+    clearTimeout(idle.current); stage.current.nudge(null); pick(null);
+    if (was) stopAim();
+    if (!h.awake) { flash({ k: 'puzzle.wakeIt', zh: { c: id } }); return; }
+    void say(id);
+    if (id === BIG) {
+      if (s.ink < 2 * BRUSHFUL) flash({ k: 'puzzle.bigNeeds', zh: { c: BIG } });
+      else { setBig(!big); if (!big) flash({ k: 'puzzle.bigNow', zh: { c: BIG } }, 6000); }
+      return;
+    }
+    if (was === id) return;                                 // a second tap puts it back
+    const large = big && !!p?.big, c: Cast = { id, at: null, big: large, written: 'skipped' }, what = { k: `puzzle.power${id}`, zh: { c: id } };
+    if (s.ink < BRUSHFUL) { flash(what); return; }
+    if (p?.aim === 'none') { if (castProblem(s, c)) flash(what); else setPad({ id, at: null, big: large }); return; }
+    const best = bestCast(s, (x) => x.id === id && x.big === large)?.cast.at;
+    if (best == null) { flash(what); return; }
+    flash(what, 60000);
+    aimAt(id, best, large);
+  };
+  const release = () => {
+    const a = aiming.current;
+    if (!a) return;
+    const problem = castProblem(game.current, { ...a, written: 'skipped' });
+    if (problem === 'target') {
+      // 吃 on tea and 喝 on fish are real mistakes about a verb and its object. Anything else is just a slip of the finger.
+      const other = game.current.board[a.at]!.id, mixed = ['吃', '喝'].some((v) => v !== a.id && powers[v]!.targets!.includes(other)) && !!powers[a.id]!.targets;
+      if (mixed) noted.current.push({ itemId: a.id, itemType: 'glyph', skill: 'read', correct: false, hinted: false, ms: 0 });
+      sfx('badSwap'); flash(mixed ? { k: a.id === '吃' ? 'puzzle.isDrink' : 'puzzle.isFood', zh: { a: other } } : { k: `puzzle.power${a.id}`, zh: { c: a.id } }, 5000);
+      return;
+    }
+    setTip(null); setPad({ id: a.id, at: a.at, big: a.big });
+  };
+  const castIt = async (written: Cast['written'], reviews: ReviewEvent[]) => {
+    const p = pad!;
+    setPad(null); stopAim(); setBig(false);
+    const done = cast(game.current, { ...p, written });
+    if (done.state === game.current) { point(); return; }
+    noted.current.push(...reviews);
+    if (powers[p.id]!.targets) noted.current.push({ itemId: p.id, itemType: 'glyph', skill: 'read', correct: true, hinted: false, ms: 0 });
+    busy.current = true; game.current = done.state; setTip(null);
+    await stage.current.play(done.events, done.state);
+    if (!alive.current) return;
+    setShown(done.state);
+    if (guide.current === 'cast') guide.current = 'match';
+    await settled(done);
+    void pump();
+  };
+  const wanted = useRef<string | null>(null);
   const pump = async () => {
     if (busy.current) return;
     while (queue.current.length && !ended.current) {
@@ -129,12 +196,14 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
       if (!alive.current) return;
     }
     stage.current.hurry = false;
-    if (!ended.current) point();
+    const id = wanted.current;
+    wanted.current = null;
+    if (!ended.current) { point(); if (id) tapCharm(id); }
   };
   /** Takes a move in terms of the tiles the player sees, so a move made during a cascade still means what it meant. */
   const ask = (a: Cell, b: Cell) => {
     const A = stage.current.spriteAt(a), B = stage.current.spriteAt(b);
-    if (!A || !B || ended.current) return;
+    if (!A || !B || ended.current || (game.current.movesLeft <= 0 && !busy.current)) return;
     if (queue.current.length < 2) queue.current.push({ ka: A.tile.k, kb: B.tile.k });
     if (busy.current) stage.current.hurry = true;
     void pump();
@@ -142,7 +211,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
 
   // ---------- endings ----------
   const result = (passed: boolean, stars: 0 | 1 | 2 | 3, s: PuzzleState): LevelResult => ({
-    levelId: level.id, passed, stars, score: s.score, reviews: reviewsOf(recall.current, s),
+    levelId: level.id, passed, stars, score: s.score, reviews: [...reviewsOf(recall.current, s), ...noted.current],
     learned: Object.keys(recall.current.tally).filter((id) => isDiscovery(allLevels, level.id, id)),
   });
   const finish = async () => {
@@ -174,7 +243,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
     attempt.current++;
     game.current = deal();
     setRecall(retryRecall(recall.current, losing.get(level.id) ?? 0));
-    firstMade.current.clear(); setFocus(null);
+    firstMade.current.clear(); setFocus(null); setBig(false); stopAim();
     stage.current.deal(game.current);
     reopen();
   };
@@ -228,6 +297,17 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
       },
       chain: (n) => { feel('happy'); setCallout({ zh: n === 3 ? '好！' : n === 4 ? '很好！' : '太好了！', k: n === 3 ? 'praise3' : n === 4 ? 'praise4' : 'praise5', n: Date.now() }); },
       make: (sp) => { feel('wow'); once(sp === 'lantern' ? 'puzzle.tipLantern' : sp === 'bloom' ? 'puzzle.tipBloom' : 'puzzle.tipStroke'); },
+      cast: async (e) => {
+        feel('wow', 2000); sfx('fuse');
+        const word = e.big ? `大${e.id}` : e.id;
+        if (e.big && !words.some((w) => w.id === word)) void say(BIG).then(() => say(e.id)); else void say(word);
+        const done = () => {};
+        setParty({ id: e.id, big: e.big, parts: [], way: 'brief', done });
+        setTimeout(() => setParty((p) => (p?.done === done ? null : p)), 1050);
+        await pause(430);
+      },
+      wake: (id) => { setShown((x) => ({ ...x, helpers: game.current.helpers })); flash({ k: 'puzzle.woke', zh: { c: id } }, 7000); },
+      ink: (have) => setShown((x) => ({ ...x, ink: have })),
       reshuffle: () => flash({ k: 'puzzle.reshuffled' }),
     }));
     const fit = () => {
@@ -243,7 +323,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
     settledAt.current = performance.now();
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(fit) : null;
     ro?.observe(box.current!);
-    window.__hanPuzzle = { get state() { return game.current; }, get busy() { return busy.current; }, get over() { return ended.current; }, bestMove: () => bestMove(game.current), center: (c) => s.center(c) };
+    window.__hanPuzzle = { get state() { return game.current; }, get busy() { return busy.current; }, get over() { return ended.current; }, bestMove: () => bestMove(game.current), bestCast: () => bestCast(game.current)?.cast ?? null, center: (c) => s.center(c) };
     const wake = setTimeout(point, calm() ? 200 : 900);
     return () => { alive.current = false; for (const x of [wake, idle.current, tipTimer.current, moodTimer.current]) clearTimeout(x); ro?.disconnect(); s.destroy(); f.stop(); delete window.__hanPuzzle; };
   }, []);
@@ -261,16 +341,19 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
     unlockAudio();
     const c = stage.current.at(e.clientX, e.clientY);
     if (c === null) return;
+    if (!busy.current && !guide.current) setTip((x) => (x && !aiming.current ? null : x));
     try { host.current!.setPointerCapture(e.pointerId); } catch { /* the pointer is already gone */ }
     grab.current = { cell: c, x: e.clientX, y: e.clientY, id: e.pointerId };
     setCursor(null);
     clearTimeout(idle.current);
+    if (aiming.current) { aimAt(aiming.current.id, c, aiming.current.big); return; }
     if (!busy.current) stage.current.spriteAt(c)?.el.classList.add('is-held');
   };
   const letGo = () => { const g = grab.current; grab.current = null; stage.current.rest(); for (const x of host.current!.querySelectorAll('.is-held')) x.classList.remove('is-held'); return g; };
   const move = (e: PointerEvent) => {
     const g = grab.current;
     if (!g || g.id !== e.pointerId) return;
+    if (aiming.current) { const c = stage.current.at(e.clientX, e.clientY); if (c !== null && c !== aiming.current.at) aimAt(aiming.current.id, c, aiming.current.big); return; }
     const dx = e.clientX - g.x, dy = e.clientY - g.y, h = Math.abs(dx) > Math.abs(dy), to = beside(g.cell, dx, dy);
     if (Math.max(Math.abs(dx), Math.abs(dy)) > stage.current.cell * 0.42) { letGo(); pick(null); if (to !== null) ask(g.cell, to); return; }
     if (!busy.current) stage.current.lean(g.cell, h ? dx : 0, h ? 0 : dy, to);
@@ -278,6 +361,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
   const up = (e: PointerEvent) => {
     if (!grab.current || grab.current.id !== e.pointerId) return;
     const { cell } = letGo()!, was = picked.current;
+    if (aiming.current) { release(); return; }
     if (was !== null && adjacent(game.current, was, cell)) { pick(null); ask(was, cell); }
     else { sfx('tap'); pick(was === cell ? null : cell); if (!busy.current) point(); }
   };
@@ -288,7 +372,13 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
   };
   const key = (e: KeyboardEvent) => {
     const dir = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, [number, number]>)[e.key];
-    const at = cursor ?? 0;
+    const at = cursor ?? aiming.current?.at ?? 0;
+    if (aiming.current && (dir || e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) {
+      e.preventDefault();
+      if (dir) { const to = beside(aiming.current.at, dir[0], dir[1]); if (to !== null) { aimAt(aiming.current.id, to, aiming.current.big); setHeard(describe(to)); } }
+      else if (e.key === 'Escape') { stopAim(); setTip(null); } else release();
+      return;
+    }
     if (dir) {
       e.preventDefault();
       const to = beside(at, dir[0], dir[1]);
@@ -308,6 +398,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
   const standing = (): Tip => {
     if (guide.current === 'fuse' && main) { const [a, b] = guided ?? main.parts; return { k: 'puzzle.guideFuse', zh: { a, b }, vars: { am: short(a), bm: short(b) } }; }
     if (guide.current === 'match') { const g = s.goals.find((x) => x.kind === 'collect' && x.id); return g?.id ? { k: 'puzzle.guideMatch', zh: { a: g.id } } : { k: 'puzzle.matchTip' }; }
+    if (guide.current === 'cast') return { k: 'puzzle.guideCast', zh: { c: s.helpers.find((h) => h.awake)?.id ?? '' } };
     if (!main) return { k: 'puzzle.matchTip' };
     const [a, b] = main.parts, clue = clueOf(r, main.id);
     if (clue === 'full') return a === b ? { k: 'puzzle.callTwin', zh: { a } } : { k: 'puzzle.callFull', zh: { a, b } };
@@ -315,11 +406,12 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
     if (clue === 'whole') return { k: 'puzzle.callWhole', zh: { c: main.id } };
     return clue === 'meaning' ? { k: 'puzzle.callMeaning', vars: { cm: short(main.id) } } : { k: 'puzzle.callSound', vars: { p: getGlyph(main.id).pinyin } };
   };
+  const magic = s.helpers.length > 0;
   const chips = s.goals.map((g, i) => ({ g, i })).filter(({ g }) => g.kind !== 'fuse' || !g.id);
   return (
     <div class="hp hl" data-world={level.world} ref={root}>
       <Scene world={level.world} dim />
-      <div class="hp-col" inert={over === 'lost' || party?.way === 'discovery'}>
+      <div class="hp-col" inert={over === 'lost' || !!pad || party?.way === 'discovery'}>
         <header class="hp-top">
           <button class="hl-btn is-round" onClick={onExit} aria-label={t('puzzle.back')}><Icon name="back" size={24} /></button>
           <div class="hp-goals">{chips.map(({ g, i }) => <GoalChip key={i} g={g} bump={bumps.current[i] ?? 0} covered={!!g.id && !!r.wordOnly[g.id]} onPeek={() => { sfx('tap'); setRecall(uncover(recall.current, g.id!)); }} />)}</div>
@@ -338,15 +430,18 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
             {callout && <div class="hp-callout" key={callout.n} aria-hidden="true"><b lang="zh-Hans">{callout.zh}</b><span>{t(`puzzle.${callout.k}`)}</span></div>}
           </div>
         </div>
-        <footer class="hp-foot">
+        <footer class={`hp-foot${magic ? ' has-charms' : ''}${guide.current === 'cast' ? ' is-guide' : ''}`}>
           <span class={`hp-pal is-${mood.m}`} key={mood.n}><Companion mood={mood.m} size={72} /></span>
-          <p class="hp-say" role="status"><Line {...(tip ?? standing())} /></p>
-          <button class="hl-btn is-sun is-round hp-hint" onClick={onHint} aria-label={t('puzzle.hint')}><Icon name="hint" size={26} /></button>
+          {(!magic || tip || guide.current) ? <p class="hp-say" role="status"><Line {...(tip ?? standing())} /></p> : null}
+          {magic && <div class="hp-charms"><InkDrops s={s} />{s.helpers.map((h) => <Charm key={h.id} id={h.id} s={s} big={big} on={aim?.id === h.id || (h.id === BIG && big)} onTap={() => tapCharm(h.id)} />)}</div>}
+          {aim ? <button class="hl-btn is-round hp-hint" onClick={() => { stopAim(); setTip(null); point(); }} aria-label={t('puzzle.notNow')}><Icon name="close" size={24} /></button>
+            : <button class="hl-btn is-sun is-round hp-hint" onClick={onHint} aria-label={t('puzzle.hint')}><Icon name="hint" size={26} /></button>}
         </footer>
       </div>
       <p class="hp-sr" aria-live="polite">{heard}</p>
       <canvas class="hp-fx" ref={canvas} aria-hidden="true" />
       {party && <MadeCard c={party} />}
+      {pad && <CastPad id={pad.id} big={pad.big} known={taughtBefore} onCast={castIt} onBack={() => { setPad(null); stopAim(); setTip(null); point(); }} />}
       {over === 'lost' && <LostSheet s={s} made={Object.keys(r.tally)} losses={losing.get(level.id) ?? 1} extra={EXTRA} onRetry={restart} onExtra={carryOn} onMoveOn={() => onDone(result(true, 1, game.current))} onLeave={() => onDone(result(false, 0, game.current))} />}
       {over && over !== 'lost' && <WonFlourish stars={over.stars} onSkip={() => skipWin.current()} />}
     </div>);
