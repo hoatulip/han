@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'vitest';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { ReviewEvent, World } from '@/contract/types';
+import { shell } from '@/i18n/strings/shell';
+import { worlds } from '@/content';
+import { canDo, layoutMap, pathThrough } from '@/shell/levels';
+import { lanterns, months } from '@/shell/growth';
+import { fromHash, toHash, type Route } from '@/shell/router';
+import { guessLocale } from '@/shell/prefs';
+
+const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? files(join(dir, f.name)) : [join(dir, f.name)]));
+const source = files('src/shell').filter((f) => /\.tsx?$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n');
+
+describe('strings', () => {
+  it('every key the shell uses exists', () => {
+    const used = [...source.matchAll(/'shell\.([\w.-]+)'/g)].map((m) => m[1]!);
+    expect(used.length).toBeGreaterThan(60);
+    expect(used.filter((k) => !(k in shell))).toEqual([]);
+  });
+  it('every key with a changing ending has all its endings', () => {
+    const want = ['lesson', 'puzzle', 'brush', 'boss'].flatMap((k) => [`kind.${k}`, `intro.${k}`, `lostTip.${k}`])
+      .concat([0, 1, 2, 3].map((n) => `stage.${n}`), [0, 1, 2, 3, 4].map((n) => `growth.${n}`), ['attested', 'debated', 'later-form'].map((k) => `sure.${k}`),
+        ['read', 'listen', 'write', 'build'].flatMap((k) => [`skill.${k}`, `can.${k}`]), ['won1', 'won2', 'won3'], ['sfx', 'music', 'voice'].map((k) => `volume.${k}`));
+    expect(want.filter((k) => !(k in shell))).toEqual([]);
+  });
+  it('both languages are present, use the same blanks and no long dashes', () => {
+    for (const [k, v] of Object.entries(shell)) {
+      const blanks = (x: string) => [...new Set(x.match(/\{\w+\}/g) ?? [])].sort();
+      expect(v.en, k).toBeTruthy(); expect(v.vi, k).toBeTruthy();
+      expect(blanks(v.vi), k).toEqual(blanks(v.en));
+      expect(v.en + v.vi, k).not.toMatch(/[\u2013\u2014]/);
+    }
+  });
+});
+
+describe('map layout', () => {
+  const w = (id: string, n: number) => ({ ...worlds[0]!, id, levels: Array.from({ length: n }, () => worlds[0]!.levels[0]!) }) as World;
+  it('stacks worlds upwards without overlap and keeps every stone inside its world', () => {
+    const { sections, height } = layoutMap([w('w1', 8), w('w2', 8), w('w3', 4)], 100);
+    expect(sections.map((s) => s.start)).toEqual([0, 8, 16]);
+    sections.forEach((s, i) => {
+      expect(s.bottom).toBe(i ? sections[i - 1]!.bottom + sections[i - 1]!.height : 0);
+      for (const p of s.spots) { expect(Math.abs(p.x)).toBeLessThanOrEqual(100); expect(p.y).toBeGreaterThan(0); expect(p.y).toBeLessThan(s.height); }
+    });
+    expect(height).toBe(sections.reduce((n, s) => n + s.height, 0));
+  });
+  it('fits a 320 px phone: a stone never leaves the screen', () => {
+    const { sections } = layoutMap([w('w1', 8)], 320 * 0.27);
+    for (const p of sections[0]!.spots) expect(Math.abs(p.x) + 50).toBeLessThanOrEqual(160);
+  });
+  it('draws the path from the bottom up', () => expect(pathThrough([{ x: 0, y: 0 }, { x: 10, y: 100 }], 100)).toBe('M0 100C0 50 10 50 10 0'));
+});
+
+describe('results and growth', () => {
+  const e = (itemId: string, skill: ReviewEvent['skill'], correct = true, hinted = false): ReviewEvent => ({ itemId, itemType: 'glyph', skill, correct, ms: 1, hinted });
+  it('claims only what was shown at the end, without help', () => {
+    expect(canDo({ reviews: [e('日', 'read', false), e('日', 'read'), e('月', 'read'), e('月', 'read', false), e('山', 'write', true, true), e('山', 'build')] }))
+      .toEqual({ read: ['日'], listen: [], write: [], build: ['山'] });
+  });
+  it('lanterns fill a string and begin again without going dark', () => {
+    expect([0, 1, 7, 8, 14, 15].map((n) => lanterns(n))).toEqual([{ lit: 0, strings: 0 }, { lit: 1, strings: 0 }, { lit: 7, strings: 0 }, { lit: 1, strings: 1 }, { lit: 7, strings: 1 }, { lit: 1, strings: 2 }]);
+  });
+  it('each month keeps its plant', () => {
+    expect(months(['2026-12-30', '2026-12-31', '2027-01-01'], '2027-02-03')).toEqual([{ month: '2027-02', days: 0 }, { month: '2027-01', days: 1 }, { month: '2026-12', days: 2 }]);
+  });
+});
+
+describe('routes', () => {
+  it('survive the address bar', () => {
+    const all: Route[] = [{ at: 'map', level: undefined }, { at: 'map', level: 'w1-l1' }, { at: 'play', level: 'w1-p1' }, { at: 'grove', glyph: '日' }, { at: 'write', glyph: '好' }, { at: 'recall', go: true }, { at: 'recall', go: false }, { at: 'settings' }];
+    for (const r of all) expect(fromHash(toHash(r))).toEqual(r);
+    expect(fromHash('#/nowhere')).toBeNull();
+    expect(fromHash('#/grove/%E0%A4%A')).toEqual({ at: 'grove', glyph: undefined });
+  });
+  it('guesses the language from the device', () => {
+    expect(guessLocale(['vi-VN', 'en'])).toBe('vi'); expect(guessLocale(['fr', 'vi'])).toBe('vi'); expect(guessLocale(['en-GB', 'vi'])).toBe('en'); expect(guessLocale(['fr'])).toBe('en');
+  });
+});

@@ -40,13 +40,13 @@ export function Sheet(p: { label: string; onClose: () => void; children: Compone
   };
 
   return (
-    <dialog ref={ref} class={`sheet ${p.tall ? 'sheet-tall' : ''} ${p.class ?? ''}`} aria-label={p.label} tabIndex={-1}
+    <dialog ref={ref} class={`hl sheet ${p.tall ? 'sheet-tall' : ''} ${p.class ?? ''}`} aria-label={p.label} tabIndex={-1}
       onCancel={(e) => { e.preventDefault(); leave(); }}
       onClick={(e) => { if (e.target === e.currentTarget) leave(); }}>
       <div class="sheet-body">
         <div class="sheet-grip" aria-hidden="true" onPointerDown={(e) => { drag.current = { y: e.clientY, d: 0 }; e.currentTarget.setPointerCapture(e.pointerId); }}
           onPointerMove={move} onPointerUp={drop} onPointerCancel={drop} />
-        <button class="round sheet-close" aria-label={t('shell.close')} onClick={leave}><Icon name="close" /></button>
+        <button class="hl-btn is-round sheet-close" aria-label={t('shell.close')} onClick={leave}><Icon name="close" /></button>
         <div class="sheet-scroll">{p.children}</div>
       </div>
     </dialog>

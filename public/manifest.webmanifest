@@ -1,0 +1,18 @@
+{
+  "name": "Hanling 汉灵",
+  "short_name": "Hanling",
+  "description": "Befriend the spirits inside Chinese characters. Read, write, listen and build sentences.",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#cfe6dc",
+  "theme_color": "#bfe3e0",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
