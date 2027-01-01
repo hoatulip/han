@@ -30,7 +30,7 @@ export const bai = m => ground('#7f8ea6', '#d9d4cf', paint(streaks(3, 7, 0, 10, 
   + form(rib('158,250 156,214 160,180', [44, 38, 36], 0), '#b08f96', { dark: lo('#b08f96', .2), sh: [-5, 0], line: '#6f5f72' }) + form(rib('108,222 142,266 190,330', [24, 28, 28], 0), '#f4f0ea', { dark: '#bdb6c6', line: '#7f768a', sh: [-6, -6] }) + form(rib('206,224 184,258 152,290', [24, 26, 22], 0), '#d9d3dc', { dark: '#a9a1b4', line: '#7f768a', sh: [-5, -5] })
   + at(scholarHead(m === 'wow' ? 'hurt' : m === 'sad' ? 'angry' : 'calm'), 156, 150, 1.34, 3, -1);
 /** Guardians are cropped from their own big picture: [x, y, width] of the crop on the 1000 x 900 page. */
-const crop = { w1: [290, 170, 440], w2: [280, 30, 440], w3: [300, 110, 440], w4: [250, 210, 440], w5: [270, 20, 400] };
-export const guard = (w, m) => { const [x, y, k] = crop[w], z = 300 / k; return ground(...({ w1: ['#a9d3c8', '#f3e6b4'], w2: ['#3b4a80', '#e89a5c'], w3: ['#3a2858', '#a84a5c'], w4: ['#123c42', '#3f8a78'], w5: ['#7fc4e0', '#f4f0dc'] })[w]) + at(guardians[w](m), -x * z, -y * z, z); };
+const crop = { w1: [290, 170, 440], w2: [230, 60, 400], w3: [150, 90, 420], w4: [40, 380, 420], w5: [70, 50, 380] }, calmCrop = { w1: [290, 170, 440], w2: [340, 30, 400], w3: [150, 76, 420], w4: [210, 120, 440], w5: [240, 10, 380] };
+export const guard = (w, m) => { const [x, y, k] = (m === 'calm' ? calmCrop : crop)[w], z = 300 / k; return ground(...({ w1: ['#a9d3c8', '#f3e6b4'], w2: ['#3b4a80', '#e89a5c'], w3: ['#3a2858', '#a84a5c'], w4: ['#123c42', '#3f8a78'], w5: ['#7fc4e0', '#f4f0dc'] })[w]) + at(guardians[w](m), -x * z, -y * z, z); };
 export const who = { mo, dot, jing, weaver, bai };
 void hi; void line; void cumulus; void disc; void mist;
