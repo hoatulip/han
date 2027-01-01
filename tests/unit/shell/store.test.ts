@@ -72,11 +72,10 @@ describe('unlocking', () => {
 describe('colour', () => {
   it('a world goes from faded to full colour', async () => {
     const a = await fresh(), ls = [{ kind: 'brush', id: 'a', world: 'w1', glyphs: [] }] as Level[];
-    expect(a.fadedness(a.save.value, ls, ['日'])).toBe(1);
-    a.recordResult(result('a'), 'level');
-    expect(a.fadedness(a.save.value, ls, ['日'])).toBe(0.5);
     a.update(() => ({ met: { 日: 1 } }));
-    expect(a.fadedness(a.save.value, ls, ['日'])).toBe(0);
+    expect(a.fadedness(a.save.value, ls)).toBe(1);           // practice colours cards, never the land
+    a.recordResult(result('a'), 'level');
+    expect(a.fadedness(a.save.value, ls)).toBe(0);
   });
 });
 

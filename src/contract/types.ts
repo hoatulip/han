@@ -89,8 +89,8 @@ export interface LevelResult {
   learned: string[];          // glyph ids met for the first time
 }
 
-/** Every playable screen takes exactly these props. */
-export interface ScreenProps<L extends Level = Level> { level: L; onDone: (r: LevelResult) => void; onExit: () => void }
+/** Every playable screen takes exactly these props. Leaving early hands over the answers given so far, so no practice is lost. */
+export interface ScreenProps<L extends Level = Level> { level: L; onDone: (r: LevelResult) => void; onExit: (soFar?: ReviewEvent[]) => void }
 
 export type SfxName =
   | 'tap' | 'swap' | 'badSwap' | 'match' | 'cascade' | 'fuse' | 'special' | 'correct' | 'wrong'

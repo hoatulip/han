@@ -61,7 +61,7 @@
   "id": "B-007",
   "severity": "major",
   "lane": "content",
-  "title": "Vietnamese was written and scored by the same lane. Needs an independent reading before the gate, and a native reader before public launch",
+  "title": "Vietnamese: independent reading done (4, 4, 4, 3 of 5; 47 findings). Findings to fix; a native reader is still needed before public launch",
   "foundBy": "content lane report",
   "cycle": 0,
   "status": "open"
@@ -73,7 +73,8 @@
   "title": "w2-l3, w3-l3 and w6-l3 carry five or six sentence patterns each",
   "foundBy": "content lane report",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "lane/learn c20ba7a: at most two cards, only for new points. R-25 stays partly open in content"
  },
  {
   "id": "B-009",
@@ -126,6 +127,91 @@
   "lane": "art",
   "title": "Guardians of worlds 2 to 5 are mascot-like and stiff",
   "foundBy": "art panel round 1",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-015",
+  "severity": "blocker",
+  "lane": "content",
+  "title": "Grammar card time-first says time always stands before the verb. Wrong for how long (我学了一年中文). English has the same gap",
+  "foundBy": "independent Vietnamese editor",
+  "cycle": 0,
+  "status": "fixed",
+  "fix": "lane/content e5fdbaa; second independent reading due in panel cycle 1"
+ },
+ {
+  "id": "B-016",
+  "severity": "blocker",
+  "lane": "content",
+  "title": "Origins of 妈 and 爸 compare with má and ba, which teaches the wrong tones",
+  "foundBy": "independent Vietnamese editor",
+  "cycle": 0,
+  "status": "fixed",
+  "fix": "lane/content e5fdbaa; second independent reading due in panel cycle 1"
+ },
+ {
+  "id": "B-017",
+  "severity": "major",
+  "lane": "learn",
+  "title": "Nobody tells Vietnamese learners that pinyin marks are not Vietnamese tone marks",
+  "foundBy": "independent Vietnamese editor",
+  "cycle": 0,
+  "status": "fixing"
+ },
+ {
+  "id": "B-018",
+  "severity": "major",
+  "lane": "content",
+  "title": "Board labels: 国 and 水 both show \"nước\", 只 and 子 both show \"con\"",
+  "foundBy": "independent Vietnamese editor",
+  "cycle": 0,
+  "status": "fixed",
+  "fix": "lane/content e5fdbaa; second independent reading due in panel cycle 1"
+ },
+ {
+  "id": "B-019",
+  "severity": "major",
+  "lane": "content",
+  "title": "Greetings are filed under the comparison pattern, so a miss gets the wrong explanation",
+  "foundBy": "independent Vietnamese editor",
+  "cycle": 0,
+  "status": "fixed",
+  "fix": "lane/content e5fdbaa; second independent reading due in panel cycle 1"
+ },
+ {
+  "id": "B-020",
+  "severity": "major",
+  "lane": "shell",
+  "title": "Leaving a level halfway loses the answers already given",
+  "foundBy": "learn lane",
+  "cycle": 0,
+  "status": "fixing"
+ },
+ {
+  "id": "B-021",
+  "severity": "minor",
+  "lane": "learn",
+  "title": "On landscape phones the hint and skip buttons sit below the fold while writing",
+  "foundBy": "learn lane",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-022",
+  "severity": "minor",
+  "lane": "surface",
+  "title": "The hint bubble covers the last row of the board at 375x629",
+  "foundBy": "coordinator, screenshots",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-023",
+  "severity": "minor",
+  "lane": "shell",
+  "title": "On desktop the painted map ends in plain beige at both sides",
+  "foundBy": "coordinator, screenshots",
   "cycle": 0,
   "status": "open"
  }

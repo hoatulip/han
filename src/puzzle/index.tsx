@@ -419,7 +419,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
       <Scene world={level.world} dim />
       <div class="hp-col" inert={over === 'lost' || !!pad || !!lore || party?.way === 'discovery'}>
         <header class="hp-top">
-          <button class="hl-btn is-round" onClick={onExit} aria-label={t('puzzle.back')}><Icon name="back" size={24} /></button>
+          <button class="hl-btn is-round" onClick={() => onExit()} aria-label={t('puzzle.back')}><Icon name="back" size={24} /></button>
           <div class="hp-goals">{chips.map(({ g, i }) => <GoalChip key={i} g={g} bump={bumps.current[i] ?? 0} covered={!!g.id && !!r.wordOnly[g.id]} onPeek={() => { sfx('tap'); setRecall(uncover(recall.current, g.id!)); }} />)}</div>
           <div class={`hp-moves${few ? ' is-few' : ''}`} role="img" aria-label={t('puzzle.movesLeft', { n: s.movesLeft })}><b key={s.movesLeft}>{s.movesLeft}</b><small>{t('puzzle.moves')}</small></div>
         </header>

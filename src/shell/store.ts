@@ -215,12 +215,9 @@ export const currentIndex = (s: Save, levels: Level[]): number => {
 };
 export const totalStars = computed(() => Object.values(save.value.levels).reduce((n, l) => n + l.stars, 0));
 
-/** A world regains its colour as its levels are passed and its characters learned. 0 is full colour, 1 is ink-faded. */
-export const fadedness = (s: Save, levels: Level[], glyphIds: string[]): number => {
-  const part = (n: number, all: number) => (all ? n / all : 1);
-  const k = (part(levels.filter((l) => isPassed(s, l.id)).length, levels.length) + part(glyphIds.filter((g) => g in s.met).length, glyphIds.length)) / 2;
-  return Math.round((1 - k) * 100) / 100;
-};
+/** A world regains its colour as its levels are passed, and only so: practice colours the cards. 0 is full colour, 1 is ink-faded. */
+export const fadedness = (s: Save, levels: Level[]): number =>
+  levels.length ? Math.round((1 - levels.filter((l) => isPassed(s, l.id)).length / levels.length) * 100) / 100 : 0;
 
 export const RECALL_SIZE = 12;
 export const dueNow = (s: Save, now = Date.now()) => dueItems(s.cards, now, RECALL_SIZE);

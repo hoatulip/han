@@ -239,16 +239,21 @@
    "en": "Everything is ready for the festival, but somebody has washed the moon away.",
    "first": "Cả thung lũng quây quần dưới vầng trăng tròn. Ngày mai bạn ước điều gì?",
    "firstScore": 82,
-   "post": "Hội đã bày xong, mà mặt trăng thì bị ai đó rửa mất rồi.",
-   "postScore": 94,
+   "post": "Hội đã bày xong, mà mặt trăng thì bị ai đó tẩy mất rồi.",
+   "postScore": 91,
    "revisions": [
     {
      "en": "The whole valley gathers under one round moon. What will you wish for tomorrow?",
      "text": "Cả thung lũng quây quần dưới vầng trăng tròn. Ngày mai bạn ước điều gì?",
      "score": null
+    },
+    {
+     "en": "Everything is ready for the festival, but somebody has washed the moon away.",
+     "text": "Hội đã bày xong, mà mặt trăng thì bị ai đó rửa mất rồi.",
+     "score": 94
     }
    ],
-   "why": "edit: cheerful, and the story needs the world pale on arrival"
+   "why": "edit: independent review 1"
   },
   "world:w6:guardian": {
    "en": "Master Bai",
@@ -273,11 +278,19 @@
    "postScore": 96
   },
   "glyph:日:origin": {
-   "en": "Oracle bones show the outline of the sun with a dot or short line inside. Curves were hard to carve, so the circle became a box.",
+   "en": "Oracle bones, carved over 3,000 years ago, show the outline of the sun with a dot or short line inside. Curves were hard to carve, so the circle became a box.",
    "first": "Chữ giáp cốt vẽ mặt trời với một chấm hoặc nét ngắn bên trong. Khắc trên xương khó uốn cong nên hình tròn hóa vuông. Âm Hán Việt \"nhật\" có trong \"sinh nhật\".",
    "firstScore": 93,
-   "post": "Chữ giáp cốt vẽ mặt trời với một chấm hoặc nét ngắn bên trong. Khắc trên xương khó uốn cong nên hình tròn hóa vuông. Âm Hán Việt \"nhật\" có trong \"sinh nhật\".",
-   "postScore": 93
+   "post": "Chữ giáp cốt (khắc trên mai rùa, xương thú hơn 3.000 năm trước) vẽ mặt trời có một chấm bên trong. Khắc nét cong khó nên hình tròn hóa vuông. Âm Hán Việt \"nhật\" có trong \"sinh nhật\".",
+   "postScore": 91,
+   "revisions": [
+    {
+     "en": "Oracle bones show the outline of the sun with a dot or short line inside. Curves were hard to carve, so the circle became a box.",
+     "text": "Chữ giáp cốt vẽ mặt trời với một chấm hoặc nét ngắn bên trong. Khắc trên xương khó uốn cong nên hình tròn hóa vuông. Âm Hán Việt \"nhật\" có trong \"sinh nhật\".",
+     "score": 93
+    }
+   ],
+   "why": "edit: independent review 1"
   },
   "glyph:日:story": {
    "en": "The sun fills a square window at dawn. One line of cloud crosses the middle.",
@@ -360,8 +373,9 @@
    "en": "Oracle bones show a person standing, seen from the side, with one arm and one leg.",
    "first": "Chữ giáp cốt vẽ một người đứng nhìn từ bên cạnh, thấy một tay và một chân. Âm Hán Việt \"nhân\" có trong \"nhân dân\".",
    "firstScore": 93,
-   "post": "Chữ giáp cốt vẽ một người đứng nhìn từ bên cạnh, thấy một tay và một chân. Âm Hán Việt \"nhân\" có trong \"nhân dân\".",
-   "postScore": 93
+   "post": "Chữ giáp cốt vẽ dáng một người đứng nghiêng, thấy một tay và một chân. Âm Hán Việt \"nhân\" có trong \"nhân dân\".",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:人:story": {
    "en": "A traveller in mid-stride: one leg pushes off, the other reaches far ahead down the road.",
@@ -423,8 +437,9 @@
    "en": "Oracle bones show three or so tiny dots, perhaps grains of sand, to suggest smallness.",
    "first": "Chữ giáp cốt chỉ là vài chấm li ti, có lẽ là hạt cát, để gợi ý nhỏ bé. Âm Hán Việt \"tiểu\" có trong \"tiểu học\".",
    "firstScore": 93,
-   "post": "Chữ giáp cốt chỉ là vài chấm li ti, có lẽ là hạt cát, để gợi ý nhỏ bé. Âm Hán Việt \"tiểu\" có trong \"tiểu học\".",
-   "postScore": 93
+   "post": "Chữ giáp cốt chỉ là vài chấm li ti, có lẽ là hạt cát, để gợi sự nhỏ bé. Âm Hán Việt \"tiểu\" có trong \"tiểu học\".",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:小:story": {
    "en": "One thin bamboo shoot stands on the wide plain, with a single pebble on either side.",
@@ -529,8 +544,9 @@
    "en": "A late character from the Tang era: 亻 (person) added to 尔, an old word for \"you\". 尔 also gave the sound, but you can no longer hear it.",
    "first": "Chữ có từ thời Đường: thêm 亻 (người) vào 尔, một từ cổ nghĩa là \"ngươi\". 尔 từng chỉ cả âm, nhưng nay nghe không còn giống.",
    "firstScore": 93,
-   "post": "Chữ có từ thời Đường: thêm 亻 (người) vào 尔, một từ cổ nghĩa là \"ngươi\". 尔 từng chỉ cả âm, nhưng nay nghe không còn giống.",
-   "postScore": 93
+   "post": "Chữ có từ thời Đường: thêm 亻 (người) vào 尔, một từ cổ nghĩa là \"ngươi\". 尔 từng chỉ cả âm, nhưng nay nghe không còn giống. Tiếng Việt không dùng âm \"nhĩ\".",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:你:story": {
    "en": "A traveller 亻 stops on the bridge. Across it, someone under a wide hat lifts both hands 尔: \"Is that you?\"",
@@ -663,8 +679,9 @@
    "en": "A later character. 女 (woman) gives the meaning and 马 (mǎ, horse) gives only the sound.",
    "first": "Chữ ra đời muộn. 女 (nữ) chỉ nghĩa, còn 马 (mǎ, ngựa) chỉ để ghi âm. Nghe rất gần với \"má\" trong tiếng Việt.",
    "firstScore": 93,
-   "post": "Chữ ra đời muộn. 女 (nữ) chỉ nghĩa, còn 马 (mǎ, ngựa) chỉ để ghi âm. Nghe rất gần với \"má\" trong tiếng Việt.",
-   "postScore": 93
+   "post": "Chữ ra đời muộn. 女 (nữ) chỉ nghĩa, còn 马 (mǎ, ngựa) chỉ để ghi âm. Gần với \"má\" trong tiếng Việt, nhưng giọng giữ cao và ngang, không đi lên.",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:妈:story": {
    "en": "Mum 女 waits by the road with her horse 马. The horse only lends its sound: mǎ, mā.",
@@ -684,15 +701,17 @@
    "en": "A later character. 父 (father) gives the meaning and 巴 (bā) gives the sound.",
    "first": "Chữ ra đời muộn. 父 (phụ, cha) chỉ nghĩa, 巴 (bā) chỉ âm. Nghe rất gần với \"ba\" trong tiếng Việt.",
    "firstScore": 93,
-   "post": "Chữ ra đời muộn. 父 (phụ, cha) chỉ nghĩa, 巴 (bā) chỉ âm. Nghe rất gần với \"ba\" trong tiếng Việt.",
-   "postScore": 93
+   "post": "Chữ ra đời muộn. 父 (phụ, cha) chỉ nghĩa, 巴 (bā) chỉ âm. Gần với \"ba\" trong tiếng Việt, nhưng giọng rơi nhanh từ cao xuống. Pinyin viết \"bà\" mà không đọc như \"bà\" trong \"bà ngoại\".",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:爸:story": {
    "en": "Dad 父 stands with arms crossed, and a snake kite 巴 lies coiled at his feet. The kite lends its sound: bā, bà.",
    "first": "Bố 父 đứng khoanh tay, dưới chân là con diều rắn 巴 cuộn tròn. Con diều góp âm: bā, bà.",
    "firstScore": 93,
-   "post": "Bố 父 đứng khoanh tay, dưới chân là con diều rắn 巴 cuộn tròn. Con diều góp âm: bā, bà.",
-   "postScore": 93
+   "post": "Bố 父 đứng khoanh tay, dưới chân là con diều hình rắn 巴 cuộn tròn. Con diều góp âm: bā, bà.",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:不:meaning": {
    "en": "not, no",
@@ -733,9 +752,9 @@
    "en": "Short steps 彳 up a very long stair. The climber turns to look back 艮, and the village is very, very small.",
    "first": "Những bước ngắn 彳 trên bậc thang rất dài. Người leo ngoái nhìn lại 艮, ngôi làng đã rất, rất nhỏ.",
    "firstScore": 90,
-   "post": "Những bước ngắn 彳 trên bậc thang rất dài. Người leo ngoái nhìn lại 艮, ngôi làng đã rất, rất nhỏ.",
-   "postScore": 90,
-   "why": "the repeated \"rất\" is a wink at the meaning, slightly written"
+   "post": "Những bước ngắn 彳 trên dãy bậc thang rất dài. Người leo ngoái nhìn lại 艮, ngôi làng đã rất, rất nhỏ.",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:家:meaning": {
    "en": "home, family",
@@ -897,8 +916,9 @@
    "en": "口 (mouth) gives the meaning and 乞 (qǐ) gave the sound. \"To eat\" used to be written 喫, and 吃 took over.",
    "first": "口 (miệng) chỉ nghĩa, 乞 (qǐ) vốn chỉ âm. Trước kia \"ăn\" thường viết là 喫, về sau 吃 thay thế.",
    "firstScore": 93,
-   "post": "口 (miệng) chỉ nghĩa, 乞 (qǐ) vốn chỉ âm. Trước kia \"ăn\" thường viết là 喫, về sau 吃 thay thế.",
-   "postScore": 93
+   "post": "口 (miệng) chỉ nghĩa, 乞 (qǐ) vốn chỉ âm. Trước kia \"ăn\" thường viết là 喫, về sau 吃 thay thế. Tiếng Việt không dùng âm \"ngật\".",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:吃:story": {
    "en": "A mouth 口 opens over the steaming bowl, and one long noodle 乞 is still swinging in the air.",
@@ -918,8 +938,9 @@
    "en": "口 (mouth) gives the meaning, and 曷 (hé) on the right gives the sound. \"To drink\" is a late use. The early meaning is disputed.",
    "first": "口 (miệng) chỉ nghĩa, 曷 (hé) bên phải chỉ âm. Nghĩa \"uống\" có khá muộn, nghĩa ban đầu còn tranh luận.",
    "firstScore": 93,
-   "post": "口 (miệng) chỉ nghĩa, 曷 (hé) bên phải chỉ âm. Nghĩa \"uống\" có khá muộn, nghĩa ban đầu còn tranh luận.",
-   "postScore": 93
+   "post": "口 (miệng) chỉ nghĩa, 曷 (hé) bên phải chỉ âm. Nghĩa \"uống\" có khá muộn, nghĩa đầu còn tranh luận. Âm Hán Việt \"hát\" không dùng với nghĩa \"uống\".",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:喝:story": {
    "en": "A mouth 口 at the rim of a gourd. On the right the sun 日 beats down on the curved road. One long sip.",
@@ -1202,8 +1223,9 @@
    "en": "A tall ear listens at the forest wall: two folds inside, and one long edge that hangs below the rest.",
    "first": "Vành tai cao lắng nghe bên vách rừng: bên trong có hai nếp gấp, mép bên phải buông dài xuống.",
    "firstScore": 93,
-   "post": "Vành tai cao lắng nghe bên vách rừng: bên trong có hai nếp gấp, mép bên phải buông dài xuống.",
-   "postScore": 93
+   "post": "Vành tai cao lắng nghe bên bìa rừng: bên trong có hai nếp gấp, mép bên phải buông dài xuống.",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:心:meaning": {
    "en": "heart",
@@ -1251,9 +1273,9 @@
    "en": "(measure word for animals)",
    "first": "con (lượng từ)",
    "firstScore": 91,
-   "post": "con (lượng từ)",
+   "post": "(đếm con vật)",
    "postScore": 91,
-   "why": "same"
+   "why": "edit: independent review 1"
   },
   "glyph:只:origin": {
    "en": "The measure word was written 隻: a hand holding one bird. 只 is a different, older word that lent its simple shape.",
@@ -1487,15 +1509,17 @@
    "en": "country",
    "first": "nước, quốc gia",
    "firstScore": 96,
-   "post": "nước, quốc gia",
-   "postScore": 96
+   "post": "đất nước, quốc gia",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:国:origin": {
    "en": "The older form is 國: a border 囗 around 或, which gave the sound. The modern form swaps in 玉 (jade) as a shortcut.",
    "first": "Dạng cũ là 國: vòng vây 囗 bao quanh 或, phần chỉ âm. Chữ nay thay bằng 玉 (ngọc) cho gọn. Âm Hán Việt \"quốc\" có trong \"quốc gia\".",
    "firstScore": 93,
-   "post": "Dạng cũ là 國: vòng vây 囗 bao quanh 或, phần chỉ âm. Chữ nay thay bằng 玉 (ngọc) cho gọn. Âm Hán Việt \"quốc\" có trong \"quốc gia\".",
-   "postScore": 93
+   "post": "Dạng cũ là 國: khung 囗 bao quanh 或, phần chỉ âm. Chữ nay thay bằng 玉 (ngọc) cho gọn. Âm Hán Việt \"quốc\" có trong \"quốc gia\".",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:国:story": {
    "en": "High walls 囗 on all four sides, and in the middle a jade seal 玉 glows on its stand. A whole country trusts it.",
@@ -1713,8 +1737,9 @@
    "en": "Wind fills the tall frame of the gate, and two ribbons cross and snap in the middle of it.",
    "first": "Gió lùa căng khung cổng cao, hai dải lụa bắt chéo, bay phần phật ở giữa.",
    "firstScore": 93,
-   "post": "Gió lùa căng khung cổng cao, hai dải lụa bắt chéo, bay phần phật ở giữa.",
-   "postScore": 93
+   "post": "Gió lùa đầy khung cổng cao, hai dải lụa bắt chéo nhau bay phần phật ở giữa.",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:的:meaning": {
    "en": "(links owner and thing)",
@@ -1728,9 +1753,9 @@
    "en": "It first meant \"bright\": 日, later 白 (white), with 勺 for the sound. The small linking word borrowed it, and the sound no longer fits.",
    "first": "Ban đầu nghĩa là \"sáng\": 日, về sau là 白 (trắng), đi với 勺 chỉ âm. Trợ từ này mượn chữ, nên âm không còn khớp. Âm Hán Việt \"đích\" có trong \"mục đích\".",
    "firstScore": 89,
-   "post": "Ban đầu nghĩa là \"sáng\": 日, về sau là 白 (trắng), đi với 勺 chỉ âm. Trợ từ này mượn chữ, nên âm không còn khớp. Âm Hán Việt \"đích\" có trong \"mục đích\".",
-   "postScore": 89,
-   "why": "three steps of history in one line"
+   "post": "Ban đầu nghĩa là \"sáng\": một bên là 日, sau đổi thành 白 (trắng), bên kia là 勺 chỉ âm. Về sau chữ được mượn để ghi trợ từ nên âm không còn khớp. Âm Hán Việt \"đích\" có trong \"mục đích\".",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:的:story": {
    "en": "A white 白 bowl and its ladle 勺 hang from one hook. This one belongs with that one.",
@@ -1785,8 +1810,9 @@
    "en": "would like to; to think",
    "first": "muốn; nghĩ",
    "firstScore": 96,
-   "post": "muốn; nghĩ",
-   "postScore": 96
+   "post": "mong muốn; nghĩ",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:想:origin": {
    "en": "心 (heart) gives the meaning and 相 (xiāng) gives the sound.",
@@ -1919,8 +1945,9 @@
    "en": "Oracle bones show a pig from the side, with its belly, legs and tail.",
    "first": "Chữ giáp cốt vẽ con lợn nhìn ngang, có bụng, chân và đuôi.",
    "firstScore": 93,
-   "post": "Chữ giáp cốt vẽ con lợn nhìn ngang, có bụng, chân và đuôi.",
-   "postScore": 93
+   "post": "Chữ giáp cốt vẽ con lợn theo chiều nghiêng, có bụng, chân và đuôi.",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "glyph:豕:story": {
    "en": "A wild pig charges through the brush: flat back, short legs, tail flying behind.",
@@ -1930,11 +1957,18 @@
    "postScore": 93
   },
   "glyph:尔:meaning": {
-   "en": "you (old word)",
+   "en": "thou, you (old word)",
    "first": "ngươi, mày (từ cổ)",
    "firstScore": 96,
    "post": "ngươi, mày (từ cổ)",
-   "postScore": 96
+   "postScore": 96,
+   "revisions": [
+    {
+     "en": "you (old word)",
+     "text": "ngươi, mày (từ cổ)",
+     "score": 96
+    }
+   ]
   },
   "glyph:尔:origin": {
    "en": "Short form of 爾, an old word for \"you\". What its first shape pictured is debated.",
@@ -3301,8 +3335,9 @@
    "en": "would like to; to think",
    "first": "muốn; nghĩ",
    "firstScore": 96,
-   "post": "muốn; nghĩ",
-   "postScore": 96
+   "post": "mong muốn; nghĩ",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "word:和": {
    "en": "and, with",
@@ -3690,9 +3725,9 @@
    "en": "I love you.",
    "first": "Tôi yêu bạn.",
    "firstScore": 90,
-   "post": "Tôi yêu bạn.",
-   "postScore": 90,
-   "why": "between lovers it would be anh and em"
+   "post": "Mẹ yêu con.",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "sentence:小猫爱吃鱼。": {
    "en": "The kitten loves eating fish.",
@@ -3826,9 +3861,16 @@
    "en": "China is big.",
    "first": "Trung Quốc rất rộng.",
    "firstScore": 87,
-   "post": "Trung Quốc rộng lắm.",
-   "postScore": 95,
-   "why": "edit: \"rất\" for a neutral 很"
+   "post": "Trung Quốc rộng lớn.",
+   "postScore": 91,
+   "why": "edit: independent review 1",
+   "revisions": [
+    {
+     "en": "China is big.",
+     "text": "Trung Quốc rộng lắm.",
+     "score": 95
+    }
+   ]
   },
   "sentence:我们回家！": {
    "en": "Let's go home!",
@@ -3841,8 +3883,9 @@
    "en": "Are you Chinese?",
    "first": "Bạn là người Trung Quốc à?",
    "firstScore": 95,
-   "post": "Bạn là người Trung Quốc à?",
-   "postScore": 95
+   "post": "Bạn có phải là người Trung Quốc không?",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "sentence:我在家学中文。": {
    "en": "I study Chinese at home.",
@@ -3897,8 +3940,9 @@
    "en": "Are you a university student?",
    "first": "Bạn là sinh viên à?",
    "firstScore": 95,
-   "post": "Bạn là sinh viên à?",
-   "postScore": 95
+   "post": "Bạn có phải là sinh viên không?",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "sentence:天上有三只鸟。": {
    "en": "There are three birds in the sky.",
@@ -3933,9 +3977,16 @@
    "en": "Mum's tea tastes good.",
    "first": "Trà của mẹ rất ngon.",
    "firstScore": 87,
-   "post": "Trà của mẹ ngon lắm.",
-   "postScore": 95,
-   "why": "edit: \"rất\" for a neutral 很"
+   "post": "Trà của mẹ ngon.",
+   "postScore": 91,
+   "why": "edit: independent review 1",
+   "revisions": [
+    {
+     "en": "Mum's tea tastes good.",
+     "text": "Trà của mẹ ngon lắm.",
+     "score": 95
+    }
+   ]
   },
   "sentence:车是我的。": {
    "en": "The car is mine.",
@@ -3984,8 +4035,9 @@
    "en": "I would like to go to China.",
    "first": "Tôi muốn đi Trung Quốc.",
    "firstScore": 95,
-   "post": "Tôi muốn đi Trung Quốc.",
-   "postScore": 95
+   "post": "Tôi đang muốn đi Trung Quốc.",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "sentence:我想回家。": {
    "en": "I would like to go home.",
@@ -4066,6 +4118,22 @@
    "postScore": 91,
    "why": "dense"
   },
+  "grammar:greeting:title": {
+   "en": "Saying hello",
+   "first": "Lời chào",
+   "firstScore": 92,
+   "post": "Lời chào",
+   "postScore": 92,
+   "why": "new after independent review 1"
+  },
+  "grammar:greeting:explain": {
+   "en": "Name the person, then add 好 (good): 你好, 妈妈好, 大家好. It is a wish, not a description, so there is no 很 and no \"is\".",
+   "first": "Muốn chào ai, gọi người đó rồi thêm 好: 你好, 妈妈好, 大家好. Khác tiếng Việt, lời chào không cần từ \"chào\" và không cần nói mình là ai.",
+   "firstScore": 92,
+   "post": "Muốn chào ai, gọi người đó rồi thêm 好: 你好, 妈妈好, 大家好. Khác tiếng Việt, lời chào không cần từ \"chào\" và không cần nói mình là ai.",
+   "postScore": 92,
+   "why": "new after independent review 1"
+  },
   "grammar:shi:title": {
    "en": "A is B",
    "first": "A là B",
@@ -4077,8 +4145,9 @@
    "en": "是 links two nouns: 你是好人。 It never changes: am, is and are are all 是. Do not use it before an adjective: \"I am fine\" is 我很好. For close family, \"my\" needs no extra word: 我妈妈.",
    "first": "是 giống \"là\", nối hai danh từ. Nhưng tiếng Trung dùng 我 và 你 với mọi người, nên mẹ có thể nói với con: 我是你妈妈。 Chú ý 我妈妈 là \"mẹ tôi\": \"tôi\" đứng trước \"mẹ\".",
    "firstScore": 91,
-   "post": "是 giống \"là\", nối hai danh từ. Nhưng tiếng Trung dùng 我 và 你 với mọi người, nên mẹ có thể nói với con: 我是你妈妈。 Chú ý 我妈妈 là \"mẹ tôi\": \"tôi\" đứng trước \"mẹ\".",
-   "postScore": 91
+   "post": "是 giống \"là\", nối hai danh từ. Tiếng Trung không đổi cách xưng hô như \"mẹ, con, anh, em\": trong nhà chỉ cần 我 và 你, nên mẹ nói với con: 我是你妈妈。 Với người cần kính trọng có chữ 您, bạn sẽ gặp sau. 我妈妈 là \"mẹ tôi\".",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "grammar:hen-adj:title": {
    "en": "Saying what something is like",
@@ -4091,8 +4160,9 @@
    "en": "Put 很 where English has \"is\": 我家很小。 It is a soft link here, not a strong \"very\". Without it, the sentence sounds like a comparison. For strong feeling, use 好: 你家好大！ \"Your home is so big!\"",
    "first": "Tiếng Việt nói \"Nhà tôi nhỏ\", tiếng Trung thường thêm 很: 我家很小。 很 ở đây rất nhẹ, không mạnh bằng \"rất\". Bỏ 很 đi, câu nghe như đang so sánh. Muốn cảm thán thì dùng 好: 你家好大！ \"Nhà bạn to quá!\"",
    "firstScore": 93,
-   "post": "Tiếng Việt nói \"Nhà tôi nhỏ\", tiếng Trung thường thêm 很: 我家很小。 很 ở đây rất nhẹ, không mạnh bằng \"rất\". Bỏ 很 đi, câu nghe như đang so sánh. Muốn cảm thán thì dùng 好: 你家好大！ \"Nhà bạn to quá!\"",
-   "postScore": 93
+   "post": "Tiếng Việt nói \"Nhà tôi nhỏ\", tiếng Trung thường thêm 很: 我家很小。 很 ở đây rất nhẹ, không mạnh bằng \"rất\", có câu dịch là \"lắm\". Bỏ 很 đi, câu nghe như đang so sánh. Muốn cảm thán thì dùng 好: 你家好大！ \"Nhà bạn to quá!\"",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "grammar:bu-neg:title": {
    "en": "Saying no with 不",
@@ -4264,8 +4334,9 @@
    "en": "在 already means \"be at\", so no 是: 妈妈在家。 When there is an action too, the place goes before the verb, the opposite of English: 我在家学中文。 \"I study Chinese at home.\"",
    "first": "在 giống \"ở\": 妈妈在家。 Chỗ dễ sai: khi có hành động, nơi chốn phải đứng trước động từ. \"Tôi học tiếng Trung ở nhà\" là 我在家学中文。 Đừng để 在家 ở cuối câu.",
    "firstScore": 93,
-   "post": "在 giống \"ở\": 妈妈在家。 Chỗ dễ sai: khi có hành động, nơi chốn phải đứng trước động từ. \"Tôi học tiếng Trung ở nhà\" là 我在家学中文。 Đừng để 在家 ở cuối câu.",
-   "postScore": 93
+   "post": "在 giống \"ở\": 妈妈在家。 Chỗ dễ sai: khi có hành động, nơi chốn phải đứng trước động từ. \"Tôi học tiếng Trung ở nhà\" là 我在家学中文。 Đừng để 在家 sau động từ: không nói 我学中文在家.",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "grammar:go-place:title": {
    "en": "Going places",
@@ -4285,15 +4356,24 @@
    "en": "When comes early",
    "first": "Thời gian đứng trước",
    "firstScore": 94,
-   "post": "Thời gian đứng trước",
-   "postScore": 94
+   "post": "Khi nào? Nói trước",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "grammar:time-first:explain": {
-   "en": "Time words go before the verb, never at the end. \"I'm going tomorrow\" is 明天我去 or 我明天去. Both are right. Dates run from big to small: 二月一日 is month, then day.",
+   "en": "Words for when go before the verb: \"I'm going tomorrow\" is 明天我去 or 我明天去. Words for how long go after it: 我学了一年中文。 Dates run from big to small: 二月一日 is month, then day.",
    "first": "Tiếng Việt nói được cả \"Mai tôi đi\" lẫn \"Tôi đi ngày mai\". Tiếng Trung chỉ đặt thời gian trước động từ: 明天我去 hoặc 我明天去. Ngày tháng nói từ lớn đến nhỏ: 二月一日 là \"ngày 1 tháng 2\".",
    "firstScore": 92,
-   "post": "Tiếng Việt nói được cả \"Mai tôi đi\" lẫn \"Tôi đi ngày mai\". Tiếng Trung chỉ đặt thời gian trước động từ: 明天我去 hoặc 我明天去. Ngày tháng nói từ lớn đến nhỏ: 二月一日 là \"ngày 1 tháng 2\".",
-   "postScore": 92
+   "post": "Tiếng Việt nói được cả \"Mai tôi đi\" lẫn \"Tôi đi ngày mai\". Tiếng Trung luôn đặt từ chỉ lúc nào trước động từ: 明天我去 hoặc 我明天去. Từ chỉ bao lâu thì đứng sau: 我学了一年中文。 Ngày tháng nói từ lớn đến nhỏ: 二月一日.",
+   "postScore": 91,
+   "revisions": [
+    {
+     "en": "Time words go before the verb, never at the end. \"I'm going tomorrow\" is 明天我去 or 我明天去. Both are right. Dates run from big to small: 二月一日 is month, then day.",
+     "text": "Tiếng Việt nói được cả \"Mai tôi đi\" lẫn \"Tôi đi ngày mai\". Tiếng Trung chỉ đặt thời gian trước động từ: 明天我去 hoặc 我明天去. Ngày tháng nói từ lớn đến nhỏ: 二月一日 là \"ngày 1 tháng 2\".",
+     "score": 92
+    }
+   ],
+   "why": "edit: independent review 1"
   },
   "grammar:de-link:title": {
    "en": "Whose is it?",
@@ -4506,9 +4586,16 @@
    "en": "No! I wrote it from memory.",
    "first": "Đừng! Chữ này cháu viết bằng trí nhớ mà.",
    "firstScore": 80,
-   "post": "Đừng! Chữ này cháu tự nhớ mà viết đấy.",
-   "postScore": 94,
-   "why": "edit: \"viết bằng trí nhớ\" is a calque"
+   "post": "Đừng ạ! Chữ này cháu tự nhớ mà viết đấy ạ.",
+   "postScore": 91,
+   "why": "edit: independent review 1",
+   "revisions": [
+    {
+     "en": "No! I wrote it from memory.",
+     "text": "Đừng! Chữ này cháu tự nhớ mà viết đấy.",
+     "score": 94
+    }
+   ]
   },
   "story:w1-after-b1:3": {
    "en": "It will not come off. How odd.",
@@ -4528,9 +4615,16 @@
    "en": "Grandpa Moss is a mountain, but his 山 was washed away.",
    "first": "Ông Rêu là núi, nhưng chữ 山 của ông bị rửa mất rồi.",
    "firstScore": 87,
-   "post": "Ông Rêu là núi đấy, mà chữ 山 của ông bị rửa mất rồi.",
-   "postScore": 94,
-   "why": "edit: correct but written, made to sound said aloud"
+   "post": "Ông Rêu là núi đấy, mà chữ 山 của ông bị tẩy mất rồi.",
+   "postScore": 91,
+   "why": "edit: independent review 1",
+   "revisions": [
+    {
+     "en": "Grandpa Moss is a mountain, but his 山 was washed away.",
+     "text": "Ông Rêu là núi đấy, mà chữ 山 của ông bị rửa mất rồi.",
+     "score": 94
+    }
+   ]
   },
   "story:w1-boss-intro:3": {
    "en": "He mumbles in his sleep. Listen, then catch the right stone.",
@@ -4558,9 +4652,16 @@
    "en": "Take my inkstone. It holds enough for something big.",
    "first": "Cầm lấy nghiên mực của ta. Nó chứa đủ mực cho một chữ thật to.",
    "firstScore": 87,
-   "post": "Cầm lấy nghiên mực của ta. Đủ mực cho một chữ thật to đấy.",
-   "postScore": 94,
-   "why": "edit: correct but written, made to sound said aloud"
+   "post": "Cầm lấy nghiên mực của ta. Nó chứa đủ mực để viết một chữ thật to đấy.",
+   "postScore": 91,
+   "why": "edit: independent review 1",
+   "revisions": [
+    {
+     "en": "Take my inkstone. It holds enough for something big.",
+     "text": "Cầm lấy nghiên mực của ta. Đủ mực cho một chữ thật to đấy.",
+     "score": 94
+    }
+   ]
   },
   "story:w1-boss-outro:3": {
    "en": "An inkstone, but no ink to grind on it.",
@@ -4749,9 +4850,16 @@
    "en": "No signs, no mistakes. Master Bai is pleased.",
    "first": "Không có biển thì không có lỗi. Bạch tiên sinh hài lòng lắm.",
    "firstScore": 87,
-   "post": "Không có chữ thì không có lỗi. Bạch tiên sinh hài lòng lắm.",
-   "postScore": 94,
-   "why": "edit: correct but written, made to sound said aloud"
+   "post": "Không có chữ thì không có lỗi. Thầy tớ hài lòng lắm.",
+   "postScore": 91,
+   "why": "edit: independent review 1",
+   "revisions": [
+    {
+     "en": "No signs, no mistakes. Master Bai is pleased.",
+     "text": "Không có chữ thì không có lỗi. Bạch tiên sinh hài lòng lắm.",
+     "score": 94
+    }
+   ]
   },
   "story:w3-arrive:4": {
    "en": "Is he happy, though?",
@@ -4765,8 +4873,9 @@
    "en": "He is... neat.",
    "first": "Ông ấy... gọn gàng.",
    "firstScore": 94,
-   "post": "Ông ấy... gọn gàng.",
-   "postScore": 94
+   "post": "Thầy... gọn gàng.",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "story:w3-after-l1:1": {
    "en": "One is big, one is small. The big one is mine.",
@@ -4967,9 +5076,16 @@
    "en": "Do not tell Master Bai.",
    "first": "Đừng kể với Bạch tiên sinh nhé.",
    "firstScore": 87,
-   "post": "Đừng mách Bạch tiên sinh nhé.",
-   "postScore": 94,
-   "why": "edit: correct but written, made to sound said aloud"
+   "post": "Đừng mách thầy tớ nhé.",
+   "postScore": 91,
+   "why": "edit: independent review 1",
+   "revisions": [
+    {
+     "en": "Do not tell Master Bai.",
+     "text": "Đừng mách Bạch tiên sinh nhé.",
+     "score": 94
+    }
+   ]
   },
   "story:w4-boss-intro:1": {
    "en": "Paws! Tails! Out of my woods, all of you!",
@@ -5060,9 +5176,16 @@
    "en": "Master Bai came this way. He took all the paper.",
    "first": "Bạch tiên sinh đã qua đây. Ông ấy lấy hết giấy rồi.",
    "firstScore": 87,
-   "post": "Bạch tiên sinh qua đây rồi. Ông ấy lấy hết giấy.",
-   "postScore": 94,
-   "why": "edit: correct but written, made to sound said aloud"
+   "post": "Thầy tớ qua đây rồi. Thầy lấy hết cả giấy.",
+   "postScore": 91,
+   "why": "edit: independent review 1",
+   "revisions": [
+    {
+     "en": "Master Bai came this way. He took all the paper.",
+     "text": "Bạch tiên sinh qua đây rồi. Ông ấy lấy hết giấy.",
+     "score": 94
+    }
+   ]
   },
   "story:w5-after-l1:1": {
    "en": "Everyone on board!",
@@ -5194,24 +5317,38 @@
    "en": "The last train goes to the Moon Festival. He is there.",
    "first": "Chuyến cuối đi đến Hội Trăng Rằm. Ông ấy ở đó.",
    "firstScore": 87,
-   "post": "Chuyến cuối chạy tới Hội Trăng Rằm. Ông ấy ở đó.",
-   "postScore": 94,
-   "why": "edit: correct but written, made to sound said aloud"
+   "post": "Chuyến cuối chạy tới Hội Trăng Rằm. Thầy ở đó.",
+   "postScore": 91,
+   "why": "edit: independent review 1",
+   "revisions": [
+    {
+     "en": "The last train goes to the Moon Festival. He is there.",
+     "text": "Chuyến cuối chạy tới Hội Trăng Rằm. Ông ấy ở đó.",
+     "score": 94
+    }
+   ]
   },
   "story:w6-arrive:1": {
    "en": "I have no light to weave. He washed the moon off the sky.",
    "first": "Ta chẳng còn ánh sáng mà dệt. Ông ấy đã rửa mất mặt trăng trên trời.",
    "firstScore": 84,
-   "post": "Bà chẳng còn ánh trăng mà dệt. Ông ấy rửa mất mặt trăng trên trời rồi.",
-   "postScore": 94,
-   "why": "edit: the weaver is \"bà\" to the children"
+   "post": "Bà chẳng còn ánh trăng mà dệt. Ông ấy tẩy mất mặt trăng trên trời rồi.",
+   "postScore": 91,
+   "why": "edit: independent review 1",
+   "revisions": [
+    {
+     "en": "I have no light to weave. He washed the moon off the sky.",
+     "text": "Bà chẳng còn ánh trăng mà dệt. Ông ấy rửa mất mặt trăng trên trời rồi.",
+     "score": 94
+    }
+   ]
   },
   "story:w6-arrive:2": {
    "en": "It was his own moon, from the first festival. One stroke shook.",
    "first": "Trăng đó do chính ông ấy viết cho hội trăng đầu tiên. Có một nét bị run.",
    "firstScore": 87,
-   "post": "Trăng ấy do chính tay ông viết, hồi hội trăng đầu tiên. Có một nét bị run.",
-   "postScore": 94,
+   "post": "Trăng ấy do chính tay thầy viết, hồi hội trăng đầu tiên. Có một nét bị run.",
+   "postScore": 91,
    "revisions": [
     {
      "en": "It was his own moon. He wrote it for the first festival, and one stroke shook.",
@@ -5222,9 +5359,14 @@
      "en": "It was his own moon, from the first festival. One stroke shook.",
      "text": "Trăng ấy là ông viết, hồi hội trăng đầu tiên. Có một nét bị run.",
      "score": null
+    },
+    {
+     "en": "It was his own moon, from the first festival. One stroke shook.",
+     "text": "Trăng ấy do chính tay ông viết, hồi hội trăng đầu tiên. Có một nét bị run.",
+     "score": 94
     }
    ],
-   "why": "edit: correct but written, made to sound said aloud"
+   "why": "edit: independent review 1"
   },
   "story:w6-arrive:3": {
    "en": "Did people laugh?",
@@ -5237,23 +5379,29 @@
    "en": "Nobody even noticed. Only he could not forgive it.",
    "first": "Chẳng ai để ý cả. Chỉ có ông ấy không tha thứ cho mình.",
    "firstScore": 87,
-   "post": "Có ai để ý đâu. Chỉ có ông ấy không tha thứ cho mình.",
-   "postScore": 94,
+   "post": "Có ai để ý đâu. Chỉ có thầy là không tha thứ được cho chính mình.",
+   "postScore": 91,
    "revisions": [
     {
      "en": "Nobody even noticed. He never forgave himself.",
      "text": "Chẳng ai để ý cả. Chỉ có ông ấy không tha thứ cho mình.",
      "score": null
+    },
+    {
+     "en": "Nobody even noticed. Only he could not forgive it.",
+     "text": "Có ai để ý đâu. Chỉ có ông ấy không tha thứ cho mình.",
+     "score": 94
     }
    ],
-   "why": "edit: correct but written, made to sound said aloud"
+   "why": "edit: independent review 1"
   },
   "story:w6-after-l2:1": {
    "en": "It's very windy today. Hold my tail!",
    "first": "Hôm nay gió to quá. Giữ đuôi mình với!",
    "firstScore": 94,
-   "post": "Hôm nay gió to quá. Giữ đuôi mình với!",
-   "postScore": 94
+   "post": "Hôm nay gió to lắm. Giữ đuôi mình với!",
+   "postScore": 93,
+   "why": "edit: independent review 1, same wording as the lesson"
   },
   "story:w6-after-l3:1": {
    "en": "I would like to go home.",
@@ -5341,8 +5489,9 @@
    "en": "He takes one stroke at a time. Put it back, Mo!",
    "first": "Ông ấy xóa từng nét một. Viết bù lại đi, Mặc!",
    "firstScore": 94,
-   "post": "Ông ấy xóa từng nét một. Viết bù lại đi, Mặc!",
-   "postScore": 94
+   "post": "Thầy xóa từng nét một. Viết bù lại đi, Mặc!",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "story:w6-boss-outro:1": {
    "en": "It is crooked.",
@@ -5355,8 +5504,9 @@
    "en": "It is yours.",
    "first": "Nhưng là chữ của ông.",
    "firstScore": 94,
-   "post": "Nhưng là chữ của ông.",
-   "postScore": 94
+   "post": "Nhưng là chữ của ông mà.",
+   "postScore": 91,
+   "why": "edit: independent review 1"
   },
   "story:w6-boss-outro:3": {
    "en": "I've learned it!",
@@ -5739,13 +5889,13 @@
   },
   "w6": {
    "score": 92,
-   "note": "the blurb gives the crime, not yet the culprit",
-   "hash": "371974373b"
+   "note": "the blurb gives the crime, not yet the culprit. Changed lines read again after independent review 1",
+   "hash": "385d5d5234"
   },
   "w1-story": {
    "score": 93,
-   "note": "Bai and Mo keep \"ta/cháu/ông\", Dot and Mo keep \"mình\". Moss says \"ta\"",
-   "hash": "4d3918d9f9"
+   "note": "Bai and Mo keep \"ta/cháu/ông\", Dot and Mo keep \"mình\". Moss says \"ta\". Changed lines read again after independent review 1",
+   "hash": "c5ae6b6c64"
   },
   "w2-story": {
    "score": 93,
@@ -5754,23 +5904,23 @@
   },
   "w3-story": {
    "score": 94,
-   "note": "best jokes of the script, Ladle \"ta\", called \"bác\"",
-   "hash": "7b0939461b"
+   "note": "best jokes of the script, Ladle \"ta\", called \"bác\". Changed lines read again after independent review 1",
+   "hash": "0763b127b2"
   },
   "w4-story": {
    "score": 92,
-   "note": "Granny Tabby shifts from \"ta\" when angry to \"bà\" when healed, on purpose",
-   "hash": "428fc95602"
+   "note": "Granny Tabby shifts from \"ta\" when angry to \"bà\" when healed, on purpose. Changed lines read again after independent review 1",
+   "hash": "ffa33cdc81"
   },
   "w5-story": {
    "score": 91,
-   "note": "the train lines name directions in compressed Vietnamese",
-   "hash": "9b3c1ff6e6"
+   "note": "the train lines name directions in compressed Vietnamese. Changed lines read again after independent review 1",
+   "hash": "6e4db48577"
   },
   "w6-story": {
    "score": 93,
-   "note": "\"Ông cháu mình\" lands the reconciliation. Weaver \"bà\"",
-   "hash": "82ebdc8b07"
+   "note": "\"Ông cháu mình\" lands the reconciliation. Weaver \"bà\". Changed lines read again after independent review 1",
+   "hash": "8b02323ccf"
   },
   "w1-l1": {
    "score": 94,
@@ -5789,28 +5939,28 @@
   },
   "w2-l1": {
    "score": 91,
-   "note": "\"con\" for 子 beside \"con cái\" for 子女 may blur",
-   "hash": "5daa74964b"
+   "note": "\"con\" for 子 beside \"con cái\" for 子女 may blur. Changed lines read again after independent review 1",
+   "hash": "ae79177729"
   },
   "w2-l2": {
    "score": 91,
-   "note": "kinship words replace 我 and 你, and the card says so",
-   "hash": "33f447f36a"
+   "note": "kinship words replace 我 and 你, and the card says so. Changed lines read again after independent review 1",
+   "hash": "31d68e246e"
   },
   "w2-l3": {
    "score": 89,
-   "note": "nine sentences and five patterns at once: heavy, lines themselves are fine",
-   "hash": "205b9a6356"
+   "note": "nine sentences and five patterns at once: heavy, lines themselves are fine. Changed lines read again after independent review 1",
+   "hash": "61217c7f1d"
   },
   "w3-l1": {
    "score": 91,
-   "note": "hai for 二 and 两 is told apart each time",
-   "hash": "ac1b1ffc82"
+   "note": "hai for 二 and 两 is told apart each time. Changed lines read again after independent review 1",
+   "hash": "b4aff86a30"
   },
   "w3-l2": {
    "score": 93,
-   "note": "verbs and food, easy to follow",
-   "hash": "db37ffbf57"
+   "note": "verbs and food, easy to follow. Changed lines read again after independent review 1",
+   "hash": "1935218379"
   },
   "w3-l3": {
    "score": 89,
@@ -5819,18 +5969,18 @@
   },
   "w4-l1": {
    "score": 93,
-   "note": "",
-   "hash": "02c170d3d2"
+   "note": "Changed lines read again after independent review 1",
+   "hash": "1cfcf2c097"
   },
   "w4-l2": {
    "score": 91,
-   "note": "木耳 is odd company for hand and heart, but a real cognate",
-   "hash": "3edf59b40b"
+   "note": "木耳 is odd company for hand and heart, but a real cognate. Changed lines read again after independent review 1",
+   "hash": "a9fdc3bb8d"
   },
   "w4-l3": {
    "score": 92,
-   "note": "\"con\" as classifier explained where it is met",
-   "hash": "6896f6b142"
+   "note": "\"con\" as classifier explained where it is met. Changed lines read again after independent review 1",
+   "hash": "5c289b5ba8"
   },
   "w5-l1": {
    "score": 92,
@@ -5839,28 +5989,28 @@
   },
   "w5-l2": {
    "score": 93,
-   "note": "",
-   "hash": "c23f6b9291"
+   "note": "Changed lines read again after independent review 1",
+   "hash": "fd49863a8a"
   },
   "w5-l3": {
    "score": 90,
-   "note": "thirteen words, eight with a clear Sino-Vietnamese cousin",
-   "hash": "e35ec96c53"
+   "note": "thirteen words, eight with a clear Sino-Vietnamese cousin. Changed lines read again after independent review 1",
+   "hash": "78d964ebbb"
   },
   "w6-l1": {
    "score": 92,
-   "note": "ngày and trời for 天, each with its own words",
-   "hash": "25316ecc7d"
+   "note": "when and how long are now told apart. Read again after independent review 1",
+   "hash": "856627238e"
   },
   "w6-l2": {
    "score": 92,
-   "note": "",
-   "hash": "10bb3cc5df"
+   "note": "Changed lines read again after independent review 1",
+   "hash": "11e48c1652"
   },
   "w6-l3": {
    "score": 89,
-   "note": "five patterns and three meanings of muốn, sẽ, biết: the heaviest lesson",
-   "hash": "f70c130e0a"
+   "note": "five patterns and three meanings of muốn, sẽ, biết: the heaviest lesson. Changed lines read again after independent review 1",
+   "hash": "0903b4cf79"
   }
  }
 }
