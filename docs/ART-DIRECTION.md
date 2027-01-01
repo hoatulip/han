@@ -1,53 +1,41 @@
-# Art direction
-One picture for the whole game: **a tiny brush-spirit's adventure through a hand-painted countryside.** Every lane that draws pixels follows this.
+# Art direction (version 2)
+Version 1 asked for cute spirits with faces. The owner saw them and rejected them as ugly. It is replaced, not amended.
+**Benchmark to match: `docs/art/benchmark/cards.jpg` and `key-art.jpg`** (source in `tools/art-benchmark`).
 
-Two feelings, and where each one rules:
-- **The painted countryside** rules places, light, colour and mood: quiet, natural, a little mysterious.
-- **The round platform adventure** rules characters, motion and structure: simple shapes, bounce, abilities, a path to walk.
+One picture for the whole game: **an apprentice calligrapher crosses a painted land, writing characters in the air, and the world answers.**
 
-Inspired by traditions, never by particular works. No existing character, creature, costume, prop or composition may be recognisable.
+## 1. The character is the picture
+- The real character, from true stroke outlines, stands large and solid in the scene that gives it meaning. 山 rises with its peaks, 木 is the trunk,
+  branch and roots of a tree, 人 is a traveller mid-stride, 大 is a wide martial stance.
+- **Every stroke is fully visible.** Nothing covers, cuts or blends into a stroke. If contrast is low, use the cream rim.
+- Bold, few shapes. One dominant colour per card plus two supports and one accent of cinnabar red.
+- **No faces on objects.** Faces belong to people and animals. At small size, hats, hair and gesture do the work.
 
-## Paint, not plastic
-| Do | Do not |
-|---|---|
-| Matte poster-paint shapes: 3 to 4 flat tones with a soft, slightly uneven edge | Gloss, glass highlights, bevels, inner glows |
-| Coloured line that thickens, thins and disappears where the light hits | One even dark outline around everything |
-| Visible brush texture and paper grain, baked into images | Live filters on moving things |
-| Natural materials: moss, bark, river stone, clay, paper, lantern glow, cloth | Jelly, rubber, balloon |
-| One sun, top left; warm light, cool blue-green shadows; rim light from the scene | Grey or brown drop shadows floating on nothing |
-| Rich greens with yellow and blue inside them, tall clouds with lit crowns and violet undersides | Pure hue gradients |
+## 2. Painted land, drawn hero
+- Places: layered flat silhouettes, mist between layers, tall sunlit clouds with coloured undersides, paper grain, soft washes. Chinese ink
+  landscape meets hand-painted animation background.
+- People: clean shapes, two-tone shadow, strong pose first, simple calm faces. Movement comes from martial arts and brush gesture: weight low,
+  sleeves and scarf carrying the motion.
+- Elements (木 火 土 金 水) move like ink in water: a thick bright core, a darker edge, a few sparks.
+- Matte paint only. No gloss, bevels, plastic or sticker outlines.
 
-## Spirits
-- **The character is the body.** This already works. Keep it.
-- **Material comes from meaning.** 山 is mossy stone with a small pine, 木 is old bark with one door-like knot, 水 is clear water with a leaf riding on it, 火 is a hearth flame on embers, 日 is warm carved amber, 月 is pale shell.
-- **Faces are small, quiet and different.** Simple dark eyes, wide apart, low on the body. No cat-mouth, and a blush on few. Each spirit gets a temperament (sleepy 山, curious 小, proud 大, shy 月) shown through eyes and pose first.
-- **They live somewhere.** Every portrait has a scrap of ground, light and air. Never a sticker on a blank field.
-- **Squint test:** blurred to a dark shape, the character can still be read.
+## 3. The story is visible
+- The Blank drains colour: pale paper, flat light, dry scratch marks. Healed land is saturated. Worlds go from one to the other.
+- The hero and the animal companion appear on title, map, lesson, board and boss, and look the same everywhere.
+- Bosses fill a third of the screen, with one readable silhouette and one clear tell before each attack.
+- The map is a place to walk through. Landmarks, not round buttons.
 
-## The hero
-One original companion, in every screen: a small round spirit born from a drop of ink, with a brush-tip tuft. Soft body, tiny feet, big squash and stretch.
-**When a spirit lends its power, the companion wears it**: moss cap and pebble for 山, ember tuft for 火, leaf and water drop for 水, twig antlers for 木, moon-shell hood for 月. Wearing a power must read at 48 px. Not pink, no star, no open-mouth inhaling.
+## 4. Board and interface
+Tiles: solid matte charms, one shape and colour per character, character in cream or ink, no faces. Brightest things on screen; readable at 40 px.
+Interface: paper, ink, wood, cord, seal red. One brush-cut icon set.
 
-## It is an adventure
-- **The map is a place**, a painted diorama seen from slightly above: bridges, lanterns, stepping stones, small houses. Levels are landmarks on it, not buttons on a background.
-- **Party:** the spirits you bring stand beside the companion, on the map, at the board and facing the guardian.
-- **Arriving** in a world shows a title card over the scene. Talk happens in one shared paper dialogue box with a portrait and a name.
-- **Guardians** are large, old, and troubled rather than evil. They fill a third of the screen and grow calm.
-- **Worlds heal.** They start pale and ink-faded. Colour returns as spirits are befriended.
+## 5. Colour key
+w1 dawn gold and fresh green. w2 lantern orange in blue dusk. w3 night violet and food-stall red. w4 deep wood, teal, shafts of light.
+w5 high noon, white cloud, rail rust. w6 indigo night, silver grass, full moon.
 
-## The board belongs to the world
-Tiles are painted wooden and clay charms, still the brightest things on screen. The frame is made from the world: woven reed in the valley, lacquered lantern-wood in the market. Legibility beats charm: a tile must read at 40 px.
+## 6. Originality
+We learn from traditions: character-as-picture learning cards, painted animation, elemental martial fantasy, ink landscape. We do not copy any
+work's characters, costumes, symbols, terms, creatures or layouts. If a reviewer can name a specific character it looks like, redraw it.
 
-## Interface
-Paper, ink, wood, string and seal-red. Buttons may be chunky, with matte paint rather than shine. One icon hand. Motion is springy for characters and soft for paper.
-
-## One colour key per world
-w1 dawn gold and fresh green. w2 lantern orange in blue dusk. w3 night violet and food-stall red. w4 deep wood, teal and shafts of light. w5 high noon, white cloud and rail-rust. w6 indigo night, silver grass and full moon.
-
-## Art gate (scored each cycle by the art reviewer on real screenshots)
-1. One hand: shuffled crops from different screens look like one game.
-2. Paint, not plastic.
-3. Squint test passes for every pictograph.
-4. The companion is recognisable, original and appealing at 48 px.
-5. Each world is identifiable from a thumbnail.
-6. Nothing recalls a specific existing character or film.
+## Art gate
+Scored by reviewers on real screenshots. See "Art" in `harness/panel/RUBRIC.md`.
