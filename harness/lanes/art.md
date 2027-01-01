@@ -22,6 +22,7 @@
 - Paper scroll drawn as a fat ribbon: read as a cut tube. It is now a strip that turns, showing face, edge and back, and tapers.
 - Bai's scraper took three tries: a long blade read as a knife, a round one as a light bulb, a flared one as a funnel. A square blade on a short handle works.
 - Ink dashes on Mo's cheek read as whiskers. One thumb smudge instead.
+- I wrote in commit 09824cf that 5 failing content and learn tests also failed on main. I had not run main. Current main passes them; my branch was behind. Compare against a clean copy before saying so.
 - Soft glows baked into transparent pictures doubled their size. Glows are CSS now.
 - Pinyin in Nunito or Baloo 2: missing ǐ and ǒ, misplaced macrons. Numeric style values: Preact 11 does not append `px`.
 
@@ -29,5 +30,4 @@
 - Shell: the cloud between two lands covers the head of the sleeping guardian at the last landmark. Put `.gate-cloud` behind `.place`, or lower it.
 - Shell: the arrival card has cream text on pale Blank paper, which is hard to read. Use ink there, as the first screen already does.
 - Shell: each scene is pale until its characters are kept, so passing all eight levels still shows a partly faded valley. Is that intended?
-- Content and learn: on main, 5 tests fail (strict validator, stroke data, two lesson rules, one timing out under load). None touch art.
 - Everyone: use `.hl-pinyin` for pinyin, and strings with `px` in `style`.
