@@ -4,20 +4,18 @@ import type { StoryBeat, WorldId } from '@/contract/types';
 import { Companion, Icon } from '@/art';
 import { stopVoice } from '@/audio';
 import { bossSpec, getWorld, storyBeats, worlds } from '@/content';
-import storyData from '@/content/data/story.json';
 import { t, tl } from '@/i18n';
 import { Dialogue } from '../Dialogue';
-import { Hero, Portrait, Scene } from '../parts';
+import { castNames, Hero, Portrait, Scene } from '../parts';
 import { back, go } from '../router';
 import { gloss } from '../levels';
 import { replayable } from '../story';
 import { isPassed, save, update } from '../store';
 import { Sheet } from '../ui/Sheet';
 
-const cast = new Map(storyData.cast.map((c) => [c.id, c.name]));
 /** The name on the talking box. A guardian is named by its world, a character speaks under its own sign. */
 export function nameOf(who: string, world: WorldId): string {
-  const known = cast.get(who);
+  const known = castNames[who];
   if (known) return tl(known);
   const of = who === 'guardian' ? world : who.startsWith('guardian-') ? who.slice(9) : null;
   const home = worlds.find((w) => w.id === of);

@@ -56,6 +56,12 @@ describe('unlocking', () => {
     expect([isOpen(lost(2), board, 1), currentIndex(lost(2), board)]).toEqual([true, 1]);
     expect([isOpen(lost(5), ls, 1), currentIndex(lost(5), ls)]).toEqual([false, 0]);   // only boards
   });
+  it('counts losses on the spot, and a told loss only once', async () => {
+    const a = await fresh();
+    a.recordLoss('w1-p2'); a.recordLoss('w1-p2');
+    a.recordResult({ levelId: 'w1-p2', stars: 0, passed: false, score: 5, reviews: [], learned: [] }, 'level', Date.now(), true);
+    expect(a.save.value.levels['w1-p2']).toMatchObject({ plays: 2, passed: false, best: 5 });
+  });
   it('the companion waits at the first unfinished level', () => {
     expect(currentIndex(withPassed(), ls)).toBe(0);
     expect(currentIndex(withPassed('a'), ls)).toBe(1);
