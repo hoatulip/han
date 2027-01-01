@@ -1,0 +1,52 @@
+// Before a level: what you will meet, what to do, and how well it went last time.
+import type { Level, PuzzleGoal } from '@/contract/types';
+import { Guardian, Icon, TileArt } from '@/art';
+import { say, sfx } from '@/audio';
+import { getGlyph, getGrammar, getSentence, getWorld } from '@/content';
+import { t, tl } from '@/i18n';
+import { CharCard } from '../parts';
+import { swap } from '../router';
+import { save } from '../store';
+import { Pinyin, Stars, Zh } from '../ui/bits';
+import { Sheet } from '../ui/Sheet';
+
+function Goal({ g }: { g: PuzzleGoal }) {
+  const made = g.kind === 'fuse' && g.id ? getGlyph(g.id) : undefined;
+  return (
+    <li class="goal">
+      {g.kind === 'score' && <><span class="goal-pic lit"><Icon name="star" size={34} /></span><span>{t('shell.goalScore', { n: g.count })}</span></>}
+      {g.kind === 'collect' && g.id && <><span class="goal-pic"><TileArt id={g.id} size={44} /></span><span>{t('shell.goalCollect', { n: g.count, x: tl(getGlyph(g.id).meaning) })}</span></>}
+      {made && <>
+        <span class="goal-pic goal-sum">{made.parts.map((p, i) => <span key={i}>{i > 0 && <b>+</b>}<TileArt id={p} size={36} /></span>)}<b>=</b><Zh class="goal-made">{made.id}</Zh></span>
+        <span>{t('shell.goalFuse', { n: g.count, x: tl(made.meaning) })}</span></>}
+    </li>
+  );
+}
+
+export function LevelSheet({ level: l, number, onClose }: { level: Level; number: number; onClose: () => void }) {
+  const world = getWorld(l.world), old = save.value.levels[l.id];
+  const title = l.kind === 'boss' ? t('shell.wake', { name: tl(world.guardian) }) : t(`shell.kind.${l.kind}`);
+  // One grammar idea per lesson is enough to promise.
+  const idea = l.kind === 'lesson' && l.sentences[0] ? getGrammar(getSentence(l.sentences[0]).grammar) : undefined;
+  return (
+    <Sheet label={title} onClose={onClose}>
+      <div class="intro" data-world={l.world}>
+        <p class="hl-label">{t('shell.levelOf', { world: tl(world.name), n: number })}</p>
+        <h2 class="hl-h1">{title}</h2>
+        {old && old.plays > 0 && <div class="intro-old"><Stars n={old.stars} size={30} /></div>}
+        {l.kind === 'boss' && <div class="intro-guard"><Guardian world={l.world} hp={1} mood={old?.passed ? 'happy' : 'sleepy'} size={150} /></div>}
+        <p class="hl-body">{t(`shell.intro.${l.kind}`)}</p>
+        {l.kind === 'puzzle'
+          ? <><ul class="goals">{l.goals.map((g, i) => <Goal key={i} g={g} />)}</ul><p class="hl-small">{t('shell.moves', { n: l.moves })}</p></>
+          : l.kind !== 'boss' && (
+            <ul class="meet">
+              {l.glyphs.map((id) => { const g = getGlyph(id); return (
+                <li key={id}><button class="meet-one" aria-label={t('shell.hear', { x: `${id}, ${tl(g.meaning)}` })} onClick={() => void say(id)}>
+                  <CharCard id={id} size={70} faded={id in save.value.met ? 0 : 0.55} /><Pinyin tone={g.tone}>{g.pinyin}</Pinyin><small>{tl(g.meaning)}</small></button></li>); })}
+            </ul>)}
+        {idea && <p class="intro-idea"><span class="hl-label">{t('shell.youWillSay')}</span> {tl(idea.title)}</p>}
+        <button class="hl-btn is-primary is-wide big" onClick={() => { sfx('page'); swap({ at: 'play', level: l.id }); }}><Icon name="play" />{t(old?.passed ? 'shell.playAgain' : 'shell.play')}</button>
+      </div>
+    </Sheet>
+  );
+}
