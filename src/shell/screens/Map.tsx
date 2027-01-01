@@ -58,7 +58,7 @@ export function MapScreen() {
   const [walking, setWalking] = useState(stoodAt.value !== null && stoodAt.value !== now);
   const showing = replay ? 'replay' : after ? 'after' : walking ? null : !carded ? 'card' : arrive ? 'arrive' : null;
   // The very first time, the road leads straight into level one.
-  const brandNew = useRef(!unlockEverything.value && !carded && now === 0 && !s.levels[allLevels[0]!.id]);
+  const brandNew = useRef(!unlockEverything.value && (!carded || !!arrive) && now === 0 && !s.levels[allLevels[0]!.id]);
   useEffect(() => { if (!showing && !walking && brandNew.current && r.at === 'map') { brandNew.current = false; go({ at: 'play', level: allLevels[0]!.id }); } }, [showing]);
   const topFor = (i: number) => (map.height - placeOf(i).y) * u - size.h * 0.6;
 

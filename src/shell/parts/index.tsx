@@ -4,7 +4,8 @@ import type { JSX } from 'preact';
 import * as art from '@/art';
 import type { Mood } from '@/art';
 import { Card, hasCard } from '@/cards';
-import type { WorldId } from '@/contract/types';
+import type { L10n, WorldId } from '@/contract/types';
+import storyData from '@/content/data/story.json';
 import { BlankCard, HeroPlaceholder, LandmarkPlaceholder, MapPlaceholder, PortraitPlaceholder } from './placeholder';
 
 export type LandmarkKind = 'lesson' | 'puzzle' | 'brush' | 'boss';
@@ -35,3 +36,6 @@ export function CharCard({ id, size = 96, faded = 0 }: { id: string; size?: numb
     </span>
   );
 }
+
+/** Names of the people in the story: Mo, Dot, Jing, Master Bai, the Moon Weaver. Guardians are named by their world. */
+export const castNames: Record<string, L10n> = Object.fromEntries(storyData.cast.map((c) => [c.id, c.name]));

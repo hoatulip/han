@@ -1,7 +1,7 @@
 // Hosts a level from another lane: loads it, catches its crashes, takes in its result.
-import { Component, type ComponentChildren } from 'preact';
-import { useEffect, useMemo, useState } from 'preact/hooks';
-import type { BrushLevel, Level, LevelResult } from '@/contract/types';
+import { Component, type ComponentChildren, type JSX } from 'preact';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { BrushLevel, Level, LevelResult, PuzzleLevel, ScreenProps } from '@/contract/types';
 import { Companion } from '@/art';
 import { music, stopVoice } from '@/audio';
 import { allLevels, getGlyph, storyBeats } from '@/content';
@@ -10,7 +10,7 @@ import { report } from '../errors';
 import { useModule } from '../lazy';
 import { back, swap } from '../router';
 import { beatsAt } from '../story';
-import { dueNow, recordResult, save } from '../store';
+import { dueNow, isPassed, isWalkedRound, recordLoss, recordResult, save } from '../store';
 import { toast } from '../ui/bits';
 import { ResultScreen } from './Result';
 import { StoryPlayer } from './Story';
@@ -45,17 +45,22 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   useEffect(() => { if (!level) { toast(t('shell.noLevel')); swap({ at: 'map' }); } }, [level]);
   useEffect(() => { if (level && !done) music.play(level.kind === 'boss' ? 'boss' : level.world); }, [level, done]);
   useEffect(() => stopVoice, []);
-  if (!level) return null;
-
-  const unseen = (when: 'boss-intro' | 'boss-outro') => (level.kind === 'boss' ? beatsAt(storyBeats, level.world, when).find((b) => !save.value.story.includes(b.id)) : undefined);
+  const losses = useRef(0);                                            // told by the board during this visit
+  const unseen = (when: 'boss-intro' | 'boss-outro') => (level?.kind === 'boss' ? beatsAt(storyBeats, level.world, when).find((b) => !save.value.story.includes(b.id)) : undefined);
+  // The page was closed while a woken guardian spoke: the map picks the story up there.
+  const cut = useRef(!!level && isPassed(save.value, level.id) && !!unseen('boss-outro')).current && !done;
+  useEffect(() => { if (cut) swap({ at: 'map' }); }, [cut]);
+  if (!level || cut) return null;
   const intro = done ? undefined : unseen('boss-intro'), outro = done?.r.passed ? unseen('boss-outro') : undefined;
   if (intro) return <StoryPlayer key={intro.id} beat={intro} faded={0.5} onDone={() => undefined} />;
   if (outro) return <StoryPlayer key={outro.id} beat={outro} onDone={() => undefined} />;
   const leave = () => back();
   const finish = (r: LevelResult) => {
-    const news = recordResult({ ...r, levelId: level.id }, 'level');
+    const told = losses.current;
+    losses.current = 0;
+    const news = recordResult({ ...r, levelId: level.id }, 'level', Date.now(), told > 0 && !r.passed);
     // The board has its own screen for a loss, with every choice on it. Do not ask twice.
-    if (level.kind === 'puzzle' && !r.passed) { leave(); return; }
+    if (level.kind === 'puzzle' && !r.passed) { if (isWalkedRound(save.value, level) && !isPassed(save.value, level.id)) toast(t('shell.roadOpen')); leave(); return; }
     setDone((old) => old ?? { r, news });
   };
   if (done) {
@@ -64,16 +69,18 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   return (
     <div class="screen host" data-world={level.world} key={attempt}>
       {!mod ? <Waiting failed={failed} retry={retry} /> : (
-        <Boundary onCrash={() => { toast(t('shell.crashed')); leave(); }}><OneLevel level={level} mod={mod} onDone={finish} onExit={leave} /></Boundary>
+        <Boundary onCrash={() => { toast(t('shell.crashed')); leave(); }}><OneLevel level={level} mod={mod} onDone={finish} onExit={leave} onLost={() => { losses.current++; recordLoss(level.id); }} /></Boundary>
       )}
     </div>
   );
 }
 
-function OneLevel({ level, mod, onDone, onExit }: { level: Level; mod: object; onDone: (r: LevelResult) => void; onExit: () => void }) {
+/** A board may be lost and replayed without leaving it. It tells us through `onLost`, once per loss, so the road can open after two. */
+type Board = (p: ScreenProps<PuzzleLevel> & { onLost?: () => void }) => JSX.Element;
+function OneLevel({ level, mod, onDone, onExit, onLost }: { level: Level; mod: object; onDone: (r: LevelResult) => void; onExit: () => void; onLost: () => void }) {
   const m = mod as typeof import('@/learn') & typeof import('@/puzzle');
   switch (level.kind) {
-    case 'puzzle': return <m.PuzzleScreen level={level} onDone={onDone} onExit={onExit} />;
+    case 'puzzle': { const Screen = m.PuzzleScreen as Board; return <Screen level={level} onDone={onDone} onExit={onExit} onLost={onLost} />; }
     case 'lesson': return <m.LessonScreen level={level} onDone={onDone} onExit={onExit} />;
     case 'brush': return <m.BrushScreen level={level} onDone={onDone} onExit={onExit} />;
     case 'boss': return <m.BossScreen level={level} onDone={onDone} onExit={onExit} />;

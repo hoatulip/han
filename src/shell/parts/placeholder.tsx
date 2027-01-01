@@ -130,7 +130,7 @@ export function BlankCard({ id, size = 96 }: { id: string; size?: number }) {
 
 /** Stands in for the learn lane's WritePad: any drag or tap inks the next stroke. No grading. */
 const sun = ['M28 16V86', 'M28 18H74V86', 'M30 50H72', 'M30 82H72'];
-export function WritePadPlaceholder({ onDone }: { char: string; help: 'trace' | 'outline' | 'none'; look?: 'paper' | 'air'; size?: number; onDone: (o: { how: string }) => void }) {
+export function WritePadPlaceholder({ onDone }: { char: string; help: 'trace' | 'outline' | 'none'; look?: 'paper' | 'air'; size?: number; skipLabel?: string; onDone: (o: { how: string }) => void }) {
   const [n, setN] = useState(0);
   const next = () => { if (n >= sun.length) return; setN(n + 1); sfx('strokeOk'); if (n + 1 === sun.length) setTimeout(() => onDone({ how: 'helped' }), 500); };
   return (
