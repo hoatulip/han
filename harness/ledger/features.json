@@ -12,10 +12,11 @@
  },
  {
   "id": "F-02",
-  "name": "Spirit powers that act out their meaning",
+  "name": "Writing is casting: characters act out their meaning on the board and against bosses",
   "lane": "puzzle",
   "requests": [
-   "O-13"
+   "O-13",
+   "O-16"
   ],
   "status": "design",
   "evidence": ""
@@ -63,10 +64,11 @@
  },
  {
   "id": "F-07",
-  "name": "Guardian battles",
+  "name": "Six bosses with their own pattern, twist and written finisher",
   "lane": "learn",
   "requests": [
-   "O-13"
+   "O-13",
+   "O-18"
   ],
   "status": "building",
   "evidence": ""
@@ -83,10 +85,11 @@
  },
  {
   "id": "F-09",
-  "name": "Character spirits and oracle bone evolution",
+  "name": "Character cards where the character is the picture, and oracle bone evolution",
   "lane": "art",
   "requests": [
-   "O-2"
+   "O-2",
+   "O-16"
   ],
   "status": "building",
   "evidence": ""
@@ -174,10 +177,11 @@
  },
  {
   "id": "F-18",
-  "name": "Story scenes, and missed words lead back to their scene",
+  "name": "Story: hero, Pale Scholar, chapters, and missed words lead back to their scene",
   "lane": "design",
   "requests": [
-   "O-12"
+   "O-12",
+   "O-18"
   ],
   "status": "design",
   "evidence": ""
