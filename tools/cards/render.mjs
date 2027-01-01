@@ -1,11 +1,16 @@
 // node tools/cards/render.mjs 山水 [--px 900] [--out f.png] [--small] [--fig] : paint cards, measure them, lay out a contact sheet.
 import fs from 'node:fs';
 import path from 'node:path';
+import { build } from 'esbuild';
 import { glyph, launch, ROOT } from './lib.mjs';
 const arg = process.argv.slice(2), opt = (n, d) => { const i = arg.indexOf(`--${n}`); return i < 0 ? d : arg[i + 1]; }, has = (n) => arg.includes(`--${n}`);
 export async function studio() {
   const s = await launch(1200, 1200); await s.page.setContent('<body style="margin:0"></body>');
   const dir = path.join(ROOT, 'tools/cards');
+  // node built-ins are only used by the art kit to read files and take screenshots, which a card never does
+  const stub = { name: 'stub', setup: (b) => { b.onResolve({ filter: /^node:/ }, (a) => ({ path: a.path, namespace: 'stub' })); b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({ contents: 'export const readFileSync = () => "{}"; export const createRequire = () => () => ({}); export default { readFileSync };' })); } };
+  const art = await build({ entryPoints: [path.join(dir, 'art.mjs')], bundle: true, write: false, format: 'iife', globalName: 'Art', define: { 'import.meta.url': '"http://card/"' }, plugins: [stub] });
+  await s.page.addScriptTag({ content: art.outputFiles[0].text + ';window.Art = Art;' });
   await s.page.addScriptTag({ path: path.join(dir, 'brush.js') }); await s.page.addScriptTag({ path: path.join(dir, 'measure.js') });
   for (const f of fs.readdirSync(path.join(dir, 'draw')).sort()) await s.page.addScriptTag({ path: path.join(dir, 'draw', f) });
   return s;

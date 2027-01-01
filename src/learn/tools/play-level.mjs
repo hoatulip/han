@@ -67,7 +67,7 @@ async function check(name) {
       if (r.width < 43.5 || r.height < 43.5) o.push(`small ${e.className} ${Math.round(r.width)}x${Math.round(r.height)}`);
       if (r.left < -1 || r.right > innerWidth + 1) o.push(`cut ${e.className}`);
     }
-    for (const e of q('[data-primary],[data-next],[data-writer]')) {
+    for (const e of q('[data-primary],[data-next],[data-writer],[data-hint],[data-skip]')) {
       const r = e.getBoundingClientRect();
       if (r.bottom > innerHeight + 1 || r.top < 0) o.push(`off screen ${e.className} ${Math.round(r.bottom)}`);
     }
@@ -121,6 +121,7 @@ for (; n < max; n++) {
   const S = c.step, name = S.kind + (S.ask ? '-' + S.ask : '') + (S.mode ? '-' + S.mode : '') + (S.peek ? '-peek' : '') + (S.pin ? '-final' : '');
   const miss = S.kind !== 'meet' && S.kind !== 'tip' && rnd() < wrong;
   await page.waitForTimeout(S.kind === 'meet' ? 220 : 120);
+  if (await page.$('[data-note]')) { await shot('note'); await check('note'); log.push('note'); await page.click('[data-primary]'); await page.waitForTimeout(150); }
   await check(name); await shot(name); log.push(name + (S.retry ? '*' : ''));
   const wait = () => page.waitForFunction((id) => window.__hanLearn.current?.step?.id !== id || document.querySelector('[data-next]') || document.querySelector('[data-turn], .talk-box'), S.id, { timeout: 20000 }).catch(async (e) => { await page.screenshot({ path: `${out}/zz-stuck.png` }); console.log('stuck at', name, log.join(' '), errors); throw e; });
   if (S.kind === 'meet') {
