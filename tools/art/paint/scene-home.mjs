@@ -1,6 +1,7 @@
 // Home: the ink maker's porch at evening, a lake, a small fire. Calm in the middle, because pages of text lie over it.
-import { at, hi, ink, lo, path, shape } from './kit.mjs';
-import { bird, cumulus, disc, edge, flame, grass, halo, house, lantern, leaves, mist, paint, peak, pines, range, ripples, sky, stars, streaks, wash, woods } from './land.mjs';
+import { at, hi, ink, lit, lo, path, shape } from './kit.mjs';
+import { otter } from './otter.mjs';
+import { bird, cumulus, current, disc, edge, fire, grass, halo, house, lantern, leaves, mist, paint, peak, pines, range, ripples, sky, stars, streaks, wash, woods } from './land.mjs';
 const dusk = ['#6a77a8', '#a99abb', '#e8bda8', '#ffe9c4'], wood = '#7a4a3a';
 export const back = () => sky([[0, '#2f5f86'], [.2, '#5f96a8'], [.4, '#b8cdb8'], [.55, '#f6dca6'], [.66, '#f8c48e'], [1, '#f0a67e']])
   + stars(7, 40, 0, 1080, 10, 340, '#fdf2cf', 1.4) + halo(700, 980, 560, '#fff0bc', .95) + disc(700, 1016, 80, '#fff6da')
@@ -12,6 +13,6 @@ export const front = () => paint(path('M-40 1560C160 1500 360 1540 520 1610C700 
   + edge(house(170, 1560, 2.1, { roof: '#4f6f80', lit: true }) + pines(3, [[20, 1560, 220], [330, 1556, 150]], '#234f50', '#4a7f62') + lantern(300, 1470, 1.1, '#ffae4a') + lantern(42, 1476, 1.1, '#ffae4a'))
   // ink sticks drying on a rack
   + edge([880, 1010].map(x => ink(`${x},1500 ${x + 2},1580 ${x - 2},1660`, wood, 16)).join('') + ink('860,1520 945,1512 1034,1520', lo(wood, .2), 13) + [896, 924, 952, 980].map((x, i) => ink(`${x},1516 ${x + 1},1534`, '#cf4630', 4) + shape(`${x - 9},1534! ${x + 9},1534! ${x + 9},${1590 - i * 3}! ${x - 9},${1590 - i * 3}!`, '#25324a') + shape(`${x - 9},1534! ${x - 4},1534! ${x - 4},1586! ${x - 9},1586!`, '#55698a')).join(''))
-  + halo(600, 1700, 300, '#ffc46a', .75) + edge(ink('530,1752 600,1738 676,1754', '#5b3a32', 26) + ink('528,1738 606,1756 678,1736', '#7a4a3a', 24) + flame(602, 1744, 104, 150, '#e0532f', 3, .05) + flame(600, 1742, 72, 104, '#f79a3c', 5, .05) + flame(600, 1740, 40, 62, '#ffe79a', 7) + [[500, 1760], [540, 1776], [604, 1782], [668, 1774], [706, 1758]].map(([x, y]) => at(shape('-20,10 -16,-8 0,-14 16,-8 20,10', '#8f9a94') + shape('2,-13 16,-8 20,10 8,10', '#5f6f78'), x, y)).join(''))
+  + halo(600, 1700, 420, '#ffc46a', .8) + edge(grass(61, 40, 360, 860, 1740, 1800, 30, ['#c9a24a', '#e3c25e', '#7f9a4c'])) + at(lit(otter('sleepy'), { cast: '#a7a0c0', by: .5, rim: '#ffd98a', dx: 9, dy: -3, wash: .35 }), 190, 1470, .54) + edge(ink('530,1752 600,1738 676,1754', '#5b3a32', 26) + ink('528,1738 606,1756 678,1736', '#7a4a3a', 24) + fire(610, 1752, 230, 4, .2) + [[500, 1760], [540, 1776], [604, 1782], [668, 1774], [706, 1758]].map(([x, y]) => at(shape('-20,10 -16,-8 0,-14 16,-8 20,10', '#8f9a94') + shape('2,-13 16,-8 20,10 8,10', '#5f6f78'), x, y)).join(''))
   + stars(12, 16, 540, 680, 1500, 1660, '#ffd98a', 1.6) + paint(shape('-40,1960! -40,1800 160,1786 420,1850 700,1880 960,1840 1120,1800! 1120,1960!', '#225048') + leaves(10, 1800, 130, 70, ['#1b4a4c', '#2f6b56', '#6f9a56'], 3) + leaves(1070, 1810, 120, 70, ['#1b4a4c', '#2f6b56', '#6f9a56'], 5)) + edge(grass(51, 120, -30, 1110, 1900, 1950, 120, ['#123a40', '#1b4a4c', '#2c6450']));
 void hi;

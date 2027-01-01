@@ -1,5 +1,5 @@
 // Landscape and element pieces shared by scenes, maps and bosses. Flat layers, mist between them, light from the top left.
-import { at, hi, id, ink, line, lo, mix, path, rib, ridge, rng, shape } from './kit.mjs';
+import { at, hi, id, ink, line, lo, mix, path, rib, ridge, rng, shape, flow, stroke } from './kit.mjs';
 const n1 = v => Math.round(v * 10) / 10, str = a => a.map(q => q.map(n1).join(',')).join(' ');
 export const paint = s => `<g filter="url(#paint)">${s}</g>`, edge = s => `<g filter="url(#edge)">${s}</g>`, rough = s => `<g filter="url(#rough)">${s}</g>`;
 /** Full background gradient, larger than the page so filters never show an edge. */
@@ -23,14 +23,18 @@ export function peak(x, y, w, h, c, seed = 1, o = {}) {
   return `<clipPath id="${k}"><path d="${poly(out)}"/></clipPath>${d1}${d2}<path d="${poly(out)}" fill="${f1}"/><g clip-path="url(#${k})"><path d="${poly([...spine, [x + w, y + 20], [x + w, y - h - 20]])}" fill="${f2}"/>${cuts}${cap}</g>`;
 }
 export const mist = (x, y, rx, ry, c = '#fff4dc', a = .9) => { const k = id('q'); return `<radialGradient id="${k}"><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset=".55" stop-color="${c}" stop-opacity="${a * .6}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${k})"/>`; };
-/** Tall sunlit cloud, painted billow by billow from the back, each in flat tones. cols = [underside, shade, body, light]. (x,y) is the middle of the flat base. */
+/** Tall sunlit cloud in a few big masses. Each mass is one shape in three tones: crisp where the light strikes, lost into shade below.
+ *  cols = [underside, shade, body, light]. (x,y) is the middle of the flat base. o.lx: side of the light, -1 left, 1 right. */
 export function cumulus(x, y, w, h, seed, cols, o = {}) {
-  const r = rng(seed), b = [], n = o.n ?? 40;
-  for (let i = 0; i < n; i++) { const t = Math.pow(r(), .95), e = w / 2 * Math.pow(1 - t, .55), px = x + (r() * 2 - 1) * e + (o.lean ?? 0) * t * w, R = w * (.13 - .05 * t) * (.65 + r() * .7) * (o.size ?? 1); b.push([px, y - t * (h - R * .7) - R * .25, R, t + r() * .22]); }
-  b.sort((p, q) => q[3] - p[3]);
-  const bump = (X, Y, R, c, s) => { const q = rng(s); let d = `<circle cx="${n1(X)}" cy="${n1(Y)}" r="${n1(R)}"/>`; for (let i = 0; i < 7; i++) { const a = -3.1 + i * .5 + q() * .3; d += `<circle cx="${n1(X + Math.cos(a) * R * .8)}" cy="${n1(Y + Math.sin(a) * R * .8)}" r="${n1(R * (.26 + q() * .18))}"/>`; } return `<g fill="${c}">${d}</g>`; };
+  const r = rng(seed), m = [], n = Math.max(4, Math.round((o.n ?? 40) / 4.2)), lx = o.lx ?? -1, z = o.size ?? 1;
+  for (let i = 0; i < n; i++) { const t = i / (n - 1), T = 1 - Math.pow(t, .8), e = w / 2 * Math.pow(1 - T, .6), X = x + (i % 2 ? 1 : -1) * (.25 + .75 * r()) * e + (o.lean ?? 0) * T * w, R = w * (.2 - .07 * T) * (.6 + r() * .75) * z * .82; m.push([X, y - T * (h - R * .6) - R * .2, R, T]); }
   const k = id('u'), [dm, fm] = fade('#ffffff', y - h * .12, y + w * .035), box = `x="${x - w}" y="${y - h * 1.7}" width="${w * 2}" height="${h * 1.7 + w * .1}"`;
-  return `${dm}<mask id="${k}" maskUnits="userSpaceOnUse" ${box}><rect ${box} fill="${fm}"/></mask><g mask="url(#${k})">${b.map(([X, Y, R, t], i) => { const u = Math.min(1, t * 1.35), c = [mix(cols[0], cols[1], u), mix(cols[1], cols[2], u), mix(cols[2], cols[3], Math.min(1, .25 + u))]; return bump(X, Y, R, c[0], i + seed) + bump(X - R * .09, Y - R * .12, R * .88, c[1], i + seed) + bump(X - R * .24, Y - R * .28, R * .6, c[2], i + seed); }).join('')}</g>`;
+  const c3 = l => l.map(([a, b, q]) => `<circle cx="${n1(a)}" cy="${n1(b)}" r="${n1(q)}"/>`).join('');
+  const mass = ([X, Y, R, t]) => { const b = [[X, Y, R * .8]], N = 9; for (let i = 0; i < N; i++) { const a = -3.35 + i * 3.55 / (N - 1) + (r() - .5) * .25, d = R * (.72 + r() * .34), up = Math.max(0, -Math.sin(a)); b.push([X + Math.cos(a) * d * 1.16, Y + Math.sin(a) * d * .9, R * (.2 + .24 * up * r() + .12 * r())]); if (r() < .5) b.push([X + Math.cos(a) * d * 1.45, Y + Math.sin(a) * d * 1.02, R * (.08 + .1 * r())]); }
+    const u = Math.min(1, t * 1.2 + .1), g1 = id('m'), g2 = id('m'), dk = mix(cols[0], cols[1], u), md = mix(cols[1], cols[2], u), lt = mix(cols[2], cols[3], Math.min(1, .3 + u)), gr = (q, c, y0, y1) => `<linearGradient id="${q}" gradientUnits="userSpaceOnUse" x1="${n1(X + lx * R * .5)}" y1="${n1(y0)}" x2="${n1(X - lx * R * .25)}" y2="${n1(y1)}"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`;
+    const sh = (dx, dy, f) => b.map(([a, c, q]) => [a + lx * q * dx, c - q * dy, q * f]), low = b.filter((_, i) => i % 3 !== 1).map(([a, c, q]) => [a + lx * R * .2, c + R * .3, q * .5]);
+    return gr(g1, md, Y - R * 1.1, Y + R * .95) + gr(g2, lt, Y - R * 1.2, Y + R * .35) + `<g fill="${dk}">${c3(b)}</g><g fill="url(#${g1})">${c3(sh(.1, .13, .9))}</g><g fill="${md}" opacity=".7">${c3(low.slice(0, 3))}</g><g fill="url(#${g2})">${c3(sh(.24, .3, .72))}</g>`; };
+  return `${dm}<mask id="${k}" maskUnits="userSpaceOnUse" ${box}><rect ${box} fill="${fm}"/></mask><g mask="url(#${k})">${m.map(mass).join('')}</g>`;
 }
 /** Streak clouds drawn with a loaded brush. */
 export const streaks = (seed, n, x, y, w, h, c, a = .7, t = 1) => { const r = rng(seed); return Array.from({ length: n }, () => { const X = x + r() * w, Y = y + r() * h, l = w * (.14 + r() * .26); return ink(str([[X - l, Y + 3], [X - l * .2, Y - 5], [X + l * .4, Y + 2], [X + l, Y - 6]]), c, (7 + r() * 16) * t, `opacity="${n1(a * (.5 + r() * .5))}"`); }).join(''); };
@@ -73,3 +77,22 @@ export const lantern = (x, y, k = 1, c = '#f08a3c') => at(line('0,-46 0,-22', '#
 export function flame(x, y, w, h, c, seed = 1, lean = 0) { const r = rng(seed), q = (a, b) => `${n1(x + a * w + lean * (-b) * h * .5)},${n1(y + b * h)}`; return shape(`${q(0, 0)} ${q(-.38, -.05)} ${q(-.5, -.24)} ${q(-.44, -.4)} ${q(-.34 - r() * .06, -.58)}! ${q(-.27, -.44)} ${q(-.18, -.52)} ${q(-.14, -.7)} ${q(-.02 + r() * .04, -1)}! ${q(.08, -.78)} ${q(.2, -.62)} ${q(.22, -.46)} ${q(.34, -.52)} ${q(.4 + r() * .05, -.68)}! ${q(.47, -.44)} ${q(.5, -.24)} ${q(.36, -.05)}`, c); }
 /** Small open pavilion with a red roof, foot at (x,y). */
 export const pavilion = (x, y, k = 1, red = '#b8402c') => at(shape('-34,0! -34,-7! 34,-7! 34,0!', '#8d7a66') + [-24, -9, 9, 24].map(a => path(`M${a - 2.5} -6v-34h5v34z`, '#6b3530')).join('') + shape('-46,-34! -26,-42 -12,-62! 12,-62! 26,-42 46,-34! 0,-40', red) + shape('3,-62! 12,-62! 26,-42 46,-34! 8,-39', lo(red, .3)) + shape('-5,-62! 0,-76! 5,-62!', red), x, y, k);
+
+/** Fire as brush strokes: each tongue is pressed down at the root, swells, leans with the wind and flicks off its tip. (x,y) is the root, h the height. */
+export function fire(x, y, h, seed = 1, wind = .22) {
+  const r = rng(seed), K = [['#7c2430', '#cf432b', '#f08a3c'], ['#cf5a28', '#f59a38', '#ffd070'], ['#f0a63c', '#ffdf7e', '#fffbe0']], out = [];
+  const tongue = (dx, k, fat, c, s, sw) => { const H = h * k, q = (a, b) => `${n1(x + dx * h + a * h + wind * b * b * H * .9)},${n1(y - b * H)}`; return stroke(`${q(-dx * .45, 0)} ${q(.05 * sw, .26)} ${q(-.045 * sw, .52)} ${q(.05 * sw, .78)} ${q(-.04 * sw, 1)}`, [h * fat * .7, h * fat * 1.45, h * fat * 1.1, h * fat * .5, 1], c, { seed: s, wet: .72, hairs: 9, rag: .6, drops: 2, drop: .7, fling: .8, n: 44, press: 0 }); };
+  for (const [dx, k, fat, sw] of [[-.3, .58, .2, -1], [.3, .64, .2, 1], [-.14, .86, .24, 1], [.15, 1, .25, -1]]) out.push(tongue(dx, k * (.94 + r() * .12), fat, K[0], seed + out.length, sw));
+  for (const [dx, k, fat, sw] of [[-.19, .5, .17, 1], [.19, .56, .17, -1], [0, .76, .22, 1]]) out.push(tongue(dx, k, fat, K[1], seed + 9 + out.length, sw));
+  for (const [dx, k, fat, sw] of [[-.07, .36, .13, -1], [.08, .46, .14, 1]]) out.push(tongue(dx, k, fat, K[2], seed + 20 + out.length, sw));
+  return out.join('');
+}
+/** Current drawn along a river: tapered lines that follow the bed, long in the middle, and curl where they meet a stone.
+ *  way: middle of the river as points, w: half widths along it, stones: [x, y, r]. */
+export function current(seed, way, w, n, cols, stones = []) {
+  const r = rng(seed), N = 120, c = flow(way, N), W = t => { const u = t * (w.length - 1), i = Math.min(w.length - 2, Math.floor(u)); return w[i] + (w[i + 1] - w[i]) * (u - i); }, off = (i, u) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(N - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, h = W(i / (N - 1)) * u; return [c[i][0] - (b[1] - a[1]) / l * h, c[i][1] + (b[0] - a[0]) / l * h]; };
+  let s = ''; for (let k = 0; k < n; k++) { const u = (r() * 2 - 1) * .86, i0 = Math.floor(r() * (N - 14)), len = Math.round(10 + r() * 34 * (1 - Math.abs(u) * .6)), p = []; for (let j = 0; j <= 5; j++) { const i = Math.min(N - 1, Math.round(i0 + len * j / 5)), q = off(i, u + .05 * Math.sin(j * 1.3 + k)); p.push(`${n1(q[0])},${n1(q[1])}`); } const z = W(i0 / (N - 1)) * (.035 + r() * .06); s += shape(rib(p.join(' '), [z * .2, z, z * 1.5, z * .7, .5], 0), cols[Math.floor(r() * cols.length)], `opacity="${n1(.5 + r() * .5)}"`); }
+  return s + stones.map(([x, y, q]) => shape(rib(`${x - q * 1.1},${y - q * .5} ${x - q * 1.4},${y + q * .5} ${x - q * .7},${y + q * 1.05} ${x + q * .6},${y + q * 1.1} ${x + q * 1.7},${y + q * 2} ${x + q * 1.2},${y + q * 2.7}`, [1, q * .3, q * .36, q * .3, q * .16, 0], 0), cols[0]) + shape(rib(`${x - q * 1.5},${y + q * .9} ${x - q},${y + q * 1.6} ${x - q * 1.5},${y + q * 2.5}`, [1, q * .22, 0], 0), cols[0])).join('');
+}
+/** Falling water: a few loaded strokes that part, cross and go to spray. lanes: [points, widths]. */
+export const falls = (seed, lanes, c = ['#5fa6b8', '#bfe6e6', '#fbfffa']) => lanes.map(([p, w], i) => stroke(p, w, c, { seed: seed + i, wet: .42, hairs: 16, drops: 6, drop: .8, n: 70, press: .8, light: i % 2 ? 1 : -1 })).join('');
