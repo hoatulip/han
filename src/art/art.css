@@ -5,3 +5,8 @@
 @keyframes art-breathe { 50% { transform: scale(1.008, .988); } }
 @media (prefers-reduced-motion: reduce) { html:not([data-motion='full']) .is-live { animation: none; } html:not([data-motion='full']) .hl-art { transition: none; } }
 html[data-motion='less'] .is-live { animation: none; } html[data-motion='less'] .hl-art { transition: none; }
+.hl-scene { position: absolute; inset: 0; overflow: hidden; background: #f1e8d4; }
+.hl-scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: opacity 1.2s ease, filter 1.2s ease; }
+.hl-veil { position: absolute; inset: 0; background: linear-gradient(#f7eed8b3, #f7eed899); }
+/* A place or a guardian with its colour back gives off a little warmth. */
+.is-lit { background: radial-gradient(closest-side, #ffe6a0b3, #ffe6a04d 55%, transparent); }
