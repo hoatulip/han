@@ -73,7 +73,8 @@
   "title": "w2-l3, w3-l3 and w6-l3 carry five or six sentence patterns each",
   "foundBy": "content lane report",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "lane/learn c20ba7a: at most two cards, only for new points. R-25 stays partly open in content"
  },
  {
   "id": "B-009",
@@ -171,6 +172,24 @@
   "lane": "content",
   "title": "Greetings are filed under the comparison pattern, so a miss gets the wrong explanation",
   "foundBy": "independent Vietnamese editor",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-020",
+  "severity": "major",
+  "lane": "shell",
+  "title": "Leaving a level halfway loses the answers already given",
+  "foundBy": "learn lane",
+  "cycle": 0,
+  "status": "fixing"
+ },
+ {
+  "id": "B-021",
+  "severity": "minor",
+  "lane": "learn",
+  "title": "On landscape phones the hint and skip buttons sit below the fold while writing",
+  "foundBy": "learn lane",
   "cycle": 0,
   "status": "open"
  }
