@@ -95,8 +95,10 @@ def pitch(x, sr, lo=65, hi=480):
 def contour(x, sr, n=11):
     """Pitch of the syllable nucleus as n points in semitones re 100 Hz, plus voiced duration. None when barely voiced."""
     t, f, s = pitch(x, sr); e = env_db(x, sr)[:len(f)]; f = f[:len(e)]; t = t[:len(e)]
-    ok = ~np.isnan(f) & (e > e.max() - 26); i = np.flatnonzero(ok)
-    if len(i) < 10: return None
+    ok = ~np.isnan(f) & (e > e.max() - 20); i = np.flatnonzero(ok)
+    if len(i):  # keep the longest run, bridging gaps under 40 ms (creak inside a third tone)
+        runs = np.split(i, np.flatnonzero((np.diff(i) > 8) | (np.abs(np.diff(12 * np.log2(f[i]))) > 3.5)) + 1); i = max(runs, key=len)
+    if len(i) < 8: return None
     st = 12 * np.log2(f[i] / 100); tt = t[i]
     k = min(2, len(i) // 8); st, tt = st[k:len(st) - k], tt[k:len(tt) - k]
     st = np.array([np.median(st[max(0, j - 2):j + 3]) for j in range(len(st))])

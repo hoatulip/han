@@ -6,9 +6,11 @@ export const audioSettings = signal({ sfx: 0.7, music: 0.35, voice: 1, muted: fa
 
 export interface Mixer {
   ctx: BaseAudioContext;
-  sfx: GainNode; music: GainNode; voice: GainNode; duck: GainNode; master: GainNode;
-  /** Shared room. Anything connected here gets the same small wooden hall. */
-  room: AudioNode;
+  sfx: GainNode; music: GainNode; voice: GainNode; master: GainNode;
+  /** Sends into one shared hall. They follow the same sliders as their dry sound. */
+  sfxRoom: GainNode; musicRoom: GainNode;
+  /** Gains that dip while the voice speaks. */
+  ducks: GainNode[];
 }
 
 /** Fixed trims, so that equal slider positions sit well together. Measured by tools/audio/mix-check.mjs. */
@@ -18,18 +20,24 @@ const DUCK = 0.32;
 /** Builds the mixer on any context, so the same graph can be rendered offline and measured. */
 export function buildMixer(ctx: BaseAudioContext): Mixer {
   const g = (v = 1) => { const n = ctx.createGain(); n.gain.value = v; return n; };
-  const master = g(), sfx = g(), music = g(), voice = g(), duck = g();
+  const master = g(), sfx = g(), music = g(), voice = g(), sfxRoom = g(), musicRoom = g(), ducks = [g(), g()];
   const limit = ctx.createDynamicsCompressor();
   limit.threshold.value = -6; limit.knee.value = 4; limit.ratio.value = 12; limit.attack.value = 0.002; limit.release.value = 0.12;
   // The compressor adds make-up gain by specification; this brings a loud peak back under full scale.
-  const out = g(0.7);
-  const roomIn = g(0.9), conv = ctx.createConvolver();
+  const out = g(0.7), conv = ctx.createConvolver();
   conv.normalize = false; conv.buffer = impulse(ctx, 1.5);
-  const roomOut = g(1);
-  roomIn.connect(conv); conv.connect(roomOut); roomOut.connect(duck);
-  sfx.connect(master); music.connect(duck); duck.connect(master); voice.connect(master);
+  sfxRoom.connect(conv); musicRoom.connect(ducks[1]); ducks[1].connect(conv); conv.connect(master);
+  sfx.connect(master); music.connect(ducks[0]); ducks[0].connect(master); voice.connect(master);
   master.connect(limit); limit.connect(out); out.connect(ctx.destination);
-  return { ctx, sfx, music, voice, duck, master, room: roomIn };
+  return { ctx, sfx, music, voice, master, sfxRoom, musicRoom, ducks };
+}
+
+export function applyLevels(m: Mixer, s: typeof audioSettings.value) {
+  const k = (v: number) => (Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0);
+  const set = (n: GainNode, v: number) => { try { n.gain.setTargetAtTime(v, m.ctx.currentTime, 0.03); } catch { n.gain.value = v; } };
+  set(m.master, s.muted ? 0 : 1); set(m.voice, k(s.voice) * TRIM.voice);
+  for (const n of [m.sfx, m.sfxRoom]) set(n, k(s.sfx) * TRIM.sfx);
+  for (const n of [m.music, m.musicRoom]) set(n, k(s.music) * TRIM.music);
 }
 
 let live: (Mixer & { ctx: AudioContext }) | null = null;
@@ -44,12 +52,7 @@ export function mixer(): (Mixer & { ctx: AudioContext }) | null {
     if (!C) { failed = true; return null; }
     const ctx = new C({ latencyHint: 'interactive' });
     live = buildMixer(ctx) as Mixer & { ctx: AudioContext };
-    effect(() => {
-      const s = audioSettings.value; if (!live) return;
-      const set = (n: GainNode, v: number) => { try { n.gain.setTargetAtTime(v, live!.ctx.currentTime, 0.03); } catch { n.gain.value = v; } };
-      const k = (v: number) => (Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0);
-      set(live.master, s.muted ? 0 : 1); set(live.sfx, k(s.sfx) * TRIM.sfx); set(live.music, k(s.music) * TRIM.music); set(live.voice, k(s.voice) * TRIM.voice);
-    });
+    effect(() => { const s = audioSettings.value; if (live) applyLevels(live, s); });
   } catch { failed = true; live = null; }
   return live;
 }
@@ -57,7 +60,7 @@ export function mixer(): (Mixer & { ctx: AudioContext }) | null {
 export const liveMixer = () => live;
 
 export function duckMusic(on: boolean) {
-  try { live?.duck.gain.setTargetAtTime(on ? DUCK : 1, live.ctx.currentTime, on ? 0.06 : 0.35); } catch { /* no audio */ }
+  try { if (live) for (const d of live.ducks) d.gain.setTargetAtTime(on ? DUCK : 1, live.ctx.currentTime, on ? 0.06 : 0.35); } catch { /* no audio */ }
 }
 
 let bound = false, blessed = false;

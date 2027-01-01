@@ -1,12 +1,48 @@
-// Audio API. Owned by the audio lane. Signatures are the contract; these bodies are placeholders.
-import { signal } from '@preact/signals';
+// Audio API. Owned by the audio lane. Signatures are the contract.
+// Nothing here ever throws or rejects: a browser without sound plays the same game in silence.
 import type { SfxName, WorldId } from '@/contract/types';
+import { audioSettings, liveMixer, mixer, unlock } from './context';
+import { current, halt, start, tuning } from './music';
+import { SCORES, type TrackId } from './scores';
+import { renderSfx } from './sfx';
+import { hasClip, preload, speak, stopVoice as stopSpeech } from './voice';
 
-export const audioSettings = signal({ sfx: 0.7, music: 0.35, voice: 1, muted: false });
+export { audioSettings };
 /** Call from the first user gesture. Safe to call more than once. */
-export function unlockAudio(): void {}
+export function unlockAudio(): void { unlock(); syncMusic(); }
+
 /** Speaks a glyph, word or sentence id. Resolves when it ends, or at once if nothing can play. Never rejects. */
-export async function say(_id: string, _opts: { slow?: boolean } = {}): Promise<void> {}
-export function stopVoice(): void {}
-export function sfx(_name: SfxName, _level = 0): void {}
-export const music = { play(_track: WorldId | 'home' | 'boss'): void {}, stop(): void {} };
+export async function say(id: string, opts: { slow?: boolean } = {}): Promise<void> { try { await speak(id, !!opts.slow); } catch { /* silence */ } }
+export function stopVoice(): void { stopSpeech(); }
+/** Optional: load clips for the coming screen so the first listen is immediate. */
+export function preloadVoice(ids: string[]): void { try { preload(ids); } catch { /* not needed */ } }
+/** True when a measured clip is shipped for this id, false when say() would use the device voice. */
+export const hasVoice = (id: string): boolean => hasClip(id);
+
+const last = new Map<string, number>();
+/** level: step for match, cascade, strokeOk and star; element for fuse (0 wood, 1 fire, 2 earth, 3 metal, 4 water). */
+export function sfx(name: SfxName, level = 0): void {
+  try {
+    const s = audioSettings.value; if (s.muted || !(s.sfx > 0)) return;
+    const m = mixer(); if (!m || m.ctx.state !== 'running') return;
+    const now = m.ctx.currentTime, key = `${name}${level}`; if (now - (last.get(key) ?? -1) < 0.03) return; last.set(key, now);
+    renderSfx(m, name, level, now + 0.004, tuning());
+  } catch { /* silence */ }
+}
+
+let wanted: TrackId | null = null;
+function syncMusic() {
+  try {
+    const s = audioSettings.value, on = wanted && !s.muted && s.music > 0, m = on ? mixer() : liveMixer();
+    if (!m) return; if (on) { if (current.id !== wanted) start(m, wanted!); } else halt(m);
+  } catch { /* silence */ }
+}
+let watching = false;
+export const music = {
+  /** Loops a track until another is asked for. Asking for the one already playing changes nothing. */
+  play(track: WorldId | 'home' | 'boss' | 'title' | 'scholar'): void {
+    if (!Object.hasOwn(SCORES, track)) return; wanted = track; syncMusic();
+    if (!watching) { watching = true; audioSettings.subscribe(() => syncMusic()); }
+  },
+  stop(): void { wanted = null; syncMusic(); },
+};
