@@ -1,0 +1,30 @@
+# Character cards
+
+The strokes of the real character are the object: 木 is a tree whose trunk, bough and roots are its four strokes. Nothing is drawn beside the character to explain it.
+
+## Layers, back to front
+1. `bg`: quiet painted ground.
+2. `fl`: flourish that springs from the strokes (leaves, spray, flames, loose sand). Behind the strokes.
+3. `fig`: the strokes as the object. The only layer that is measured as the character.
+4. `fr`: small front bits past stroke ends (grass at a root). At most 5% of stroke area may be covered.
+
+## Measures
+| | Meaning | Gate |
+|---|---|---|
+| M1 | true stroke area covered by the figure | at least 95% |
+| M2 | figure area beyond the true strokes plus 24 units | at most 30% |
+| M3 | same number of separate parts and holes as the true character | equal |
+| M4 | stroke edge samples with contrast of 2.5:1 or more | at least 95% |
+
+The numbers say the character is true and legible. They say nothing about beauty; people judge that.
+
+## Commands
+- `node tools/cards/glyphs.mjs 山水 out.png`: true strokes on a grid, numbered from 0.
+- `node tools/cards/render.mjs 山水 --px 700 --cols 2 --out f.png [--small] [--fig]`: look and measure. `--fig` shows the true outline in magenta and weak edges in red.
+- `node tools/cards/bake.mjs [chars]`: writes `src/cards/generated/<hex>.webp` (384 px) and `manifest.json`. It refuses a card that fails a gate.
+
+## Adding a card
+Add `window.Draw.字 = (K) => {...}` to a file in `tools/cards/draw/`, and paint with `K.on(layer, fn)`. Glyph space has y down, about 1024 wide. Start from `K.limb(strokeIndex)`, which grows an organic outline from the true stroke. Look at it large, then at 64 px, then bake.
+
+## API
+`Card({ id, size, title })`, `hasCard(id)`, `stagesOf(id)`. `stagesOf` returns picture and modern only, until older forms are redrawn and checked.
