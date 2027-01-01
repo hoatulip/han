@@ -67,7 +67,7 @@ async function check(name) {
       if (r.width < 43.5 || r.height < 43.5) o.push(`small ${e.className} ${Math.round(r.width)}x${Math.round(r.height)}`);
       if (r.left < -1 || r.right > innerWidth + 1) o.push(`cut ${e.className}`);
     }
-    for (const e of q('[data-primary],[data-next],[data-writer]')) {
+    for (const e of q('[data-primary],[data-next],[data-writer],[data-hint],[data-skip]')) {
       const r = e.getBoundingClientRect();
       if (r.bottom > innerHeight + 1 || r.top < 0) o.push(`off screen ${e.className} ${Math.round(r.bottom)}`);
     }
