@@ -121,7 +121,7 @@ Cards (72, painted by your own memory), gear (5), lands regaining colour, stars 
 | 4:15 | First board. A hand shows 日 beside 月. Fuse: 明 wakes on the brush with a full brushful | |
 | 4:45 | First cast. Every sun and moon lights up, and half the board falls | The wow |
 | 6:30 | Won with moves to spare. What you can now do | |
-| 7:00 | Lesson two: 人 口 大 小, and the first joke you can read in Chinese: 人小，口大。 | I understood that |
+| 7:00 | Lesson two: 人 口 大 小, and the first joke you can read in Chinese: 山大，人小。 | I understood that |
 | 10:30 | Second board: 水 is on your brush. Clean stopping point | One more? |
 
 ## Moments worth sharing

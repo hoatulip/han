@@ -115,9 +115,9 @@ describe('boss, brush and recall', { timeout: 60_000 }, () => {
     expect(lists.size).toBe(30);
   });
   it('a miss leads back to its moment in the story, and only to moments already reached', () => {
-    const at = (id: string) => allLevels.findIndex((l) => l.id === id), step = { id: 'x', kind: 'order', sentence: 'w1-s02', ask: 'meaning', options: [] } as unknown as Step;
+    const at = (id: string) => allLevels.findIndex((l) => l.id === id), step = { id: 'x', kind: 'order', sentence: 'w1-s01', ask: 'meaning', options: [] } as unknown as Step;
     expect(momentOf(step, at('w1-l2'))).toBeUndefined();
-    expect(momentOf(step, at('w1-l3'))?.sentence.id).toBe('w1-s02');
+    expect(momentOf(step, at('w1-l3'))?.sentence.id).toBe('w1-s01');
     const big = { id: 'y', kind: 'write', glyph: '大', mode: 'memory' } as unknown as Step; expect(momentOf(big, at('w3-l1'))?.sentence.tokens.join('')).toContain('大');
   });
   it('recall makes one step per due item, tolerates unknown ids, and stays short', () => {
