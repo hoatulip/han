@@ -34,7 +34,7 @@ export function AlbumScreen() {
           <header class="paper-head">
             <h1 class="hl-h1">{t('shell.scroll')}</h1>
             <p class="hl-body">{met === 0 ? t('shell.scrollEmpty') : t('shell.scrollCount', { n: met, all: taught.length })}</p>
-            {met > 0 && <p class="paper-level"><b>{t('shell.level', { n: level })}</b><span>{t('shell.levelNote')}</span></p>}
+            {level > 0 && <p class="paper-level"><b>{t('shell.level', { n: level })}</b><span>{t('shell.levelNote')}</span></p>}
             <span class="hl-progress" aria-hidden="true"><i style={{ width: `${(met / taught.length) * 100}%` }} /></span>
             {tools.length > 0 && <ul class="tools" aria-label={t('shell.tools')}>{tools.map((g) => <li key={g.id}><Gear id={g.id} size={54} /><b>{tl(g.name)}</b><small>{tl(g.effect)}</small></li>)}</ul>}
           </header>
