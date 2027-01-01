@@ -1,0 +1,29 @@
+# Decisions
+Newest last. Each can be reversed by the owner.
+
+**D-001 Web app first, native wrapper later.** Vite + Preact, installable, one-file build for sharing. Alternatives: Unity,
+React Native, Flutter. Reason: instantly playable on any phone, testable headlessly by the harness, can be wrapped with
+Capacitor for the stores. Reverse: engines are pure TypeScript and can move to another shell.
+
+**D-002 Name: Hanling 汉灵, "Han spirits".** In Sino-Vietnamese the same characters read "Hán linh", so the name already works for
+the second audience. A quick web search found no app with this name; that is not a trademark check.
+
+**D-003 The core mechanic is fusion.** Match three of a component to gather it; bring two parts of a character together
+(女 + 子) to fuse it into 好. The sticky loop and the learning goal are then the same action. Alternative: a generic
+match-three with quizzes between rounds. Rejected because the puzzle would teach nothing.
+
+**D-004 72 characters, 6 domains, 48 levels for the beta.** Chosen so that real sentences are possible from world 1 and nearly every
+fusion is a character worth knowing. List in `docs/CURRICULUM.md`.
+
+**D-005 Stroke data: Make Me a Hanzi via hanzi-writer-data** (Arphic Public License). Characters are drawn from the same outlines
+everywhere, so what learners read matches what they write.
+
+**D-006 Origin and story are separate fields, with a confidence label.** Picture mnemonics help memory but are often false history.
+
+**D-007 Voice is pre-generated with an open-licence model** and checked with speech recognition and pitch analysis, because device
+voices vary and a wrong tone teaches a wrong tone.
+
+**D-008 No lives, no purchases, no streak guilt.** Stickiness comes from the board, the collection and visible progress.
+
+**D-009 Vietnamese ships in the beta as a preview.** English is gated first, as requested. Vietnamese needs a native reviewer before it
+loses the preview label.

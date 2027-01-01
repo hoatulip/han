@@ -1,0 +1,102 @@
+[
+ {
+  "id": "w1",
+  "name": {
+   "en": "Valley of First Light",
+   "vi": "Thung lũng Ánh Sớm"
+  },
+  "domain": {
+   "en": "Nature",
+   "vi": "Thiên nhiên"
+  },
+  "blurb": {
+   "en": "Where the first spirits wake.",
+   "vi": "Nơi những tinh linh đầu tiên thức giấc."
+  },
+  "guardian": {
+   "en": "Seed",
+   "vi": "Mẫu"
+  },
+  "levels": [
+   {
+    "kind": "lesson",
+    "id": "w1-l1",
+    "world": "w1",
+    "lesson": 1,
+    "glyphs": [
+     "日",
+     "月",
+     "山",
+     "水"
+    ],
+    "words": [
+     "山水"
+    ],
+    "sentences": []
+   },
+   {
+    "kind": "puzzle",
+    "id": "w1-p1",
+    "world": "w1",
+    "index": 1,
+    "tiles": [
+     "日",
+     "月",
+     "山",
+     "水"
+    ],
+    "fusions": [
+     "明"
+    ],
+    "goals": [
+     {
+      "kind": "collect",
+      "id": "山",
+      "count": 9
+     },
+     {
+      "kind": "fuse",
+      "id": "明",
+      "count": 2
+     }
+    ],
+    "moves": 20,
+    "size": {
+     "cols": 6,
+     "rows": 7
+    },
+    "seed": 11
+   },
+   {
+    "kind": "brush",
+    "id": "w1-b1",
+    "world": "w1",
+    "glyphs": [
+     "日",
+     "月",
+     "山",
+     "水"
+    ]
+   },
+   {
+    "kind": "boss",
+    "id": "w1-boss",
+    "world": "w1",
+    "glyphs": [
+     "日",
+     "月",
+     "山",
+     "水",
+     "大"
+    ],
+    "words": [
+     "山水",
+     "大山"
+    ],
+    "sentences": [
+     "w1-s01"
+    ]
+   }
+  ]
+ }
+]

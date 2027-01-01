@@ -1,0 +1,16 @@
+[
+ {
+  "id": "topic-adj",
+  "tier": "entry",
+  "world": "w1",
+  "title": {
+   "en": "Thing + quality",
+   "vi": "Vật + tính chất"
+  },
+  "pattern": "Noun + Adjective",
+  "explain": {
+   "en": "No word for \"is\" here.",
+   "vi": "Giống tiếng Việt: không cần \"là\"."
+  }
+ }
+]

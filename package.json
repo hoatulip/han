@@ -1,0 +1,36 @@
+{
+  "name": "hanling",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 8070",
+    "build": "vite build",
+    "build:single": "SINGLE=1 vite build --outDir dist-single",
+    "preview": "vite preview --port 8071",
+    "types": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run types && npm run test",
+    "emu": "node tests/emu/run.mjs",
+    "sim": "node tools/sim.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/baloo-2": "^6.0.3",
+    "@fontsource-variable/nunito": "^6.0.2",
+    "@preact/signals": "^2.12.0",
+    "hanzi-writer": "^3.7.3",
+    "preact": "^11.3.0",
+    "ts-fsrs": "^5.4.2"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "hanzi-writer-data": "^2.0.1",
+    "jsdom": "^31.3.0",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

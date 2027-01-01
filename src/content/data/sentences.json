@@ -1,0 +1,20 @@
+[
+ {
+  "id": "w1-s01",
+  "tokens": [
+   "山",
+   "大",
+   "水",
+   "大"
+  ],
+  "end": "。",
+  "pinyin": "Shān dà shuǐ dà.",
+  "meaning": {
+   "en": "The mountain is big and the water is big.",
+   "vi": "Núi to, nước lớn."
+  },
+  "grammar": "topic-adj",
+  "world": "w1",
+  "lesson": 2
+ }
+]

@@ -1,0 +1,16 @@
+# Owner requests
+Every visible design choice traces to a line here. Intent is paraphrased.
+
+| Id | Ask | Status |
+|---|---|---|
+| O-1 | A language learning game: match-three stickiness, bite-sized course structure, quest map, attractive to Gen Z. | In progress |
+| O-2 | Radicals, characters and stroke practice with illustrated characters whose pictures evolve from oracle bone script (甲骨文). Hand-painted storybook feel. | In progress |
+| O-3 | Learn from alvations/numberics and alvations/melon-eight: how design, engineering and creative roles iterate through a harness. Include recall as a game feature. | In progress (docs/research/REFERENCES.md) |
+| O-4 | Rubrics from a created user panel decide when it is good enough. | In progress (harness/panel) |
+| O-5 | Teach by domain: words and sounds, reading, writing (proper strokes), then sentences with entry and intermediate syntax. | In progress |
+| O-6 | A principal computational linguist researches what works for children and adults, and that shapes the game. | In progress (docs/research) |
+| O-7 | Name along the lines of "Han". | Hanling 汉灵 (D-002) |
+| O-8 | Localise natively like melon-eight: English speakers first, then Vietnamese, then CJK targets for both, then expansion. | In progress |
+| O-9 | Run parallel lanes autonomously. Each lane pushes regularly: code, assets, research, docs, successes and failures. | In progress |
+| O-10 | Keep an audit trail so the process can be repeated and extended. Coordinator keeps the ledger here. | In progress |
+| O-11 | Iterate until the user panel is satisfied for a beta. | In progress |

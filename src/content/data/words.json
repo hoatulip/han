@@ -1,0 +1,31 @@
+[
+ {
+  "id": "大山",
+  "pinyin": "dà shān",
+  "meaning": {
+   "en": "big mountain",
+   "vi": "núi lớn"
+  },
+  "glyphs": [
+   "大",
+   "山"
+  ],
+  "world": "w1",
+  "lesson": 2
+ },
+ {
+  "id": "山水",
+  "pinyin": "shān shuǐ",
+  "meaning": {
+   "en": "landscape",
+   "vi": "phong cảnh sơn thủy"
+  },
+  "hanViet": "sơn thủy",
+  "glyphs": [
+   "山",
+   "水"
+  ],
+  "world": "w1",
+  "lesson": 1
+ }
+]

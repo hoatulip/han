@@ -1,0 +1,192 @@
+[
+ {
+  "id": "日",
+  "pinyin": "rì",
+  "tone": 4,
+  "meaning": {
+   "en": "sun, day",
+   "vi": "mặt trời, ngày"
+  },
+  "hanViet": "nhật",
+  "strokes": 4,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "A drawing of the sun with a mark inside.",
+   "vi": "Hình vẽ mặt trời có một nét bên trong."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Seed data.",
+   "vi": "Dữ liệu mẫu."
+  },
+  "world": "w1"
+ },
+ {
+  "id": "月",
+  "pinyin": "yuè",
+  "tone": 4,
+  "meaning": {
+   "en": "moon, month",
+   "vi": "mặt trăng, tháng"
+  },
+  "hanViet": "nguyệt",
+  "strokes": 4,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "A drawing of a crescent moon.",
+   "vi": "Hình vẽ trăng khuyết."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Seed data.",
+   "vi": "Dữ liệu mẫu."
+  },
+  "world": "w1"
+ },
+ {
+  "id": "山",
+  "pinyin": "shān",
+  "tone": 1,
+  "meaning": {
+   "en": "mountain",
+   "vi": "núi"
+  },
+  "hanViet": "sơn",
+  "strokes": 3,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "Three peaks.",
+   "vi": "Ba đỉnh núi."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Seed data.",
+   "vi": "Dữ liệu mẫu."
+  },
+  "world": "w1"
+ },
+ {
+  "id": "水",
+  "pinyin": "shuǐ",
+  "tone": 3,
+  "meaning": {
+   "en": "water",
+   "vi": "nước"
+  },
+  "hanViet": "thủy",
+  "strokes": 4,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "A flowing stream.",
+   "vi": "Dòng nước chảy."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Seed data.",
+   "vi": "Dữ liệu mẫu."
+  },
+  "world": "w1"
+ },
+ {
+  "id": "木",
+  "pinyin": "mù",
+  "tone": 4,
+  "meaning": {
+   "en": "tree, wood",
+   "vi": "cây, gỗ"
+  },
+  "hanViet": "mộc",
+  "strokes": 4,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "A tree with roots and branches.",
+   "vi": "Cây có rễ và cành."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Seed data.",
+   "vi": "Dữ liệu mẫu."
+  },
+  "world": "w1"
+ },
+ {
+  "id": "大",
+  "pinyin": "dà",
+  "tone": 4,
+  "meaning": {
+   "en": "big",
+   "vi": "to, lớn"
+  },
+  "hanViet": "đại",
+  "strokes": 3,
+  "kind": "pictograph",
+  "parts": [],
+  "origin": {
+   "en": "A person with arms spread.",
+   "vi": "Người dang tay."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Seed data.",
+   "vi": "Dữ liệu mẫu."
+  },
+  "world": "w1"
+ },
+ {
+  "id": "明",
+  "pinyin": "míng",
+  "tone": 2,
+  "meaning": {
+   "en": "bright",
+   "vi": "sáng"
+  },
+  "hanViet": "minh",
+  "strokes": 8,
+  "kind": "compound",
+  "parts": [
+   "日",
+   "月"
+  ],
+  "origin": {
+   "en": "Sun or window beside the moon.",
+   "vi": "Mặt trời hoặc cửa sổ cạnh mặt trăng."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Seed data.",
+   "vi": "Dữ liệu mẫu."
+  },
+  "world": "w1"
+ },
+ {
+  "id": "林",
+  "pinyin": "lín",
+  "tone": 2,
+  "meaning": {
+   "en": "forest",
+   "vi": "rừng"
+  },
+  "hanViet": "lâm",
+  "strokes": 8,
+  "kind": "compound",
+  "parts": [
+   "木",
+   "木"
+  ],
+  "origin": {
+   "en": "Two trees.",
+   "vi": "Hai cây."
+  },
+  "originConfidence": "attested",
+  "story": {
+   "en": "Seed data.",
+   "vi": "Dữ liệu mẫu."
+  },
+  "world": "w1"
+ }
+]
