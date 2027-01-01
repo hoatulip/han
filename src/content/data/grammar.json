@@ -1,16 +1,282 @@
 [
  {
+  "id": "adj-noun",
+  "tier": "entry",
+  "world": "w1",
+  "title": {
+   "en": "Describing a thing",
+   "vi": "Tính từ đứng trước"
+  },
+  "pattern": "Adjective + Noun",
+  "explain": {
+   "en": "Same order as English: 大山 is \"big mountain\". There is no \"a\", no \"the\" and no plural ending, so 大山 can be one mountain or many.",
+   "vi": "Ngược với tiếng Việt: tiếng Trung đặt từ bổ nghĩa trước danh từ. \"Núi lớn\" là 大山 (lớn + núi). Từ Hán Việt cũng theo trật tự này, như \"đại dương\", \"tiểu học\"."
+  }
+ },
+ {
   "id": "topic-adj",
   "tier": "entry",
   "world": "w1",
   "title": {
-   "en": "Thing + quality",
-   "vi": "Vật + tính chất"
+   "en": "Thing + quality, in pairs",
+   "vi": "Núi thì to, người thì nhỏ"
   },
-  "pattern": "Noun + Adjective",
+  "pattern": "Noun + Adjective, Noun + Adjective",
   "explain": {
-   "en": "No word for \"is\" here.",
-   "vi": "Giống tiếng Việt: không cần \"là\"."
+   "en": "No \"is\" here. 山大 already says \"the mountain is big\". Bare like this it sounds like a comparison, so it often comes in pairs: 山大，人小。",
+   "vi": "Giống tiếng Việt, không cần \"là\". Nhưng tính từ đứng một mình nghe như đang so sánh, nên thường đi thành cặp: 山大，人小。 Chú ý trật tự: 大山 là \"núi lớn\", còn 山大 là \"núi thì lớn\"."
+  }
+ },
+ {
+  "id": "shi",
+  "tier": "entry",
+  "world": "w2",
+  "title": {
+   "en": "A is B",
+   "vi": "A là B"
+  },
+  "pattern": "A + 是 + B",
+  "explain": {
+   "en": "是 links two nouns: 你是好人。 It never changes: am, is and are are all 是. Do not use it before an adjective: \"I am fine\" is 我很好. For close family, \"my\" needs no extra word: 我妈妈.",
+   "vi": "是 giống \"là\", nối hai danh từ. Nhưng tiếng Trung dùng 我 và 你 với mọi người, nên mẹ có thể nói với con: 我是你妈妈。 Chú ý 我妈妈 là \"mẹ tôi\": \"tôi\" đứng trước \"mẹ\"."
+  }
+ },
+ {
+  "id": "hen-adj",
+  "tier": "entry",
+  "world": "w2",
+  "title": {
+   "en": "Saying what something is like",
+   "vi": "Tả tính chất với 很"
+  },
+  "pattern": "Subject + 很 + Adjective",
+  "explain": {
+   "en": "Put 很 where English has \"is\": 我家很小。 It is a soft link here, not a strong \"very\". Without it, the sentence sounds like a comparison. For strong feeling, use 好: 你家好大！ \"Your home is so big!\"",
+   "vi": "Tiếng Việt nói \"Nhà tôi nhỏ\", tiếng Trung thường thêm 很: 我家很小。 很 ở đây rất nhẹ, không mạnh bằng \"rất\". Bỏ 很 đi, câu nghe như đang so sánh. Muốn cảm thán thì dùng 好: 你家好大！ \"Nhà bạn to quá!\""
+  }
+ },
+ {
+  "id": "bu-neg",
+  "tier": "entry",
+  "world": "w2",
+  "title": {
+   "en": "Saying no with 不",
+   "vi": "Phủ định với 不"
+  },
+  "pattern": "不 + Verb / Adjective",
+  "explain": {
+   "en": "Put 不 right before the verb or adjective. Chinese has no helper like \"do\" or \"does\": 我不喝茶。 is word for word \"I not drink tea\". With 是 it makes 不是, \"is not\".",
+   "vi": "不 đứng ngay trước động từ hoặc tính từ, giống \"không\": 我不喝茶。 là \"Tôi không uống trà\". Với 是 chỉ cần 不是, không thêm chữ nào cho \"phải\" trong \"không phải là\"."
+  }
+ },
+ {
+  "id": "a-not-a",
+  "tier": "intermediate",
+  "world": "w2",
+  "title": {
+   "en": "Is it or isn't it?",
+   "vi": "Có to không?"
+  },
+  "pattern": "A + 不 + A？",
+  "explain": {
+   "en": "Ask by offering both answers: 大不大？ is \"big or not big?\" To answer, repeat the word: 大 or 不大. Chinese has no single word that always means \"yes\".",
+   "vi": "Hỏi bằng cách nêu cả hai khả năng: 大不大？ là \"có to không?\". Tiếng Việt để \"không\" ở cuối câu, tiếng Trung kẹp 不 vào giữa rồi lặp lại từ. Trả lời bằng chính từ đó: 大 hoặc 不大."
+  }
+ },
+ {
+  "id": "num-measure",
+  "tier": "entry",
+  "world": "w3",
+  "title": {
+   "en": "Counting things",
+   "vi": "Đếm đồ vật, đếm người"
+  },
+  "pattern": "Number + Measure word + Noun",
+  "explain": {
+   "en": "Like \"two sheets of paper\", but for everything: a measure word always stands between number and noun. 个 is the general one. Count with 二, but say 两 for two of something: 两个人.",
+   "vi": "Trật tự giống tiếng Việt, nhưng lượng từ là bắt buộc, kể cả khi đếm người: \"hai người\" phải nói là 两个人. Một chữ \"hai\" chia thành hai: đếm số dùng 二, đi với lượng từ dùng 两."
+  }
+ },
+ {
+  "id": "verb-object",
+  "tier": "entry",
+  "world": "w3",
+  "title": {
+   "en": "Who does what",
+   "vi": "Ai làm gì"
+  },
+  "pattern": "Subject + Verb + Object",
+  "explain": {
+   "en": "Same order as English: 我喝茶。 The verb never changes its form. One surprise: how you do it comes before the verb. \"I drink tea by myself\" is 我一个人喝茶。",
+   "vi": "Trật tự giống tiếng Việt: 我喝茶。 Nhưng cách thức phải đứng trước động từ: \"Tôi uống trà một mình\" là 我一个人喝茶。, \"một mình\" nhảy lên trước \"uống\"."
+  }
+ },
+ {
+  "id": "ma-question",
+  "tier": "entry",
+  "world": "w3",
+  "title": {
+   "en": "Yes or no questions",
+   "vi": "Câu hỏi với 吗"
+  },
+  "pattern": "Statement + 吗？",
+  "explain": {
+   "en": "Say the statement and add 吗. The word order does not move and there is no \"do\": 你喝茶。 becomes 你喝茶吗？ Use 吗 or the A 不 A pattern, never both.",
+   "vi": "Giữ nguyên câu kể, thêm 吗 vào cuối, gần giống \"à?\" nhưng trung tính. \"Bạn có uống trà không?\" là 你喝茶吗？, không cần chữ nào cho \"có\". Đã hỏi kiểu 喝不喝 thì không thêm 吗."
+  }
+ },
+ {
+  "id": "you-have",
+  "tier": "entry",
+  "world": "w3",
+  "title": {
+   "en": "To have, there is",
+   "vi": "Có"
+  },
+  "pattern": "Someone + 有 + Thing",
+  "explain": {
+   "en": "有 is \"have\": 我家有三口人。 (口 counts the people in a household.) With nobody in front it is \"there is\": 有人吗？ For \"not have\", 有 takes 没, never 不. You will meet 没 later.",
+   "vi": "有 giống \"có\", cả sở hữu (我家有三口人。) lẫn tồn tại (有人吗？). 口 là lượng từ đếm người trong nhà. Nhưng \"có\" trong \"Bạn có uống trà không?\" không dịch là 有. Phủ định của 有 dùng 没, không dùng 不."
+  }
+ },
+ {
+  "id": "verb-verb",
+  "tier": "entry",
+  "world": "w3",
+  "title": {
+   "en": "Want to, love to",
+   "vi": "Muốn làm, thích làm"
+  },
+  "pattern": "Subject + 要 / 爱 + Verb",
+  "explain": {
+   "en": "Put 要 (want) straight before another verb. English needs \"to\", Chinese does not: 我要喝茶。 爱 (love) works the same way: 猫爱吃鱼。 要 is direct, closer to \"I want\" than \"I would like\".",
+   "vi": "Giống tiếng Việt: ghép thẳng hai động từ. 我要喝茶。 là \"Tôi muốn uống trà\". 爱 trước động từ nghĩa là \"thích, hay\": 猫爱吃鱼。 là \"Mèo thích ăn cá\". 要 nghe khá dứt khoát."
+  }
+ },
+ {
+  "id": "zhi-measure",
+  "tier": "entry",
+  "world": "w4",
+  "title": {
+   "en": "Counting animals",
+   "vi": "Đếm con vật"
+  },
+  "pattern": "Number + 只 + Animal",
+  "explain": {
+   "en": "Cats, dogs, birds and sheep are counted with 只, not 个: 一只猫, 两只鸟. English \"a cat\" often becomes 一只猫. Horses and fish have their own measure words, which come later.",
+   "vi": "只 giống \"con\" trong \"một con mèo\": 一只猫. Nhưng 只 không dùng cho mọi loài: cá và ngựa có lượng từ riêng. Khi không đếm, tiếng Việt vẫn nói \"con mèo\", còn tiếng Trung chỉ nói 猫."
+  }
+ },
+ {
+  "id": "place-you",
+  "tier": "intermediate",
+  "world": "w5",
+  "title": {
+   "en": "There is something somewhere",
+   "vi": "Ở đâu có gì"
+  },
+  "pattern": "Place + 有 + Thing",
+  "explain": {
+   "en": "Start with the place: 门口有一只猫。 \"There is a cat at the door.\" No \"there\", no \"at\". This introduces something new. If you both know which cat, say 猫在门口。",
+   "vi": "Giống tiếng Việt, nơi chốn đứng đầu: 门口有一只猫。 Nhưng 上 đứng sau danh từ: \"trên núi\" là 山上 (núi + trên). Câu này giới thiệu điều mới. Khi đã biết con mèo nào thì nói 猫在门口。"
+  }
+ },
+ {
+  "id": "zai-place",
+  "tier": "intermediate",
+  "world": "w5",
+  "title": {
+   "en": "Being and doing somewhere",
+   "vi": "Ở đâu, làm gì ở đâu"
+  },
+  "pattern": "Subject + 在 + Place (+ Verb)",
+  "explain": {
+   "en": "在 already means \"be at\", so no 是: 妈妈在家。 When there is an action too, the place goes before the verb, the opposite of English: 我在家学中文。 \"I study Chinese at home.\"",
+   "vi": "在 giống \"ở\": 妈妈在家。 Chỗ dễ sai: khi có hành động, nơi chốn phải đứng trước động từ. \"Tôi học tiếng Trung ở nhà\" là 我在家学中文。 Đừng để 在家 ở cuối câu."
+  }
+ },
+ {
+  "id": "go-place",
+  "tier": "intermediate",
+  "world": "w5",
+  "title": {
+   "en": "Going places",
+   "vi": "Đi, về, lên, xuống"
+  },
+  "pattern": "去 / 回 / 上 / 下 + Place (+ Verb)",
+  "explain": {
+   "en": "These verbs take the place directly, with no \"to\": 去中国, 回家, 上山. Add a second verb to say why: 我去中国学中文。 Say things in the order they happen: first go, then study.",
+   "vi": "Giống tiếng Việt: 去中国 \"đi Trung Quốc\", 回家 \"về nhà\", 上车 \"lên xe\". Muốn nêu mục đích thì thêm động từ phía sau: 我去中国学中文。 Không cần từ nào cho \"để\"."
+  }
+ },
+ {
+  "id": "time-first",
+  "tier": "intermediate",
+  "world": "w6",
+  "title": {
+   "en": "When comes early",
+   "vi": "Thời gian đứng trước"
+  },
+  "pattern": "Time + Subject + Verb / Subject + Time + Verb",
+  "explain": {
+   "en": "Time words go before the verb, never at the end. \"I'm going tomorrow\" is 明天我去 or 我明天去. Both are right. Dates run from big to small: 二月一日 is month, then day.",
+   "vi": "Tiếng Việt nói được cả \"Mai tôi đi\" lẫn \"Tôi đi ngày mai\". Tiếng Trung chỉ đặt thời gian trước động từ: 明天我去 hoặc 我明天去. Ngày tháng nói từ lớn đến nhỏ: 二月一日 là \"ngày 1 tháng 2\"."
+  }
+ },
+ {
+  "id": "de-link",
+  "tier": "entry",
+  "world": "w6",
+  "title": {
+   "en": "Whose is it?",
+   "vi": "Của ai?"
+  },
+  "pattern": "Owner + 的 + Thing",
+  "explain": {
+   "en": "的 works like the 's in \"Mum's tea\": 妈妈的茶. 我的 is both \"my\" and \"mine\". The owner always comes first. With family and home you can leave 的 out: 我妈妈, 我家.",
+   "vi": "的 gần với \"của\" nhưng trật tự đảo ngược, chủ sở hữu đứng trước: \"con mèo của tôi\" là 我的猫. Với người thân và nhà mình, có thể bỏ 的: 我妈妈, 我家, cũng như \"mẹ tôi\", \"nhà tôi\"."
+  }
+ },
+ {
+  "id": "le-new",
+  "tier": "intermediate",
+  "world": "w6",
+  "title": {
+   "en": "Something changed",
+   "vi": "Rồi!"
+  },
+  "pattern": "Sentence + 了 / Verb + 了",
+  "explain": {
+   "en": "了 is not \"-ed\". At the end of a sentence it says something changed: 下雨了！ It was dry, now it is raining. Right after a verb it says the action is complete: 我学了一年中文。",
+   "vi": "了 ở cuối câu giống \"rồi\": 下雨了！ \"Mưa rồi!\". 了 ngay sau động từ báo việc đã trọn vẹn: 我学了一年中文。 Gần với \"đã\", nhưng \"đã\" đứng trước động từ, còn 了 đứng sau."
+  }
+ },
+ {
+  "id": "hui-xiang",
+  "tier": "intermediate",
+  "world": "w6",
+  "title": {
+   "en": "Will, would like to",
+   "vi": "Sẽ, muốn"
+  },
+  "pattern": "会 / 想 + Verb",
+  "explain": {
+   "en": "会 before a verb says what will happen: 明天会下雨。 想 says what you would like to do: 我想去中国。 It is softer than 要. Both have other meanings that you will meet later.",
+   "vi": "会 trước động từ giống \"sẽ\": 明天会下雨。 想 là \"muốn\", nhẹ nhàng hơn 要: 我想去中国。 Hai chữ này còn nghĩa khác (\"biết làm\", \"nhớ\"), bạn sẽ gặp sau."
+  }
+ },
+ {
+  "id": "he-and",
+  "tier": "entry",
+  "world": "w6",
+  "title": {
+   "en": "And, with",
+   "vi": "Và, với"
+  },
+  "pattern": "Noun + 和 + Noun",
+  "explain": {
+   "en": "和 joins nouns: 猫和狗, 我和妈妈. It does not join two sentences the way \"and\" does. There a comma is enough: 我喝茶，妈妈喝水。",
+   "vi": "和 vừa là \"và\" vừa là \"với\", nhưng chỉ nối danh từ: 猫和狗, 我和妈妈. Nối hai câu thì không dùng 和, chỉ cần dấu phẩy: 我喝茶，妈妈喝水。"
   }
  }
 ]

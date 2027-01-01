@@ -59,7 +59,7 @@ export interface Sentence {
   lesson: 1 | 2 | 3;
 }
 
-export type GoalKind = 'collect' | 'fuse' | 'score';
+export type GoalKind = 'collect' | 'fuse' | 'score' | 'mist';
 export interface PuzzleGoal { kind: GoalKind; id?: string; count: number }
 
 export interface LessonLevel { kind: 'lesson'; id: string; world: WorldId; lesson: 1 | 2 | 3; glyphs: string[]; words: string[]; sentences: string[] }
@@ -68,6 +68,10 @@ export interface PuzzleLevel {
   tiles: string[];            // 4 to 6 glyph ids that fall on the board
   fusions: string[];          // glyph ids that can be made here by joining their parts
   goals: PuzzleGoal[]; moves: number; size: { cols: number; rows: number }; seed: number;
+  /** Up to 3 characters lending a power, in order. One that is also in `fusions` starts asleep and wakes when first made. */
+  helpers?: string[];
+  /** The Blank on the board, one number per cell, row by row: 0 clear, 1 thin, 2 thick. */
+  mist?: number[];
 }
 export interface BrushLevel { kind: 'brush'; id: string; world: WorldId; glyphs: string[] }
 export interface BossLevel { kind: 'boss'; id: string; world: WorldId; glyphs: string[]; words: string[]; sentences: string[] }
@@ -90,4 +94,33 @@ export interface ScreenProps<L extends Level = Level> { level: L; onDone: (r: Le
 
 export type SfxName =
   | 'tap' | 'swap' | 'badSwap' | 'match' | 'cascade' | 'fuse' | 'special' | 'correct' | 'wrong'
-  | 'strokeOk' | 'strokeMiss' | 'charDone' | 'star' | 'win' | 'lose' | 'unlock' | 'page';
+  | 'strokeOk' | 'strokeMiss' | 'charDone' | 'star' | 'win' | 'lose' | 'unlock' | 'page' | 'ink' | 'cast' | 'tell';
+
+// ---------- story (docs/STORY.md) ----------
+/** 'guardian' is the guardian of the beat's own world. 'guardian-w1' is that guardian visiting another world. A glyph id speaks as that character. */
+export type Speaker = 'mo' | 'dot' | 'jing' | 'bai' | 'weaver' | 'guardian' | `guardian-${WorldId}` | (string & {});
+export interface StoryLine {
+  who: Speaker;
+  text: L10n;                 // what the learner reads. With `zh`, it carries the meaning of the sentence
+  zh?: string;                // sentence id, already taught here. Shown large above the text and spoken
+  mood?: 'idle' | 'happy' | 'wow' | 'sad' | 'sleepy';
+}
+export interface StoryBeat {
+  id: string;                 // "w2-after-b1"
+  world: WorldId;
+  when: 'arrive' | `after:${string}` | 'boss-intro' | 'boss-outro';
+  lines: StoryLine[];
+}
+
+// ---------- guardians ----------
+export type BossTask = 'hear-glyph' | 'hear-word' | 'hear-sentence' | 'build' | 'build-by-ear' | 'gap' | 'peek' | 'peek-pair' | 'missing' | 'reunion';
+export type GearId = 'inkstone' | 'inkstick' | 'ladle' | 'whisker' | 'paper';
+export interface BossSpec {
+  world: WorldId;
+  who: Speaker;
+  bleached: string;           // the character that was washed away
+  pattern: { name: L10n; tell: L10n; task: BossTask; beats: number };
+  twist: { task: BossTask; beats: number; line: StoryLine };
+  finale: { glyph: string; frame?: string; lines: StoryLine[] };
+  gift?: { id: GearId; name: L10n; effect: L10n };
+}

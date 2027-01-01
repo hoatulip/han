@@ -23,3 +23,4 @@ Every visible design choice traces to a line here. Intent is paraphrased.
 | O-18 | A story with coherent progress, protagonist, antagonist, and bosses. | In progress (docs/STORY.md) |
 | O-19 | The picture must fit the character's shape, not sit behind it. A linguist who knows oracle bone script and a creative director iterate until panel, linguist and style checks reach 95 percent. | In progress (harness/panel/ART-LOOP.md) |
 | O-20 | Publish the first beta as a GitHub Pages site. | Workflow ready on the shell lane, waiting for the gate |
+| O-21 | The anime and painted-film style must itself pass. | In progress (checks F1 to F7, harness/panel/ART-LOOP.md) |
