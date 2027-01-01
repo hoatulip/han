@@ -1,10 +1,11 @@
 // Art API. Owned by the art lane. Signatures are the contract.
 import './tokens.css';
 import './art.css';
-import type { WorldId } from '@/contract/types';
+import type { Speaker, WorldId } from '@/contract/types';
 import type { JSX } from 'preact';
 import { Card } from '@/cards';
 import { glyphOnPage } from './kit';
+import { Painted } from './painted';
 import { tileUri } from './tiles';
 import icons from './generated/icons.json';
 
@@ -34,9 +35,28 @@ export function TileArt(p: { id: string; size?: number }): JSX.Element {
 export function Scene(p: { world: WorldId | 'home' | 'title'; dim?: boolean }): JSX.Element {
   return <div data-scene={p.world} style={{ position: 'absolute', inset: 0, background: 'linear-gradient(#bfe3e0,#f6efcf)' }} />;
 }
-/** The player's companion, an original character. */
-export function Companion(p: { mood?: Mood; size?: number }): JSX.Element {
-  return <span data-mood={p.mood ?? 'idle'} style={{ fontSize: `${(p.size ?? 96) * 0.7}px` }}>灵</span>;
+/** Dot, the river otter whose tail is a brush. */
+export function Companion(p: { mood?: Mood; size?: number; running?: boolean }): JSX.Element {
+  return <Painted name={`dot-${p.running ? 'run' : p.mood ?? 'idle'}`} size={p.size ?? 96} live />;
+}
+/** Mo, the hero, with a brush as tall as they are. Feet stay in place from pose to pose. */
+export function Hero(p: { pose?: 'idle' | 'stand' | 'walk' | 'cast' | 'hurt' | 'cheer'; size?: number }): JSX.Element {
+  return <Painted name={`mo-${!p.pose || p.pose === 'stand' ? 'idle' : p.pose}`} size={p.size ?? 160} live />;
+}
+/** Mo and Dot together. `pale` is the moment after a splash from the Blank. */
+export function Traveller(p: { pose?: 'walk' | 'ready' | 'write' | 'cheer'; pale?: boolean; size?: number }): JSX.Element {
+  return <Painted name={`pair-${p.pose ?? 'ready'}`} size={p.size ?? 180} live pale={p.pale ? 1 : 0} />;
+}
+/** Master Bai, the Pale Scholar. */
+export function Villain(p: { mood?: 'calm' | 'angry' | 'hurt'; size?: number }): JSX.Element {
+  return <Painted name={`bai-${p.mood ?? 'calm'}`} size={p.size ?? 200} live />;
+}
+const faces: Record<string, string> = { hero: 'mo', otter: 'dot', companion: 'dot', scholar: 'bai', villain: 'bai', moss: 'w1', ember: 'w2', ladle: 'w3', tabby: 'w4', crane: 'w5', w6: 'bai' };
+/** Head and shoulders for the dialogue box. `who`: mo, dot, jing, bai, weaver, guardian (with `world`) or guardian-w1 to guardian-w6. */
+export function Portrait(p: { who: Speaker; mood?: Mood; size?: number; world?: WorldId }): JSX.Element {
+  const raw = p.who === 'guardian' ? p.world ?? 'w1' : p.who.replace(/^guardian-/, ''), id = faces[raw] ?? raw, m = p.mood ?? 'idle';
+  const mood = id[0] === 'w' && id.length === 2 ? (m === 'happy' || m === 'sleepy' ? 'calm' : 'troubled') : id === 'bai' && (m === 'happy' || m === 'sleepy') ? 'idle' : m;
+  return <Painted name={`face-${id}-${mood}`} size={p.size ?? 96} cls="hl-face" />;
 }
 /** The boss of each world. `hp` runs 1 to 0. */
 export function Guardian(p: { world: WorldId; hp: number; mood?: Mood; size?: number }): JSX.Element {

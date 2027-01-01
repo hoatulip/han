@@ -14,7 +14,7 @@ export const clipStrokes = (id, c, i) => `<clipPath id="${id}">${(i == null ? gl
 export const defs = defs0.replace('</defs>', `
 <filter id="edge" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
 <filter id="b2"><feGaussianBlur stdDeviation="2"/></filter><filter id="b7" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
-<filter id="figgrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".022 .05" numOctaves="4" seed="8" result="n"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .84  0 .22 0 0 -.1" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter></defs>`);
+<filter id="figgrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".42" numOctaves="2" seed="8" result="n"/><feColorMatrix in="n" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .84  0 .3 0 0 -.115" result="m"/><feComposite in="m" in2="SourceAlpha" operator="in" result="g"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="g"/></feMerge></filter></defs>`);
 
 const f1 = n => Math.round(n * 10) / 10;
 export const P = s => typeof s !== 'string' ? s : s.trim().split(/\s+/).map(t => { const c = t.endsWith('!'), [x, y] = (c ? t.slice(0, -1) : t).split(',').map(Number); return { x, y, c }; });
@@ -60,7 +60,7 @@ export const flow = (pts, n = 60) => { const q = P(pts), out = []; for (let i = 
 /** A strip of paper in the wind: it turns as it goes, so we see its face, its edge, then its back. */
 export function paper(pts, w, { turns = 1.5, phase = 0, face = '#f8f2e4', back = '#c9bfce', shade = '#ddd3d6', edgeC = '#8f8798', n = 90 } = {}) {
   const c = flow(pts, n), L = [], R = [], S = [];
-  c.forEach(([x, y], i) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, t = i / (n - 1), ph = phase + t * turns * Math.PI, W = w * (.45 + .55 * Math.sin(Math.min(1, t * 1.25) * Math.PI * .62)) / 2, s = Math.cos(ph), sk = Math.sin(ph) * .35; const ox = (-dy / l) * s + dx / l * sk, oy = dx / l * s + dy / l * sk; L.push([x + ox * W, y + oy * W]); R.push([x - ox * W, y - oy * W]); S.push(s); });
+  c.forEach(([x, y], i) => { const a = c[Math.max(0, i - 1)], b = c[Math.min(n - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, t = i / (n - 1), ph = phase + t * turns * Math.PI, W = w * (.5 + .5 * Math.sin(Math.min(1, t * 1.6) * Math.PI / 2)) * (t > .62 ? Math.pow(Math.cos((t - .62) / .38 * Math.PI / 2), .8) * .97 + .03 : 1) / 2, s = Math.cos(ph), sk = Math.sin(ph) * .35; const ox = (-dy / l) * s + dx / l * sk, oy = dx / l * s + dy / l * sk; L.push([x + ox * W, y + oy * W]); R.push([x - ox * W, y - oy * W]); S.push(s); });
   const poly = (i, j, k0, k1) => { const at2 = (i, k) => [L[i][0] + (R[i][0] - L[i][0]) * k, L[i][1] + (R[i][1] - L[i][1]) * k].map(v => v.toFixed(1)).join(' '); const A = [], B = []; for (let m = i; m <= j; m++) { A.push(at2(m, k0)); B.unshift(at2(m, k1)); } return 'M' + [...A, ...B].join('L') + 'Z'; };
   const runs = []; let i0 = 0; for (let i = 1; i < n; i++) if (Math.sign(S[i]) !== Math.sign(S[i0]) || i === n - 1) { runs.push([i0, i, S[i0] > 0]); i0 = i; }
   runs.sort((a, b) => a[2] - b[2]);

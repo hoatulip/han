@@ -25,8 +25,8 @@ export function scholarHead(mood = 'calm') {
 const scraps = (seed, n, x0, y0, w, h) => { const r = rng(seed); return Array.from({ length: n }, () => { const x = x0 + r() * w, y = y0 + r() * h, s = 5 + r() * 15, a = r() * 180; return at(form(`${-s},${-s * .5}! ${s},${-s * .7}! ${s * .9},${s * .6}! ${-s * .8},${s * .5}!`, '#f6f0e2', { dark: '#cfc6cf', line: '#8f8798', sh: [-2, -3], ln: 1 }), x, y, 1, a); }).join(''); };
 /** Long-fingered hand. */
 const hand = (x, y, r, f = 1) => at([['4,-4 14,-20 16,-42', 7], ['9,-2 22,-16 28,-36', 7], ['12,3 27,-7 36,-22', 6.4]].map(([p, w]) => form(rib(p, [w, w * .9, w * .4]), C.skin, { dark: C.skinD, line: '#6f5f72', sh: [-2, -1], ln: 1.3 })).join('') + form('-10,-8 4,-10 15,0 12,11 -6,12', C.skin, { dark: C.skinD, line: '#6f5f72', sh: [-3, -3] }) + form(rib('-4,-6 -4,-18 2,-30', [7, 6, 3]), C.skin, { dark: C.skinD, line: '#6f5f72', sh: [-1, -1], ln: 1.3 }), x, y, 1, r, f);
-/** Bamboo-slip scraper: the small ring-ended knife scribes used to shave off mistakes. */
-const knife = (x, y, r) => at(`<circle cx="0" cy="40" r="11" fill="none" stroke="#6b6474" stroke-width="5.5"/>` + form('-5,30 5,30 6,-20 -6,-20', C.in, { dark: C.inD, sh: [-4, 0] }) + form('-7,-20 7,-20 9,-96 2,-128! -8,-100', '#dfe5ea', { dark: '#9aa3b5', line: '#565b70', sh: [-7, 0] }), x, y, 1, r);
+/** A scraper for lifting ink off paper: a stubby wooden handle and a short, broad, round-ended blade, with curls of shaved paper. */
+const knife = (x, y, r) => at(form('-9,46 9,46 11,20 8,-8 -8,-8 -11,20', '#a8703f', { dark: '#6b4030', line: '#4a2c2c', sh: [-6, 0], in: line('-10,30 10,30', '#cf4630', 5) }) + form('-9,-6! 9,-6! 11,-18! 21,-26! 23,-74! -23,-74! -21,-26! -11,-18!', '#c3ccd6', { dark: '#8c97aa', line: '#4e5468', sh: [-12, 0] }) + shape('-23,-76! 23,-76! 23,-70! -23,-70!', '#f4f6f8'), x, y, 1, r);
 export function scholar(mood = 'calm', o = {}) {
   const a = mood === 'angry', h = mood === 'hurt';
   // facing left: body is drawn mirrored for the head only
