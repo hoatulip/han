@@ -24,7 +24,7 @@ export interface Audit { label: string; lines: Record<string, Line>; screens: Re
 
 export const LABEL = 'Model-written and model-scored. No native speaker has reviewed this yet.';
 export const GATE = { line: 85, mean: 92, screen: 88, screenMean: 91 };
-const FILE = fileURLToPath(new URL('./l10n/vi.json', import.meta.url));
+const FILE = 'tools/content/l10n/vi.json'; // run from the root of the repository, like the validator
 
 /** Every Vietnamese string of the content, with a key that survives reordering. */
 export function strings(): Map<string, L10n> {
@@ -55,7 +55,7 @@ export function screens(): Map<string, { keys: string[]; text: string }> {
   for (const w of worlds) {
     build(w.id, (['name', 'domain', 'blurb', 'guardian'] as const).map((f) => `world:${w.id}:${f}`), (k) => k);
     // The whole chapter in playing order, with who speaks: the only way to hear whether the voices and the pronouns hold.
-    const who = new Map(storyBeats.flatMap((b) => b.lines.map((l, i) => [`story:${b.id}:${i + 1}`, `${b.when} ${l.who}${l.zh ? ` ${sentenceText(getSentence(l.zh))}` : ''}`] as const)));
+    const who = new Map<string, string>(storyBeats.flatMap((b) => b.lines.map((l, i) => [`story:${b.id}:${i + 1}`, `${b.when} ${l.who}${l.zh ? ` ${sentenceText(getSentence(l.zh))}` : ''}`] as const)));
     const keys = [...all.keys()], beats = keys.filter((k) => k.startsWith(`story:${w.id}-`)), at = beats.findIndex((k) => k.includes('boss-outro'));
     build(`${w.id}-story`, [...beats.slice(0, at), ...keys.filter((k) => k.startsWith(`boss:${w.id}:`)), ...beats.slice(at)], (k) => who.get(k) ?? k);
     for (const l of w.levels) if (l.kind === 'lesson') {

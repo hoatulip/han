@@ -357,7 +357,7 @@
      "who": "guardian",
      "text": {
       "en": "Ink needs clean water. Captain Ladle guards the last spring, at the Night Market.",
-      "vi": "Mài mực cần nước sạch. Ra Chợ Đêm tìm Thuyền trưởng Muôi, bác ấy giữ mạch nước cuối."
+      "vi": "Mài mực cần nước sạch. Ra Chợ Đêm tìm Thuyền trưởng Muôi, bác ấy giữ mạch nước cuối cùng."
      }
     }
    ]
@@ -881,7 +881,7 @@
      "who": "jing",
      "text": {
       "en": "It was his own moon, from the first festival. One stroke shook.",
-      "vi": "Trăng ấy là ông viết, hồi hội trăng đầu tiên. Có một nét bị run."
+      "vi": "Trăng ấy do chính tay ông viết, hồi hội trăng đầu tiên. Có một nét bị run."
      }
     },
     {
@@ -1342,7 +1342,7 @@
       "who": "mo",
       "text": {
        "en": "Mine too. Let's write it together.",
-       "vi": "Tay cháu cũng run. Mình viết cùng nhau nhé."
+       "vi": "Tay cháu cũng run. Ông cháu mình viết cùng nhau nhé."
       }
      }
     ],

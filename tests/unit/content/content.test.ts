@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { glyphs, joinNote, sentences, sentenceText, soundClue, tokenGlyphs } from '@/content';
+import { glyphs, joinNote, sentences, sentenceText, soundClue, speakerName, storyOf, tokenGlyphs } from '@/content';
+import { verdict } from '../../../tools/content/l10n';
 import { spokenOf } from '../../../tools/content/spoken';
 import { markIsPlacedRight, readSyllable, validateContent } from '../../../tools/content/validate';
 
@@ -38,5 +39,21 @@ describe('pinyin tools', () => {
       ['我小，你大', 'Wǒ xiǎo, nǐ dà.', 'Wó xiǎo, nǐ dà.'],
     ];
     for (const [han, dictionary, said] of cases) expect(spokenOf(han, dictionary), han).toBe(said);
+  });
+});
+
+describe('Vietnamese audit trail', () => {
+  it('scores every string, is up to date and passes its gate', () => {
+    const v = verdict();
+    expect(v.problems, 'see docs/LOCALIZATION.md: sync, score, compose, judge').toEqual([]);
+  });
+});
+
+describe('story', () => {
+  it('names every speaker and finds the beat a sentence belongs to', () => {
+    expect(speakerName('guardian', 'w1').en).toBe('Grandpa Moss');
+    expect(speakerName('guardian-w3', 'w6').vi).toBe('Thuyền trưởng Muôi');
+    expect(speakerName('dot', 'w2').vi).toBe('Chấm');
+    expect(storyOf('w2-s10')?.id).toBe('w2-boss-outro');
   });
 });
