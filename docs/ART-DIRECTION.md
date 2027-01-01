@@ -1,12 +1,13 @@
 # Art direction (version 2)
 Version 1 asked for cute spirits with faces. The owner saw them and rejected them as ugly. It is replaced, not amended.
-**Benchmark to match: `docs/art/benchmark/cards.jpg` and `key-art.jpg`** (source in `tools/art-benchmark`).
+**Benchmarks (source in `tools/art-benchmark`):** `docs/art/benchmark/fit.jpg` for character cards (the strokes ARE the object), `key-art.jpg` for world,
+light and story. `cards.jpg` shows palette and mood only: its solid character over a scene is not the goal. Judged by `harness/panel/ART-LOOP.md`.
 
 One picture for the whole game: **an apprentice calligrapher crosses a painted land, writing characters in the air, and the world answers.**
 
 ## 1. The character is the picture
-- The real character, from true stroke outlines, stands large and solid in the scene that gives it meaning. 山 rises with its peaks, 木 is the trunk,
-  branch and roots of a tree, 人 is a traveller mid-stride, 大 is a wide martial stance.
+- **The strokes themselves are the thing.** 山: its three uprights are peaks and its long stroke the foothill. 火: every stroke is a tongue of fire. 木: trunk,
+  branch, roots. 人: a traveller mid-stride. 大: a wide martial stance. Backgrounds are plain and quiet, one or two small props at most.
 - **Every stroke is fully visible.** Nothing covers, cuts or blends into a stroke. If contrast is low, use the cream rim.
 - Bold, few shapes. One dominant colour per card plus two supports and one accent of cinnabar red.
 - **No faces on objects.** Faces belong to people and animals. At small size, hats, hair and gesture do the work.
