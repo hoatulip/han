@@ -20,7 +20,7 @@ export function boot(): void {
   const known = save.value.welcomed || unlockEverything.value;
   if (level && allLevels.some((l) => l.id === level)) { start({ at: 'map' }); go({ at: 'play', level }); }
   else if (!known) start({ at: 'title' });
-  else if (linked && linked.at !== 'map' && linked.at !== 'settings') { start({ at: 'map' }); go(linked); }
+  else if (linked && linked.at !== 'map' && linked.at !== 'settings' && linked.at !== 'story') { start({ at: 'map' }); go(linked); }
   else start(linked?.at === 'map' ? linked : { at: 'map' });
 
   const wake = () => { unlockAudio(); };

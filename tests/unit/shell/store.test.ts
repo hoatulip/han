@@ -7,7 +7,8 @@ const result = (levelId: string, over: Partial<LevelResult> = {}): LevelResult =
 /** A store as a new page load sees it. */
 const fresh = async () => { vi.resetModules(); return import('@/shell/store'); };
 
-beforeEach(() => { vi.restoreAllMocks(); vi.useRealTimers(); localStorage.clear(); });
+// Earlier page loads are still listening; let them write now rather than during the next test.
+beforeEach(() => { vi.restoreAllMocks(); dispatchEvent(new Event('pagehide')); vi.useRealTimers(); localStorage.clear(); });
 
 describe('reading a save', () => {
   it('refuses things that are not saves', () => {
@@ -52,6 +53,17 @@ describe('unlocking', () => {
     expect(currentIndex(withPassed(), ls)).toBe(0);
     expect(currentIndex(withPassed('a'), ls)).toBe(1);
     expect(currentIndex(withPassed('a', 'b', 'c'), ls)).toBe(2);
+  });
+});
+
+describe('colour', () => {
+  it('a world goes from faded to full colour', async () => {
+    const a = await fresh(), ls = [{ kind: 'brush', id: 'a', world: 'w1', glyphs: [] }] as Level[];
+    expect(a.fadedness(a.save.value, ls, ['日'])).toBe(1);
+    a.recordResult(result('a'), 'level');
+    expect(a.fadedness(a.save.value, ls, ['日'])).toBe(0.5);
+    a.update(() => ({ met: { 日: 1 } }));
+    expect(a.fadedness(a.save.value, ls, ['日'])).toBe(0);
   });
 });
 

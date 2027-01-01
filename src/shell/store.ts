@@ -22,11 +22,13 @@ export interface Save {
   cards: Record<string, SkillCard>;
   days: string[];                     // local dates practised, "2027-01-31", oldest first
   recalls: string[];                  // local dates on which a recall was finished
+  arrived: string[];                  // worlds whose title card has been shown
+  story: string[];                    // story beats already seen
   settings: Settings;
 }
 
 export const blankSave = (): Save => ({
-  v: VERSION, locale: null, welcomed: false, levels: {}, met: {}, cards: {}, days: [], recalls: [],
+  v: VERSION, locale: null, welcomed: false, levels: {}, met: {}, cards: {}, days: [], recalls: [], arrived: [], story: [],
   settings: { sfx: 0.7, music: 0.35, voice: 1, muted: false, motion: 'device', text: 'normal' },
 });
 
@@ -36,6 +38,7 @@ const num = (x: unknown, lo: number, hi: number, d: number) => (typeof x === 'nu
 const oneOf = <T,>(x: unknown, list: readonly T[], d: T): T => (list.includes(x as T) ? (x as T) : d);
 const dates = (x: unknown): string[] =>
   [...new Set(Array.isArray(x) ? x.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d)) : [])].sort().slice(-400);
+const ids = (x: unknown): string[] => [...new Set(Array.isArray(x) ? x.filter((d): d is string => typeof d === 'string' && safeKey(d)) : [])];
 const safeKey = (k: string) => k.length > 0 && k.length < 60 && k !== '__proto__' && k !== 'constructor' && k !== 'prototype';
 const entries = (x: unknown) => Object.entries(obj(x)).filter(([k]) => safeKey(k));
 
@@ -70,6 +73,7 @@ export function readSave(raw: unknown): Save | null {
   return {
     v: VERSION, locale: oneOf<Locale | null>(s.locale, ['en', 'vi'], null), welcomed: s.welcomed === true,
     levels, met, cards, days: dates(s.days), recalls: dates(s.recalls),
+    arrived: ids(s.arrived), story: ids(s.story),
     settings: {
       sfx: num(set.sfx, 0, 1, d.settings.sfx), music: num(set.music, 0, 1, d.settings.music), voice: num(set.voice, 0, 1, d.settings.voice),
       muted: set.muted === true, motion: oneOf(set.motion, ['device', 'less', 'full'] as const, 'device'),
@@ -92,7 +96,8 @@ export function mergeSaves(a: Save, b: Save): Save {
   for (const [k, c] of Object.entries(b.cards)) if (!cards[k] || seen(c) >= seen(cards[k]!)) cards[k] = c;
   return {
     v: VERSION, locale: b.locale ?? a.locale, welcomed: a.welcomed || b.welcomed, levels, met, cards,
-    days: dates([...a.days, ...b.days]), recalls: dates([...a.recalls, ...b.recalls]), settings: b.settings,
+    days: dates([...a.days, ...b.days]), recalls: dates([...a.recalls, ...b.recalls]),
+    arrived: ids([...a.arrived, ...b.arrived]), story: ids([...a.story, ...b.story]), settings: b.settings,
   };
 }
 
@@ -200,6 +205,13 @@ export const currentIndex = (s: Save, levels: Level[]): number => {
   return i < 0 ? levels.length - 1 : i;
 };
 export const totalStars = computed(() => Object.values(save.value.levels).reduce((n, l) => n + l.stars, 0));
+
+/** A world regains its colour as its levels are passed and its characters learned. 0 is full colour, 1 is ink-faded. */
+export const fadedness = (s: Save, levels: Level[], glyphIds: string[]): number => {
+  const part = (n: number, all: number) => (all ? n / all : 1);
+  const k = (part(levels.filter((l) => isPassed(s, l.id)).length, levels.length) + part(glyphIds.filter((g) => g in s.met).length, glyphIds.length)) / 2;
+  return Math.round((1 - k) * 100) / 100;
+};
 
 export const RECALL_SIZE = 12;
 export const dueNow = (s: Save, now = Date.now()) => dueItems(s.cards, now, RECALL_SIZE);

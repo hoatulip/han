@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ReviewEvent, World } from '@/contract/types';
+import type { Level, ReviewEvent, World } from '@/contract/types';
 import { shell } from '@/i18n/strings/shell';
 import { worlds } from '@/content';
-import { canDo, layoutMap, pathThrough } from '@/shell/levels';
+import { between, canDo, layoutMap, pathThrough } from '@/shell/levels';
+import { dueOnMap, replayable } from '@/shell/story';
+import type { StoryBeat } from '@/shell/parts';
+import { StorySeed } from '@/shell/parts/placeholder';
 import { lanterns, months } from '@/shell/growth';
 import { fromHash, toHash, type Route } from '@/shell/router';
 import { guessLocale } from '@/shell/prefs';
@@ -36,18 +39,21 @@ describe('strings', () => {
 
 describe('map layout', () => {
   const w = (id: string, n: number) => ({ ...worlds[0]!, id, levels: Array.from({ length: n }, () => worlds[0]!.levels[0]!) }) as World;
-  it('stacks worlds upwards without overlap and keeps every stone inside its world', () => {
-    const { sections, height } = layoutMap([w('w1', 8), w('w2', 8), w('w3', 4)], 100);
+  it('stacks worlds upwards without overlap and keeps every landmark inside its world', () => {
+    const { sections, height } = layoutMap([w('w1', 8), w('w2', 8), w('w3', 4)]);
     expect(sections.map((s) => s.start)).toEqual([0, 8, 16]);
+    expect(sections[0]!.height).toBe(1320);            // the size the art lane paints to
     sections.forEach((s, i) => {
       expect(s.bottom).toBe(i ? sections[i - 1]!.bottom + sections[i - 1]!.height : 0);
-      for (const p of s.spots) { expect(Math.abs(p.x)).toBeLessThanOrEqual(100); expect(p.y).toBeGreaterThan(0); expect(p.y).toBeLessThan(s.height); }
+      // 46 out from the road plus half a landmark must stay inside the 400-wide painting.
+      for (const p of s.spots) { expect(Math.abs(p.x) + 46 + 52).toBeLessThanOrEqual(200); expect(p.y).toBeGreaterThan(0); expect(p.y).toBeLessThan(s.height); }
     });
     expect(height).toBe(sections.reduce((n, s) => n + s.height, 0));
   });
-  it('fits a 320 px phone: a stone never leaves the screen', () => {
-    const { sections } = layoutMap([w('w1', 8)], 320 * 0.27);
-    for (const p of sections[0]!.spots) expect(Math.abs(p.x) + 50).toBeLessThanOrEqual(160);
+  it('walks along the road it draws', () => {
+    expect(between({ x: 0, y: 0 }, { x: 10, y: 100 }, 0)).toEqual({ x: 0, y: 0 });
+    expect(between({ x: 0, y: 0 }, { x: 10, y: 100 }, 0.5)).toEqual({ x: 5, y: 50 });
+    expect(between({ x: 0, y: 0 }, { x: 10, y: 100 }, 1)).toEqual({ x: 10, y: 100 });
   });
   it('draws the path from the bottom up', () => expect(pathThrough([{ x: 0, y: 0 }, { x: 10, y: 100 }], 100)).toBe('M0 100C0 50 10 50 10 0'));
 });
@@ -66,12 +72,31 @@ describe('results and growth', () => {
   });
 });
 
+describe('story', () => {
+  const beat = (id: string, when: StoryBeat['when'], world: 'w1' | 'w2' = 'w1'): StoryBeat => ({ id, world, when, lines: [{ who: 'otter', text: { en: 'a', vi: 'b' } }] });
+  const all = [beat('a', 'arrive'), beat('b', 'after:l1'), beat('c', 'after:l2'), beat('d', 'boss-intro'), beat('e', 'arrive', 'w2')];
+  const ls = ['l1', 'l2', 'l3'].map((id) => ({ kind: 'brush', id, world: 'w1', glyphs: [] }) as Level).concat({ kind: 'brush', id: 'm1', world: 'w2', glyphs: [] });
+  it('plays the beat after the level just passed, and never a backlog', () => {
+    expect(dueOnMap(all, [], ls, 0, false).map((b) => b.id)).toEqual(['a']);
+    expect(dueOnMap(all, ['a'], ls, 1, false).map((b) => b.id)).toEqual(['b']);
+    expect(dueOnMap(all, ['a'], ls, 2, false).map((b) => b.id)).toEqual(['c']);
+    expect(dueOnMap(all, ['a', 'c'], ls, 2, false)).toEqual([]);
+    expect(dueOnMap(all, [], ls, 3, false).map((b) => b.id)).toEqual(['e']);
+  });
+  it('can replay what was seen and what was missed, not what is still to come', () => {
+    expect(replayable(all, ['a'], 'w1', (id) => id === 'l1').map((b) => b.id)).toEqual(['a', 'b']);
+  });
+  it('the stand-in story has both languages and no long lines', () => {
+    for (const b of StorySeed) for (const l of b.lines) { expect(l.text.vi).toBeTruthy(); expect(Math.max(l.text.en.length, l.text.vi.length)).toBeLessThan(140); }
+  });
+});
+
 describe('routes', () => {
   it('survive the address bar', () => {
-    const all: Route[] = [{ at: 'map', level: undefined }, { at: 'map', level: 'w1-l1' }, { at: 'play', level: 'w1-p1' }, { at: 'grove', glyph: '日' }, { at: 'write', glyph: '好' }, { at: 'recall', go: true }, { at: 'recall', go: false }, { at: 'settings' }];
+    const all: Route[] = [{ at: 'map', level: undefined }, { at: 'map', level: 'w1-l1' }, { at: 'play', level: 'w1-p1' }, { at: 'scroll', glyph: '日' }, { at: 'story', world: 'w1' }, { at: 'write', glyph: '好' }, { at: 'recall', go: true }, { at: 'recall', go: false }, { at: 'settings' }];
     for (const r of all) expect(fromHash(toHash(r))).toEqual(r);
     expect(fromHash('#/nowhere')).toBeNull();
-    expect(fromHash('#/grove/%E0%A4%A')).toEqual({ at: 'grove', glyph: undefined });
+    expect(fromHash('#/scroll/%E0%A4%A')).toEqual({ at: 'scroll', glyph: undefined });
   });
   it('guesses the language from the device', () => {
     expect(guessLocale(['vi-VN', 'en'])).toBe('vi'); expect(guessLocale(['fr', 'vi'])).toBe('vi'); expect(guessLocale(['en-GB', 'vi'])).toBe('en'); expect(guessLocale(['fr'])).toBe('en');

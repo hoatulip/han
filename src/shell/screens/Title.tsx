@@ -1,15 +1,20 @@
-// First minute: pick a language with one tap, lift the sun, meet the first spirit, start level one. No account, no form.
+// First minute: one tap for the language, then write the sun and watch the colour come back. No account, no form, no menu.
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Locale } from '@/contract/types';
-import { Companion, Evolution, Icon, Scene, Spirit } from '@/art';
+import { Companion, Icon } from '@/art';
 import { music, say, sfx } from '@/audio';
-import { allLevels, glyphs } from '@/content';
+import { allLevels, getGlyph } from '@/content';
 import { locale, t, tl } from '@/i18n';
-import { calm } from '../prefs';
-import { go, swap } from '../router';
+import { useModule } from '../lazy';
+import { CharCard, Hero, Scene, titleHasHero } from '../parts';
+import { WriteCastPlaceholder } from '../parts/placeholder';
+import { swap } from '../router';
 import { save, update } from '../store';
 import { Pinyin, ToneLine, Zh } from '../ui/bits';
+import { Waiting } from './Play';
 
+/** The first character anyone writes. Its meaning is what the world does next. */
+const FIRST = '日';
 const languages: { id: Locale; name: string; note?: string }[] = [{ id: 'en', name: 'English' }, { id: 'vi', name: 'Tiếng Việt', note: 'Preview' }];
 
 export function LanguagePicker({ onPick }: { onPick: (l: Locale) => void }) {
@@ -25,20 +30,20 @@ export function LanguagePicker({ onPick }: { onPick: (l: Locale) => void }) {
 }
 
 export function TitleScreen() {
-  const [awake, setAwake] = useState(false);
-  if (awake) return <FirstSun />;
+  const [begun, setBegun] = useState(false);
+  if (begun) return <FirstCast />;
   return (
     <main class="screen title">
       <Scene world="title" />
       <div class="title-in">
         <h1 class="logo"><span class="logo-latin">Hanling</span><Zh class="logo-zh">汉灵</Zh></h1>
         <p class="hl-onscene title-line">{t('shell.tagline')}</p>
-        <div class="title-mid"><Companion mood="happy" size={190} /></div>
+        <div class="title-mid" aria-hidden="true">{!titleHasHero && <><Hero pose="cast" size={210} /><Companion size={90} /></>}</div>
         <div class="title-foot">
           <button class="hl-btn is-sun is-wide big" onClick={() => {
             update(() => ({ locale: locale.value }));
             sfx('page');
-            if (save.value.welcomed) swap({ at: 'map' }); else setAwake(true);
+            if (save.value.welcomed) swap({ at: 'map' }); else setBegun(true);
           }}>{t('shell.begin')}</button>
           <LanguagePicker onPick={(l) => { locale.value = l; sfx('tap'); }} />
         </div>
@@ -47,76 +52,41 @@ export function TitleScreen() {
   );
 }
 
-/** The first thing a learner does is lift the sun. Dragging, tapping or pressing Enter all work. */
-function FirstSun() {
-  const stage = useRef<HTMLDivElement>(null);
-  const from = useRef<{ y: number; lift: number } | null>(null);
-  const risen = useRef(false);          // pointerup and click both arrive for one tap
-  const [up, setUp] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [told, setTold] = useState(false);
-  const sun = glyphs.find((g) => g.id === '日')!;
-  const first = allLevels[0]!;
-
-  const lift = (v: number) => stage.current?.style.setProperty('--lift', String(Math.min(1, Math.max(0, v))));
-  const rise = () => {
-    if (risen.current) return;
-    risen.current = true; setUp(true); lift(1);
-    sfx('unlock'); music.play('home');
-    setTimeout(() => void say('日'), 500);
+/** The learner writes the sun on a blank world, and the colour spreads out from it. */
+function FirstCast() {
+  const [lit, setLit] = useState(false);
+  const { mod, failed, retry } = useModule('learn');
+  const Write = (mod as unknown as { WriteCast?: typeof WriteCastPlaceholder } | undefined)?.WriteCast ?? WriteCastPlaceholder;
+  const g = getGlyph(FIRST), world = allLevels[0]!.world;
+  const on = useRef<HTMLButtonElement>(null);
+  const light = () => {
+    setLit(true);
+    sfx('unlock'); music.play(world);
+    setTimeout(() => void say(FIRST), 700);
   };
-  // Picture, oldest writing, modern character: about three seconds.
-  useEffect(() => {
-    if (!up) return;
-    if (calm()) { setProgress(3); setTold(true); return; }
-    let id = 0;
-    const t0 = performance.now() + 900;
-    const step = (now: number) => {
-      const s = Math.max(0, (now - t0) / 1000), whole = Math.min(3, Math.floor(s / 1.1)), part = Math.min(1, ((s / 1.1) % 1) / 0.6);
-      const p = whole >= 3 ? 3 : whole + part * part * (3 - 2 * part);
-      setProgress(p);
-      if (p < 3) id = requestAnimationFrame(step); else setTold(true);
-    };
-    id = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(id);
-  }, [up]);
-
-  const start = () => {
-    update(() => ({ welcomed: true }));
-    swap({ at: 'map' });
-    go({ at: 'play', level: first.id });
-  };
+  useEffect(() => { if (lit) on.current?.focus({ preventScroll: true }); }, [lit]);
+  const start = () => { sfx('page'); update(() => ({ welcomed: true })); swap({ at: 'map' }); };
   return (
-    <main class="screen sunrise" ref={stage} data-up={up}>
-      <Scene world={first.world} />
-      <div class="sunrise-night" aria-hidden="true" />
-      <div class="sunrise-glow" aria-hidden="true" />
-      <p class="sunrise-ask hl-h2 hl-onscene" aria-live="polite">{up ? '' : t('shell.sunAsk')}</p>
-      <button class="sunrise-sun" disabled={up} aria-label={t('shell.sunLift')}
-        onPointerDown={(e) => { from.current = { y: e.clientY, lift: 0 }; e.currentTarget.setPointerCapture(e.pointerId); stage.current!.dataset.hold = '1'; }}
-        onPointerMove={(e) => {
-          if (!from.current || up) return;
-          from.current.lift = (from.current.y - e.clientY) / (innerHeight * 0.36);
-          lift(from.current.lift);
-          if (from.current.lift >= 1) { from.current = null; delete stage.current!.dataset.hold; rise(); }
-        }}
-        onPointerUp={() => { delete stage.current!.dataset.hold; if (from.current) { from.current = null; rise(); } }}
-        onPointerCancel={() => { delete stage.current!.dataset.hold; if (from.current) { from.current = null; lift(0); } }}
-        onClick={rise}>
-        {up ? <Evolution id="日" progress={progress} size={170} /> : <Spirit id="日" mood="sleepy" size={170} />}
-      </button>
-      {!up && <div class="sunrise-hint" aria-hidden="true"><i /><i /><i /></div>}
-      {told && (
-        <section class="sunrise-card hl-card hl-rise" aria-live="polite">
-          <div class="sunrise-word">
-            <Zh class="sunrise-zh">日</Zh>
-            <div><div class="row"><Pinyin tone={sun.tone}>{sun.pinyin}</Pinyin><ToneLine tone={sun.tone} /></div><strong>{tl(sun.meaning)}</strong></div>
-            <button class="hl-btn is-round is-sun" aria-label={t('shell.hear', { x: '日' })} onClick={() => void say('日')}><Icon name="sound" /></button>
+    <main class="screen first" data-lit={lit} data-world={world}>
+      <Scene world={world} faded={1} />
+      <div class="first-colour" aria-hidden="true"><Scene world={world} faded={0} /></div>
+      {!lit && <>
+        <p class="first-ask" aria-live="polite"><b>{t('shell.firstBlank')}</b><span>{t('shell.firstAsk')}</span></p>
+        <div class="first-write">{mod ? <Write char={FIRST} mode="trace" onDone={light} /> : <Waiting failed={failed} retry={retry} />}</div>
+        <button class="first-skip hl-btn is-quiet is-small" onClick={light}>{t('shell.firstSkip')}</button>
+      </>}
+      {lit && <>
+        <div class="first-sun" aria-hidden="true"><CharCard id={FIRST} size={190} faded={0} /></div>
+        <section class="first-card hl-card" aria-live="polite">
+          <div class="first-word">
+            <Zh class="first-zh">{FIRST}</Zh>
+            <div><div class="row"><Pinyin tone={g.tone}>{g.pinyin}</Pinyin><ToneLine tone={g.tone} /></div><strong>{tl(g.meaning)}</strong></div>
+            <button class="hl-btn is-round is-sun" aria-label={t('shell.hear', { x: FIRST })} onClick={() => void say(FIRST)}><Icon name="sound" /></button>
           </div>
-          <p>{t('shell.sunTold')}</p>
-          <button class="hl-btn is-primary is-wide" onClick={start}>{t('shell.sunNext')}</button>
+          <p>{t('shell.firstTold')}</p>
+          <button class="hl-btn is-primary is-wide" ref={on} onClick={start}>{t('shell.firstNext')}</button>
         </section>
-      )}
+      </>}
     </main>
   );
 }

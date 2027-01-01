@@ -1,7 +1,7 @@
 {
   "name": "Hanling 汉灵",
   "short_name": "Hanling",
-  "description": "Befriend the spirits inside Chinese characters. Read, write, listen and build sentences.",
+  "description": "Write a character, and the world answers. Read, write, listen and build sentences.",
   "start_url": "./",
   "scope": "./",
   "id": "./",

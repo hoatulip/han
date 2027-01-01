@@ -1,40 +1,65 @@
-// The quest map: one winding path climbing through six painted worlds, first light at the bottom, the moon at the top.
+// The journey: one road climbing through six painted places, first light at the bottom, the moon at the top.
+// Levels are landmarks beside the road. The hero and the otter walk from one to the next.
 import { signal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { Level } from '@/contract/types';
-import { Companion, Guardian, Icon, Scene } from '@/art';
+import type { Level, World } from '@/contract/types';
+import { Companion, Guardian, Icon } from '@/art';
 import { music, sfx } from '@/audio';
-import { allLevels, worlds } from '@/content';
-import { locale, t, tl } from '@/i18n';
-import { GATE, kindIcon, layoutMap, pathThrough, type Section } from '../levels';
+import { allLevels, glyphs, worlds } from '@/content';
+import { t, tl } from '@/i18n';
+import { Hero, Landmark, MapArt, Scene, story, type StoryBeat } from '../parts';
+import { between, kindIcon, layoutMap, MAP_W, pathThrough, type Section, type Spot } from '../levels';
 import { calm } from '../prefs';
 import { back, go, route } from '../router';
-import { currentIndex, isOpen, isPassed, save, totalStars } from '../store';
-import { LevelSheet } from './LevelSheet';
+import { currentIndex, fadedness, isOpen, isPassed, save, totalStars, update } from '../store';
 import { Stars, toast } from '../ui/bits';
+import { dueOnMap } from '../story';
+import { LevelSheet } from './LevelSheet';
+import { openStory, StoryPlayer, StorySheet } from './Story';
 
-/** Where the companion stood when the map was last seen, so it can hop to the next stone. */
+/** Where the hero stood when the map was last seen, so it can walk to the next landmark. */
 const stoodAt = signal<number | null>(null);
 
 export const levelName = (l: Level): string => t(`shell.kind.${l.kind}`);
-const levelNumber = (l: Level) => worlds.find((w) => w.id === l.world)!.levels.indexOf(l) + 1;
+const worldOf = (l: Level) => worlds.find((w) => w.id === l.world)!;
+const levelNumber = (l: Level) => worldOf(l).levels.indexOf(l) + 1;
+const map = layoutMap(worlds);
+const sectionOf = (i: number) => map.sections.find((q) => i >= q.start && i < q.start + q.spots.length) ?? map.sections[0]!;
+/** In map units, measured up from the very bottom of the whole journey. */
+const placeOf = (i: number): Spot => { const q = sectionOf(i), p = q.spots[i - q.start]!; return { x: p.x, y: q.bottom + p.y }; };
+/** Landmarks stand on the outer side of the bend, so the road and the walkers stay in view. */
+const sideOf = (p: Spot, i: number) => (p.x > 8 ? 1 : p.x < -8 ? -1 : i % 2 ? -1 : 1);
+const fadeOf = (w: World) => fadedness(save.value, w.levels, glyphs.filter((g) => g.world === w.id).map((g) => g.id));
+
+/** The stops of a walk between two neighbouring landmarks. */
+function walk(from: number, to: number): Spot[] {
+  const a = placeOf(from), b = placeOf(to);
+  if (sectionOf(from) === sectionOf(to)) return [a, between(a, b, 0.36), between(a, b, 0.68), b];
+  const edge = Math.max(sectionOf(from).bottom, sectionOf(to).bottom);
+  return [a, { x: 0, y: edge }, { x: 0, y: edge + 70 }, b];
+}
 
 export function MapScreen() {
   const s = save.value;
-  const scroller = useRef<HTMLDivElement>(null);
-  const buddy = useRef<HTMLButtonElement>(null);
-  const [size, setSize] = useState({ w: 375, h: 629 });
-  const now = currentIndex(s, allLevels);
-  const map = useMemo(() => layoutMap(worlds, Math.min(150, size.w * 0.27), size.h), [size]);
-  const home = map.sections.findIndex((x) => now >= x.start && now < x.start + x.spots.length);
-  const [seen, setSeen] = useState(Math.max(0, home));
+  const scroller = useRef<HTMLDivElement>(null), group = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ w: 375, h: 560 });
+  const now = currentIndex(s, allLevels), here = sectionOf(now);
+  const u = Math.min(size.w, 560) / MAP_W;                              // pixels per map unit
+  const [seen, setSeen] = useState(map.sections.indexOf(here));
   const [away, setAway] = useState(false);
   const r = route.value;
   const chosen = r.at === 'map' && r.level ? allLevels.find((l) => l.id === r.level) : undefined;
-
-  const spotY = (i: number) => { const x = map.sections.find((q) => i >= q.start && i < q.start + q.spots.length)!; return x.bottom + x.spots[i - x.start]!.y; };
-  const spotX = (i: number) => { const x = map.sections.find((q) => i >= q.start && i < q.start + q.spots.length)!; return x.spots[i - x.start]!.x; };
-  const topFor = (i: number) => map.height - spotY(i) - (scroller.current?.clientHeight ?? size.h) * 0.56;
+  // What is shown over the map before it can be used: the beat after the last level, the title card, the arrival beat.
+  const due = dueOnMap(story, s.story, allLevels, now, isPassed(s, allLevels[now]!.id));
+  const after = due.filter((b) => b.when !== 'arrive'), arrive = due.filter((b) => b.when === 'arrive');
+  const carded = s.arrived.includes(here.world.id);
+  const [replay, setReplay] = useState<StoryBeat | null>(null);
+  const showing = replay ? 'replay' : after.length ? 'after' : !carded ? 'card' : arrive.length ? 'arrive' : null;
+  const arriving = showing !== null;
+  // The very first time, the road leads straight into level one.
+  const brandNew = useRef(!carded && now === 0 && !s.levels[allLevels[0]!.id]);
+  useEffect(() => { if (!showing && brandNew.current && r.at === 'map') { brandNew.current = false; go({ at: 'play', level: allLevels[0]!.id }); } }, [showing]);
+  const topFor = (i: number) => (map.height - placeOf(i).y) * u - size.h * 0.6;
 
   useLayoutEffect(() => {
     const el = scroller.current!;
@@ -45,30 +70,33 @@ export function MapScreen() {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  useLayoutEffect(() => { scroller.current!.scrollTop = topFor(now); }, [size, now]);
 
-  // Arrive at the current stone. When a level has just been passed, arrive at the old one and hop.
-  useLayoutEffect(() => { scroller.current!.scrollTop = topFor(now); }, [map]);
+  // A level was just passed: walk there from the last landmark, the otter a step behind.
   useEffect(() => {
+    if (arriving) return;                                              // something is being told; the walk waits for it
     const old = stoodAt.value;
     stoodAt.value = now;
-    if (old === null || old === now || Math.abs(old - now) > 1 || calm() || !buddy.current?.animate) return;
-    const dx = spotX(old) - spotX(now), dy = spotY(now) - spotY(old);
-    const a = buddy.current.animate([
-      { translate: `${dx}px ${dy}px`, scale: '1 1', easing: 'ease-in' },
-      { translate: `${dx}px ${dy}px`, scale: '1.12 .84', offset: 0.18, easing: 'cubic-bezier(.2,.7,.5,1)' },
-      { translate: `${dx * 0.45}px ${dy * 0.45 - 70}px`, scale: '.94 1.1', offset: 0.55, easing: 'cubic-bezier(.5,0,.8,.4)' },
-      { translate: '0 0', scale: '1.14 .82', offset: 0.84 },
-      { translate: '0 0', scale: '1 1' },
-    ], { duration: 900, delay: 250, fill: 'backwards' });
-    a.onfinish = () => sfx('unlock');
-  }, [now]);
+    if (old === null || now !== old + 1 || calm() || !group.current?.animate) return;
+    const stops = walk(old, now), end = stops[stops.length - 1]!, hops = stops.length - 1;
+    const frames: Keyframe[] = [];
+    stops.forEach((p, i) => {
+      const dx = (p.x - end.x) * u, dy = (end.y - p.y) * u, o = i / hops;
+      frames.push({ translate: `${dx}px ${dy}px`, scale: i && i < hops ? '1.12 .86' : '1 1', offset: o, easing: 'cubic-bezier(.2,.7,.5,1)' });
+      const q = stops[i + 1];
+      if (q) frames.push({ translate: `${((p.x + q.x) / 2 - end.x) * u}px ${(end.y - (p.y + q.y) / 2) * u - 34 * u}px`, scale: '.94 1.1', offset: o + 0.5 / hops, easing: 'cubic-bezier(.5,0,.8,.4)' });
+    });
+    const runs = [...group.current.children].map((el, k) => el.animate(frames, { duration: 340 * hops, delay: 350 + k * 110, fill: 'backwards' }));
+    runs[0]?.finished.then(() => sfx('unlock'), () => undefined);
+  }, [now, arriving]);
 
   const onScroll = () => {
     const el = scroller.current!;
-    const middle = map.height - el.scrollTop - el.clientHeight * 0.5;
+    const middle = map.height - (el.scrollTop + el.clientHeight * 0.5) / u;
     const i = map.sections.findIndex((x) => middle >= x.bottom && middle < x.bottom + x.height);
     if (i >= 0 && i !== seen) setSeen(i);
-    setAway(Math.abs(el.scrollTop - Math.max(0, Math.min(topFor(now), el.scrollHeight - el.clientHeight))) > el.clientHeight * 0.75);
+    const want = Math.max(0, Math.min(topFor(now), el.scrollHeight - el.clientHeight));
+    setAway(Math.abs(el.scrollTop - want) > el.clientHeight * 0.75);
   };
   const world = worlds[seen] ?? worlds[0]!;
   useEffect(() => { music.play(world.id); }, [world.id]);
@@ -80,71 +108,103 @@ export function MapScreen() {
     const wait = allLevels[now]!;
     toast(wait.world === l.world
       ? t('shell.lockedHere', { n: levelNumber(wait), name: levelName(wait) })
-      : t('shell.lockedWorld', { world: tl(worlds.find((w) => w.id === wait.world)!.name) }));
-    document.getElementById(`node-${l.id}`)?.animate?.([{ translate: '0' }, { translate: '-5px' }, { translate: '5px' }, { translate: '0' }], calm() ? 0 : 260);
+      : t('shell.lockedWorld', { world: tl(worldOf(wait).name) }));
+    document.getElementById(`node-${l.id}`)?.animate?.([{ rotate: '0deg' }, { rotate: '-3deg' }, { rotate: '3deg' }, { rotate: '0deg' }], calm() ? 0 : 280);
   };
-  const nodeX = (x: number) => `calc(50% + ${x}px)`;
 
+  const spot = placeOf(now), side = sideOf(spot, now - here.start);
+  const px = (n: number) => `${(n * u).toFixed(1)}px`;
+  const left = (x: number) => `calc(50% + ${px(x)})`;
   return (
-    <main class="screen map" data-world={world.id} data-lang={locale.value}>
+    <main class="screen map" data-world={world.id}>
       <header class="hud">
         <div class="hud-world hl-veil"><span class="hud-name">{tl(world.name)}</span><span class="hud-domain">{tl(world.domain)}</span></div>
         <span class="hud-stars hl-veil" role="img" aria-label={t('shell.totalStars', { n: totalStars.value })}><span class="lit"><Icon name="star" size={20} /></span>{totalStars.value}</span>
         <button class="hl-btn is-round" aria-label={t('shell.settings')} onClick={() => go({ at: 'settings' })}><Icon name="settings" /></button>
       </header>
       <div class="map-scroll" ref={scroller} onScroll={onScroll} tabIndex={-1}>
-        <div class="map-land" style={{ height: `${map.height}px` }}>
-          {map.sections.map((x, w) => <WorldPart key={x.world.id} x={x} near={Math.abs(w - seen) <= 1} now={now} top={w === map.sections.length - 1} open={open} nodeX={nodeX} />)}
-          <button class="buddy" ref={buddy} tabIndex={-1} aria-hidden="true" style={{ left: nodeX(spotX(now)), bottom: `${spotY(now) + 14}px` }} onClick={() => open(now)}>
-            {!isPassed(s, allLevels[now]!.id) && <span class="buddy-say">{t(now === 0 ? 'shell.start' : 'shell.next')}</span>}
-            <span class="bob"><Companion mood="happy" size={82} /></span>
-          </button>
+        <div class="map-land" style={{ height: px(map.height) }}>
+          {map.sections.map((x, w) => <WorldPart key={x.world.id} x={x} u={u} near={Math.abs(w - seen) <= 1} now={now} top={w === map.sections.length - 1} open={open} />)}
+          <div class="walkers" ref={group} style={{ zIndex: 20, '--u': u } as never}>
+            <button class="buddy" tabIndex={-1} aria-hidden="true" style={{ left: left(spot.x - side * 8), bottom: px(spot.y - 12) }} onClick={() => open(now)}>
+              {!isPassed(s, allLevels[now]!.id) && <span class="buddy-say">{t(now === 0 ? 'shell.start' : 'shell.next')}</span>}
+              <Hero pose="stand" size={Math.round(92 * u)} />
+            </button>
+            <span class="friend" aria-hidden="true" style={{ left: left(spot.x - side * 56), bottom: px(spot.y - 16) }}><Companion size={Math.round(48 * u)} /></span>
+          </div>
         </div>
       </div>
-      {away && <button class="map-back hl-btn is-small hl-pop" onClick={() => scroller.current!.scrollTo({ top: topFor(now), behavior: calm() ? 'auto' : 'smooth' })}><Companion size={30} /><span>{t('shell.backToMe')}</span></button>}
-      {chosen && <LevelSheet key={chosen.id} level={chosen} number={levelNumber(chosen)} onClose={() => back()} />}
+      {away && <button class="map-back hl-btn is-small hl-pop" onClick={() => scroller.current!.scrollTo({ top: topFor(now), behavior: calm() ? 'auto' : 'smooth' })}><Icon name="map" size={20} /><span>{t('shell.backToMe')}</span></button>}
+      {chosen && !arriving && <LevelSheet key={chosen.id} level={chosen} number={levelNumber(chosen)} onClose={() => back()} />}
+      {r.at === 'story' && !replay && <StorySheet world={here.world.id === r.world ? here.world.id : (worlds.find((w) => w.id === r.world) ?? here.world).id} onPlay={setReplay} />}
+      {showing === 'replay' && <StoryPlayer key={replay!.id} beats={[replay!]} faded={fadeOf(worlds.find((w) => w.id === replay!.world)!)} onDone={() => setReplay(null)} />}
+      {showing === 'after' && <StoryPlayer key={after[0]!.id} beats={after} faded={fadeOf(worlds.find((w) => w.id === after[0]!.world)!)} onDone={() => undefined} />}
+      {showing === 'card' && <Arrival world={here.world} onDone={() => update((x) => ({ arrived: [...new Set([...x.arrived, here.world.id])] }))} />}
+      {showing === 'arrive' && <StoryPlayer key={arrive[0]!.id} beats={arrive} faded={fadeOf(here.world)} onDone={() => undefined} />}
     </main>
   );
 }
 
-function WorldPart({ x, near, now, top, open, nodeX }: { x: Section; near: boolean; now: number; top: boolean; open: (i: number) => void; nodeX: (x: number) => string }) {
-  const s = save.value, { world, start, spots, height } = x;
-  const passed = world.levels.filter((l) => isPassed(s, l.id)).length;
-  const closed = !isOpen(s, allLevels, start);
-  const way = [{ x: 0, y: 0 }, { x: 0, y: GATE * 0.55 }, ...spots, ...(top ? [] : [{ x: 0, y: height }])];
-  // The walked part runs from the gate to the companion.
-  const walked = Math.max(0, Math.min(spots.length, now - start + 1));
-  const trod = way.slice(0, closed ? 0 : walked + 2);
+/** Entering a world for the first time: its name over its painting, still pale. Tap or wait. */
+function Arrival({ world, onDone }: { world: World; onDone: () => void }) {
+  const done = useRef(onDone), ref = useRef<HTMLButtonElement>(null);
+  done.current = onDone;
+  useEffect(() => {
+    ref.current?.focus({ preventScroll: true });
+    sfx('unlock');
+    if (calm()) return;                                                // nothing disappears by itself when movement is reduced
+    const id = setTimeout(() => done.current(), 4200);
+    return () => clearTimeout(id);
+  }, []);
+  const n = worlds.indexOf(world) + 1;
   return (
-    <section class="land" data-world={world.id} data-closed={closed} aria-label={tl(world.name)} style={{ bottom: `${x.bottom}px`, height: `${height}px` }}>
-      <div class="land-back"><div class="land-scene">{near && <Scene world={world.id} dim={closed} />}</div></div>
-      <svg class="land-path" width="400" height={height} viewBox={`-200 0 400 ${height}`} aria-hidden="true">
-        <path class="p-edge" d={pathThrough(way, height)} /><path class="p-road" d={pathThrough(way, height)} />
-        {trod.length > 1 && <path class="p-trod" d={pathThrough(trod, height)} />}
-        <path class="p-stones" d={pathThrough(way, height)} />
-      </svg>
-      <div class="gate">
-        <svg class="gate-cloud" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V40c20-22 48-20 62-4 12-26 52-28 70-4 16-20 50-22 66 2 18-24 54-22 68 0 16-18 46-18 60 4 14-18 50-20 74 2v30z" /></svg>
-        <div class="gate-card hl-card">
-          <h2 class="hl-h2">{tl(world.name)}</h2>
-          <p class="hl-small">{closed ? t('shell.gateClosed') : tl(world.blurb)}</p>
-          <div class="gate-row"><span class="hl-chip is-accent">{tl(world.domain)}</span>
-            <span class="hl-progress" role="progressbar" aria-valuemin={0} aria-valuemax={spots.length} aria-valuenow={passed} aria-label={t('shell.worldProgress')}><i style={{ width: `${(passed / spots.length) * 100}%` }} /></span>
-            <b>{passed}/{spots.length}</b></div>
-        </div>
+    <button class="arrival" ref={ref} data-world={world.id} onClick={() => done.current()} aria-label={`${tl(world.name)}. ${tl(world.blurb)} ${t('shell.talkEnd')}`}>
+      <Scene world={world.id} faded={fadeOf(world)} />
+      <span class="arrival-card" aria-hidden="true">
+        <span class="arrival-n">{t('shell.place', { n })}</span>
+        <span class="arrival-name">{tl(world.name)}</span>
+        <span class="arrival-line"><i /><b>{tl(world.domain)}</b><i /></span>
+        <span class="arrival-blurb">{tl(world.blurb)}</span>
+      </span>
+      <span class="arrival-who" aria-hidden="true"><Hero pose="walk" size={150} /><Companion size={78} /></span>
+    </button>
+  );
+}
+
+function WorldPart({ x, u, near, now, top, open }: { x: Section; u: number; near: boolean; now: number; top: boolean; open: (i: number) => void }) {
+  const s = save.value, { world, start, spots, way, height } = x;
+  const passed = world.levels.filter((l) => isPassed(s, l.id)).length, closed = !isOpen(s, allLevels, start);
+  const px = (n: number) => `${(n * u).toFixed(1)}px`;
+  const walked = Math.max(0, Math.min(spots.length, now - start + 1));
+  const trod = closed ? [] : way.slice(0, passed === spots.length ? undefined : walked + 2);
+  const road = pathThrough(top ? way.slice(0, -1) : way, height);
+  return (
+    <section class="land" data-world={world.id} data-closed={closed} aria-label={tl(world.name)} style={{ bottom: px(x.bottom), height: px(height), '--u': u } as never}>
+      <div class="land-art" style={{ width: px(MAP_W * 2), marginLeft: px(-MAP_W), '--faded': fadeOf(world) } as never}>{near && <MapArt world={world.id} />}</div>
+      {!MapArt.paintsRoad && <svg class="land-road" width={px(MAP_W)} height={px(height)} style={{ marginLeft: px(-MAP_W / 2) }} viewBox={`${-MAP_W / 2} 0 ${MAP_W} ${height}`} aria-hidden="true">
+        <path class="p-edge" d={road} /><path class="p-road" d={road} />{trod.length > 1 && <path class="p-trod" d={pathThrough(trod, height)} />}
+        <path class="p-stones" d={road} /></svg>}
+      <div class="gate" style={{ height: px(170) }}>
+        {start > 0 && <svg class="gate-cloud" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C14 40 42 42 54 52 66 24 108 26 120 48 138 30 166 32 180 50 200 26 238 28 252 50 270 36 294 38 308 52 326 32 360 36 370 54 382 46 394 50 400 58V78C380 92 352 88 340 76 322 92 290 90 278 76 260 90 226 92 212 76 192 92 158 90 146 76 126 90 96 90 82 76 62 92 30 90 18 76 10 84 2 82 0 78Z" /></svg>}
+        <button class="gate-card" onClick={() => { sfx('page'); openStory(world.id); }}>
+          <h2>{tl(world.name)}</h2>
+          <p class="hl-small">{closed ? t('shell.gateClosed') : tl(world.domain)}</p>
+          <div class="gate-row"><span class="hl-progress" role="progressbar" aria-valuemin={0} aria-valuemax={spots.length} aria-valuenow={passed} aria-label={t('shell.worldProgress')}><i style={{ width: `${(passed / spots.length) * 100}%` }} /></span><b>{passed}/{spots.length}</b></div>
+          <span class="gate-more"><Icon name="book" size={16} /> {t('shell.story2')}</span>
+        </button>
       </div>
       <ol>
         {world.levels.map((l, i) => {
           const at = spots[i]!, n = start + i, can = isOpen(s, allLevels, n), stars = s.levels[l.id]?.stars ?? 0, done = isPassed(s, l.id);
-          const say = t('shell.nodeLabel', { n: i + 1, name: levelName(l) }) + ' ' + (can ? (done ? t('shell.starsOf', { n: stars }) : t('shell.ready')) : t('shell.locked'));
+          const side = sideOf(at, i), big = l.kind === 'boss', w = big ? 148 : 104;
+          const say = `${t('shell.nodeLabel', { n: i + 1, name: levelName(l) })} ${can ? (done ? t('shell.starsOf', { n: stars }) : t('shell.ready')) : t('shell.locked')}`;
           return (
-            <li key={l.id} style={{ left: nodeX(at.x), bottom: `${at.y}px` }}>
-              {l.kind === 'boss' && near && <span class="node-guard" data-side={i % 2 ? 'l' : 'r'} aria-hidden="true"><Guardian world={world.id} hp={1} mood={done ? 'happy' : 'sleepy'} size={120} /></span>}
-              <button id={`node-${l.id}`} class={`hl-node k-${l.kind} ${can ? '' : 'is-locked'} ${n === now && !done ? 'is-now' : ''} ${l.kind === 'boss' ? 'is-boss' : ''}`}
+            <li key={l.id} style={{ left: `calc(50% + ${px(at.x + side * (big ? 6 : 46))})`, bottom: px(at.y + (big ? 34 : 12)), zIndex: 10 - i }}>
+              <button id={`node-${l.id}`} class={`place k-${l.kind} ${can ? '' : 'is-locked'} ${n === now && !done ? 'is-now' : ''}`} style={{ width: px(w) }}
                 aria-label={say} aria-current={n === now ? 'step' : undefined} onClick={() => open(n)}>
-                <Icon name={can ? kindIcon[l.kind] : 'lock'} size={l.kind === 'boss' ? 40 : 32} />
+                <span class="place-art">{near && (big ? <Guardian world={world.id} hp={done ? 0 : 1} mood={done ? 'happy' : 'sleepy'} size={Math.round(w * u)} /> : <Landmark kind={l.kind} state={can ? (done ? 'done' : 'open') : 'locked'} world={world.id} />)}</span>
+                <span class="place-tag"><Icon name={can ? kindIcon[l.kind] : 'lock'} size={18} />{done ? <Stars n={stars} size={17} label={false} /> : <b>{i + 1}</b>}</span>
               </button>
-              {done && <span class="node-stars"><Stars n={stars} size={22} label={false} /></span>}
             </li>
           );
         })}

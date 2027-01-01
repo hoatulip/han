@@ -1,14 +1,15 @@
 // After a level: a short celebration, then what the learner can now do. Everything is usable from the first frame.
 import { useEffect, useRef } from 'preact/hooks';
 import type { Level, LevelResult, Skill } from '@/contract/types';
-import { Companion, Guardian, Icon, Scene, Spirit } from '@/art';
+import { Companion, Guardian, Icon } from '@/art';
 import { music, say, sfx } from '@/audio';
 import { allLevels, getGlyph, getWorld, sentences } from '@/content';
 import { t, tl } from '@/i18n';
 import { canDo } from '../levels';
+import { CharCard, Hero, Scene } from '../parts';
 import { calm } from '../prefs';
 import { swap } from '../router';
-import type { recordResult } from '../store';
+import { fadedness, save, type recordResult } from '../store';
 import { Pinyin, Zh } from '../ui/bits';
 
 const skillIcon: Record<Skill, Parameters<typeof Icon>[0]['name']> = { read: 'book', listen: 'sound', write: 'brush', build: 'puzzle' };
@@ -59,12 +60,12 @@ export function ResultScreen({ level, result: r, news, onRetry }: { level: Level
 
   return (
     <main class="screen result" data-world={level.world}>
-      <Scene world={level.world} dim />
+      <Scene world={level.world} dim faded={fadedness(save.value, getWorld(level.world).levels, [])} />
       {r.passed && <Petals />}
       <div class="result-scroll">
         <div class="result-in">
           <div class="result-hero">
-            {worldDone ? <Guardian world={level.world} hp={0} mood="happy" size={170} /> : <Companion mood={r.passed ? (r.stars === 3 ? 'wow' : 'happy') : 'idle'} size={132} />}
+            {worldDone ? <Guardian world={level.world} hp={0} mood="happy" size={170} /> : <><Hero pose={r.passed ? 'cast' : 'stand'} size={150} /><Companion mood={r.passed ? 'happy' : 'idle'} size={76} /></>}
           </div>
           <div class="hl-card result-card">
             <div class="big-stars" role="img" aria-label={t('shell.starsOf', { n: r.stars })}>
@@ -75,7 +76,7 @@ export function ResultScreen({ level, result: r, news, onRetry }: { level: Level
             {news.newSpirits.length > 0 && (
               <section class="friends"><h2 class="hl-label">{t('shell.newFriends')}</h2>
                 <ul>{news.newSpirits.map((id) => { const g = getGlyph(id); return (
-                  <li key={id}><button class="meet-one" aria-label={t('shell.hear', { x: `${id}, ${tl(g.meaning)}` })} onClick={() => void say(id)}><Spirit id={id} mood="happy" size={58} /><Zh>{id}</Zh><Pinyin tone={g.tone}>{g.pinyin}</Pinyin></button></li>); })}</ul>
+                  <li key={id}><button class="meet-one" aria-label={t('shell.hear', { x: `${id}, ${tl(g.meaning)}` })} onClick={() => void say(id)}><CharCard id={id} size={68} faded={0} /><Pinyin tone={g.tone}>{g.pinyin}</Pinyin></button></li>); })}</ul>
               </section>)}
             <CanDo result={r} />
           </div>

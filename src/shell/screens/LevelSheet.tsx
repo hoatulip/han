@@ -1,9 +1,10 @@
 // Before a level: what you will meet, what to do, and how well it went last time.
 import type { Level, PuzzleGoal } from '@/contract/types';
-import { Guardian, Icon, Spirit, TileArt } from '@/art';
+import { Guardian, Icon, TileArt } from '@/art';
 import { say, sfx } from '@/audio';
 import { getGlyph, getGrammar, getSentence, getWorld } from '@/content';
 import { t, tl } from '@/i18n';
+import { CharCard } from '../parts';
 import { swap } from '../router';
 import { save } from '../store';
 import { Pinyin, Stars, Zh } from '../ui/bits';
@@ -41,7 +42,7 @@ export function LevelSheet({ level: l, number, onClose }: { level: Level; number
             <ul class="meet">
               {l.glyphs.map((id) => { const g = getGlyph(id); return (
                 <li key={id}><button class="meet-one" aria-label={t('shell.hear', { x: `${id}, ${tl(g.meaning)}` })} onClick={() => void say(id)}>
-                  <Spirit id={id} size={66} /><Pinyin tone={g.tone}>{g.pinyin}</Pinyin><small>{tl(g.meaning)}</small></button></li>); })}
+                  <CharCard id={id} size={70} faded={id in save.value.met ? 0 : 0.55} /><Pinyin tone={g.tone}>{g.pinyin}</Pinyin><small>{tl(g.meaning)}</small></button></li>); })}
             </ul>)}
         {idea && <p class="intro-idea"><span class="hl-label">{t('shell.youWillSay')}</span> {tl(idea.title)}</p>}
         <button class="hl-btn is-primary is-wide big" onClick={() => { sfx('page'); swap({ at: 'play', level: l.id }); }}><Icon name="play" />{t(old?.passed ? 'shell.playAgain' : 'shell.play')}</button>

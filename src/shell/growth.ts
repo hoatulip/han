@@ -1,16 +1,19 @@
-// Growth shown in the grove and the recall garden. Pure.
+// How well things are known, as the scroll and the recall page show it. Pure.
 import type { Glyph, Skill } from '@/contract/types';
 import { mastery, type SkillCard } from '@/learn/srs';
 
 export const skills: Skill[] = ['read', 'listen', 'write', 'build'];
 export type Growth = 0 | 1 | 2 | 3 | 4;
 
-/** 0 not practised, 1 seed, 2 sprout, 3 leaf, 4 flower, for one skill of one item. */
+/** 0 not practised, 1 sketch, 2 ink, 3 colour, 4 seal, for one skill of one item. */
 export function skillGrowth(cards: Record<string, SkillCard>, itemId: string, skill: Skill): Growth {
   const mine = Object.entries(cards).filter(([, c]) => c.itemId === itemId && c.skill === skill);
   return mine.length ? mastery(Object.fromEntries(mine), itemId) : 0;
 }
 export const glyphGrowth = (cards: Record<string, SkillCard>, id: string): Growth => mastery(cards, id);
+
+/** How much colour a card is missing at each step. A card just learned already looks good. */
+export const cardFade = [1, 0.4, 0.2, 0, 0] as const;
 
 /** Days practised per month, newest month first. Every month keeps its plant for good. */
 export function months(days: string[], today: string): { month: string; days: number }[] {

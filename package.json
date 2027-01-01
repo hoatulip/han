@@ -10,7 +10,7 @@
     "preview": "vite preview --port 8071",
     "types": "tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run types && npm run test && node tools/ledger.mjs --check",
+    "check": "node tools/check.mjs",
     "emu": "node tests/emu/run.mjs",
     "sim": "node tools/sim.mjs",
     "ledger": "node tools/ledger.mjs"

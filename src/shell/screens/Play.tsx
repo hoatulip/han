@@ -4,14 +4,17 @@ import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { BrushLevel, Level, LevelResult } from '@/contract/types';
 import { Companion } from '@/art';
 import { music, stopVoice } from '@/audio';
-import { allLevels, getGlyph } from '@/content';
+import { allLevels, getGlyph, getWorld } from '@/content';
 import { t } from '@/i18n';
 import { report } from '../errors';
 import { useModule } from '../lazy';
 import { back, swap } from '../router';
-import { dueNow, recordResult, save } from '../store';
+import { story } from '../parts';
+import { beatsAt } from '../story';
+import { dueNow, fadedness, recordResult, save } from '../store';
 import { toast } from '../ui/bits';
 import { ResultScreen } from './Result';
+import { StoryPlayer } from './Story';
 
 /** A crash in a level sends the learner back to the map with a kind word. Progress made before it is already saved. */
 export class Boundary extends Component<{ children: ComponentChildren; onCrash: () => void; fallback?: ComponentChildren }, { broken: boolean }> {
@@ -27,7 +30,7 @@ export class Boundary extends Component<{ children: ComponentChildren; onCrash: 
 export function Waiting({ failed, retry }: { failed: boolean; retry: () => void }) {
   return (
     <div class="waiting" role="status">
-      <span class="bob"><Companion mood={failed ? 'sad' : 'idle'} size={120} /></span>
+      <Companion mood={failed ? 'sad' : 'idle'} size={120} />
       <p class="hl-body">{t(failed ? 'shell.loadFailed' : 'shell.loading')}</p>
       {failed && <div class="row"><button class="hl-btn is-primary" onClick={retry}>{t('shell.tryAgain')}</button><button class="hl-btn" onClick={() => back()}>{t('shell.toMap')}</button></div>}
     </div>
@@ -45,6 +48,11 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   useEffect(() => stopVoice, []);
   if (!level) return null;
 
+  const world = getWorld(level.world), boss = level.kind === 'boss';
+  const beats = (when: 'boss-intro' | 'boss-outro') => (boss ? beatsAt(story, level.world, when).filter((b) => !save.value.story.includes(b.id)) : []);
+  const intro = done ? [] : beats('boss-intro'), outro = done?.r.passed ? beats('boss-outro') : [];
+  if (intro.length) return <StoryPlayer key="intro" beats={intro} faded={0.5} onDone={() => undefined} />;
+  if (outro.length) return <StoryPlayer key="outro" beats={outro} faded={fadedness(save.value, world.levels, [])} onDone={() => undefined} />;
   const leave = () => back();
   const finish = (r: LevelResult) => setDone((old) => old ?? { r, news: recordResult({ ...r, levelId: level.id }, 'level') });
   if (done) {
@@ -69,16 +77,16 @@ function OneLevel({ level, mod, onDone, onExit }: { level: Level; mod: object; o
   }
 }
 
-/** Writing practice for one character, opened from the grove. */
+/** Writing practice for one character, opened from the scroll. */
 export function WriteScreen({ glyph }: { glyph: string }) {
   const { mod, failed, retry } = useModule('learn');
   const level = useMemo<BrushLevel | null>(() => {
     try { const g = getGlyph(glyph); return { kind: 'brush', id: `practice-${g.id}`, world: g.world ?? 'w1', glyphs: [g.id] }; } catch { return null; }
   }, [glyph]);
-  useEffect(() => { if (!level) swap({ at: 'grove' }); }, [level]);
+  useEffect(() => { if (!level) swap({ at: 'scroll' }); }, [level]);
   useEffect(() => stopVoice, []);
   if (!level) return null;
-  const leave = () => back({ at: 'grove', glyph });
+  const leave = () => back({ at: 'scroll', glyph });
   return (
     <div class="screen host" data-world={level.world}>
       {!mod ? <Waiting failed={failed} retry={retry} /> : (
