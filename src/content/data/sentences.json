@@ -3,18 +3,1923 @@
   "id": "w1-s01",
   "tokens": [
    "山",
-   "大",
-   "水",
-   "大"
+   "大，",
+   "人",
+   "小"
   ],
   "end": "。",
-  "pinyin": "Shān dà shuǐ dà.",
+  "pinyin": "Shān dà, rén xiǎo.",
   "meaning": {
-   "en": "The mountain is big and the water is big.",
-   "vi": "Núi to, nước lớn."
+   "en": "The mountain is big, the person is small.",
+   "vi": "Núi thì to, người thì nhỏ."
   },
   "grammar": "topic-adj",
   "world": "w1",
   "lesson": 2
+ },
+ {
+  "id": "w1-s02",
+  "tokens": [
+   "大",
+   "山，",
+   "小",
+   "山"
+  ],
+  "end": "。",
+  "pinyin": "Dà shān, xiǎo shān.",
+  "meaning": {
+   "en": "A big mountain, a small mountain.",
+   "vi": "Núi lớn, núi nhỏ."
+  },
+  "grammar": "adj-noun",
+  "world": "w1",
+  "lesson": 2
+ },
+ {
+  "id": "w1-s03",
+  "tokens": [
+   "水",
+   "大，",
+   "火",
+   "小"
+  ],
+  "end": "。",
+  "pinyin": "Shuǐ dà, huǒ xiǎo.",
+  "spoken": "Shuǐ dà, huó xiǎo.",
+  "meaning": {
+   "en": "There is a lot of water, but only a small fire.",
+   "vi": "Nước thì nhiều, lửa thì nhỏ."
+  },
+  "grammar": "topic-adj",
+  "world": "w1",
+  "lesson": 3
+ },
+ {
+  "id": "w1-s04",
+  "tokens": [
+   "大",
+   "火山，",
+   "小",
+   "火山"
+  ],
+  "end": "。",
+  "pinyin": "Dà huǒ shān, xiǎo huǒ shān.",
+  "spoken": "Dà huǒ shān, xiáo huǒ shān.",
+  "meaning": {
+   "en": "A big volcano, a small volcano.",
+   "vi": "Núi lửa to, núi lửa nhỏ."
+  },
+  "grammar": "adj-noun",
+  "world": "w1",
+  "lesson": 3
+ },
+ {
+  "id": "w2-s01",
+  "tokens": [
+   "你",
+   "好"
+  ],
+  "end": "！",
+  "pinyin": "Nǐ hǎo!",
+  "spoken": "Ní hǎo!",
+  "meaning": {
+   "en": "Hello!",
+   "vi": "Xin chào!"
+  },
+  "grammar": "topic-adj",
+  "world": "w2",
+  "lesson": 1
+ },
+ {
+  "id": "w2-s02",
+  "tokens": [
+   "你",
+   "小，",
+   "山",
+   "大"
+  ],
+  "end": "。",
+  "pinyin": "Nǐ xiǎo, shān dà.",
+  "spoken": "Ní xiǎo, shān dà.",
+  "meaning": {
+   "en": "You are small, the mountain is big.",
+   "vi": "Bạn thì nhỏ, núi thì to."
+  },
+  "grammar": "topic-adj",
+  "world": "w2",
+  "lesson": 1
+ },
+ {
+  "id": "w2-s03",
+  "tokens": [
+   "是",
+   "我"
+  ],
+  "end": "。",
+  "pinyin": "Shì wǒ.",
+  "meaning": {
+   "en": "It's me.",
+   "vi": "Là tôi đây."
+  },
+  "grammar": "shi",
+  "world": "w2",
+  "lesson": 2
+ },
+ {
+  "id": "w2-s04",
+  "tokens": [
+   "你",
+   "是",
+   "好人"
+  ],
+  "end": "。",
+  "pinyin": "Nǐ shì hǎo rén.",
+  "meaning": {
+   "en": "You are a good person.",
+   "vi": "Bạn là người tốt."
+  },
+  "grammar": "shi",
+  "world": "w2",
+  "lesson": 2
+ },
+ {
+  "id": "w2-s05",
+  "tokens": [
+   "我",
+   "是",
+   "你",
+   "妈妈"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ shì nǐ mā ma.",
+  "meaning": {
+   "en": "I am your mum.",
+   "vi": "Mẹ là mẹ của con."
+  },
+  "grammar": "shi",
+  "world": "w2",
+  "lesson": 2
+ },
+ {
+  "id": "w2-s06",
+  "tokens": [
+   "爸爸",
+   "是",
+   "大人"
+  ],
+  "end": "。",
+  "pinyin": "Bà ba shì dà ren.",
+  "meaning": {
+   "en": "Dad is a grown-up.",
+   "vi": "Bố là người lớn."
+  },
+  "grammar": "shi",
+  "world": "w2",
+  "lesson": 2
+ },
+ {
+  "id": "w2-s07",
+  "tokens": [
+   "妈妈",
+   "好"
+  ],
+  "end": "！",
+  "pinyin": "Mā ma hǎo!",
+  "meaning": {
+   "en": "Hi, Mum!",
+   "vi": "Con chào mẹ!"
+  },
+  "grammar": "topic-adj",
+  "world": "w2",
+  "lesson": 2
+ },
+ {
+  "id": "w2-s08",
+  "tokens": [
+   "我",
+   "小，",
+   "你",
+   "大"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ xiǎo, nǐ dà.",
+  "spoken": "Wó xiǎo, nǐ dà.",
+  "meaning": {
+   "en": "I am little, you are big.",
+   "vi": "Tôi nhỏ, bạn lớn."
+  },
+  "grammar": "topic-adj",
+  "world": "w2",
+  "lesson": 2
+ },
+ {
+  "id": "w2-s09",
+  "tokens": [
+   "我",
+   "很",
+   "好"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ hěn hǎo.",
+  "spoken": "Wǒ hén hǎo.",
+  "meaning": {
+   "en": "I'm fine.",
+   "vi": "Tôi khỏe."
+  },
+  "grammar": "hen-adj",
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "w2-s10",
+  "tokens": [
+   "大家",
+   "好"
+  ],
+  "end": "！",
+  "pinyin": "Dà jiā hǎo!",
+  "meaning": {
+   "en": "Hello, everyone!",
+   "vi": "Chào mọi người!"
+  },
+  "grammar": "topic-adj",
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "w2-s11",
+  "tokens": [
+   "我",
+   "爸妈",
+   "很",
+   "好"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ bà mā hěn hǎo.",
+  "spoken": "Wǒ bà mā hén hǎo.",
+  "meaning": {
+   "en": "My parents are well.",
+   "vi": "Bố mẹ tôi khỏe."
+  },
+  "grammar": "hen-adj",
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "w2-s12",
+  "tokens": [
+   "我们",
+   "是",
+   "家人"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ men shì jiā rén.",
+  "meaning": {
+   "en": "We are family.",
+   "vi": "Chúng ta là người nhà."
+  },
+  "grammar": "shi",
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "w2-s13",
+  "tokens": [
+   "我",
+   "不",
+   "是",
+   "大人"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ bù shì dà ren.",
+  "spoken": "Wǒ bú shì dà ren.",
+  "meaning": {
+   "en": "I'm not a grown-up.",
+   "vi": "Tôi không phải là người lớn."
+  },
+  "grammar": "bu-neg",
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "w2-s14",
+  "tokens": [
+   "我",
+   "家",
+   "很",
+   "小"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ jiā hěn xiǎo.",
+  "spoken": "Wǒ jiā hén xiǎo.",
+  "meaning": {
+   "en": "My home is small.",
+   "vi": "Nhà tôi nhỏ."
+  },
+  "grammar": "hen-adj",
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "w2-s15",
+  "tokens": [
+   "你",
+   "家",
+   "好",
+   "大"
+  ],
+  "end": "！",
+  "pinyin": "Nǐ jiā hǎo dà!",
+  "meaning": {
+   "en": "Your home is so big!",
+   "vi": "Nhà bạn to quá!"
+  },
+  "grammar": "hen-adj",
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "w2-s16",
+  "tokens": [
+   "火山",
+   "大",
+   "不",
+   "大"
+  ],
+  "end": "？",
+  "pinyin": "Huǒ shān dà bù dà?",
+  "spoken": "Huǒ shān dà bu dà?",
+  "meaning": {
+   "en": "Is the volcano big?",
+   "vi": "Núi lửa có to không?"
+  },
+  "grammar": "a-not-a",
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "w2-s17",
+  "tokens": [
+   "你",
+   "爸爸",
+   "人",
+   "很",
+   "好"
+  ],
+  "end": "。",
+  "pinyin": "Nǐ bà ba rén hěn hǎo.",
+  "spoken": "Nǐ bà ba rén hén hǎo.",
+  "meaning": {
+   "en": "Your dad is a really nice person.",
+   "vi": "Bố bạn tốt tính lắm."
+  },
+  "grammar": "hen-adj",
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "w3-s01",
+  "tokens": [
+   "一，",
+   "二，",
+   "三"
+  ],
+  "end": "！",
+  "pinyin": "Yī, èr, sān!",
+  "meaning": {
+   "en": "One, two, three!",
+   "vi": "Một, hai, ba!"
+  },
+  "grammar": "num-measure",
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "w3-s02",
+  "tokens": [
+   "我们",
+   "是",
+   "一家人"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ men shì yī jiā rén.",
+  "spoken": "Wǒ men shì yì jiā rén.",
+  "meaning": {
+   "en": "We are one family.",
+   "vi": "Chúng ta là người một nhà."
+  },
+  "grammar": "shi",
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "w3-s03",
+  "tokens": [
+   "一个",
+   "大，",
+   "一个",
+   "小"
+  ],
+  "end": "。",
+  "pinyin": "Yī gè dà, yī gè xiǎo.",
+  "spoken": "Yí gè dà, yí gè xiǎo.",
+  "meaning": {
+   "en": "One is big, one is small.",
+   "vi": "Một cái to, một cái nhỏ."
+  },
+  "grammar": "num-measure",
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "w3-s04",
+  "tokens": [
+   "两个",
+   "人，",
+   "一个",
+   "家"
+  ],
+  "end": "。",
+  "pinyin": "Liǎng gè rén, yī gè jiā.",
+  "spoken": "Liǎng gè rén, yí gè jiā.",
+  "meaning": {
+   "en": "Two people, one home.",
+   "vi": "Hai người, một mái nhà."
+  },
+  "grammar": "num-measure",
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "w3-s05",
+  "tokens": [
+   "我",
+   "个子",
+   "很",
+   "小"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ gè zi hěn xiǎo.",
+  "spoken": "Wǒ gè zi hén xiǎo.",
+  "meaning": {
+   "en": "I'm small in build.",
+   "vi": "Tôi nhỏ người."
+  },
+  "grammar": "hen-adj",
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "w3-s06",
+  "tokens": [
+   "我",
+   "喝",
+   "茶"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ hē chá.",
+  "meaning": {
+   "en": "I drink tea.",
+   "vi": "Tôi uống trà."
+  },
+  "grammar": "verb-object",
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "w3-s07",
+  "tokens": [
+   "爸爸",
+   "喝",
+   "茶，",
+   "妈妈",
+   "喝",
+   "水"
+  ],
+  "end": "。",
+  "pinyin": "Bà ba hē chá, mā ma hē shuǐ.",
+  "meaning": {
+   "en": "Dad drinks tea, Mum drinks water.",
+   "vi": "Bố uống trà, mẹ uống nước."
+  },
+  "grammar": "verb-object",
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "w3-s08",
+  "tokens": [
+   "茶",
+   "很",
+   "好喝"
+  ],
+  "end": "。",
+  "pinyin": "Chá hěn hǎo hē.",
+  "spoken": "Chá hén hǎo hē.",
+  "meaning": {
+   "en": "The tea tastes good.",
+   "vi": "Trà ngon."
+  },
+  "grammar": "hen-adj",
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "w3-s09",
+  "tokens": [
+   "我",
+   "不",
+   "喝",
+   "茶"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ bù hē chá.",
+  "meaning": {
+   "en": "I don't drink tea.",
+   "vi": "Tôi không uống trà."
+  },
+  "grammar": "bu-neg",
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "w3-s10",
+  "tokens": [
+   "我",
+   "吃",
+   "两个，",
+   "你",
+   "吃",
+   "一个"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ chī liǎng gè, nǐ chī yī gè.",
+  "spoken": "Wǒ chī liǎng gè, nǐ chī yí gè.",
+  "meaning": {
+   "en": "I'll eat two, you eat one.",
+   "vi": "Tôi ăn hai cái, bạn ăn một cái."
+  },
+  "grammar": "num-measure",
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "w3-s11",
+  "tokens": [
+   "我",
+   "一个人",
+   "喝",
+   "茶"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ yī gè rén hē chá.",
+  "spoken": "Wǒ yí gè rén hē chá.",
+  "meaning": {
+   "en": "I drink tea by myself.",
+   "vi": "Tôi uống trà một mình."
+  },
+  "grammar": "verb-object",
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "w3-s12",
+  "tokens": [
+   "你",
+   "吃",
+   "不",
+   "吃"
+  ],
+  "end": "？",
+  "pinyin": "Nǐ chī bù chī?",
+  "spoken": "Nǐ chī bu chī?",
+  "meaning": {
+   "en": "Do you want to eat some?",
+   "vi": "Bạn có ăn không?"
+  },
+  "grammar": "a-not-a",
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "w3-s13",
+  "tokens": [
+   "你",
+   "好",
+   "吗"
+  ],
+  "end": "？",
+  "pinyin": "Nǐ hǎo ma?",
+  "spoken": "Ní hǎo ma?",
+  "meaning": {
+   "en": "How are you?",
+   "vi": "Bạn khỏe không?"
+  },
+  "grammar": "ma-question",
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "w3-s14",
+  "tokens": [
+   "有",
+   "人",
+   "吗"
+  ],
+  "end": "？",
+  "pinyin": "Yǒu rén ma?",
+  "meaning": {
+   "en": "Is anyone there?",
+   "vi": "Có ai không?"
+  },
+  "grammar": "ma-question",
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "w3-s15",
+  "tokens": [
+   "大",
+   "鱼",
+   "吃",
+   "小",
+   "鱼"
+  ],
+  "end": "。",
+  "pinyin": "Dà yú chī xiǎo yú.",
+  "meaning": {
+   "en": "Big fish eat small fish.",
+   "vi": "Cá lớn nuốt cá bé."
+  },
+  "grammar": "verb-object",
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "w3-s16",
+  "tokens": [
+   "我",
+   "家",
+   "有",
+   "三口",
+   "人"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ jiā yǒu sān kǒu rén.",
+  "meaning": {
+   "en": "There are three people in my family.",
+   "vi": "Nhà tôi có ba người."
+  },
+  "grammar": "you-have",
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "w3-s17",
+  "tokens": [
+   "你",
+   "要",
+   "喝",
+   "茶",
+   "吗"
+  ],
+  "end": "？",
+  "pinyin": "Nǐ yào hē chá ma?",
+  "meaning": {
+   "en": "Do you want to drink tea?",
+   "vi": "Bạn có muốn uống trà không?"
+  },
+  "grammar": "verb-verb",
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "w3-s18",
+  "tokens": [
+   "我",
+   "要",
+   "三个"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ yào sān gè.",
+  "meaning": {
+   "en": "I want three.",
+   "vi": "Tôi muốn ba cái."
+  },
+  "grammar": "num-measure",
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "w3-s19",
+  "tokens": [
+   "你",
+   "要",
+   "不",
+   "要",
+   "喝",
+   "水"
+  ],
+  "end": "？",
+  "pinyin": "Nǐ yào bù yào hē shuǐ?",
+  "spoken": "Nǐ yào bu yào hē shuǐ?",
+  "meaning": {
+   "en": "Do you want to drink some water?",
+   "vi": "Bạn có muốn uống nước không?"
+  },
+  "grammar": "a-not-a",
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "w3-s20",
+  "tokens": [
+   "鱼",
+   "很",
+   "好吃"
+  ],
+  "end": "。",
+  "pinyin": "Yú hěn hǎo chī.",
+  "spoken": "Yú hén hǎo chī.",
+  "meaning": {
+   "en": "The fish is delicious.",
+   "vi": "Món cá này ngon."
+  },
+  "grammar": "hen-adj",
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "w4-s01",
+  "tokens": [
+   "狗",
+   "很",
+   "大，",
+   "鸟",
+   "很",
+   "小"
+  ],
+  "end": "。",
+  "pinyin": "Gǒu hěn dà, niǎo hěn xiǎo.",
+  "spoken": "Góu hěn dà, niǎo hén xiǎo.",
+  "meaning": {
+   "en": "The dog is big, the bird is small.",
+   "vi": "Con chó to, con chim nhỏ."
+  },
+  "grammar": "hen-adj",
+  "world": "w4",
+  "lesson": 1
+ },
+ {
+  "id": "w4-s02",
+  "tokens": [
+   "我",
+   "家",
+   "有",
+   "狗"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ jiā yǒu gǒu.",
+  "spoken": "Wǒ jiā yóu gǒu.",
+  "meaning": {
+   "en": "My family has a dog.",
+   "vi": "Nhà tôi có chó."
+  },
+  "grammar": "you-have",
+  "world": "w4",
+  "lesson": 1
+ },
+ {
+  "id": "w4-s03",
+  "tokens": [
+   "马",
+   "要",
+   "喝",
+   "水"
+  ],
+  "end": "。",
+  "pinyin": "Mǎ yào hē shuǐ.",
+  "meaning": {
+   "en": "The horse wants to drink water.",
+   "vi": "Con ngựa muốn uống nước."
+  },
+  "grammar": "verb-verb",
+  "world": "w4",
+  "lesson": 1
+ },
+ {
+  "id": "w4-s04",
+  "tokens": [
+   "小鸟",
+   "吃",
+   "小米"
+  ],
+  "end": "。",
+  "pinyin": "Xiǎo niǎo chī xiǎo mǐ.",
+  "spoken": "Xiáo niǎo chī xiáo mǐ.",
+  "meaning": {
+   "en": "The little bird eats millet.",
+   "vi": "Chim nhỏ ăn hạt kê."
+  },
+  "grammar": "verb-object",
+  "world": "w4",
+  "lesson": 1
+ },
+ {
+  "id": "w4-s05",
+  "tokens": [
+   "小心，",
+   "有",
+   "狗"
+  ],
+  "end": "！",
+  "pinyin": "Xiǎo xīn, yǒu gǒu!",
+  "spoken": "Xiǎo xīn, yóu gǒu!",
+  "meaning": {
+   "en": "Careful, there's a dog!",
+   "vi": "Cẩn thận, có chó đấy!"
+  },
+  "grammar": "you-have",
+  "world": "w4",
+  "lesson": 2
+ },
+ {
+  "id": "w4-s06",
+  "tokens": [
+   "我",
+   "手",
+   "小，",
+   "你",
+   "手",
+   "大"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ shǒu xiǎo, nǐ shǒu dà.",
+  "spoken": "Wó shóu xiǎo, ní shǒu dà.",
+  "meaning": {
+   "en": "My hands are small, yours are big.",
+   "vi": "Tay tôi nhỏ, tay bạn to."
+  },
+  "grammar": "topic-adj",
+  "world": "w4",
+  "lesson": 2
+ },
+ {
+  "id": "w4-s07",
+  "tokens": [
+   "爸爸",
+   "是",
+   "水手"
+  ],
+  "end": "。",
+  "pinyin": "Bà ba shì shuǐ shǒu.",
+  "spoken": "Bà ba shì shuí shǒu.",
+  "meaning": {
+   "en": "Dad is a sailor.",
+   "vi": "Bố là thủy thủ."
+  },
+  "grammar": "shi",
+  "world": "w4",
+  "lesson": 2
+ },
+ {
+  "id": "w4-s08",
+  "tokens": [
+   "你",
+   "吃",
+   "木耳",
+   "吗"
+  ],
+  "end": "？",
+  "pinyin": "Nǐ chī mù ěr ma?",
+  "meaning": {
+   "en": "Do you eat wood ear mushrooms?",
+   "vi": "Bạn có ăn mộc nhĩ không?"
+  },
+  "grammar": "ma-question",
+  "world": "w4",
+  "lesson": 2
+ },
+ {
+  "id": "w4-s09",
+  "tokens": [
+   "妈妈",
+   "心",
+   "很",
+   "好"
+  ],
+  "end": "。",
+  "pinyin": "Mā ma xīn hěn hǎo.",
+  "spoken": "Mā ma xīn hén hǎo.",
+  "meaning": {
+   "en": "Mum has a kind heart.",
+   "vi": "Mẹ rất tốt bụng."
+  },
+  "grammar": "hen-adj",
+  "world": "w4",
+  "lesson": 2
+ },
+ {
+  "id": "w4-s10",
+  "tokens": [
+   "我",
+   "有",
+   "一只",
+   "猫"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ yǒu yī zhī māo.",
+  "spoken": "Wó yǒu yì zhī māo.",
+  "meaning": {
+   "en": "I have a cat.",
+   "vi": "Tôi có một con mèo."
+  },
+  "grammar": "zhi-measure",
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "w4-s11",
+  "tokens": [
+   "我",
+   "家",
+   "有",
+   "一只",
+   "狗，",
+   "两只",
+   "猫"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ jiā yǒu yī zhī gǒu, liǎng zhī māo.",
+  "spoken": "Wǒ jiā yǒu yì zhī gǒu, liǎng zhī māo.",
+  "meaning": {
+   "en": "My family has one dog and two cats.",
+   "vi": "Nhà tôi có một con chó, hai con mèo."
+  },
+  "grammar": "zhi-measure",
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "w4-s12",
+  "tokens": [
+   "我",
+   "爱",
+   "你"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ ài nǐ.",
+  "meaning": {
+   "en": "I love you.",
+   "vi": "Tôi yêu bạn."
+  },
+  "grammar": "verb-object",
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "w4-s13",
+  "tokens": [
+   "小猫",
+   "爱",
+   "吃",
+   "鱼"
+  ],
+  "end": "。",
+  "pinyin": "Xiǎo māo ài chī yú.",
+  "meaning": {
+   "en": "The kitten loves eating fish.",
+   "vi": "Mèo con thích ăn cá."
+  },
+  "grammar": "verb-verb",
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "w4-s14",
+  "tokens": [
+   "猫",
+   "爱",
+   "看",
+   "鸟"
+  ],
+  "end": "。",
+  "pinyin": "Māo ài kàn niǎo.",
+  "meaning": {
+   "en": "Cats love watching birds.",
+   "vi": "Mèo thích ngắm chim."
+  },
+  "grammar": "verb-verb",
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "w4-s15",
+  "tokens": [
+   "你",
+   "看，",
+   "有",
+   "一只",
+   "小鸟"
+  ],
+  "end": "！",
+  "pinyin": "Nǐ kàn, yǒu yī zhī xiǎo niǎo!",
+  "spoken": "Nǐ kàn, yǒu yì zhī xiáo niǎo!",
+  "meaning": {
+   "en": "Look, there's a little bird!",
+   "vi": "Nhìn kìa, có một con chim nhỏ!"
+  },
+  "grammar": "zhi-measure",
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "w4-s16",
+  "tokens": [
+   "你",
+   "很",
+   "好看"
+  ],
+  "end": "。",
+  "pinyin": "Nǐ hěn hǎo kàn.",
+  "spoken": "Nǐ hén hǎo kàn.",
+  "meaning": {
+   "en": "You look great.",
+   "vi": "Trông bạn đẹp lắm."
+  },
+  "grammar": "hen-adj",
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "w4-s17",
+  "tokens": [
+   "你",
+   "要",
+   "不",
+   "要",
+   "看看",
+   "小狗"
+  ],
+  "end": "？",
+  "pinyin": "Nǐ yào bù yào kàn kan xiǎo gǒu?",
+  "spoken": "Nǐ yào bu yào kàn kan xiáo gǒu?",
+  "meaning": {
+   "en": "Do you want to have a look at the puppy?",
+   "vi": "Bạn có muốn xem cún con không?"
+  },
+  "grammar": "a-not-a",
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "w5-s01",
+  "tokens": [
+   "门口",
+   "有",
+   "一只",
+   "猫"
+  ],
+  "end": "。",
+  "pinyin": "Mén kǒu yǒu yī zhī māo.",
+  "spoken": "Mén kóu yǒu yì zhī māo.",
+  "meaning": {
+   "en": "There is a cat at the door.",
+   "vi": "Trước cửa có một con mèo."
+  },
+  "grammar": "place-you",
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "w5-s02",
+  "tokens": [
+   "山上",
+   "有",
+   "羊"
+  ],
+  "end": "。",
+  "pinyin": "Shān shàng yǒu yáng.",
+  "meaning": {
+   "en": "There are sheep on the mountain.",
+   "vi": "Trên núi có cừu."
+  },
+  "grammar": "place-you",
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "w5-s03",
+  "tokens": [
+   "我们",
+   "要",
+   "上",
+   "山"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ men yào shàng shān.",
+  "meaning": {
+   "en": "We want to go up the mountain.",
+   "vi": "Chúng tôi muốn lên núi."
+  },
+  "grammar": "go-place",
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "w5-s04",
+  "tokens": [
+   "爸爸",
+   "要",
+   "下",
+   "车"
+  ],
+  "end": "。",
+  "pinyin": "Bà ba yào xià chē.",
+  "meaning": {
+   "en": "Dad wants to get out of the car.",
+   "vi": "Bố muốn xuống xe."
+  },
+  "grammar": "go-place",
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "w5-s05",
+  "tokens": [
+   "车",
+   "上",
+   "有",
+   "人",
+   "吗"
+  ],
+  "end": "？",
+  "pinyin": "Chē shàng yǒu rén ma?",
+  "meaning": {
+   "en": "Is there anyone in the car?",
+   "vi": "Trên xe có ai không?"
+  },
+  "grammar": "place-you",
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "w5-s06",
+  "tokens": [
+   "大家",
+   "上",
+   "车"
+  ],
+  "end": "！",
+  "pinyin": "Dà jiā shàng chē!",
+  "meaning": {
+   "en": "Everyone, get in!",
+   "vi": "Mọi người lên xe nào!"
+  },
+  "grammar": "go-place",
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "w5-s07",
+  "tokens": [
+   "妈妈",
+   "在",
+   "家"
+  ],
+  "end": "。",
+  "pinyin": "Mā ma zài jiā.",
+  "meaning": {
+   "en": "Mum is at home.",
+   "vi": "Mẹ ở nhà."
+  },
+  "grammar": "zai-place",
+  "world": "w5",
+  "lesson": 2
+ },
+ {
+  "id": "w5-s08",
+  "tokens": [
+   "爸爸",
+   "不",
+   "在",
+   "家"
+  ],
+  "end": "。",
+  "pinyin": "Bà ba bù zài jiā.",
+  "spoken": "Bà ba bú zài jiā.",
+  "meaning": {
+   "en": "Dad is not at home.",
+   "vi": "Bố không có ở nhà."
+  },
+  "grammar": "zai-place",
+  "world": "w5",
+  "lesson": 2
+ },
+ {
+  "id": "w5-s09",
+  "tokens": [
+   "狗",
+   "在",
+   "门口"
+  ],
+  "end": "。",
+  "pinyin": "Gǒu zài mén kǒu.",
+  "meaning": {
+   "en": "The dog is at the door.",
+   "vi": "Con chó ở trước cửa."
+  },
+  "grammar": "zai-place",
+  "world": "w5",
+  "lesson": 2
+ },
+ {
+  "id": "w5-s10",
+  "tokens": [
+   "我们",
+   "去",
+   "喝",
+   "茶"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ men qù hē chá.",
+  "meaning": {
+   "en": "We are going to drink tea.",
+   "vi": "Chúng tôi đi uống trà."
+  },
+  "grammar": "go-place",
+  "world": "w5",
+  "lesson": 2
+ },
+ {
+  "id": "w5-s11",
+  "tokens": [
+   "你",
+   "来",
+   "不",
+   "来"
+  ],
+  "end": "？",
+  "pinyin": "Nǐ lái bù lái?",
+  "spoken": "Nǐ lái bu lái?",
+  "meaning": {
+   "en": "Are you coming?",
+   "vi": "Bạn có đến không?"
+  },
+  "grammar": "a-not-a",
+  "world": "w5",
+  "lesson": 2
+ },
+ {
+  "id": "w5-s12",
+  "tokens": [
+   "我",
+   "不",
+   "去，",
+   "你",
+   "去"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ bù qù, nǐ qù.",
+  "spoken": "Wǒ bú qù, nǐ qù.",
+  "meaning": {
+   "en": "I'm not going, you go.",
+   "vi": "Tôi không đi, bạn đi đi."
+  },
+  "grammar": "bu-neg",
+  "world": "w5",
+  "lesson": 2
+ },
+ {
+  "id": "w5-s13",
+  "tokens": [
+   "我",
+   "学",
+   "中文"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ xué zhōng wén.",
+  "meaning": {
+   "en": "I study Chinese.",
+   "vi": "Tôi học tiếng Trung."
+  },
+  "grammar": "verb-object",
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "w5-s14",
+  "tokens": [
+   "中国",
+   "很",
+   "大"
+  ],
+  "end": "。",
+  "pinyin": "Zhōng guó hěn dà.",
+  "meaning": {
+   "en": "China is big.",
+   "vi": "Trung Quốc rất rộng."
+  },
+  "grammar": "hen-adj",
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "w5-s15",
+  "tokens": [
+   "我们",
+   "回",
+   "家"
+  ],
+  "end": "！",
+  "pinyin": "Wǒ men huí jiā!",
+  "meaning": {
+   "en": "Let's go home!",
+   "vi": "Chúng ta về nhà thôi!"
+  },
+  "grammar": "go-place",
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "w5-s16",
+  "tokens": [
+   "你",
+   "是",
+   "中国人",
+   "吗"
+  ],
+  "end": "？",
+  "pinyin": "Nǐ shì zhōng guó rén ma?",
+  "meaning": {
+   "en": "Are you Chinese?",
+   "vi": "Bạn là người Trung Quốc à?"
+  },
+  "grammar": "ma-question",
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "w5-s17",
+  "tokens": [
+   "我",
+   "在",
+   "家",
+   "学",
+   "中文"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ zài jiā xué zhōng wén.",
+  "meaning": {
+   "en": "I study Chinese at home.",
+   "vi": "Tôi học tiếng Trung ở nhà."
+  },
+  "altOrders": [
+   [
+    "在",
+    "家",
+    "我",
+    "学",
+    "中文"
+   ]
+  ],
+  "grammar": "zai-place",
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "w5-s18",
+  "tokens": [
+   "妈妈",
+   "在",
+   "大学",
+   "学",
+   "文学"
+  ],
+  "end": "。",
+  "pinyin": "Mā ma zài dà xué xué wén xué.",
+  "meaning": {
+   "en": "Mum studies literature at university.",
+   "vi": "Mẹ học văn học ở trường đại học."
+  },
+  "grammar": "zai-place",
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "w5-s19",
+  "tokens": [
+   "我",
+   "要",
+   "去",
+   "中国",
+   "学",
+   "中文"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ yào qù zhōng guó xué zhōng wén.",
+  "meaning": {
+   "en": "I want to go to China to study Chinese.",
+   "vi": "Tôi muốn đi Trung Quốc học tiếng Trung."
+  },
+  "grammar": "go-place",
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "w6-s01",
+  "tokens": [
+   "今天",
+   "是",
+   "我",
+   "生日"
+  ],
+  "end": "。",
+  "pinyin": "Jīn tiān shì wǒ shēng rì.",
+  "meaning": {
+   "en": "Today is my birthday.",
+   "vi": "Hôm nay là sinh nhật tôi."
+  },
+  "altOrders": [
+   [
+    "我",
+    "生日",
+    "是",
+    "今天"
+   ]
+  ],
+  "grammar": "shi",
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "w6-s02",
+  "tokens": [
+   "明天",
+   "我",
+   "去",
+   "看",
+   "爸妈"
+  ],
+  "end": "。",
+  "pinyin": "Míng tiān wǒ qù kàn bà mā.",
+  "meaning": {
+   "en": "Tomorrow I'm going to see my parents.",
+   "vi": "Ngày mai tôi đi thăm bố mẹ."
+  },
+  "altOrders": [
+   [
+    "我",
+    "明天",
+    "去",
+    "看",
+    "爸妈"
+   ]
+  ],
+  "grammar": "time-first",
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "w6-s03",
+  "tokens": [
+   "我",
+   "天天",
+   "喝",
+   "茶"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ tiān tiān hē chá.",
+  "meaning": {
+   "en": "I drink tea every day.",
+   "vi": "Ngày nào tôi cũng uống trà."
+  },
+  "grammar": "time-first",
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "w6-s04",
+  "tokens": [
+   "今年",
+   "我",
+   "要",
+   "学",
+   "中文"
+  ],
+  "end": "。",
+  "pinyin": "Jīn nián wǒ yào xué zhōng wén.",
+  "meaning": {
+   "en": "This year I'm going to study Chinese.",
+   "vi": "Năm nay tôi sẽ học tiếng Trung."
+  },
+  "altOrders": [
+   [
+    "我",
+    "今年",
+    "要",
+    "学",
+    "中文"
+   ]
+  ],
+  "grammar": "time-first",
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "w6-s05",
+  "tokens": [
+   "你",
+   "是",
+   "大学生",
+   "吗"
+  ],
+  "end": "？",
+  "pinyin": "Nǐ shì dà xué shēng ma?",
+  "meaning": {
+   "en": "Are you a university student?",
+   "vi": "Bạn là sinh viên à?"
+  },
+  "grammar": "ma-question",
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "w6-s06",
+  "tokens": [
+   "天上",
+   "有",
+   "三只",
+   "鸟"
+  ],
+  "end": "。",
+  "pinyin": "Tiān shàng yǒu sān zhī niǎo.",
+  "meaning": {
+   "en": "There are three birds in the sky.",
+   "vi": "Trên trời có ba con chim."
+  },
+  "grammar": "place-you",
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "w6-s07",
+  "tokens": [
+   "今天",
+   "下雨，",
+   "明天",
+   "下雪"
+  ],
+  "end": "。",
+  "pinyin": "Jīn tiān xià yǔ, míng tiān xià xuě.",
+  "meaning": {
+   "en": "It's raining today, and tomorrow it will snow.",
+   "vi": "Hôm nay trời mưa, ngày mai tuyết rơi."
+  },
+  "grammar": "time-first",
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "w6-s08",
+  "tokens": [
+   "今天",
+   "风",
+   "很",
+   "大"
+  ],
+  "end": "。",
+  "pinyin": "Jīn tiān fēng hěn dà.",
+  "meaning": {
+   "en": "It's very windy today.",
+   "vi": "Hôm nay gió to lắm."
+  },
+  "grammar": "time-first",
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "w6-s09",
+  "tokens": [
+   "我",
+   "的",
+   "猫",
+   "很",
+   "小"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ de māo hěn xiǎo.",
+  "spoken": "Wǒ de māo hén xiǎo.",
+  "meaning": {
+   "en": "My cat is small.",
+   "vi": "Con mèo của tôi nhỏ."
+  },
+  "grammar": "de-link",
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "w6-s10",
+  "tokens": [
+   "妈妈",
+   "的",
+   "茶",
+   "很",
+   "好喝"
+  ],
+  "end": "。",
+  "pinyin": "Mā ma de chá hěn hǎo hē.",
+  "spoken": "Mā ma de chá hén hǎo hē.",
+  "meaning": {
+   "en": "Mum's tea tastes good.",
+   "vi": "Trà của mẹ rất ngon."
+  },
+  "grammar": "de-link",
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "w6-s11",
+  "tokens": [
+   "车",
+   "是",
+   "我",
+   "的"
+  ],
+  "end": "。",
+  "pinyin": "Chē shì wǒ de.",
+  "meaning": {
+   "en": "The car is mine.",
+   "vi": "Xe là của tôi."
+  },
+  "grammar": "de-link",
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "w6-s12",
+  "tokens": [
+   "门口",
+   "有",
+   "一个",
+   "雪人"
+  ],
+  "end": "。",
+  "pinyin": "Mén kǒu yǒu yī gè xuě rén.",
+  "spoken": "Mén kóu yǒu yí gè xuě rén.",
+  "meaning": {
+   "en": "There is a snowman at the door.",
+   "vi": "Trước cửa có một người tuyết."
+  },
+  "grammar": "place-you",
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "w6-s13",
+  "tokens": [
+   "我",
+   "的",
+   "生日",
+   "是",
+   "二月",
+   "一日"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ de shēng rì shì èr yuè yī rì.",
+  "meaning": {
+   "en": "My birthday is 1 February.",
+   "vi": "Sinh nhật tôi là ngày 1 tháng 2."
+  },
+  "altOrders": [
+   [
+    "二月",
+    "一日",
+    "是",
+    "我",
+    "的",
+    "生日"
+   ]
+  ],
+  "grammar": "time-first",
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "w6-s14",
+  "tokens": [
+   "下雨",
+   "了"
+  ],
+  "end": "！",
+  "pinyin": "Xià yǔ le!",
+  "meaning": {
+   "en": "It's raining!",
+   "vi": "Mưa rồi!"
+  },
+  "grammar": "le-new",
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "w6-s15",
+  "tokens": [
+   "爸爸",
+   "回来",
+   "了"
+  ],
+  "end": "。",
+  "pinyin": "Bà ba huí lái le.",
+  "meaning": {
+   "en": "Dad is back.",
+   "vi": "Bố về rồi."
+  },
+  "grammar": "le-new",
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "w6-s16",
+  "tokens": [
+   "明天",
+   "会",
+   "下雨",
+   "吗"
+  ],
+  "end": "？",
+  "pinyin": "Míng tiān huì xià yǔ ma?",
+  "meaning": {
+   "en": "Will it rain tomorrow?",
+   "vi": "Ngày mai trời có mưa không?"
+  },
+  "grammar": "hui-xiang",
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "w6-s17",
+  "tokens": [
+   "我",
+   "想",
+   "去",
+   "中国"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ xiǎng qù zhōng guó.",
+  "spoken": "Wó xiǎng qù zhōng guó.",
+  "meaning": {
+   "en": "I would like to go to China.",
+   "vi": "Tôi muốn đi Trung Quốc."
+  },
+  "grammar": "hui-xiang",
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "w6-s18",
+  "tokens": [
+   "你",
+   "想",
+   "不",
+   "想",
+   "吃",
+   "鱼"
+  ],
+  "end": "？",
+  "pinyin": "Nǐ xiǎng bù xiǎng chī yú?",
+  "spoken": "Ní xiǎng bu xiǎng chī yú?",
+  "meaning": {
+   "en": "Would you like to eat fish?",
+   "vi": "Bạn có muốn ăn cá không?"
+  },
+  "grammar": "a-not-a",
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "w6-s19",
+  "tokens": [
+   "明年",
+   "我",
+   "会",
+   "去",
+   "中国"
+  ],
+  "end": "。",
+  "pinyin": "Míng nián wǒ huì qù zhōng guó.",
+  "meaning": {
+   "en": "Next year I will go to China.",
+   "vi": "Sang năm tôi sẽ đi Trung Quốc."
+  },
+  "altOrders": [
+   [
+    "我",
+    "明年",
+    "会",
+    "去",
+    "中国"
+   ]
+  ],
+  "grammar": "hui-xiang",
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "w6-s20",
+  "tokens": [
+   "我",
+   "和",
+   "妈妈",
+   "在",
+   "家"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ hé mā ma zài jiā.",
+  "meaning": {
+   "en": "Mum and I are at home.",
+   "vi": "Tôi và mẹ ở nhà."
+  },
+  "altOrders": [
+   [
+    "妈妈",
+    "和",
+    "我",
+    "在",
+    "家"
+   ]
+  ],
+  "grammar": "he-and",
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "w6-s21",
+  "tokens": [
+   "我",
+   "有",
+   "一只",
+   "猫",
+   "和",
+   "一只",
+   "狗"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ yǒu yī zhī māo hé yī zhī gǒu.",
+  "spoken": "Wó yǒu yì zhī māo hé yì zhī gǒu.",
+  "meaning": {
+   "en": "I have a cat and a dog.",
+   "vi": "Tôi có một con mèo và một con chó."
+  },
+  "altOrders": [
+   [
+    "我",
+    "有",
+    "一只",
+    "狗",
+    "和",
+    "一只",
+    "猫"
+   ]
+  ],
+  "grammar": "he-and",
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "w6-s22",
+  "tokens": [
+   "我",
+   "学",
+   "了",
+   "一年",
+   "中文"
+  ],
+  "end": "。",
+  "pinyin": "Wǒ xué le yī nián zhōng wén.",
+  "spoken": "Wǒ xué le yì nián zhōng wén.",
+  "meaning": {
+   "en": "I studied Chinese for a year.",
+   "vi": "Tôi đã học tiếng Trung một năm."
+  },
+  "grammar": "le-new",
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "w6-s23",
+  "tokens": [
+   "我",
+   "学会",
+   "了"
+  ],
+  "end": "！",
+  "pinyin": "Wǒ xué huì le!",
+  "meaning": {
+   "en": "I've learned it!",
+   "vi": "Tôi học được rồi!"
+  },
+  "grammar": "le-new",
+  "world": "w6",
+  "lesson": 3
  }
 ]
