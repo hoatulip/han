@@ -56,12 +56,12 @@ export function Landmark(p: { kind: 'lesson' | 'puzzle' | 'brush' | 'boss'; stat
   if (p.kind === 'boss') return <Guardian world={world} hp={p.state === 'done' ? 0 : 1} mood={p.state === 'done' ? 'happy' : 'sleepy'} size={p.size ?? 0} />;
   return <Painted name={urlOf(`place-${world}-${p.kind}-${s}`) ? `place-${world}-${p.kind}-${s}` : `place-w1-${p.kind}-${s}`} size={p.size ?? 0} pale={p.state === 'locked' ? .35 : 0} cls={s === 'done' ? 'is-lit' : ''} />;
 }
-/** Dot, the river otter whose tail is a brush. */
-export function Companion(p: { mood?: Mood; size?: number; running?: boolean }): JSX.Element {
+/** Dot, the river otter whose paws are always wet with ink. Two moods more than the rest of the cast. */
+export function Companion(p: { mood?: Mood | 'sly' | 'cross'; size?: number; running?: boolean }): JSX.Element {
   return <Painted name={`dot-${p.running ? 'run' : p.mood ?? 'idle'}`} size={p.size ?? 96} live />;
 }
-/** Mo, the hero, with a brush as tall as they are. Feet stay in place from pose to pose. */
-export function Hero(p: { pose?: 'idle' | 'stand' | 'walk' | 'cast' | 'hurt' | 'cheer'; size?: number }): JSX.Element {
+/** Mo, the hero: a brush as tall as a person, and one long sleeve soaked in ink. `write` is seen from behind. Feet stay in place from pose to pose. */
+export function Hero(p: { pose?: 'idle' | 'stand' | 'walk' | 'cast' | 'hurt' | 'cheer' | 'write'; size?: number }): JSX.Element {
   return <Painted name={`mo-${!p.pose || p.pose === 'stand' ? 'idle' : p.pose}`} size={p.size ?? 160} live />;
 }
 /** Mo and Dot together. `pale` is the moment after a splash from the Blank. */

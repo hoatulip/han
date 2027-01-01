@@ -1,103 +1,164 @@
-// Puzzle tiles: solid matte charms of painted wood with the character cut into them. Silhouette and colour both differ between tiles.
+// Puzzle pieces: river stones, seals, leaves and paper cuts, painted flat in the colours of the valley and of dusk.
+// Two brush tones each, an uneven edge, no bevel and no shine. Colour, value and silhouette all differ on every board (tests/unit/art/pieces.test.ts).
 // Rendered as an SVG data image, so the browser paints each picture once and a full board stays cheap to animate.
-import { blob, box, glyphPath, hasGlyph, hash, hi, inkOf, leaf as leafBase, lo, medians, mix, oval, puffs, ribbon } from './kit';
+import { blob, glyphPath, hasGlyph, hash, lo, medians, mix, oval, puffs, rng } from './kit';
 
-type Shape = (c: string) => string;
-/** One matte piece: thickness below, a flat face, one shade shape on the side away from the light, one thin lit edge. */
-function B(s: string, c: string, x = ''): string {
-  const d = blob(s), k = hash(d + c);
-  return `<clipPath id="${k}"><path d="${d}"/></clipPath><path d="${d}" transform="translate(2 11)" fill="${lo(c, .5)}" stroke="${lo(c, .5)}" stroke-width="5" stroke-linejoin="round"/><path d="${d}" fill="${c}" stroke="${lo(c, .46)}" stroke-width="5" stroke-linejoin="round"/>`
-    + `<g clip-path="url(#${k})"><path d="M-300-300H500V500H-300Z${d}" transform="translate(-13 -11)" fill-rule="evenodd" fill="${lo(c, .17)}"/><path d="M-300-300H500V500H-300Z${d}" transform="translate(6 7)" fill-rule="evenodd" fill="${hi(c, .36)}"/>${x}</g>`;
-}
-const leaf = (x: number, y: number, l: number, deg: number, c: string) => leafBase(x, y, l, deg, c, .7, 5);
-const ears = (c: string, l: string, r: string) => B(l, c) + B(r, c);
-const round = box(16, 14, 168, 172, 74, 4), squir = box(16, 16, 168, 168, 46, 5), tall = box(20, 10, 160, 180, 66, 4);
-const spokes = (n: number, r0: number, r1: number, off = -90) => Array.from({ length: n * 2 }, (_, i) => { const a = (off + i * 180 / n) * Math.PI / 180, r = i % 2 ? r0 : r1; return `${Math.round(100 + Math.cos(a) * r)},${Math.round(101 + Math.sin(a) * r)}`; }).join(' ');
+/** Eight pigments in all, each with the one ink that reads on both of its tones. */
+export const pigments = {
+  gold: '#f3c45e', paper: '#f9f0dc', seal: '#bb4a33', night: '#2f4a86', pine: '#234a3a', river: '#589fc8', grass: '#8aa84c', blossom: '#e0b3bf',
+} as const;
+export type Pigment = keyof typeof pigments;
+const dark = new Set<Pigment>(['seal', 'night', 'pine']);
+/** The second brush tone: the same pigment laid on twice, a little cooler. */
+export const toneOf = (p: Pigment) => p === 'paper' ? '#e0d0b0' : lo(pigments[p], dark.has(p) ? .26 : p === 'river' ? .09 : .13);
+export const glyphInk = (p: Pigment) => dark.has(p) ? '#fff8e8' : '#141c26';
 
-const shapes = {
-  round: c => B(round, c),
-  square: c => B(squir, c),
-  egg: c => B('100,6 142,24 174,72 184,122 160,172 100,190 40,172 16,122 26,72 58,24', c),
-  sun: c => B(spokes(11, 82, 98), mix(c, '#ff7a1c', .5)) + B(oval(100, 101, 79), c),
-  star: c => B(spokes(5, 84, 104), c),
-  flower: c => B(puffs(100, 102, 84, 84, 6, .26, 2), c),
-  puff: c => B(puffs(100, 100, 92, 88, 10, .17, 4), c),
-  cloud: c => B('26,182 8,160 12,130 26,116! 18,84 36,60 58,58! 66,22 106,8 136,26 146,50! 176,54 190,82 180,112! 196,132 192,166 170,184 100,188', c),
-  drop: c => B('104,2! 118,28 156,62 180,104 178,148 148,182 100,190 52,182 22,148 20,104 46,62 84,30', c),
-  flame: c => B('118,2! 126,34 152,48 160,24! 184,66 190,120 174,164 136,188 96,190 50,184 18,154 12,110 24,70 34,42! 50,62 66,58 84,34', c),
-  peak: c => B('100,4 126,26 146,58 176,104 192,160 176,184 100,190 24,184 8,160 24,104 54,58 74,26', c),
-  hills: c => B('14,182 8,124 20,74 40,58 60,72! 68,26 100,6 132,26 140,72! 160,58 180,74 192,124 186,182 100,190', c),
-  leafy: c => leaf(100, 30, 42, -140, '#7fa850') + leaf(100, 30, 42, -40, '#98ba5e') + B('100,24 148,32 180,68 186,120 164,170 100,190 36,170 14,120 20,68 52,32', c),
-  gem: c => B('62,10! 138,10! 188,62! 184,128! 140,186! 60,186! 16,128! 12,62!', c),
-  shield: c => B('100,8 140,20 184,18! 188,80 172,140 100,194! 28,140 12,80 16,18! 60,20', c),
-  heart: c => B('100,34! 122,10 166,10 192,48 184,104 150,152 100,192! 50,152 16,104 8,48 34,10 78,10', c),
-  bell: c => B('100,8 142,20 166,60 172,120 192,164! 186,186 100,190 14,186 8,164! 28,120 34,60 58,20', c),
-  house: c => B('100,2! 150,36 198,82! 178,92! 180,168 166,188 100,190 34,188 20,168 22,92! 2,82! 50,36', c),
-  gate: c => B('2,26! 44,20 100,14 156,20 198,26! 190,58! 184,60! 184,176 170,190 100,190 30,190 16,176 16,60! 10,58!', c),
-  cat: c => B('14,8! 60,28 100,24 140,28 186,8! 192,68 192,124 168,172 100,190 32,172 8,124 8,68', c),
-  dog: c => B('100,18 142,24 176,58 184,112 164,168 100,190 36,168 16,112 24,58 58,24', c) + ears(lo(c, .28), '40,20 14,26 0,70 4,112 20,116 30,84 44,50', '160,20 186,26 200,70 196,112 180,116 170,84 156,50'),
-  horse: c => ears(c, '44,42 38,8 54,0! 72,22 80,40', '156,42 162,8 146,0! 128,22 120,40') + B('100,20 146,28 174,62 182,120 162,172 100,190 38,172 18,120 26,62 54,28', c),
-  ram: c => B(puffs(100, 104, 84, 84, 9, .2, 6), c) + ears('#d9a35c', ribbon('54,30 28,26 14,52 24,78 40,70', 20, 24, 20, 12), ribbon('146,30 172,26 186,52 176,78 160,70', 20, 24, 20, 12)),
-  pig: c => ears(c, '30,58 20,14! 52,16 78,30', '170,58 180,14! 148,16 122,30') + B(box(14, 24, 172, 164, 72, 3), c),
-  bird: c => B('122,6! 118,24 156,42 176,80 198,92! 180,112 170,164 110,190 50,182 6,186! 22,150 16,100 32,48 78,22', c),
-  fish: c => B('36,40! 62,26 100,8 138,26 164,40! 190,70 188,112 160,154 182,192! 100,180 18,192! 40,154 12,112 10,70', c),
-  hand: c => B('20,92 18,46 32,34 46,46! 48,14 64,8 78,20! 88,4 108,2 118,20! 134,8 150,16 154,48! 172,44 184,58 180,120 164,168 104,192 40,170', c),
-  eye: c => B('2,96! 40,44 100,18 160,44 198,96! 172,152 100,186 28,152', c),
-  pot: c => ears(c, '26,70 2,72 2,112 28,112', '174,70 198,72 198,112 172,112') + B('28,26 100,14 172,26 178,92 164,164 100,190 36,164 22,92', c),
-  cap: c => B('100,6 156,24 196,84 188,112 160,120! 158,168 140,188 100,190 60,188 42,168 40,120! 12,112 4,84 44,24', c),
-  crescent: c => B('18,10! 62,8 130,8 178,46 192,104 174,162 120,190 62,192 14,180! 26,148 30,100 28,52', c),
-  scroll: c => B('12,34 24,10 54,18 100,12 146,18 176,10 188,34 180,64 182,138 190,168 176,190 146,182 100,188 54,182 24,190 10,168 18,138 20,64', c),
-  banner: c => B('18,14! 100,20 182,14! 176,100 184,188! 140,172 100,190 60,172 16,188! 24,100', c),
+/** Outlines on a 200 page, and the box the character may fill: centre x, centre y, width, height. Several outlines are several cut pieces. */
+type Shape = { o: string[]; b: [number, number, number, number]; kind: 'stone' | 'seal' | 'leaf' | 'cut'; rot?: number };
+const S = (kind: Shape['kind'], b: Shape['b'], ...o: string[]): Shape => ({ kind, b, o });
+const ray = (a: number, r0: number, r1: number, w: number) => { const t = a * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), P = (r: number, v: number, e = '') => `${(100 + c * r - s * v).toFixed(1)},${(101 + s * r + c * v).toFixed(1)}${e}`; return [P(r0, -w, '!'), P(r1, -w * .45), P(r1 + 2, w * .5), P(r0, w, '!')].join(' '); };
+export const shapes = {
+  /* stones: plain, told apart by their outline alone */
+  pebble: S('stone', [100,104,148,126], '6,108 16,50 74,18 138,20 188,58 196,114 168,170 98,186 30,170'),
+  boulder: S('stone', [100,104,152,152], '22,24 78,10 150,14 186,34 192,104 184,172 122,190 44,186 12,160 8,82'),
+  tablet: S('stone', [100,106,128,152], '22,190! 20,74 46,20 100,6 154,20 180,74 178,190! 100,195'),
+  dome: S('stone', [100,116,154,124], '2,182! 6,96 42,34 100,16 158,34 194,96 198,182! 100,188'),
+  basin: S('stone', [100,86,154,122], '2,18! 100,10 198,18! 194,104 156,166 100,184 44,166 6,104'),
+  facet: S('stone', [100,101,134,134], '50,8! 150,6! 198,98! 152,194! 50,196! 2,104!'),
+  kite: S('stone', [100,100,120,118], '100,-4! 152,40 204,98! 158,152 102,204! 46,156 -4,102! 42,44'),
+  rise: S('stone', [100,128,134,118], '100,-2! 146,58 202,172 190,194 100,198 10,194 -2,172 54,60'),
+  fall: S('stone', [100,72,134,118], '100,202! 146,142 202,28 190,6 100,2 10,6 -2,28 54,140'),
+  slant: S('stone', [100,101,132,142], '38,6! 120,3 202,8! 184,100 164,194! 80,197 -2,192! 16,96'),
+  heel: S('stone', [96,118,140,126], '10,70 40,38 88,44 118,10! 168,14 192,60 190,140 160,186 88,192 24,178 6,126'),
+  /* sky and land */
+  sun: S('cut', [100,101,112,122], oval(100, 101, 76), ...Array.from({ length: 10 }, (_, i) => ray(i * 36 - 90, 82, i % 2 ? 94 : 102, 13))),
+  moon: S('cut', [76, 120, 96, 114], '132,2! 64,4 14,46 0,106 24,170 84,200 152,188 198,134! 202,112 160,114 130,88 114,50 116,18'),
+  both: S('cut', [100,110,132,126], oval(100, 110, 84), ...[200, 232, 264, 296, 328].map(a => ray(a, 98, 110, 11))),
+  ridge: S('cut', [100,134,142,110], '0,192! 4,120 38,48! 64,76 100,-2! 136,74 162,40! 194,118 200,192! 100,196'),
+  drop: S('stone', [100,122,132,126], '108,-4! 124,36 172,82 190,132 168,180 102,201 34,182 10,132 28,82 82,36'),
+  flame: S('cut', [98,126,126,118], '112,-2! 122,32 144,54 168,28! 194,86 194,148 154,192 94,201 36,188 4,142 8,80 30,38! 44,66 60,72 72,34'),
+  cloud: S('cut', [100,116,150,110], '4,182! -4,140 16,102 24,98! 24,56 70,38 82,46! 102,8 156,14 166,60! 198,66 206,118 196,182! 100,188'),
+  rain: S('cut', [100,82,144,118], '12,146! -4,104 16,66 26,64! 30,22 78,8 90,20! 114,-6 162,6 166,42! 200,48 206,100 190,146! 100,152', '38,158! 48,178 36,200 22,182', '104,160! 114,182 102,206 88,186', '168,158! 178,178 166,200 152,182'),
+  snow: S('cut', [100,100,130,130], Array.from({ length: 24 }, (_, i) => { const a = (i * 15 - 90) * Math.PI / 180, r = [102, 84, 92, 84][i % 4]!; return `${(100 + Math.cos(a) * r).toFixed(1)},${(100 + Math.sin(a) * r).toFixed(1)}!`; }).join(' ')),
+  sail: S('cut', [100,104,134,122], '-2,4! 70,24 140,16 202,-2! 192,60 200,120 204,184! 138,180 76,186 6,200! 16,140 10,70'),
+  vault: S('cut', [100, 88, 140, 114], '-4,152! 0,76 40,16 100,-2 160,16 200,76 204,152! 176,146 172,196! 100,184 28,196! 24,146'),
+  /* plants */
+  tree: S('leaf', [100,86,142,126], '42,156 4,150 -4,110 12,82! -2,48 34,20 58,24! 78,-4 126,-2 142,22! 182,16 206,54 188,82! 208,112 192,152 158,156! 122,160 128,200! 72,200! 80,160'),
+  grove: S('leaf', [100,86,152,122], '30,154! 2,146 0,98 14,82! 2,44 38,18 60,34! 76,18 92,22 102,40! 116,2 160,2 172,34! 204,48 200,92 190,100! 204,136 176,156 162,154! 164,196! 128,196! 132,156 70,156! 72,196! 34,196!'),
+  leaf: S('leaf', [100,108,118,118], '188,0! 200,70 186,148 132,194 70,194! 30,202! 14,188! 24,166! 2,118 18,56 86,14'),
+  sprout: S('leaf', [100,128,134,114], '96,58! 62,56 22,36 4,-2! 62,-6 92,14 102,38! 114,10 146,-6 198,0! 186,38 140,58 108,58! 168,70 202,122 192,176 140,199 60,199 8,176 -2,122 32,70'),
+  grain: S('leaf', [100,106,114,128], '100,-4! 130,18 130,32! 164,30 172,60! 198,74 186,104! 206,126 180,146! 186,176 146,184! 124,204 100,194! 76,206 54,184! 14,176 20,146! -6,126 14,104! 2,74 28,60! 36,30 70,32! 70,18'),
+  petals: S('cut', [100,102,124,124], puffs(100, 102, 92, 92, 5, .3, 2)),
+  /* people and the body */
+  robe: S('cut', [100,124,116,122], oval(100, 20, 24, 23), '52,48 100,42 148,48 176,86 196,190! 100,201 4,190! 24,86'),
+  pair: S('cut', [100,126,140,114], oval(58, 20, 23, 22), oval(144, 20, 23, 22), '28,48 62,44 101,62! 140,44 172,48 196,96 202,190! 100,200 -2,190! 4,96'),
+  bundle: S('cut', [100,128,118,118], oval(100, 22, 28, 26), '58,58 100,50 142,58 184,94 190,148 156,192 100,202 44,192 10,148 16,94'),
+  hand: S('cut', [104,130,126,110], '-2,86! 18,66 38,94! 32,30 48,12 68,30! 70,4 88,-6 106,10! 112,-2 134,-2 142,20! 156,14 174,26 176,54 190,120 178,182 112,203 50,190'),
+  eye: S('cut', [100,101,128,120], '-4,104! 42,38 100,16 158,38 204,104! 156,168 100,188 44,168'),
+  ear: S('cut', [106,92,118,130], '56,10 116,-4 178,20 202,78 188,138 148,160! 140,192 100,206 66,182! 58,148 12,136! 8,64'),
+  heart: S('cut', [100, 84, 128, 108], '100,24! 128,-2 184,2 206,54 188,126 100,204! 12,126 -6,54 16,2 72,-2'),
+  paw: S('cut', [100,132,132,108], '100,64 158,80 200,130 186,184 134,190 100,199 66,190 14,184 0,130 42,80', oval(17, 64, 19, 25, -24), oval(67, 25, 22, 29, -8), oval(133, 25, 22, 29, 8), oval(183, 64, 19, 25, 24)),
+  /* animals, paper cuts seen from the side */
+  horse: S('cut', [92,116,122,108], '116,46! 128,16 138,-6! 158,10 200,38 196,62! 174,60 178,92 182,200! 146,200! 142,182 54,182 50,200! 12,200! 8,140! -2,168! -10,108 12,62 60,56'),
+  ram: S('cut', [96,98,134,120], '14,62! 24,28 54,34! 72,8 102,26! 130,8 146,32! 172,16 194,34 190,58! 200,84 184,98! 190,136 164,144! 158,160 160,194! 132,194! 130,164 64,164 60,194! 32,194! 30,156! 4,142 10,110! 0,84'),
+  bird: S('cut', [108,98,122,118], '-6,194! 10,130 24,68 70,24 100,22 116,-2 152,-6 180,16! 208,32! 184,46 194,104 160,168 94,190 44,176!'),
+  fish: S('cut', [114,100,124,120], '-4,24! 28,46 42,56! 82,18 114,10 120,-8! 154,16 184,52 206,102! 180,156 134,184 126,204! 96,188 42,148! 26,158 -4,180! 10,102'),
+  pig: S('cut', [88,100,138,114], '8,50 58,18 120,24 140,-4! 164,32 182,66! 206,68! 204,116! 184,124 168,160 168,198! 130,198! 126,180 56,180 52,198! 14,198! 14,160 -6,122!'),
+  dog: S('cut', [100,118,130,112], '32,50! 18,62 -6,38 2,2! 46,4 76,16 124,16 154,4! 198,2 206,38 182,62 168,50! 198,110 190,172 144,201 56,201 10,172 2,110'),
+  cat: S('cut', [100,116,136,112], '6,-6! 62,28 100,24 138,28 194,-6! 204,80 198,156 150,199 50,199 2,156 -4,80'),
+  /* made things */
+  seal: S('seal', [100,100,124,124], '6,10! 100,4 194,6! 200,100 194,194! 98,198 6,192! 2,100'),
+  wall: S('seal', [100,116,112,112], '-2,2! 40,2! 42,30! 78,30! 80,0! 120,0! 122,30! 158,30! 160,2! 202,2! 200,198! 0,200!'),
+  house: S('cut', [100,118,128,124], '100,-4! 146,34 208,64! 202,88! 184,84! 182,198! 18,198! 16,84! -2,88! -8,64! 54,34'),
+  gate: S('cut', [100,104,144,126], '-8,4! 46,18 100,20 154,18 208,4! 196,46! 186,46! 190,200! 138,200! 136,182 64,182 62,200! 10,200! 14,46! 4,46!'),
+  cart: S('cut', [100,80,152,124], '0,6! 100,2 200,6! 196,148! 100,152 4,148!', oval(50, 176, 29, 27), oval(150, 176, 29, 27)),
+  flag: S('cut', [112,82,136,128], '4,-4! 26,-4! 28,8! 120,18 206,2! 188,78 202,156! 120,146 30,160! 30,204! 4,204!'),
+  slip: S('cut', [100,94,122,142], '14,-2! 100,4 186,-4! 182,90 192,202! 142,182 100,200! 58,182 8,202! 18,90'),
+  book: S('cut', [100,104,154,120], '-4,22! 50,8 100,28! 150,8 204,22! 202,182! 150,172 100,196! 50,172 -2,182!'),
+  bell: S('cut', [100,114,120,124], '78,-4! 122,-4! 124,16 162,38 176,118 204,188! 100,202 -4,188! 24,118 38,38 76,16'),
+  teapot: S('cut', [94,120,124,112], '80,12! 94,-6 108,12! 142,42! 176,48 210,64 206,142 164,164! 140,199 50,199 22,162! 12,106 -10,78! 12,52! 42,66 52,42!'),
+  gourd: S('cut', [100,126,128,116], '90,-6! 114,-6! 116,8 150,30 142,58! 190,82 200,142 160,196 100,204 40,196 0,142 10,82 58,58! 50,30 84,8'),
+  bowl: S('cut', [100,92,144,118], '-4,60! 20,34 58,26 72,4 128,4 142,26 180,34 204,60! 192,126 150,176 148,200! 52,200! 50,176 8,126'),
+  ladle: S('cut', [84,122,128,120], '160,-4! 200,8! 184,70 178,132 146,190 80,205 14,184 -8,122 6,74! 84,60 142,70!'),
+  sack: S('cut', [100,122,134,120], '58,-4! 100,10 144,-6! 132,34! 180,64 204,130 186,188 100,203 14,188 -4,130 20,64 68,34!'),
+  /* one, two, three stones laid on each other */
+  one: S('stone', [100,102,150,110], '-4,114 8,46 68,32 140,30 196,52 206,114 186,162 100,170 14,164'),
+  two: S('stone', [100,106,140,122], '22,96! 4,60 28,12 100,2 174,14 196,60 178,96! 206,124 196,184 100,200 4,186 -6,124'),
+  three: S('stone', [100,102,130,138], '42,58! 22,34 44,0 100,-5 156,0 178,34 158,58! 200,76 196,118 176,128! 206,148 198,196 100,205 2,196 -6,148 24,128! 4,118 0,76'),
 } satisfies Record<string, Shape>;
-type ShapeName = keyof typeof shapes;
+export type ShapeName = keyof typeof shapes;
 
-/** id -> silhouette, body colour. Neighbours on a board never share both, and rarely share either. */
-const looks: Record<string, [ShapeName, string]> = {
-  日: ['sun', '#ffc53d'], 月: ['crescent', '#8e9df0'], 山: ['hills', '#2fa38b'], 水: ['drop', '#3aa5ea'], 人: ['cap', '#c9814b'], 口: ['square', '#ff6f61'],
-  大: ['star', '#9a78e6'], 小: ['leafy', '#f4a3bd'], 火: ['flame', '#f0522d'], 木: ['puff', '#62b244'], 林: ['puff', '#2f8a4e'], 明: ['sun', '#ffe27a'],
-  我: ['shield', '#4f78c9'], 你: ['bell', '#f09a3a'], 好: ['flower', '#ff86a8'], 女: ['flower', '#ee5c8d'], 子: ['egg', '#76d0b0'], 妈: ['flower', '#d873c4'], 爸: ['shield', '#3f8f9e'],
-  是: ['banner', '#e9b23c'], 不: ['gem', '#8b93a8'], 很: ['scroll', '#c98a52'], 家: ['house', '#e77a45'], 们: ['cloud', '#7fc0e8'],
-  一: ['scroll', '#f0b53a'], 二: ['scroll', '#5cb8c9'], 三: ['scroll', '#b078d6'], 两: ['gate', '#6f9fb8'], 个: ['cap', '#8fb34a'], 吃: ['pot', '#f27d4e'], 喝: ['pot', '#47a8cf'], 米: ['puff', '#f3dca0'], 茶: ['pot', '#7daa3e'],
-  鱼: ['fish', '#ff9142'], 有: ['crescent', '#cf9a4a'], 要: ['bell', '#d9608a'], 吗: ['horse', '#f0a552'],
-  马: ['horse', '#b06a3c'], 羊: ['ram', '#f6ecd6'], 鸟: ['bird', '#45b6d8'], 狗: ['dog', '#dba05c'], 手: ['hand', '#ffb48a'], 目: ['eye', '#39b3a6'], 耳: ['crescent', '#f29a86'], 心: ['heart', '#ec4561'],
-  猫: ['cat', '#8d93a6'], 只: ['bird', '#a3c14c'], 爱: ['heart', '#ff7fa0'], 看: ['eye', '#7c86dd'],
-  门: ['gate', '#dfa52c'], 车: ['square', '#4a90c9'], 上: ['peak', '#f2a63a'], 下: ['drop', '#5f6fc4'], 来: ['leafy', '#e0b04a'], 去: ['shield', '#54ab82'], 在: ['leafy', '#9a8f4c'], 中: ['banner', '#d8523f'],
-  国: ['gem', '#3f9c6e'], 学: ['house', '#5b86d8'], 文: ['scroll', '#6b6f9a'], 回: ['round', '#5cc0c0'],
-  今: ['house', '#a06fc9'], 天: ['cloud', '#58aef0'], 年: ['banner', '#c79a3c'], 生: ['leafy', '#67bd5a'], 雨: ['cloud', '#6c8cc4'], 雪: ['gem', '#a7dff2'], 风: ['bell', '#6fc9b8'], 的: ['round', '#d3d7e6'],
-  了: ['egg', '#f2b65c'], 会: ['cloud', '#f0a9c0'], 想: ['heart', '#9d7fdc'], 和: ['flower', '#7cc46a'],
-  亻: ['cap', '#f0a13c'], 父: ['shield', '#4a6fa8'], 巴: ['crescent', '#9cc43e'], 宀: ['house', '#d96b4a'], 豕: ['pig', '#f59fae'], 尔: ['bell', '#a98be0'], 乞: ['scroll', '#9a72cf'], 八: ['peak', '#57bcd6'],
-  囗: ['square', '#7f93a8'], 玉: ['gem', '#3fb886'], 相: ['eye', '#5aa860'], 禾: ['leafy', '#e8bd3f'], 云: ['cloud', '#e6eef8'], 白: ['round', '#f8f3e4'], 勺: ['drop', '#c0885a'], 彐: ['banner', '#7fd0ea'],
-  彳: ['cap', '#6fae9a'], 艮: ['peak', '#a87ab8'], 犭: ['cat', '#ee9440'], 句: ['dog', '#8a7fd0'], 苗: ['leafy', '#4fae6c'], 氵: ['drop', '#56c3ee'],
+/** id -> outline and pigment. The outline pictures the meaning where it can, otherwise it is a plain stone. */
+const looks: Record<string, [ShapeName, Pigment]> = {
+  日: ['sun', 'gold'], 月: ['moon', 'paper'], 山: ['ridge', 'night'], 水: ['drop', 'river'], 人: ['robe', 'night'], 口: ['seal', 'blossom'], 大: ['boulder', 'night'], 小: ['leaf', 'grass'], 火: ['flame', 'seal'], 木: ['tree', 'grass'], 林: ['grove', 'pine'], 明: ['both', 'gold'],
+  我: ['tablet', 'seal'], 你: ['pair', 'pine'], 好: ['pair', 'blossom'], 女: ['dome', 'river'], 子: ['bundle', 'paper'], 妈: ['pair', 'river'], 爸: ['boulder', 'pine'], 是: ['boulder', 'gold'], 不: ['kite', 'night'], 很: ['slant', 'gold'], 家: ['house', 'seal'], 们: ['pair', 'paper'],
+  一: ['one', 'grass'], 二: ['two', 'gold'], 三: ['three', 'night'], 两: ['gate', 'night'], 个: ['tablet', 'grass'], 吃: ['bowl', 'blossom'], 喝: ['gourd', 'river'], 米: ['bowl', 'paper'], 茶: ['teapot', 'grass'], 鱼: ['fish', 'river'], 有: ['heel', 'gold'], 要: ['basin', 'blossom'], 吗: ['horse', 'gold'],
+  马: ['horse', 'pine'], 羊: ['ram', 'paper'], 鸟: ['bird', 'river'], 狗: ['dog', 'gold'], 手: ['hand', 'paper'], 目: ['eye', 'night'], 耳: ['ear', 'blossom'], 心: ['heart', 'seal'], 猫: ['cat', 'night'], 只: ['bird', 'grass'], 爱: ['heart', 'blossom'], 看: ['eye', 'pine'],
+  门: ['gate', 'seal'], 车: ['cart', 'gold'], 上: ['rise', 'night'], 下: ['fall', 'river'], 来: ['grain', 'grass'], 去: ['slant', 'river'], 在: ['dome', 'paper'], 中: ['flag', 'seal'], 国: ['wall', 'pine'], 学: ['book', 'seal'], 文: ['slip', 'paper'], 回: ['seal', 'river'],
+  今: ['bell', 'seal'], 天: ['vault', 'river'], 年: ['grain', 'river'], 生: ['sprout', 'pine'], 雨: ['rain', 'night'], 雪: ['snow', 'paper'], 风: ['sail', 'grass'], 的: ['pebble', 'blossom'], 了: ['heel', 'blossom'], 会: ['cloud', 'blossom'], 想: ['heart', 'river'], 和: ['petals', 'gold'],
+  亻: ['robe', 'pine'], 父: ['tablet', 'night'], 巴: ['heel', 'grass'], 宀: ['house', 'gold'], 豕: ['pig', 'blossom'], 尔: ['facet', 'gold'], 乞: ['slant', 'night'], 八: ['rise', 'river'], 囗: ['wall', 'night'], 玉: ['facet', 'grass'], 相: ['tree', 'pine'], 禾: ['grain', 'gold'], 云: ['cloud', 'paper'], 白: ['pebble', 'paper'], 勺: ['ladle', 'seal'], 彐: ['basin', 'gold'],
+  彳: ['heel', 'river'], 艮: ['kite', 'pine'], 犭: ['paw', 'gold'], 句: ['slip', 'grass'], 苗: ['sprout', 'grass'], 氵: ['drop', 'night'],
 };
-const shapeNames = Object.keys(shapes) as ShapeName[];
-const spare = ['#e88a5a', '#5aa9d6', '#8fbf4f', '#c77fc9', '#e3b442', '#5fb8a0'];
-/** Poster paint, not candy: every colour is pulled a little toward ochre. */
-const matte = (c: string) => mix(c, '#a88a52', .15);
-export const lookOf = (id: string): [ShapeName, string] => {
-  if (looks[id]) return [looks[id][0], matte(looks[id][1])];
-  const h = parseInt(hash(id).slice(1), 36); return [shapeNames[h % shapeNames.length], matte(spare[h % spare.length])];
+export const shapeNames = Object.keys(shapes) as ShapeName[];
+const plain: ShapeName[] = ['pebble', 'boulder', 'tablet', 'dome', 'basin', 'facet', 'kite', 'rise', 'fall', 'slant', 'heel'];
+const names = Object.keys(pigments) as Pigment[];
+export const pieceOf = (id: string): [ShapeName, Pigment] => {
+  if (looks[id]) return looks[id]!;
+  const h = parseInt(hash(id).slice(1), 36); return [plain[h % plain.length]!, names[(h >> 4) % names.length]!];
 };
-const lum = (c: string) => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); return .3 * r + .59 * g + .11 * b; };
 
-/** Character centred on its own ink and grown to fill the space, so thin radicals like 亻 stay readable. */
-function emblem(id: string, cx: number, cy: number, size: number, fill: string, edge: string): string {
-  const m = medians(id).flat(), X = m.filter((_, i) => !(i % 2)), Y = m.filter((_, i) => i % 2);
-  if (!m.length) return '';
-  const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
-  const k = Math.min(size / (Math.max(x1 - x0, y1 - y0) + 36), .34), n = medians(id).length;
-  const p = `<path d="${glyphPath(id)}"`, bold = n > 9 ? 8 : n > 6 ? 13 : 20;
-  return `<g transform="translate(${cx} ${cy}) scale(${k.toFixed(3)}) translate(${-(x0 + x1) / 2} ${-(y0 + y1) / 2})" stroke-linejoin="round">`
-    + `${p} transform="translate(9 13)" fill="${edge}" stroke="${edge}" stroke-width="${bold + 10}"/>${p} fill="${fill}" stroke="${fill}" stroke-width="${bold}"/></g>`;
+type P2 = [number, number];
+/** The painted edge: the outline walked in small steps, pushed in and out a little the way a loaded brush does. */
+export function edge(o: string, seed: number, amp = 1.5): P2[] {
+  const d = blob(o).slice(1, -1).split('C'), out: P2[] = [], R = rng(seed), n: number[] = Array.from({ length: 64 }, () => R() * 2 - 1);
+  let [x, y] = d[0]!.split(' ').map(Number) as P2, run = 0;
+  for (const c of d.slice(1)) {
+    const [a, b, e, f, g, h] = c.split(' ').map(Number) as [number, number, number, number, number, number], l = Math.hypot(g - x, h - y), m = Math.max(1, Math.round(l / 11));
+    for (let i = 0; i < m; i++) {
+      const t = i / m, u = 1 - t, X = u * u * u * x + 3 * u * u * t * a + 3 * u * t * t * e + t * t * t * g, Y = u * u * u * y + 3 * u * u * t * b + 3 * u * t * t * f + t * t * t * h;
+      const k = run + l * t, q = k / 13, j = Math.floor(q), v = n[j % 64]! * (1 - q + j) + n[(j + 1) % 64]! * (q - j);
+      const dx = 3 * u * u * (a - x) + 6 * u * t * (e - a) + 3 * t * t * (g - e), dy = 3 * u * u * (b - y) + 6 * u * t * (f - b) + 3 * t * t * (h - f), r = Math.hypot(dx, dy) || 1;
+      out.push([X + dy / r * v * amp, Y - dx / r * v * amp]);
+    }
+    x = g; y = h; run += l;
+  }
+  return out;
+}
+const line = (p: P2[], dx = 0, dy = 0) => 'M' + p.map(([x, y]) => `${Math.round((x + dx) * 10) / 10} ${Math.round((y + dy) * 10) / 10}`).join('L') + 'Z';
+
+/** End points of every segment of a character's outline, in its own units. */
+export function inkPoints(id: string): P2[] {
+  const out: P2[] = []; let x = 0, y = 0;
+  for (const [, c, a] of glyphPath(id).matchAll(/([MqlcHhVvz])([^MqlcHhVvz]*)/g)) {
+    const n = (a!.match(/-?\d*\.?\d+/g) ?? []).map(Number), w = c === 'q' ? 4 : c === 'c' ? 6 : 2;
+    for (let i = 0; i + w <= n.length; i += w) { const u = n[i + w - 2]!, v = n[i + w - 1]!; [x, y] = c === 'M' ? [u, v] : [x + u, y + v]; out.push([x, y]); }
+  }
+  return out;
+}
+/** Character centred on its own ink and grown to fill its box, so thin radicals like 亻 stay readable. */
+export function glyphFit(id: string, [cx, cy, w, h]: readonly number[]) {
+  const m = inkPoints(id), X = m.map(p => p[0]), Y = m.map(p => p[1]);
+  if (!m.length) return null;
+  const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), k = Math.min(w! / (x1 - x0 + 14), h! / (y1 - y0 + 14), .36);
+  return { k, cx: cx!, cy: cy!, mx: (x0 + x1) / 2, my: (y0 + y1) / 2 };
 }
 const cache = new Map<string, string>();
 export function tileSvg(id: string): string {
   let s = cache.get(id); if (s) return s;
-  const [shape, c] = lookOf(id), pale = lum(c) > 186, ink = inkOf(c);
-  const em = pale ? emblem(id, 100, 103, 138, mix(ink, '#1a1420', .5), hi(c, .6)) : emblem(id, 100, 103, 138, '#fffaf0', lo(c, .6));
-  s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -3 210 210">${shapes[shape](c)}${em}</svg>`;
+  const [name, pig] = pieceOf(id), { o, b } = shapes[name] as Shape, c = pigments[pig], dk = toneOf(pig), ink = glyphInk(pig), seed = parseInt(hash(id + name).slice(1), 36) | 0;
+  const parts = o.map((x, i) => edge(x, seed + i * 31)), d = parts.map(p => line(p)).join(''), R = rng(seed + 5), deep = mix(dk, '#1c2434', .5);
+  // the second tone: one more pass of the brush across the foot of the piece, its upper edge broken where the bristles ran dry
+  const wy = 134 + R() * 14, tilt = .2 + R() * .14, up: string[] = [];
+  for (let x = -12; x <= 212; x += 8) up.push(`${x} ${(wy - x * tilt + (R() - .5) * 9).toFixed(1)}`);
+  const wash = `M-12 212L${up.join('L')}L212 212Z`;
+  const streaks = Array.from({ length: 7 }, (_, i) => { const x = R() * 130 - 8, l = 44 + R() * 70, h = 1.6 + R() * 2.6, y = wy - x * tilt - 5 - (i % 4) * 7 - R() * 3; return `M${x | 0} ${y | 0}l${l * .6 | 0} ${(-l * .6 * tilt - h).toFixed(1)} ${l * .4 | 0} ${(-l * .4 * tilt + h * .6).toFixed(1)} ${-l * .5 | 0} ${(l * .5 * tilt + h * .9).toFixed(1)}z`; }).join('');
+  const f = glyphFit(id, b), n = medians(id).length, bold = n > 9 ? 4 : n > 6 ? 7 : 12;
+  const em = f ? `<path transform="translate(${f.cx} ${f.cy}) scale(${f.k.toFixed(3)}) translate(${-f.mx} ${-f.my})" d="${glyphPath(id)}" fill="${ink}" stroke="${ink}" stroke-width="${bold}" stroke-linejoin="round"/>` : '';
+  s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -8 220 220"><clipPath id="a"><path d="${d}"/></clipPath><path d="${d}" transform="translate(2.5 3.5)" fill="${deep}" stroke="${deep}" stroke-width="1.5" stroke-linejoin="round"/><path d="${d}" fill="${c}"/>`
+    + `<g clip-path="url(#a)"><path d="${wash}${streaks}" fill="${dk}"/></g>${em}</svg>`;
   cache.set(id, s); return s;
 }
 const uris = new Map<string, string>();
 export const tileUri = (id: string) => { let u = uris.get(id); if (!u) uris.set(id, u = 'data:image/svg+xml,' + encodeURIComponent(tileSvg(id))); return u; };
 export const hasTile = (id: string) => id in looks && hasGlyph(id);
-export const tileColor = (id: string) => lookOf(id)[1];
+export const tileColor = (id: string) => pigments[pieceOf(id)[1]];

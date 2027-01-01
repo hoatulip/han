@@ -207,10 +207,12 @@
 @keyframes lr-moon { from { transform: translateY(70vh); } }
 @keyframes lr-hit { 30% { transform: translateX(7px) rotate(3deg); } 60% { transform: translateX(-5px); } }
 
-@media (min-width: 700px) { .lr-col { padding-bottom: 24px; } .lr-paper { border-radius: 20px; } .lr-sheet { border-radius: 22px; bottom: 24px; } .lr-body { padding: 24px; } }
+@media (max-width: 360px) { .lr-pales { gap: 4px; padding-right: 0; justify-content: flex-end; } .lr-tools .hl-btn { padding-inline: 10px; font-size: 15px; } .lr-write:not(.is-air) { --sq: min(100vw - 52px, 100dvh - 350px); } }
+@media (min-width: 700px) and (min-height: 940px) { .lr-col { align-content: center; grid-template-rows: auto auto minmax(0, 780px) auto; } }
+@media (min-width: 700px) { .lr-write:not(.is-air) { --sq: min(100dvh - 372px, 460px); } .lr-col { padding-bottom: 24px; } .lr-paper { border-radius: 20px; } .lr-sheet { border-radius: 22px; bottom: 24px; } .lr-body { padding: 24px; } }
 @media (max-height: 700px) { .lr-options:not(.is-chars) { gap: 8px; } .lr-options:not(.is-chars) .hl-option { min-height: 48px; padding-block: 7px 9px; } }
 /* Landscape phones: the prompt and the work sit side by side */
-@media (max-height: 480px) and (orientation: landscape) { .lr-col { max-width: none; grid-template: auto minmax(0, 1fr) auto / minmax(150px, .6fr) minmax(0, 1.6fr); } .lr-top { grid-column: 1 / -1; } .lr-paper { grid-column: 2; grid-row: 2 / 4; } .lr-guide, .lr-boss { align-self: start; grid-template-columns: 1fr; } .lr-finale { flex-flow: row wrap; justify-content: center; } .lr-finalehead { width: auto; max-width: 40vw; } .lr-write { --sq: calc(100dvh - 190px); } }
+@media (max-height: 480px) and (orientation: landscape) { .lr-col { max-width: none; grid-template: auto minmax(0, 1fr) auto / minmax(150px, .6fr) minmax(0, 1.6fr); } .lr-options:not(.is-chars) { grid-auto-flow: column; grid-auto-columns: 1fr; max-width: none; } .lr-body { gap: 6px; padding-block: 8px; } .lr-top { grid-column: 1 / -1; } .lr-paper { grid-column: 2; grid-row: 2 / 4; } .lr-guide, .lr-boss { align-self: start; grid-template-columns: 1fr; } .lr-finale { flex-flow: row wrap; justify-content: center; } .lr-finalehead { width: auto; max-width: 40vw; } .lr-write { --sq: calc(100dvh - 190px); } }
 
 html[data-motion='less'] :is(.lr-splash, .lr-strike) { display: none; }
 @media (prefers-reduced-motion: reduce) { html:not([data-motion]) :is(.lr, .lr *) { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
