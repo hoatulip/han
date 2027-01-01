@@ -1,0 +1,71 @@
+# Shell
+
+The app around the levels: title, first minute, map, level sheet, results, scroll, recall, settings, story, saved progress, routing, offline.
+
+## Where things are
+| File | Holds |
+|---|---|
+| `src/shell/store.ts` | Saved progress. The only code that touches storage |
+| `src/shell/router.ts` | Screens and the back button |
+| `src/shell/boot.ts` | Reads the address, picks the first screen, test helpers |
+| `src/shell/parts/index.tsx` | Adapter for things other lanes are still making, with stand-ins |
+| `src/shell/Dialogue.tsx` | The talking box every lane uses |
+| `src/shell/levels.ts`, `growth.ts`, `story.ts` | Pure rules: map geometry, results, growth, which story beat is due |
+| `src/shell/screens/*` | One file for each screen |
+| `public/sw.js`, `src/shell/pwa.ts` | Offline play, normal build only |
+
+## Address options (every build)
+| Option | Does |
+|---|---|
+| `?level=w1-p1` | Opens that level at once. Back goes to the map |
+| `?unlock=all` | Every level is open. Never saved |
+| `?lang=vi` or `en` | Language for this visit |
+| `#/map`, `#/map/w1-p1`, `#/play/w1-p1`, `#/scroll/日`, `#/write/日`, `#/recall`, `#/story/w1`, `#/settings` | Screens. Used only after the first minute is done, or with `unlock=all` |
+
+## For the browser checks
+`window.__hanErrors` is a list of every error, rejection, failed chunk and caught crash. Empty means clean.
+`window.__han`: `save()`, `route()`, `go(route)`, `levels()`, `finish(id, stars)`, `passUntil(id)`, `patch({...})`.
+On the map, title cards and story beats cover the screen the first time. To skip them:
+`__han.patch({ welcomed: true, arrived: ['w1','w2','w3','w4','w5','w6'], story: [...ids] })`.
+
+## First minute
+Language (one tap, guessed from the device), then the learner writes 日 on a blank world and the colour spreads from it, then the title card, a short
+story beat, and level one. No account, no form, no menu. "Just show me" skips the writing.
+
+## Map geometry
+The map is one painting for each world, stacked from the bottom up. Units: 400 wide, 1320 tall with eight levels. x is measured from the centre
+line, y up from the bottom edge. `spotsFor(8)` gives the eight stones where the hero stands. Even worlds (w2, w4, w6) are mirrored in x.
+
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| x | 0 | 62 | 78 | 26 | -42 | -78 | -54 | 0 |
+| y | 260 | 390 | 520 | 650 | 780 | 910 | 1040 | 1170 |
+
+- `MapArt({ world })` fills a box 800 x 1320 units with the centre line in the middle. Phones show the middle 400, tablets and desktops the rest.
+- The shell draws the road over it, unless `MapArt.paintsRoad = true`. The road enters at x 0 on the bottom edge and leaves at x 0 on the top edge.
+- Landmarks are 104 wide, centred 46 units outside the stone, standing 12 above it. The boss is 148 wide, centred 6 from the road, 34 above it.
+- The name sign covers about x -130 to 130, y 30 to 150.
+- Colour loss is a filter the shell puts on `MapArt`, so the art lane paints only the full-colour version.
+
+## Saved progress
+One versioned object under `hanling.save`. Rules: read through `readSave`, which repairs bad fields and runs migrations; change only through `update`;
+writes are batched for 400 ms and flushed when the page is hidden. An unreadable save is kept under `hanling.save.broken`. Importing a file and a second
+open tab both merge: nothing earned is ever lost. To change the shape, raise `VERSION` and add one migration step.
+
+A level opens when the one before it is passed with any stars. A passed level never closes.
+
+## Story beats
+`beat.when` is `arrive`, `boss-intro`, `boss-outro` or `after:<levelId>`. Arrival beats follow the title card. `after:` beats play when the map opens after that
+level, and only for the level just passed, so skipping ahead never brings a queue. All are skippable, and replayable from the world's sign.
+Names come from the `cast` export of the story data, else from `shell.who.<id>`.
+
+## Dialogue
+```tsx
+import { Dialogue } from '@/shell/Dialogue';
+<Dialogue lines={[{ who: 'Otter', portrait: <Portrait who="otter" size={96} />, text: '...', zh: '你好！' }]} onDone={next} />
+```
+It sits at the bottom of the nearest positioned parent. First tap completes the line, the next one moves on. Two short sentences at most.
+
+## Comfort settings on the page
+`html[data-motion]` is always `less` or `full` (already resolved from the device and the setting). `html[data-text]` is `normal`, `large` or `largest`: it
+raises the `--fs-*` tokens, so text sized with them grows everywhere.
