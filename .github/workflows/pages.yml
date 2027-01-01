@@ -1,8 +1,12 @@
-# Publishes the game to GitHub Pages. Manual only: nothing goes public until the owner presses "Run workflow"
-# (Actions tab) after choosing "GitHub Actions" under Settings, Pages.
+# Publishes the game to GitHub Pages at /han/.
+# First choose "GitHub Actions" under Settings, Pages. Then either press "Run workflow" on the Actions tab, or set the
+# repository variable PAGES_LIVE to "true" (Settings, Secrets and variables, Actions, Variables) to publish every push to main.
+# While PAGES_LIVE is not "true", a push publishes nothing.
 name: Publish to GitHub Pages
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 permissions:
   contents: read
 concurrency:
@@ -10,6 +14,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' || vars.PAGES_LIVE == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

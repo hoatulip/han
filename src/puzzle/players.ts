@@ -1,5 +1,5 @@
 // How good a move looks without knowing what will fall. Shared by the hint button, the test hook and the simulator.
-import { legalMoves, preview, type Applied, type Move, type MoveKind, type PuzzleState } from './engine';
+import { cast, legalCasts, legalMoves, preview, type Applied, type Cast, type Move, type MoveKind, type PuzzleState } from './engine';
 
 export type Legal = Move & { kind: Exclude<MoveKind, 'none'> };
 
@@ -14,6 +14,7 @@ export function moveValue(before: PuzzleState, done: Applied): number {
   for (const e of done.events) {
     if (e.type === 'make') v += e.tile.sp === 'lantern' ? 9 : e.tile.sp === 'bloom' ? 6 : 4;
     else if (e.type === 'clear') v += 0.25 * e.tiles.length;
+    else if (e.type === 'mist') { const g = before.goals.find((x) => x.kind === 'mist'); if (g && g.have < g.count) v += (50 / g.count) * e.cells.filter((c) => c.left).length; }
   }
   return v;
 }
@@ -27,6 +28,17 @@ export function bestMove(s: PuzzleState, allow: (m: Legal) => boolean = () => tr
       const v = moveValue(s, preview(s, way));
       if (v > top) { top = v; best = way; }
     }
+  }
+  return best;
+}
+
+/** The most useful cast right now and what it is worth, on the same scale as a swap. */
+export function bestCast(s: PuzzleState, allow: (c: Cast) => boolean = () => true): { cast: Cast; value: number } | null {
+  let best: { cast: Cast; value: number } | null = null;
+  for (const c of legalCasts(s)) {
+    if (!allow(c)) continue;
+    const value = moveValue(s, cast(s, c, false));
+    if (!best || value > best.value) best = { cast: c, value };
   }
   return best;
 }
