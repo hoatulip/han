@@ -12,14 +12,14 @@ const WAVE = {
   'w5-p1': [75, 95, 0.7], 'w5-p2': [55, 88, 0.8], 'w5-p3': [45, 85, 0.85], 'w6-p1': [70, 94, 0.7], 'w6-p2': [50, 86, 0.85], 'w6-p3': [65, 95, 0.75],
 };
 /** With nothing but fusions to make, someone who knows the characters needs one move for each and never has to think. A second wish makes the place matter. */
-const ALSO = { 'w2-p1': '大', 'w2-p2': '子', 'w6-p1': '年', 'w6-p2': '风', 'w6-p3': '人' };
+const ALSO = { 'w1-p3': '山', 'w2-p3': '女', 'w3-p3': '鱼', 'w5-p3': '学', 'w2-p1': '大', 'w2-p2': '子', 'w6-p1': '年', 'w6-p2': '风', 'w6-p3': '人' };
 /** The Blank on third boards (CR-09): a hill, a house, a bowl, a paw, a gate. */
 const SHAPES = {
-  'w1-p3': ['......', '......', '..11..', '.1221.', '.1111.', '......', '......'],
-  'w2-p3': ['.......', '...1...', '..121..', '.12221.', '..1.1..', '..1.1..', '.......', '.......'],
-  'w3-p3': ['.......', '.......', '.1...1.', '.12221.', '..111..', '.......', '.......', '.......'],
-  'w4-p3': ['.......', '..1.1..', '1.....1', '..222..', '..222..', '.......', '.......', '.......'],
-  'w5-p3': ['.......', '.11111.', '.1.2.1.', '.1.2.1.', '.11111.', '.......', '.......', '.......'],
+  'w1-p3': ['......', '......', '..11..', '.1221.', '.2222.', '......', '......'],
+  'w2-p3': ['.......', '...2...', '..222..', '.22122.', '..2.2..', '..2.2..', '.......', '.......'],
+  'w3-p3': ['.......', '.......', '.2...2.', '.22122.', '..222..', '.......', '.......', '.......'],
+  'w4-p3': ['.......', '..2.2..', '2.....2', '..222..', '..222..', '.......', '.......', '.......'],
+  'w5-p3': ['.......', '.22222.', '.2.1.2.', '.2.1.2.', '.22222.', '.......', '.......', '.......'],
 };
 const dir = arg('data', new URL('../src/content/data/', import.meta.url).pathname), games = Number(arg('games', 100)), only = arg('only')?.split(',');
 if (arg('write')) {
@@ -30,25 +30,26 @@ if (arg('write')) {
 }
 const { recipes, levels } = loadContent(dir), out = {};
 for (const base of levels.filter((l) => WAVE[l.id] && (!only || only.includes(l.id)))) {
-  const [nov, kno, use] = WAVE[base.id], first = base.id === 'w1-p1', [lo, hi] = first ? [12, 18] : base.id.endsWith('p1') ? [16, 24] : [17, 30];
+  const [nov, kno, use] = WAVE[base.id], first = base.id === 'w1-p1', [lo, hi] = [18, first ? 20 : 30];
   const mist = SHAPES[base.id]?.join('').split('').map((x) => Number(x) || 0), level = mist ? { ...base, mist } : base;
   if (mist && mist.length !== level.size.cols * level.size.rows) throw new Error(`${base.id}: the shape does not fit`);
   const wishes = level.goals.filter((g) => g.kind === 'fuse').map((g) => ({ ...g }));
   const also = level.goals.find((g) => g.kind === 'collect') ?? (ALSO[base.id] && { kind: 'collect', id: ALSO[base.id], count: 10 });
   let best = null; const seen = new Set();
-  for (const f of [0.7, 1, 1.5, 2, 2.7]) for (const c of also ? [8, 14, 20, 26, 32, 40] : [0]) {
-    const goals = [...wishes.map((g) => ({ ...g, count: Math.min(7, Math.max(first ? 2 : 1, Math.round(g.count * f))) })), ...(also ? [{ ...also, count: c }] : []), ...(mist ? [{ kind: 'mist', count: mist.filter(Boolean).length }] : [])];
+  for (const n of first ? [4, 5, 6] : wishes.length > 2 ? [2, 3] : wishes.length > 1 ? [2, 3, 4, 5] : [3, 4, 6]) for (const c of also ? (mist ? [12, 20, 28, 36, 42] : [12, 18, 24, 30, 36, 44, 50]) : [0]) {
+    const goals = [...wishes.map((g) => ({ ...g, count: n })), ...(also ? [{ ...also, count: c }] : []), ...(mist ? [{ kind: 'mist', count: mist.filter(Boolean).length }] : [])];
     const key = JSON.stringify(goals); if (seen.has(key)) continue; seen.add(key);
-    const need = (p, n) => trial({ ...level, goals }, recipes, PLAYERS[p], n, { endless: 90 }).runs.map((x) => (x.won ? x.used : 999)).sort((a, b) => a - b);
-    const N = need('novice', games), K = need('knows', games), rate = (a, m) => (100 * a.filter((x) => x <= m).length) / a.length, mid = K[games >> 1];
+    const play = (p) => trial({ ...level, goals }, recipes, PLAYERS[p], games, { endless: 90 }), needs = (t) => t.runs.map((x) => (x.won ? x.used : 999)).sort((a, b) => a - b);
+    const nt = play('novice'), kt = play('knows'), N = needs(nt), K = needs(kt), rate = (a, m) => (100 * a.filter((x) => x <= m).length) / a.length, mid = K[games >> 1];
+    if (process.argv.includes('--show')) console.log(base.id, goals.map((g) => `${g.kind}${g.id ?? ''} ${g.count}`).join(', '), ' novice p45/80', N[Math.floor(games * 0.45)], N[Math.floor(games * 0.8)], ' knows p50/85/95', mid, K[Math.floor(games * 0.85)], K[Math.floor(games * 0.95)], ' casts', kt.casts.toFixed(1));
     for (let moves = lo; moves <= hi; moves++) {
       const n = rate(N, moves), k = rate(K, moves), u = mid / moves;
-      const off = Math.abs(n - nov) + Math.abs(k - kno) + Math.max(0, Math.abs(n - nov) - 7) + 60 * Math.abs(u - use);
-      if (!best || off < best.off) best = { off, moves, goals, novice: Math.round(n), knows: Math.round(k), used: Math.round(100 * u) };
+      const off = Math.abs(n - nov) + 2 * Math.max(0, Math.abs(n - nov) - 5) + Math.max(0, kno - 7 - k) * 2 + 80 * Math.abs(u - use) + 26 * Math.max(0, (first ? 1 : 2.2) - kt.casts) + 10 * Math.max(0, kt.casts - 4);
+      if (!best || off < best.off) best = { off, moves, goals, novice: Math.round(n), knows: Math.round(k), used: Math.round(100 * u), casts: +kt.casts.toFixed(1) };
     }
   }
   const e = trial({ ...level, goals: best.goals }, recipes, PLAYERS.expert, 40, { endless: 90 }).runs.map((x) => x.used).sort((a, b) => a - b)[20];
-  out[base.id] = { moves: best.moves, goals: best.goals, ...(mist ? { mist } : {}), sim: { novice: best.novice, knows: best.knows, knowsUses: best.used, bestMoveUses: Math.round((100 * e) / best.moves) } };
-  console.log(`${base.id} moves ${best.moves}  ${best.goals.map((g) => `${g.kind}${g.id ?? ''} ${g.count}`).join(', ')}  | novice ${best.novice}/${nov}  knows ${best.knows}/${kno}  uses ${best.used}%/${use * 100}  best play ${Math.round((100 * e) / best.moves)}%`);
+  out[base.id] = { moves: best.moves, goals: best.goals, ...(mist ? { mist } : {}), sim: { novice: best.novice, knows: best.knows, knowsUses: best.used, casts: best.casts, bestMoveUses: Math.round((100 * e) / best.moves) } };
+  console.log(`${base.id} moves ${best.moves}  ${best.goals.map((g) => `${g.kind}${g.id ?? ''} ${g.count}`).join(', ')}  | novice ${best.novice}/${nov}  knows ${best.knows}/${kno}  uses ${best.used}%/${use * 100}  casts ${best.casts}  best play ${Math.round((100 * e) / best.moves)}%`);
 }
 if (arg('out')) writeFileSync(arg('out'), `${JSON.stringify(out, null, 1)}\n`);
