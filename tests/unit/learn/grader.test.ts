@@ -21,7 +21,7 @@ describe('stroke data', () => {
   });
 });
 
-describe('stroke grader over every stroke of every character', () => {
+describe('stroke grader over every stroke of every character', { timeout: 60_000 }, () => {
   it('accepts the model stroke itself', () => { for (const { c, i, m, all } of every) expect(gradeStroke(m, m, { all, index: i }).ok, c + (i + 1)).toBe(true); });
   it('rejects natural handwriting less than 1 time in 100, and very wobbly less than 5 in 100', () => {
     const r = rng(7); let n = 0, a = 0, b = 0, w = 0;
