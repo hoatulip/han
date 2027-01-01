@@ -41,3 +41,14 @@
 
 ## Needs a human
 - Paleography specialist for rows marked `debated`. Native Vietnamese teacher of Chinese for L1-NOTES sections 2 to 5. Korean and Japanese reviewers before any expansion naming.
+
+---
+# Cycle 2: linguist in the card squad
+- **Done:** `docs/research/CARD-BRIEFS.md` and `card-briefs.json`, 73 characters: oldest form, picture, stroke map, flourish and false strokes, oracle form, avoid, blind test, look-alikes, backup idea.
+  Both files come from one source, so they match. 兩/两 added to the etymology audit.
+- **Checked by script:** every stroke map has exactly the stroke count of our stroke data; look-alikes are three other characters from our 73; each choice question has four different options; the right answer moves position.
+  Stroke descriptions were written while looking at numbered renders of the real strokes.
+- **Agreed with the creative director (cards lane):** one line per card for world 1. Two corrections: in 月 the lit crescent is stroke 2, not stroke 1 (both of its horns point left); 小 is falling sand, not a seedling.
+- **Decided:** 40 historical, 33 memory pictures. 人 is a *memory* picture: the meaning is old, but two walking legs are not the old form. 天 too: its top line was the head, not the sky.
+  No oracle form is described for 25 characters, because none is attested in our sources or we are unsure.
+- **Limits:** the oracle descriptions are typical shapes from reference works and general knowledge, not from rubbings we saw. A paleographer should check them before public launch.
