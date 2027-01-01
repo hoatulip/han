@@ -1,5 +1,6 @@
 // Plays a level in a real browser, drawing strokes with touch events made from the medians plus hand wobble.
 // node src/learn/tools/play-level.mjs <levelId> [--out dir] [--size 375x629] [--lang vi] [--wrong 0.2] [--strokes bad]
+//   levelId `recall` makes 12 items due first and plays the daily recall.
 //   [--calm] [--mute] [--keys] [--seed 3] [--port 8120] [--shots all|kinds|none] [--max n] [--url address]
 import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -35,6 +36,15 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
 const url = opt('url', `http://localhost:${opt('port', 8120)}/?level=${level}&seed=${seed}&lang=${opt('lang', 'en')}`);
 await page.goto(url);
+if (level === 'recall') {
+  await page.evaluate((lang) => {
+    const K = 'hanling.save', s = JSON.parse(localStorage.getItem(K) ?? '{}'), cards = {};
+    const all = [['日', 'glyph'], ['月', 'glyph'], ['山', 'glyph'], ['水', 'glyph'], ['大', 'glyph'], ['明', 'glyph'], ['木', 'glyph'], ['大人', 'word'], ['山水', 'word'], ['w1-s02', 'sentence'], ['w1-s01', 'sentence'], ['人', 'glyph']];
+    all.forEach(([itemId, itemType], i) => { const skill = ['read', 'listen', 'write', 'build'][i % 4] === 'write' && itemType !== 'glyph' ? 'build' : ['read', 'listen', 'write', 'build'][i % 4]; cards[`${itemId}|${skill}`] = { itemId, itemType, skill, due: 1, card: { due: 1, stability: 2, difficulty: 5, elapsed_days: 1, scheduled_days: 1, learning_steps: 0, reps: 2, lapses: 0, state: 2, last_review: 1 } }; });
+    localStorage.setItem(K, JSON.stringify({ ...s, v: s.v ?? 1, locale: lang, welcomed: true, levels: { 'w1-l1': { stars: 3, passed: true } }, cards }));
+  }, opt('lang', 'en'));
+  await page.goto(`http://localhost:${opt('port', 8120)}/?seed=${seed}&lang=${opt('lang', 'en')}#/recall/go`); await page.reload();
+}
 await page.waitForFunction(() => window.__hanLearn?.current || document.querySelector('[data-turn], .talk-box'), null, { timeout: 15000 });
 
 let n = 0, strokes = 0, bad = 0;

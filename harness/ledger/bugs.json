@@ -47,5 +47,32 @@
   "cycle": 0,
   "status": "fixed",
   "fix": "content validator clean after merging lane/content"
+ },
+ {
+  "id": "B-006",
+  "severity": "major",
+  "lane": "puzzle",
+  "title": "A player who knows the characters wins every board 100% (target 85 to 99) and casts only 0.1 to 2.5 times a game (target 2 to 4)",
+  "foundBy": "content lane, simulator",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-007",
+  "severity": "major",
+  "lane": "content",
+  "title": "Vietnamese was written and scored by the same lane. Needs an independent reading before the gate, and a native reader before public launch",
+  "foundBy": "content lane report",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-008",
+  "severity": "minor",
+  "lane": "learn",
+  "title": "w2-l3, w3-l3 and w6-l3 carry five or six sentence patterns each",
+  "foundBy": "content lane report",
+  "cycle": 0,
+  "status": "open"
  }
 ]
