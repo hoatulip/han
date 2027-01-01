@@ -13,9 +13,9 @@ For art (what may be drawn as history), content (`kind`, `origin`, `originConfid
   **later-form** = no oracle bone form used here, or today's shape is a later creation or simplification that hides the old one.
 
 ## Quick rules for art and content
-1. **Morph freely** (old picture to modern shape is honest): 日 月 山 水 人 口 大 火 木 林 女 子 一 二 三 米 鱼 马 羊 鸟 手 目 耳 心 门 车 上 下 生 雨 年 文 回.
+1. **Morph freely** (old picture to modern shape is honest): 日 月 山 水 人 口 大 火 木 林 女 子 一 二 三 米 鱼 马 羊 鸟 手 目 耳 心 门 车 上 下 生 雨 年 文 回 小 中. With a short note: 明 (two old versions), 好, 看 (from seal script), 有 (a hand), 学, 雪.
 2. **Morph, but say the meaning was borrowed** (the picture is *not* the modern meaning): 我 (bladed weapon), 来 (wheat), 不 (plant part, debated), 要 (waist), 天 (a person's head).
-3. **Do not draw an origin picture. Show meaning part plus sound part**: 你 妈 爸 很 们 吃 喝 茶 吗 狗 猫 想 和 的 家(see row) 国 在.
+3. **Do not draw an origin picture. Show meaning part plus sound part**: 你 妈 爸 很 们 吃 喝 茶 吗 狗 猫 想 和 的 国 在. 家 may show its roof and pig, but must also say the pig gave the sound.
 4. **Origin unclear or the modern shape is a shortcut: say so plainly**: 是 只 今 了 会 个 爱 风 去.
 5. The spirit's *design* may use anything. Only the "history" panel is bound by this file.
 
