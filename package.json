@@ -10,9 +10,10 @@
     "preview": "vite preview --port 8071",
     "types": "tsc --noEmit",
     "test": "vitest run",
-    "check": "npm run types && npm run test",
+    "check": "npm run types && npm run test && node tools/ledger.mjs --check",
     "emu": "node tests/emu/run.mjs",
-    "sim": "node tools/sim.mjs"
+    "sim": "node tools/sim.mjs",
+    "ledger": "node tools/ledger.mjs"
   },
   "dependencies": {
     "@fontsource-variable/baloo-2": "^6.0.3",

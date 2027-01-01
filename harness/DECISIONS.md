@@ -27,3 +27,15 @@ voices vary and a wrong tone teaches a wrong tone.
 
 **D-009 Vietnamese ships in the beta as a preview.** English is gated first, as requested. Vietnamese needs a native reviewer before it
 loses the preview label.
+
+**D-010 Discovery fusions.** A puzzle may offer a character that is not taught yet if both parts are taught and it is taught later in the
+same world. So 明 appears in the very first puzzle and lesson 3 names a spirit the player already made. Alternative: gather-only boards
+until lesson 3. Rejected because the core mechanic would be missing from the first ten minutes. Raised by the content lane.
+
+**D-011 Commas live on sentence tiles** ("大，"). Helpers strip them for lookup.
+
+**D-012 One art direction for all lanes.** First look at the drawings (12 spirits, tiles, interface): character shapes read very well, but the
+finish was glossy sticker art with one repeated face, and nothing said adventure. Direction set to matte paint, natural materials,
+individual faces, and an ink-drop companion who wears the powers of befriended spirits. Changed after 12 of 72 spirits, not after 72.
+
+**D-013 An art reviewer (P8) joins the panel** before the first review round, so no score is affected.
