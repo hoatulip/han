@@ -5,7 +5,7 @@ const read = (n) => JSON.parse(readFileSync(`harness/ledger/${n}.json`, 'utf8'))
 const git = (...a) => { try { return execFileSync('git', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
 const data = (n) => JSON.parse(readFileSync(`src/content/data/${n}.json`, 'utf8'));
 const [features, chapters, documents, bugs, panel, gates] = ['features', 'chapters', 'documents', 'bugs', 'panel', 'gates'].map(read);
-const LANES = ['design', 'research', 'content', 'art', 'audio', 'puzzle', 'learn', 'shell'];
+const LANES = ['design', 'research', 'content', 'art', 'cards', 'audio', 'puzzle', 'learn', 'shell'];
 const STATES = { features: ['design', 'building', 'merged', 'verified', 'later', 'cut'], bugs: ['open', 'fixing', 'fixed', 'verified', 'declined'] };
 
 // Validation: a status must carry its proof.
