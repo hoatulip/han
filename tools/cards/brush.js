@@ -25,7 +25,7 @@
   const resample = (p, n) => { const L = [0]; for (let i = 1; i < p.length; i++) L.push(L[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); const T = L.at(-1), o = []; let j = 1; for (let i = 0; i < n; i++) { const t = (T * i) / (n - 1); while (j < p.length - 1 && L[j] < t) j++; const u = (t - L[j - 1]) / (L[j] - L[j - 1] || 1); o.push([lerp(p[j - 1][0], p[j][0], u), lerp(p[j - 1][1], p[j][1], u)]); } o.len = T; return o; };
 
   class Kit {
-    constructor(glyph, px = 1024) { this.g = glyph; this.px = px; this.k = px / VIEW[2]; this.bg = this.canvas(); this.fl = this.canvas(); this.fig = this.canvas(); this.c = this.bg; this.ribs = {}; }
+    constructor(glyph, px = 1024) { this.g = glyph; this.px = px; this.k = px / VIEW[2]; this.bg = this.canvas(); this.fl = this.canvas(); this.fig = this.canvas(); this.fr = this.canvas(); this.c = this.bg; this.ribs = {}; }
     canvas() { const c = document.createElement('canvas'); c.width = c.height = this.px; const x = c.getContext('2d'); x.setTransform(this.k, 0, 0, this.k, -VIEW[0] * this.k, -VIEW[1] * this.k); x.lineJoin = x.lineCap = 'round'; return x; }
     /** run fn with drawing directed to another canvas */
     on(ctx, fn) { const o = this.c; this.c = ctx; fn(ctx); this.c = o; return ctx; }
