@@ -1,24 +1,12 @@
-/* Motion for spirits, companion, guardians. Transforms and opacity only. */
-.sp { display: inline-block; line-height: 0; position: relative; vertical-align: middle; flex: none; }
-.sp > svg { display: block; overflow: visible; }
-.sp-live > svg { transform-origin: 50% 90%; animation: sp-breathe 3.4s ease-in-out infinite; }
-.sp[data-mood='happy'].sp-live > svg { animation: sp-hop 1.1s var(--ease-soft, ease) infinite; }
-.sp[data-mood='wow'].sp-live > svg { animation: sp-wow .5s var(--ease-pop, ease) both; }
-.sp[data-mood='sleepy'].sp-live > svg { animation-duration: 5.2s; }
-@keyframes sp-breathe { 50% { transform: scale(1.018, .978); } }
-@keyframes sp-hop { 0%, 60%, 100% { transform: none; } 12% { transform: scale(1.05, .92); } 32% { transform: translateY(-7%) scale(.97, 1.05); } 50% { transform: scale(1.03, .96); } }
-@keyframes sp-wow { from { transform: scale(.9); } }
-.sp-live .sp-blink { animation: sp-blink 4.6s infinite; }
-.sp-live .sp-sway { animation: sp-sway 4.2s ease-in-out infinite; }
-.sp-live .sp-sway2 { animation: sp-sway 4.2s ease-in-out -2s infinite reverse; }
-.sp-live .sp-flick { animation: sp-flick 1.5s ease-in-out infinite; }
-.sp-live .sp-flick2 { animation: sp-flick 1.5s ease-in-out -.7s infinite; }
-.sp-live .sp-spin { animation: sp-rock 7s ease-in-out infinite; }
-.sp-live .sp-bob { animation: sp-bob 3.2s ease-in-out infinite; }
-@keyframes sp-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
-@keyframes sp-sway { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.8deg); } }
-@keyframes sp-flick { 0%, 100% { transform: none; } 50% { transform: scale(.94, 1.1); } }
-@keyframes sp-rock { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
-@keyframes sp-bob { 50% { transform: translateY(-5px); } }
-@media (prefers-reduced-motion: reduce) { .sp-live, .sp-live * { animation: none !important; } }
-html[data-motion='less'] .sp-live, html[data-motion='less'] .sp-live * { animation: none !important; }
+/* Painted pictures. Figures breathe a little; nothing moves when motion is reduced. */
+.hl-art { display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; transition: filter .6s ease; }
+.hl-face { border-radius: 12px 14px 11px 15px; }
+.is-live { transform-origin: 50% 94%; animation: art-breathe 3.6s ease-in-out infinite; }
+@keyframes art-breathe { 50% { transform: scale(1.008, .988); } }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion='full']) .is-live { animation: none; } html:not([data-motion='full']) .hl-art { transition: none; } }
+html[data-motion='less'] .is-live { animation: none; } html[data-motion='less'] .hl-art { transition: none; }
+.hl-scene { position: absolute; inset: 0; overflow: hidden; background: #f1e8d4; }
+.hl-scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: opacity 1.2s ease, filter 1.2s ease; }
+.hl-veil { position: absolute; inset: 0; background: linear-gradient(#f7eed8b3, #f7eed899); }
+/* A place or a guardian with its colour back gives off a little warmth. */
+.is-lit { background: radial-gradient(closest-side, #ffe6a0b3, #ffe6a04d 55%, transparent); }

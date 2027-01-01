@@ -1,13 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Level, ReviewEvent, World } from '@/contract/types';
+import type { Level, ReviewEvent, StoryBeat, World } from '@/contract/types';
 import { shell } from '@/i18n/strings/shell';
-import { worlds } from '@/content';
+import { storyBeats, worlds } from '@/content';
 import { between, canDo, layoutMap, pathThrough } from '@/shell/levels';
-import { dueOnMap, replayable } from '@/shell/story';
-import type { StoryBeat } from '@/shell/parts';
-import { StorySeed } from '@/shell/parts/placeholder';
+import { dueAfter, dueArrival, replayable } from '@/shell/story';
+import { giftOf, nameOf } from '@/shell/screens/Story';
 import { lanterns, months } from '@/shell/growth';
 import { fromHash, toHash, type Route } from '@/shell/router';
 import { guessLocale } from '@/shell/prefs';
@@ -77,18 +76,20 @@ describe('story', () => {
   const all = [beat('a', 'arrive'), beat('b', 'after:l1'), beat('c', 'after:l2'), beat('d', 'boss-intro'), beat('e', 'arrive', 'w2')];
   const ls = ['l1', 'l2', 'l3'].map((id) => ({ kind: 'brush', id, world: 'w1', glyphs: [] }) as Level).concat({ kind: 'brush', id: 'm1', world: 'w2', glyphs: [] });
   it('plays the beat after the level just passed, and never a backlog', () => {
-    expect(dueOnMap(all, [], ls, 0, false).map((b) => b.id)).toEqual(['a']);
-    expect(dueOnMap(all, ['a'], ls, 1, false).map((b) => b.id)).toEqual(['b']);
-    expect(dueOnMap(all, ['a'], ls, 2, false).map((b) => b.id)).toEqual(['c']);
-    expect(dueOnMap(all, ['a', 'c'], ls, 2, false)).toEqual([]);
-    expect(dueOnMap(all, [], ls, 3, false).map((b) => b.id)).toEqual(['e']);
+    expect(dueAfter(all, [], ls, 0, false)).toEqual([]);
+    expect(dueAfter(all, [], ls, 1, false).map((b) => b.id)).toEqual(['b']);
+    expect(dueAfter(all, [], ls, 2, false).map((b) => b.id)).toEqual(['c']);
+    expect(dueAfter(all, ['c'], ls, 2, false)).toEqual([]);
+    expect(dueArrival(all, [], 'w2').map((b) => b.id)).toEqual(['e']);
+    expect(dueArrival(all, ['e'], 'w2')).toEqual([]);
   });
   it('can replay what was seen and what was missed, not what is still to come', () => {
     expect(replayable(all, ['a'], 'w1', (id) => id === 'l1').map((b) => b.id)).toEqual(['a', 'b']);
   });
-  it('the stand-in story has both languages and no long lines', () => {
-    for (const b of StorySeed) for (const l of b.lines) { expect(l.text.vi).toBeTruthy(); expect(Math.max(l.text.en.length, l.text.vi.length)).toBeLessThan(140); }
+  it('every speaker in the real story has a name in both languages', () => {
+    for (const b of storyBeats) for (const l of b.lines) expect(nameOf(l.who, b.world), `${b.id} ${l.who}`).not.toMatch(/^(guardian|mo|dot|jing|bai|weaver)/);
   });
+  it('five guardians give a tool', () => expect(worlds.map((w) => giftOf(w.id)?.id)).toEqual(['inkstone', 'inkstick', 'ladle', 'whisker', 'paper', undefined]));
 });
 
 describe('routes', () => {

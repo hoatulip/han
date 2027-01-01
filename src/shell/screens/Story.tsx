@@ -1,33 +1,38 @@
 // Plays story beats over the world they happen in. Always skippable, always replayable from the world's sign on the map.
-import { useEffect, useRef } from 'preact/hooks';
-import type { WorldId } from '@/contract/types';
+import { useRef } from 'preact/hooks';
+import type { StoryBeat, WorldId } from '@/contract/types';
 import { Companion, Icon } from '@/art';
 import { stopVoice } from '@/audio';
-import { getWorld } from '@/content';
+import { bossSpec, getWorld, storyBeats, worlds } from '@/content';
 import { t, tl } from '@/i18n';
-import { shell } from '@/i18n/strings/shell';
 import { Dialogue } from '../Dialogue';
-import { castNames, Hero, Portrait, Scene, story, type StoryBeat } from '../parts';
+import { castNames, Hero, Portrait, Scene } from '../parts';
 import { back, go } from '../router';
+import { gloss } from '../levels';
 import { replayable } from '../story';
 import { isPassed, save, update } from '../store';
 import { Sheet } from '../ui/Sheet';
 
-export const nameOf = (who: string): string => (castNames[who] ? tl(castNames[who]) : `who.${who}` in shell ? t(`shell.who.${who}`) : who);
+/** The name on the talking box. A guardian is named by its world, a character speaks under its own sign. */
+export function nameOf(who: string, world: WorldId): string {
+  const known = castNames[who];
+  if (known) return tl(known);
+  const of = who === 'guardian' ? world : who.startsWith('guardian-') ? who.slice(9) : null;
+  const home = worlds.find((w) => w.id === of);
+  // "Grandpa Moss, the napping mountain" signs as "Grandpa Moss".
+  return home ? gloss(tl(home.guardian)) : who;
+}
 
-export function StoryPlayer({ beats, faded = 0, onDone }: { beats: StoryBeat[]; faded?: number; onDone: () => void }) {
-  const first = beats[0];
+export function StoryPlayer({ beat: first, faded = 0, onDone }: { beat: StoryBeat; faded?: number; onDone: () => void }) {
   const over = useRef(false);
   const end = () => {
     if (over.current) return;
     over.current = true;
     stopVoice();
-    update((s) => ({ story: [...new Set([...s.story, ...beats.map((b) => b.id)])] }));
+    update((s) => ({ story: [...new Set([...s.story, first.id])] }));
     onDone();
   };
-  useEffect(() => { if (!first) end(); }, []);
-  if (!first) return null;
-  const lines = beats.flatMap((b) => b.lines).map((l) => ({ who: nameOf(l.who), text: tl(l.text), zh: l.zh, portrait: <Portrait who={l.who} size={104} /> }));
+  const lines = first.lines.map((l) => ({ who: nameOf(l.who, first.world), text: tl(l.text), zh: l.zh, portrait: <Portrait who={l.who === 'guardian' ? `guardian-${first.world}` : l.who} mood={l.mood} size={104} /> }));
   return (
     <div class="story" data-world={first.world}>
       <Scene world={first.world} faded={faded} />
@@ -40,7 +45,7 @@ export function StoryPlayer({ beats, faded = 0, onDone }: { beats: StoryBeat[]; 
 
 /** The story so far in one world. Opened from its sign on the map. */
 export function StorySheet({ world, onPlay }: { world: WorldId; onPlay: (b: StoryBeat) => void }) {
-  const s = save.value, list = replayable(story, s.story, world, (id) => isPassed(s, id));
+  const s = save.value, list = replayable(storyBeats, s.story, world, (id) => isPassed(s, id));
   return (
     <Sheet label={tl(getWorld(world).name)} onClose={() => back()}>
       <div class="intro" data-world={world}>
@@ -55,3 +60,6 @@ export function StorySheet({ world, onPlay }: { world: WorldId; onPlay: (b: Stor
   );
 }
 export const openStory = (world: WorldId) => go({ at: 'story', world });
+
+/** What a guardian gives when it wakes, if anything. */
+export const giftOf = (world: WorldId) => { try { return bossSpec(world).gift; } catch { return undefined; } };

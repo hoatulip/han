@@ -1,9 +1,15 @@
-// Puzzle tiles: the character worn proudly on a glossy little spirit. Silhouette and colour both differ between tiles.
+// Puzzle tiles: solid matte charms of painted wood with the character cut into them. Silhouette and colour both differ between tiles.
 // Rendered as an SVG data image, so the browser paints each picture once and a full board stays cheap to animate.
-import { blob, body, box, face, glyphPath, glow, hasGlyph, hash, hi, inkOf, leaf, lo, mark, medians, mix, oval, pts, puffs, ribbon, curve } from './kit';
+import { blob, box, glyphPath, hasGlyph, hash, hi, inkOf, leaf as leafBase, lo, medians, mix, oval, puffs, ribbon } from './kit';
 
 type Shape = (c: string) => string;
-const B = (s: string, c: string, x = '') => body(s, c, { line: 7, rim: 4, shade: 11, dabs: 0, light: hi(c, .42), dark: lo(c, .24), in: x });
+/** One matte piece: thickness below, a flat face, one shade shape on the side away from the light, one thin lit edge. */
+function B(s: string, c: string, x = ''): string {
+  const d = blob(s), k = hash(d + c);
+  return `<clipPath id="${k}"><path d="${d}"/></clipPath><path d="${d}" transform="translate(2 11)" fill="${lo(c, .5)}" stroke="${lo(c, .5)}" stroke-width="5" stroke-linejoin="round"/><path d="${d}" fill="${c}" stroke="${lo(c, .46)}" stroke-width="5" stroke-linejoin="round"/>`
+    + `<g clip-path="url(#${k})"><path d="M-300-300H500V500H-300Z${d}" transform="translate(-13 -11)" fill-rule="evenodd" fill="${lo(c, .17)}"/><path d="M-300-300H500V500H-300Z${d}" transform="translate(6 7)" fill-rule="evenodd" fill="${hi(c, .36)}"/>${x}</g>`;
+}
+const leaf = (x: number, y: number, l: number, deg: number, c: string) => leafBase(x, y, l, deg, c, .7, 5);
 const ears = (c: string, l: string, r: string) => B(l, c) + B(r, c);
 const round = box(16, 14, 168, 172, 74, 4), squir = box(16, 16, 168, 168, 46, 5), tall = box(20, 10, 160, 180, 66, 4);
 const spokes = (n: number, r0: number, r1: number, off = -90) => Array.from({ length: n * 2 }, (_, i) => { const a = (off + i * 180 / n) * Math.PI / 180, r = i % 2 ? r0 : r1; return `${Math.round(100 + Math.cos(a) * r)},${Math.round(101 + Math.sin(a) * r)}`; }).join(' ');
@@ -21,8 +27,8 @@ const shapes = {
   flame: c => B('118,2! 126,34 152,48 160,24! 184,66 190,120 174,164 136,188 96,190 50,184 18,154 12,110 24,70 34,42! 50,62 66,58 84,34', c),
   peak: c => B('100,4 126,26 146,58 176,104 192,160 176,184 100,190 24,184 8,160 24,104 54,58 74,26', c),
   hills: c => B('14,182 8,124 20,74 40,58 60,72! 68,26 100,6 132,26 140,72! 160,58 180,74 192,124 186,182 100,190', c),
-  leafy: c => leaf(100, 30, 42, -140, '#8cc94e', .7, 6) + leaf(100, 30, 42, -40, '#a7dc5c', .7, 6) + B('100,24 148,32 180,68 186,120 164,170 100,190 36,170 14,120 20,68 52,32', c),
-  gem: c => B('62,10! 138,10! 188,62! 184,128! 140,186! 60,186! 16,128! 12,62!', c, mark('62,10! 138,10! 120,34! 80,34!', '#fff', .28) + mark('12,62! 62,10! 80,34! 40,70!', '#fff', .16)),
+  leafy: c => leaf(100, 30, 42, -140, '#7fa850') + leaf(100, 30, 42, -40, '#98ba5e') + B('100,24 148,32 180,68 186,120 164,170 100,190 36,170 14,120 20,68 52,32', c),
+  gem: c => B('62,10! 138,10! 188,62! 184,128! 140,186! 60,186! 16,128! 12,62!', c),
   shield: c => B('100,8 140,20 184,18! 188,80 172,140 100,194! 28,140 12,80 16,18! 60,20', c),
   heart: c => B('100,34! 122,10 166,10 192,48 184,104 150,152 100,192! 50,152 16,104 8,48 34,10 78,10', c),
   bell: c => B('100,8 142,20 166,60 172,120 192,164! 186,186 100,190 14,186 8,164! 28,120 34,60 58,20', c),
@@ -51,7 +57,7 @@ const looks: Record<string, [ShapeName, string]> = {
   大: ['star', '#9a78e6'], 小: ['leafy', '#f4a3bd'], 火: ['flame', '#f0522d'], 木: ['puff', '#62b244'], 林: ['puff', '#2f8a4e'], 明: ['sun', '#ffe27a'],
   我: ['shield', '#4f78c9'], 你: ['bell', '#f09a3a'], 好: ['flower', '#ff86a8'], 女: ['flower', '#ee5c8d'], 子: ['egg', '#76d0b0'], 妈: ['flower', '#d873c4'], 爸: ['shield', '#3f8f9e'],
   是: ['banner', '#e9b23c'], 不: ['gem', '#8b93a8'], 很: ['scroll', '#c98a52'], 家: ['house', '#e77a45'], 们: ['cloud', '#7fc0e8'],
-  一: ['scroll', '#f0b53a'], 二: ['scroll', '#5cb8c9'], 三: ['scroll', '#b078d6'], 个: ['cap', '#8fb34a'], 吃: ['pot', '#f27d4e'], 喝: ['pot', '#47a8cf'], 米: ['puff', '#f3dca0'], 茶: ['pot', '#7daa3e'],
+  一: ['scroll', '#f0b53a'], 二: ['scroll', '#5cb8c9'], 三: ['scroll', '#b078d6'], 两: ['gate', '#6f9fb8'], 个: ['cap', '#8fb34a'], 吃: ['pot', '#f27d4e'], 喝: ['pot', '#47a8cf'], 米: ['puff', '#f3dca0'], 茶: ['pot', '#7daa3e'],
   鱼: ['fish', '#ff9142'], 有: ['crescent', '#cf9a4a'], 要: ['bell', '#d9608a'], 吗: ['horse', '#f0a552'],
   马: ['horse', '#b06a3c'], 羊: ['ram', '#f6ecd6'], 鸟: ['bird', '#45b6d8'], 狗: ['dog', '#dba05c'], 手: ['hand', '#ffb48a'], 目: ['eye', '#39b3a6'], 耳: ['crescent', '#f29a86'], 心: ['heart', '#ec4561'],
   猫: ['cat', '#8d93a6'], 只: ['bird', '#a3c14c'], 爱: ['heart', '#ff7fa0'], 看: ['eye', '#7c86dd'],
@@ -65,9 +71,11 @@ const looks: Record<string, [ShapeName, string]> = {
 };
 const shapeNames = Object.keys(shapes) as ShapeName[];
 const spare = ['#e88a5a', '#5aa9d6', '#8fbf4f', '#c77fc9', '#e3b442', '#5fb8a0'];
+/** Poster paint, not candy: every colour is pulled a little toward ochre. */
+const matte = (c: string) => mix(c, '#a88a52', .15);
 export const lookOf = (id: string): [ShapeName, string] => {
-  if (looks[id]) return looks[id];
-  const h = parseInt(hash(id).slice(1), 36); return [shapeNames[h % shapeNames.length], spare[h % spare.length]];
+  if (looks[id]) return [looks[id][0], matte(looks[id][1])];
+  const h = parseInt(hash(id).slice(1), 36); return [shapeNames[h % shapeNames.length], matte(spare[h % spare.length])];
 };
 const lum = (c: string) => { const [r, g, b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); return .3 * r + .59 * g + .11 * b; };
 
@@ -77,21 +85,19 @@ function emblem(id: string, cx: number, cy: number, size: number, fill: string, 
   if (!m.length) return '';
   const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
   const k = Math.min(size / (Math.max(x1 - x0, y1 - y0) + 36), .34), n = medians(id).length;
-  const p = `<path d="${glyphPath(id)}"`, bold = n > 9 ? 6 : n > 6 ? 9 : 13;
+  const p = `<path d="${glyphPath(id)}"`, bold = n > 9 ? 8 : n > 6 ? 13 : 20;
   return `<g transform="translate(${cx} ${cy}) scale(${k.toFixed(3)}) translate(${-(x0 + x1) / 2} ${-(y0 + y1) / 2})" stroke-linejoin="round">`
-    + `${p} transform="translate(5 9)" fill="${edge}" stroke="${edge}" stroke-width="${bold + 26}" opacity=".5"/>${p} fill="${edge}" stroke="${edge}" stroke-width="${bold + 24}"/>${p} fill="${fill}" stroke="${fill}" stroke-width="${bold}"/></g>`;
+    + `${p} transform="translate(9 13)" fill="${edge}" stroke="${edge}" stroke-width="${bold + 10}"/>${p} fill="${fill}" stroke="${fill}" stroke-width="${bold}"/></g>`;
 }
 const cache = new Map<string, string>();
 export function tileSvg(id: string): string {
   let s = cache.get(id); if (s) return s;
   const [shape, c] = lookOf(id), pale = lum(c) > 186, ink = inkOf(c);
-  const gloss = mark('44,40 62,26 92,22 84,32 60,42 46,58', '#ffffff', .75) + glow(104, 176, 70, 22, hi(c, .7), .5);
-  const em = pale ? emblem(id, 100, 92, 126, mix(ink, '#1a1420', .35), hi(c, .85)) : emblem(id, 100, 92, 126, '#fffdf2', lo(ink, .1));
-  s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 210 210">${shapes[shape](c)}${gloss}${em}${face(100, 166, 1.15, 'idle', { gap: 17, line: '#2a2030', noMouth: false, mouth: .85 })}</svg>`;
+  const em = pale ? emblem(id, 100, 103, 138, mix(ink, '#1a1420', .5), hi(c, .6)) : emblem(id, 100, 103, 138, '#fffaf0', lo(c, .6));
+  s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -3 210 210">${shapes[shape](c)}${em}</svg>`;
   cache.set(id, s); return s;
 }
 const uris = new Map<string, string>();
 export const tileUri = (id: string) => { let u = uris.get(id); if (!u) uris.set(id, u = 'data:image/svg+xml,' + encodeURIComponent(tileSvg(id))); return u; };
 export const hasTile = (id: string) => id in looks && hasGlyph(id);
 export const tileColor = (id: string) => lookOf(id)[1];
-void blob; void pts; void curve;

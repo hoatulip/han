@@ -82,10 +82,11 @@ function Writer(p: WriterProps): JSX.Element | null {
   const box = useRef<HTMLDivElement>(null), ink = useRef<SVGPathElement>(null);
   const line = useRef<{ id: number; pts: Pt[]; type: string } | null>(null);
   const timer = useRef(0);
-  useEffect(() => () => { clearTimeout(timer.current); probe.writer = null; }, []);
+  const mine = useRef<typeof probe.writer>(null);
+  useEffect(() => () => { clearTimeout(timer.current); if (probe.writer === mine.current) probe.writer = null; }, []);
 
   const cur = order[at], median = d && cur !== undefined ? d.m[cur] : undefined;
-  useLayoutEffect(() => { probe.writer = d && median && !cast ? { char: p.char, mode: p.mode, stroke: cur, total: d.s.length, median } : null; });
+  useLayoutEffect(() => { mine.current = probe.writer = d && median && !cast ? { char: p.char, mode: p.mode, stroke: cur, total: d.s.length, median } : null; });
   if (!d) return null;
 
   const tell = (s: string, bad = false) => setText({ s, bad });
@@ -161,7 +162,7 @@ function Writer(p: WriterProps): JSX.Element | null {
   const level = cast || demo ? 0 : p.mode === 'trace' ? Math.max(1, guide) : guide;
   const startDot = !cast && !demo && median && (level > 0 || (p.mode === 'help' && p.only === undefined));
   const ar = median && level > 0 ? arrow(median) : null, s0 = median?.[0];
-  const intro = demo ? t('learn.wWatch') : p.mode === 'trace' ? t('learn.wFollow') : '';
+  const intro = p.only !== undefined ? ' ' : demo ? t('learn.wWatch') : p.mode === 'trace' ? t('learn.wFollow') : '';
 
   return <div class={`lr-write ${p.look === 'air' ? 'is-air' : ''}`} data-mode={p.mode} style={{ '--el': core, '--el-d': edge, ...(p.size ? { '--sq': `${p.size}px` } : {}) } as any}>
     <div class={`lr-square ${cast ? (p.raw ? 'is-done' : 'is-cast') : ''}`} ref={box} tabIndex={0} role="application" data-writer={p.char} data-stroke={cast ? 'done' : cur}

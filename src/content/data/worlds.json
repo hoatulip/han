@@ -10,12 +10,12 @@
    "vi": "Thiên nhiên"
   },
   "blurb": {
-   "en": "The mist lifts, and the oldest spirits open their eyes: sun, moon, mountain and water.",
-   "vi": "Sương tan, những tinh linh cổ xưa nhất mở mắt: mặt trời, mặt trăng, núi và nước."
+   "en": "The Blank came in the night. Sun, moon, mountain and water have lost their colour.",
+   "vi": "Đêm qua Màn Trắng tràn tới. Mặt trời, mặt trăng, núi và nước đều phai hết màu."
   },
   "guardian": {
-   "en": "Grandpa Moss, the napping mountain",
-   "vi": "Ông Rêu, ngọn núi ngủ gật"
+   "en": "Grandpa Moss",
+   "vi": "Ông Rêu"
   },
   "levels": [
    {
@@ -55,20 +55,23 @@
      {
       "kind": "fuse",
       "id": "明",
-      "count": 2
+      "count": 5
      },
      {
       "kind": "collect",
       "id": "山",
-      "count": 9
+      "count": 15
      }
     ],
-    "moves": 22,
+    "moves": 20,
     "size": {
      "cols": 6,
      "rows": 7
     },
-    "seed": 101
+    "seed": 101,
+    "helpers": [
+     "明"
+    ]
    },
    {
     "kind": "lesson",
@@ -88,6 +91,7 @@
      "大人",
      "人口",
      "大山",
+     "大水",
      "口水"
     ],
     "sentences": [
@@ -114,20 +118,24 @@
      {
       "kind": "fuse",
       "id": "明",
-      "count": 3
+      "count": 8
      },
      {
       "kind": "collect",
       "id": "人",
-      "count": 10
+      "count": 17
      }
     ],
-    "moves": 22,
+    "moves": 21,
     "size": {
      "cols": 6,
      "rows": 7
     },
-    "seed": 102
+    "seed": 102,
+    "helpers": [
+     "水",
+     "明"
+    ]
    },
    {
     "kind": "lesson",
@@ -143,6 +151,7 @@
     "words": [
      "火",
      "火山",
+     "大火",
      "山林",
      "林木",
      "明月"
@@ -185,20 +194,25 @@
      {
       "kind": "fuse",
       "id": "林",
-      "count": 2
+      "count": 3
      },
      {
       "kind": "fuse",
       "id": "明",
-      "count": 2
+      "count": 3
      }
     ],
-    "moves": 24,
+    "moves": 19,
     "size": {
      "cols": 6,
      "rows": 7
     },
-    "seed": 103
+    "seed": 103,
+    "helpers": [
+     "火",
+     "山",
+     "明"
+    ]
    },
    {
     "kind": "boss",
@@ -242,12 +256,12 @@
    "vi": "Con người và lời chào"
   },
   "blurb": {
-   "en": "Every window glows, and everyone wants to say hello.",
-   "vi": "Cửa sổ nhà nào cũng sáng đèn, ai cũng muốn chào bạn một câu."
+   "en": "The lanterns are out, and nobody remembers how to say hello.",
+   "vi": "Đèn lồng tắt hết, chẳng ai còn nhớ cách chào nhau."
   },
   "guardian": {
-   "en": "Auntie Ember, keeper of the lanterns",
-   "vi": "Dì Đốm Lửa, người giữ đèn lồng"
+   "en": "Auntie Ember",
+   "vi": "Dì Đốm Lửa"
   },
   "levels": [
    {
@@ -295,20 +309,24 @@
      {
       "kind": "fuse",
       "id": "你",
-      "count": 2
+      "count": 5
      },
      {
       "kind": "fuse",
       "id": "好",
-      "count": 2
+      "count": 5
      }
     ],
-    "moves": 24,
+    "moves": 18,
     "size": {
      "cols": 6,
      "rows": 7
     },
-    "seed": 201
+    "seed": 201,
+    "helpers": [
+     "火",
+     "大"
+    ]
    },
    {
     "kind": "lesson",
@@ -358,20 +376,25 @@
      {
       "kind": "fuse",
       "id": "妈",
-      "count": 2
+      "count": 6
      },
      {
       "kind": "fuse",
       "id": "爸",
-      "count": 2
+      "count": 6
      }
     ],
-    "moves": 25,
+    "moves": 18,
     "size": {
      "cols": 6,
      "rows": 8
     },
-    "seed": 202
+    "seed": 202,
+    "helpers": [
+     "山",
+     "水",
+     "大"
+    ]
    },
    {
     "kind": "lesson",
@@ -442,20 +465,25 @@
      {
       "kind": "fuse",
       "id": "家",
-      "count": 2
+      "count": 6
      },
      {
       "kind": "fuse",
       "id": "们",
-      "count": 2
+      "count": 6
      }
     ],
-    "moves": 26,
+    "moves": 19,
     "size": {
      "cols": 7,
      "rows": 8
     },
-    "seed": 203
+    "seed": 203,
+    "helpers": [
+     "火",
+     "山",
+     "大"
+    ]
    },
    {
     "kind": "boss",
@@ -501,12 +529,12 @@
    "vi": "Đồ ăn và con số"
   },
   "blurb": {
-   "en": "Steam, lights and sizzling pans. Count the stalls, then count the dumplings.",
-   "vi": "Hơi nước nghi ngút, đèn sáng trưng, chảo xèo xèo. Đếm quầy hàng xong thì đếm há cảo."
+   "en": "Every sign is white and every menu is empty. The stalls wait for someone to order.",
+   "vi": "Biển hiệu trắng trơn, thực đơn cũng trắng. Hàng quán chờ mãi một người gọi món."
   },
   "guardian": {
-   "en": "Captain Ladle, the soup-cooking carp",
-   "vi": "Thuyền trưởng Muôi, bác cá chép nấu canh"
+   "en": "Captain Ladle",
+   "vi": "Thuyền trưởng Muôi"
   },
   "levels": [
    {
@@ -562,20 +590,25 @@
      {
       "kind": "collect",
       "id": "三",
-      "count": 10
+      "count": 19
      },
      {
       "kind": "fuse",
       "id": "好",
-      "count": 3
+      "count": 9
      }
     ],
-    "moves": 24,
+    "moves": 21,
     "size": {
      "cols": 6,
      "rows": 7
     },
-    "seed": 301
+    "seed": 301,
+    "helpers": [
+     "水",
+     "火",
+     "大"
+    ]
    },
    {
     "kind": "lesson",
@@ -628,20 +661,25 @@
      {
       "kind": "fuse",
       "id": "吃",
-      "count": 3
+      "count": 9
      },
      {
       "kind": "collect",
       "id": "茶",
-      "count": 10
+      "count": 19
      }
     ],
-    "moves": 24,
+    "moves": 19,
     "size": {
      "cols": 6,
      "rows": 8
     },
-    "seed": 302
+    "seed": 302,
+    "helpers": [
+     "喝",
+     "山",
+     "大"
+    ]
    },
    {
     "kind": "lesson",
@@ -670,8 +708,7 @@
      "w3-s16",
      "w3-s17",
      "w3-s18",
-     "w3-s19",
-     "w3-s20"
+     "w3-s19"
     ]
    },
    {
@@ -696,32 +733,36 @@
      "口",
      "马",
      "乞",
-     "女",
+     "茶",
      "鱼"
     ],
     "fusions": [
      "吗",
-     "吃",
-     "妈"
+     "吃"
     ],
     "goals": [
      {
       "kind": "fuse",
       "id": "吗",
-      "count": 3
+      "count": 9
      },
      {
       "kind": "fuse",
       "id": "吃",
-      "count": 2
+      "count": 6
      }
     ],
-    "moves": 26,
+    "moves": 21,
     "size": {
      "cols": 7,
      "rows": 8
     },
-    "seed": 303
+    "seed": 303,
+    "helpers": [
+     "吃",
+     "喝",
+     "火"
+    ]
    },
    {
     "kind": "boss",
@@ -767,12 +808,12 @@
    "vi": "Con vật và cơ thể"
   },
   "blurb": {
-   "en": "Something is watching from the bushes. It has paws, whiskers and a very kind heart.",
-   "vi": "Có ai đó đang nhìn từ bụi cây: có móng nhỏ, có ria mép và một tấm lòng rất hiền."
+   "en": "The trees stand pale and silent. Something with whiskers is watching you.",
+   "vi": "Cây cối bạc màu, im phăng phắc. Có ai đó vểnh ria đang nhìn bạn."
   },
   "guardian": {
-   "en": "Granny Tabby, who counts every creature",
-   "vi": "Bà Mèo Mướp, người đếm muôn loài"
+   "en": "Granny Tabby",
+   "vi": "Bà Mướp"
   },
   "levels": [
    {
@@ -793,8 +834,7 @@
      "狗",
      "小狗",
      "小鸟",
-     "山羊",
-     "木马"
+     "山羊"
     ],
     "sentences": [
      "w4-s01",
@@ -822,20 +862,25 @@
      {
       "kind": "fuse",
       "id": "狗",
-      "count": 3
+      "count": 9
      },
      {
       "kind": "collect",
       "id": "羊",
-      "count": 10
+      "count": 19
      }
     ],
-    "moves": 24,
+    "moves": 20,
     "size": {
      "cols": 6,
      "rows": 8
     },
-    "seed": 401
+    "seed": 401,
+    "helpers": [
+     "火",
+     "水",
+     "大"
+    ]
    },
    {
     "kind": "lesson",
@@ -884,20 +929,25 @@
      {
       "kind": "fuse",
       "id": "看",
-      "count": 3
+      "count": 8
      },
      {
       "kind": "collect",
       "id": "心",
-      "count": 9
+      "count": 15
      }
     ],
-    "moves": 26,
+    "moves": 19,
     "size": {
      "cols": 7,
      "rows": 8
     },
-    "seed": 402
+    "seed": 402,
+    "helpers": [
+     "山",
+     "水",
+     "大"
+    ]
    },
    {
     "kind": "lesson",
@@ -966,25 +1016,30 @@
      {
       "kind": "fuse",
       "id": "猫",
-      "count": 2
+      "count": 5
      },
      {
       "kind": "fuse",
       "id": "看",
-      "count": 2
+      "count": 5
      },
      {
       "kind": "fuse",
       "id": "只",
-      "count": 1
+      "count": 3
      }
     ],
-    "moves": 28,
+    "moves": 18,
     "size": {
      "cols": 7,
      "rows": 8
     },
-    "seed": 403
+    "seed": 403,
+    "helpers": [
+     "火",
+     "山",
+     "大"
+    ]
    },
    {
     "kind": "boss",
@@ -1030,12 +1085,12 @@
    "vi": "Nơi chốn và đi lại"
   },
   "blurb": {
-   "en": "The trains here run on clouds. Where are you going, and when will you be home?",
-   "vi": "Tàu ở đây chạy trên mây. Bạn đi đâu thế, bao giờ về nhà?"
+   "en": "Trains leave through the white fog, and not one of them comes back.",
+   "vi": "Tàu rời ga, khuất vào màn sương trắng, mà chẳng chuyến nào quay về."
   },
   "guardian": {
-   "en": "Stationmaster Crane, in a cap of cloud",
-   "vi": "Trưởng ga Hạc, đội chiếc mũ bằng mây"
+   "en": "Stationmaster Crane",
+   "vi": "Trưởng ga Hạc"
   },
   "levels": [
    {
@@ -1090,20 +1145,25 @@
      {
       "kind": "fuse",
       "id": "们",
-      "count": 3
+      "count": 9
      },
      {
       "kind": "collect",
       "id": "车",
-      "count": 10
+      "count": 19
      }
     ],
-    "moves": 24,
+    "moves": 20,
     "size": {
      "cols": 6,
      "rows": 8
     },
-    "seed": 501
+    "seed": 501,
+    "helpers": [
+     "水",
+     "山",
+     "大"
+    ]
    },
    {
     "kind": "lesson",
@@ -1120,8 +1180,7 @@
      "来",
      "去",
      "在",
-     "在家",
-     "中心"
+     "在家"
     ],
     "sentences": [
      "w5-s07",
@@ -1152,20 +1211,25 @@
      {
       "kind": "fuse",
       "id": "家",
-      "count": 3
+      "count": 9
      },
      {
       "kind": "collect",
       "id": "来",
-      "count": 9
+      "count": 17
      }
     ],
-    "moves": 26,
+    "moves": 21,
     "size": {
      "cols": 7,
      "rows": 8
     },
-    "seed": 502
+    "seed": 502,
+    "helpers": [
+     "去",
+     "火",
+     "大"
+    ]
    },
    {
     "kind": "lesson",
@@ -1212,8 +1276,8 @@
      "车",
      "上",
      "来",
-     "国",
-     "学"
+     "学",
+     "回"
     ]
    },
    {
@@ -1236,20 +1300,25 @@
      {
       "kind": "fuse",
       "id": "国",
-      "count": 3
+      "count": 9
      },
      {
       "kind": "fuse",
       "id": "回",
-      "count": 2
+      "count": 6
      }
     ],
-    "moves": 26,
+    "moves": 20,
     "size": {
      "cols": 7,
      "rows": 8
     },
-    "seed": 503
+    "seed": 503,
+    "helpers": [
+     "去",
+     "山",
+     "大"
+    ]
    },
    {
     "kind": "boss",
@@ -1263,7 +1332,7 @@
      "去",
      "在",
      "国",
-     "学"
+     "回"
     ],
     "words": [
      "火车",
@@ -1295,12 +1364,12 @@
    "vi": "Thời gian, thời tiết và dự định"
   },
   "blurb": {
-   "en": "The whole valley gathers under one round moon. What will you wish for tomorrow?",
-   "vi": "Cả thung lũng quây quần dưới vầng trăng tròn. Ngày mai bạn ước điều gì?"
+   "en": "Everything is ready for the festival, but somebody has washed the moon away.",
+   "vi": "Hội đã bày xong, mà mặt trăng thì bị ai đó rửa mất rồi."
   },
   "guardian": {
-   "en": "The Moon Weaver, who spins lantern light",
-   "vi": "Bà Dệt Trăng, người se ánh đèn thành tơ"
+   "en": "Master Bai",
+   "vi": "Bạch tiên sinh"
   },
   "levels": [
    {
@@ -1357,20 +1426,25 @@
      {
       "kind": "fuse",
       "id": "天",
-      "count": 3
+      "count": 8
      },
      {
       "kind": "fuse",
       "id": "明",
-      "count": 2
+      "count": 5
      }
     ],
-    "moves": 26,
+    "moves": 23,
     "size": {
      "cols": 7,
      "rows": 8
     },
-    "seed": 601
+    "seed": 601,
+    "helpers": [
+     "明",
+     "去",
+     "火"
+    ]
    },
    {
     "kind": "lesson",
@@ -1389,7 +1463,9 @@
      "风",
      "的",
      "下雨",
+     "大雨",
      "下雪",
+     "大雪",
      "雪人",
      "我的",
      "好的",
@@ -1426,20 +1502,25 @@
      {
       "kind": "fuse",
       "id": "雪",
-      "count": 3
+      "count": 8
      },
      {
       "kind": "fuse",
       "id": "的",
-      "count": 2
+      "count": 5
      }
     ],
-    "moves": 27,
+    "moves": 22,
     "size": {
      "cols": 7,
      "rows": 8
     },
-    "seed": 602
+    "seed": 602,
+    "helpers": [
+     "雨",
+     "雪",
+     "大"
+    ]
    },
    {
     "kind": "lesson",
@@ -1457,7 +1538,6 @@
      "会",
      "想",
      "和",
-     "想要",
      "学会",
      "好了"
     ],
@@ -1471,7 +1551,8 @@
      "w6-s20",
      "w6-s21",
      "w6-s22",
-     "w6-s23"
+     "w6-s23",
+     "w6-s24"
     ]
    },
    {
@@ -1483,7 +1564,7 @@
      "年",
      "雨",
      "风",
-     "的",
+     "会",
      "想"
     ]
    },
@@ -1509,25 +1590,30 @@
      {
       "kind": "fuse",
       "id": "会",
-      "count": 2
+      "count": 5
      },
      {
       "kind": "fuse",
       "id": "想",
-      "count": 2
+      "count": 5
      },
      {
       "kind": "fuse",
       "id": "和",
-      "count": 2
+      "count": 5
      }
     ],
-    "moves": 30,
+    "moves": 21,
     "size": {
      "cols": 7,
      "rows": 8
     },
-    "seed": 603
+    "seed": 603,
+    "helpers": [
+     "去",
+     "雨",
+     "大"
+    ]
    },
    {
     "kind": "boss",

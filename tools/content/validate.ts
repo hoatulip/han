@@ -2,19 +2,24 @@
 // Every rule here exists because a wrong value would teach something wrong or break a level. K- and R- numbers: docs/research/DESIGN-RULES.md.
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { glyphs, grammar, joinNote, sentenceText, sentences, soundClue, tokenGlyphs, words, worlds } from '../../src/content/index';
-import type { L10n, Locale, WorldId } from '../../src/contract/types';
+import { bossSpec, cast, glyphs, grammar, joinNote, sentenceText, sentences, soundClue, storyBeats, tokenGlyphs, words, worlds } from '../../src/content/index';
+import type { L10n, Locale, StoryLine } from '../../src/contract/types';
 import { spokenOf } from './spoken';
 
 export interface Report { errors: string[]; warnings: string[]; counts: Record<string, number> }
 
 const LOCALES: Locale[] = ['en', 'vi'];
-const LIMIT = { meaning: 50, story: 130, origin: 210, title: 32, explain: 240, sentence: 60, name: 26, blurb: 95, guardian: 42 };
+const LIMIT = { meaning: 50, story: 130, origin: 210, title: 32, explain: 240, sentence: 60, name: 26, blurb: 95, guardian: 24, line: 90, effect: 50 };
 const LEVEL_ORDER = ['l1', 'p1', 'l2', 'p2', 'l3', 'b1', 'p3', 'boss'];
-/** Characters an explanation may mention before they are taught, always introduced as "later". */
-const PREVIEW = new Set(['没']);
+/** Characters an explanation may mention before their lesson, always with their meaning next to them. */
+const PREVIEW: Record<string, string> = { 'you-have': '没', 'verb-verb': '爱' };
 /** Word parts with no word of their own inside our list: met as parts, and glossed "in compounds". */
 const NO_WORD_NEEDED = new Set(['目']);
+/** What the player must have on the board, falling or made there, before a helper's power has anything to work on. */
+const HELPER_NEEDS: Record<string, string[]> = { 明: ['日', '月'], 吃: ['鱼'], 喝: ['茶', '水'] };
+const HELPERS = new Set([...'水火山明雨雪吃喝去大']);
+const SPEAKERS = /^(guardian(-w[1-6])?|mo|dot|jing|bai|weaver)$/;
+const BOSS_TASKS = new Set(['hear-glyph', 'hear-word', 'hear-sentence', 'build', 'build-by-ear', 'gap', 'peek', 'peek-pair', 'missing', 'reunion']);
 /** Real chunks that are not vocabulary entries: number + measure. 二 is left out on purpose (K-1). */
 const COUNTED = /^[一三两](个|只|口|年|日)$/;
 const COMMA = '，';
@@ -221,10 +226,11 @@ export function validateContent(): Report {
     const at = `grammar ${g.id}`, mine = sentences.filter((s) => s.grammar === g.id);
     text(`${at} title`, g.title, LIMIT.title);
     text(`${at} explain`, g.explain, LIMIT.explain);
+    for (const l of LOCALES) if (/[。？][,.)]|。 (là|is|becomes) /.test(g.explain[l].replace(/？\)/g, ''))) err(at, `${l} has two marks in a row`);
     if (!mine.some((s) => s.world === g.world)) { err(at, 'has no sentence in its own world'); continue; }
-    const lastWorld = mine.map((s) => s.world).sort().at(-1) as WorldId, until = lessonNo(lastWorld, 3);
+    const until = lessonNo(g.world, 3);
     for (const c of tokenGlyphs(g.pattern + LOCALES.map((l) => g.title[l] + g.explain[l]).join(''))) {
-      if (!PREVIEW.has(c) && (taughtAt.get(c) ?? 999) > until) err(at, `mentions ${c}, which is not taught by the end of ${lastWorld}`);
+      if (!PREVIEW[g.id]?.includes(c) && (taughtAt.get(c) ?? 999) > until) err(at, `mentions ${c}, which is not taught by the end of ${g.world}`);
     }
   }
 
@@ -270,6 +276,15 @@ export function validateContent(): Report {
           const discovery = g.world === w.id && g.parts.every((p) => (taughtAt.get(p) ?? 999) <= done);
           if (!learned && !discovery) err(at, `${f} is not taught yet and is not a discovery`);
         }
+        const helpers = l.helpers ?? [], here = new Set([...l.tiles, ...l.fusions]);
+        if (helpers.length > 3 || new Set(helpers).size !== helpers.length) err(at, 'has more than 3 helpers, or one twice');
+        for (const h of helpers) {
+          if (!HELPERS.has(h)) err(at, `${h} has no power`);
+          if ((taughtAt.get(h) ?? 999) > done && !l.fusions.includes(h)) err(at, `helper ${h} is not taught yet and cannot be made here`);
+          if (HELPER_NEEDS[h] && !HELPER_NEEDS[h].some((t) => here.has(t))) err(at, `helper ${h} has nothing to work on`);
+        }
+        if (helpers.length === 1 && helpers[0] === '大') err(at, '大 only makes another helper bigger');
+        if (l.mist && l.mist.length !== l.size.cols * l.size.rows) err(at, 'mist does not cover the board');
         for (const t of l.tiles) {
           if (!byId.has(t)) err(at, `tile ${t} does not exist`);
           if ((taughtAt.get(t) ?? 999) > done && !partsHere.has(t)) err(at, `tile ${t} is not taught and is not a part`);
@@ -294,9 +309,47 @@ export function validateContent(): Report {
       }
     }
   }
+
+  // ---------- story ----------
+  unique(storyBeats, 'story'); unique(cast, 'cast');
+  for (const c of cast) text(`cast ${c.id}`, c.name, LIMIT.name);
+  const spokenLine = (at: string, l: StoryLine, no: number, world: string) => {
+    text(at, l.text, LIMIT.line);
+    if (!SPEAKERS.test(l.who) && !byId.has(l.who)) err(at, `nobody is called ${l.who}`);
+    if (/^guardian-w/.test(l.who) && l.who.slice(9) >= world) err(at, `${l.who} has not been met yet`);
+    known(at, LOCALES.flatMap((x) => tokenGlyphs(l.text[x])), no);
+    if (tokenGlyphs(l.text.en).join() !== tokenGlyphs(l.text.vi).join()) err(at, 'the locales show different Chinese characters');
+    if (l.zh === undefined) return;
+    const s = sentences.find((x) => x.id === l.zh);
+    if (!s) err(at, `sentence ${l.zh} does not exist`);
+    else known(at, tokenGlyphs(sentenceText(s)), no);
+  };
+  for (const w of worlds) {
+    const mine = storyBeats.filter((b) => b.world === w.id), last = lessonNo(w.id, 3);
+    for (const need of ['arrive', 'boss-intro', 'boss-outro']) if (mine.filter((b) => b.when === need).length !== 1) err(`story ${w.id}`, `needs exactly one ${need}`);
+    for (const b of mine) {
+      const after = /^after:(.+)$/.exec(b.when)?.[1], i = w.levels.findIndex((l) => l.id === after);
+      if (after && i < 0) err(`story ${b.id}`, `waits for ${after}, which is not in this world`);
+      const no = b.when === 'arrive' ? lessonNo(w.id, 1) - 1 : after ? lessonNo(w.id, 1) - 1 + w.levels.slice(0, i + 1).filter((l) => l.kind === 'lesson').length : last;
+      if (b.lines.length < 1 || b.lines.length > 6) err(`story ${b.id}`, `has ${b.lines.length} lines, needs 1 to 6`);
+      b.lines.forEach((l, n) => spokenLine(`story ${b.id} line ${n + 1}`, l, no, w.id));
+    }
+    const b = bossSpec(w.id), at = `boss ${w.id}`;
+    text(`${at} name`, b.pattern.name, LIMIT.name); text(`${at} tell`, b.pattern.tell, LIMIT.line);
+    for (const t of [b.pattern, b.twist]) { if (!BOSS_TASKS.has(t.task)) err(at, `unknown task ${t.task}`); if (t.beats < 1 || t.beats > 6) err(at, `${t.beats} beats is out of range`); }
+    spokenLine(`${at} twist`, b.twist.line, last, w.id);
+    b.finale.lines.forEach((l, n) => spokenLine(`${at} finale ${n + 1}`, l, last, w.id));
+    known(at, [b.bleached, b.finale.glyph], last);
+    // The finishing blow is written from memory, so its strokes must have been practised in this world.
+    const brush = new Set(w.levels.flatMap((l) => (l.kind === 'brush' ? l.glyphs : []))), f = b.finale.glyph, parts = byId.get(f)?.parts ?? [];
+    if (!brush.has(f) && !(parts.length === 2 && parts.every((p) => brush.has(p)))) err(at, `${f} was never practised with the brush here`);
+    if (b.finale.frame && !(sentences.find((s) => s.id === b.finale.frame && sentenceText(s).includes(f)))) err(at, `the frame ${b.finale.frame} has no ${f}`);
+    if (b.gift) { text(`${at} gift`, b.gift.name, LIMIT.name); text(`${at} effect`, b.gift.effect, LIMIT.effect); }
+    else if (w.id !== 'w6') err(at, 'gives no gift');
+  }
   const counts = {
     characters: glyphs.filter((g) => g.world).length, components: glyphs.filter((g) => !g.world).length, words: words.length,
-    sentences: sentences.length, 'grammar points': grammar.length, levels: worlds.flatMap((w) => w.levels).length,
+    sentences: sentences.length, 'grammar points': grammar.length, levels: worlds.flatMap((w) => w.levels).length, 'story beats': storyBeats.length,
   };
   return { errors, warnings, counts };
 }

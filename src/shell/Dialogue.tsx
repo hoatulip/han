@@ -4,11 +4,13 @@
 // Keep lines to two short sentences.
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { sfx } from '@/audio';
+import { Icon } from '@/art';
+import { say, sfx, stopVoice } from '@/audio';
+import { getSentence, sentenceText } from '@/content';
 import { t } from '@/i18n';
 import { calm } from './prefs';
 
-/** `zh` is a line of Chinese shown under the words, for example what a guardian says. */
+/** `zh` is a sentence id. The sentence is shown large above the words, with its pinyin, and spoken once. */
 export interface Line { who: string; portrait?: ComponentChildren; text: string; zh?: string }
 
 export function Dialogue({ lines, onDone }: { lines: Line[]; onDone: () => void }) {
@@ -17,7 +19,7 @@ export function Dialogue({ lines, onDone }: { lines: Line[]; onDone: () => void 
   const box = useRef<HTMLButtonElement>(null);
   const over = useRef(false);
   const line = lines[at], letters = line ? [...line.text] : [];
-  const whole = shown >= letters.length;
+  const whole = shown >= letters.length, zh = line?.zh ? sentence(line.zh) : null;
 
   useEffect(() => { box.current?.focus({ preventScroll: true }); if (!lines.length) onDone(); }, []);
   useEffect(() => {
@@ -28,6 +30,8 @@ export function Dialogue({ lines, onDone }: { lines: Line[]; onDone: () => void 
     return () => clearInterval(id);
   }, [at, line?.text]);
 
+  useEffect(() => { if (zh) void say(zh.id); return stopVoice; }, [at]);
+
   if (!line) return null;
   const next = () => {
     if (!whole) { setShown(Infinity); return; }       // the first tap finishes the line, the next one turns the page
@@ -37,14 +41,20 @@ export function Dialogue({ lines, onDone }: { lines: Line[]; onDone: () => void 
   };
   return (
     <div class="talk" role="dialog" aria-label={line.who}>
-      <button class="talk-box" ref={box} onClick={next}>
+      <div class="talk-box" data-zh={zh !== null}>
+        {/* The whole box is one button; the play button lies on top of it. */}
+        <button class="talk-go" ref={box} onClick={next}><span class="sr">{t(at + 1 < lines.length ? 'shell.talkNext' : 'shell.talkEnd')}</span></button>
         {line.portrait && <span class="talk-face" aria-hidden="true" key={at}>{line.portrait}</span>}
         <span class="talk-who">{line.who}</span>
         {/* Screen readers get the whole line at once; the letters appearing are only for the eye. */}
-        <span class="talk-text"><span class="sr" aria-live="polite">{line.text}</span><span aria-hidden="true">{letters.slice(0, shown).join('')}<span class="talk-rest">{whole ? '' : letters.slice(shown).join('')}</span></span></span>
+        <div class="talk-text"><span class="sr" aria-live="polite">{line.who}: {line.text}</span>
+          {zh && <div class="talk-zh"><div><span class="hl-hanzi" lang="zh-Hans">{sentenceText(zh)}</span><span class="hl-pinyin" lang="zh-Latn-pinyin">{zh.spoken ?? zh.pinyin}</span></div>
+            <button class="hl-btn is-round is-sun" aria-label={t('shell.hear', { x: sentenceText(zh) })} onClick={() => void say(zh.id)}><Icon name="sound" /></button></div>}
+          <span aria-hidden="true">{letters.slice(0, shown).join('')}<span class="talk-rest">{whole ? '' : letters.slice(shown).join('')}</span></span></div>
         <span class="talk-next" aria-hidden="true" data-on={whole} />
-        <span class="sr">{t(at + 1 < lines.length ? 'shell.talkNext' : 'shell.talkEnd')}</span>
-      </button>
+      </div>
     </div>
   );
 }
+
+const sentence = (id: string) => { try { return getSentence(id); } catch { return null; } };
