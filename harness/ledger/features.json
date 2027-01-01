@@ -1,0 +1,209 @@
+[
+ {
+  "id": "F-01",
+  "name": "Fusion board: match three, join parts to make characters",
+  "lane": "puzzle",
+  "requests": [
+   "O-1",
+   "O-13"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-02",
+  "name": "Writing is casting: characters act out their meaning on the board and against bosses",
+  "lane": "puzzle",
+  "requests": [
+   "O-13",
+   "O-16"
+  ],
+  "status": "design",
+  "evidence": ""
+ },
+ {
+  "id": "F-03",
+  "name": "Stroke practice: watch, trace, with help, from memory",
+  "lane": "learn",
+  "requests": [
+   "O-2",
+   "O-5"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-04",
+  "name": "Stroke grader with specific feedback",
+  "lane": "learn",
+  "requests": [
+   "O-5"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-05",
+  "name": "Lessons: meet, listen, match, build",
+  "lane": "learn",
+  "requests": [
+   "O-5"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-06",
+  "name": "Sentence builder with entry and intermediate syntax",
+  "lane": "learn",
+  "requests": [
+   "O-5"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-07",
+  "name": "Six bosses with their own pattern, twist and written finisher",
+  "lane": "learn",
+  "requests": [
+   "O-13",
+   "O-18"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-08",
+  "name": "Spaced recall by skill",
+  "lane": "learn",
+  "requests": [
+   "O-3"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-09",
+  "name": "Character cards where the character is the picture, and oracle bone evolution",
+  "lane": "art",
+  "requests": [
+   "O-2",
+   "O-16"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-10",
+  "name": "Painted worlds, guardians, companion, icons",
+  "lane": "art",
+  "requests": [
+   "O-2"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-11",
+  "name": "Mandarin voice, measured",
+  "lane": "audio",
+  "requests": [
+   "O-5"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-12",
+  "name": "Effects and original music",
+  "lane": "audio",
+  "requests": [
+   "O-1"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-13",
+  "name": "Quest map, onboarding, results",
+  "lane": "shell",
+  "requests": [
+   "O-1",
+   "O-13"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-14",
+  "name": "Spirit Grove collection",
+  "lane": "shell",
+  "requests": [
+   "O-3"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-15",
+  "name": "Saving, settings, offline install",
+  "lane": "shell",
+  "requests": [
+   "O-8"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-16",
+  "name": "English interface and lessons",
+  "lane": "content",
+  "requests": [
+   "O-8"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-17",
+  "name": "Vietnamese interface and lessons (preview)",
+  "lane": "content",
+  "requests": [
+   "O-8"
+  ],
+  "status": "building",
+  "evidence": ""
+ },
+ {
+  "id": "F-18",
+  "name": "Story: hero, Pale Scholar, chapters, and missed words lead back to their scene",
+  "lane": "design",
+  "requests": [
+   "O-12",
+   "O-18"
+  ],
+  "status": "design",
+  "evidence": ""
+ },
+ {
+  "id": "F-19",
+  "name": "Missing-stroke exercise",
+  "lane": "learn",
+  "requests": [
+   "O-12"
+  ],
+  "status": "design",
+  "evidence": ""
+ },
+ {
+  "id": "F-20",
+  "name": "Japanese and Korean targets",
+  "lane": "research",
+  "requests": [
+   "O-8"
+  ],
+  "status": "later",
+  "evidence": "Plan only for the beta"
+ }
+]
