@@ -74,7 +74,8 @@ export function dueItems(cards: Record<string, SkillCard>, now: number, limit: n
 }
 
 /** Stability is the number of days until recall drops to 90%. */
-const level = (c: SkillCard): 1 | 2 | 3 | 4 => {
+/** How well one skill of one item holds: 1 just met, 4 lasts a month or more. Unlike `mastery`, one skill alone can reach 4. */
+export const skillLevel = (c: SkillCard): 1 | 2 | 3 | 4 => {
   const p = c.card as Plain | null;
   const s = p?.stability ?? 0;
   if (!p || p.state === State.New || p.state === State.Relearning) return 1;
@@ -85,6 +86,6 @@ const level = (c: SkillCard): 1 | 2 | 3 | 4 => {
 export function mastery(cards: Record<string, SkillCard>, itemId: string): 0 | 1 | 2 | 3 | 4 {
   const mine = Object.values(cards).filter((c) => c.itemId === itemId);
   if (!mine.length) return 0;
-  const min = Math.min(...mine.map(level)) as 1 | 2 | 3 | 4;
+  const min = Math.min(...mine.map(skillLevel)) as 1 | 2 | 3 | 4;
   return mine.length < 2 && min === 4 ? 3 : min;
 }

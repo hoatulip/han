@@ -138,6 +138,20 @@
   "lesson": 2
  },
  {
+  "id": "大水",
+  "pinyin": "dà shuǐ",
+  "meaning": {
+   "en": "flood",
+   "vi": "nước lũ, lũ lụt"
+  },
+  "glyphs": [
+   "大",
+   "水"
+  ],
+  "world": "w1",
+  "lesson": 2
+ },
+ {
   "id": "口水",
   "pinyin": "kǒu shuǐ",
   "spoken": "kóu shuǐ",
@@ -181,6 +195,20 @@
   "lesson": 3
  },
  {
+  "id": "大火",
+  "pinyin": "dà huǒ",
+  "meaning": {
+   "en": "big fire",
+   "vi": "đám cháy lớn"
+  },
+  "glyphs": [
+   "大",
+   "火"
+  ],
+  "world": "w1",
+  "lesson": 3
+ },
+ {
   "id": "山林",
   "pinyin": "shān lín",
   "meaning": {
@@ -202,7 +230,6 @@
    "en": "trees of a forest",
    "vi": "cây rừng"
   },
-  "hanViet": "lâm mộc",
   "glyphs": [
    "林",
    "木"
@@ -1001,21 +1028,6 @@
   "lesson": 1
  },
  {
-  "id": "木马",
-  "pinyin": "mù mǎ",
-  "meaning": {
-   "en": "wooden horse, rocking horse",
-   "vi": "ngựa gỗ"
-  },
-  "hanViet": "mộc mã",
-  "glyphs": [
-   "木",
-   "马"
-  ],
-  "world": "w4",
-  "lesson": 1
- },
- {
   "id": "手",
   "pinyin": "shǒu",
   "meaning": {
@@ -1400,21 +1412,6 @@
   "lesson": 2
  },
  {
-  "id": "中心",
-  "pinyin": "zhōng xīn",
-  "meaning": {
-   "en": "centre",
-   "vi": "trung tâm"
-  },
-  "hanViet": "trung tâm",
-  "glyphs": [
-   "中",
-   "心"
-  ],
-  "world": "w5",
-  "lesson": 2
- },
- {
   "id": "学",
   "pinyin": "xué",
   "meaning": {
@@ -1563,7 +1560,7 @@
   "pinyin": "huí lái",
   "meaning": {
    "en": "to come back",
-   "vi": "trở về, quay lại"
+   "vi": "quay về đây, trở lại"
   },
   "glyphs": [
    "回",
@@ -1577,7 +1574,7 @@
   "pinyin": "huí qù",
   "meaning": {
    "en": "to go back",
-   "vi": "quay về, trở về"
+   "vi": "quay về đó, đi về"
   },
   "glyphs": [
    "回",
@@ -1746,7 +1743,7 @@
   "pinyin": "dà xué shēng",
   "meaning": {
    "en": "university student",
-   "vi": "sinh viên đại học"
+   "vi": "sinh viên"
   },
   "glyphs": [
    "大",
@@ -1823,6 +1820,20 @@
   "lesson": 2
  },
  {
+  "id": "大雨",
+  "pinyin": "dà yǔ",
+  "meaning": {
+   "en": "heavy rain",
+   "vi": "mưa to"
+  },
+  "glyphs": [
+   "大",
+   "雨"
+  ],
+  "world": "w6",
+  "lesson": 2
+ },
+ {
   "id": "下雪",
   "pinyin": "xià xuě",
   "meaning": {
@@ -1831,6 +1842,21 @@
   },
   "glyphs": [
    "下",
+   "雪"
+  ],
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "大雪",
+  "pinyin": "dà xuě",
+  "meaning": {
+   "en": "heavy snow",
+   "vi": "tuyết rơi dày"
+  },
+  "hanViet": "đại tuyết",
+  "glyphs": [
+   "大",
    "雪"
   ],
   "world": "w6",
@@ -1941,20 +1967,6 @@
   },
   "glyphs": [
    "和"
-  ],
-  "world": "w6",
-  "lesson": 3
- },
- {
-  "id": "想要",
-  "pinyin": "xiǎng yào",
-  "meaning": {
-   "en": "to want, would like",
-   "vi": "muốn có, muốn"
-  },
-  "glyphs": [
-   "想",
-   "要"
   ],
   "world": "w6",
   "lesson": 3

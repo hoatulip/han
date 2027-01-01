@@ -6,7 +6,8 @@
   "title": "两 has no stroke data in the subset",
   "foundBy": "unit tests at first integration",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "0339fdf, covered by tests/unit/learn"
  },
  {
   "id": "B-002",
@@ -15,7 +16,8 @@
   "title": "w2-l3 lesson runs past 6 minutes with full content",
   "foundBy": "unit tests at first integration",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "0339fdf, covered by tests/unit/learn"
  },
  {
   "id": "B-003",
@@ -23,6 +25,53 @@
   "lane": "learn",
   "title": "w1-l1 can ask four of the same kind of question in a row",
   "foundBy": "unit tests at first integration",
+  "cycle": 0,
+  "status": "fixed",
+  "fix": "0339fdf, covered by tests/unit/learn"
+ },
+ {
+  "id": "B-004",
+  "severity": "major",
+  "lane": "puzzle",
+  "title": "Boards end too soon: a strong player needs 2, 4 and 6 moves on w1-p1, w3-p2 and w6-p3",
+  "foundBy": "browser checks",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-005",
+  "severity": "minor",
+  "lane": "content",
+  "title": "w6-s24 and level w6-l3 disagree",
+  "foundBy": "content validator",
+  "cycle": 0,
+  "status": "fixed",
+  "fix": "content validator clean after merging lane/content"
+ },
+ {
+  "id": "B-006",
+  "severity": "major",
+  "lane": "puzzle",
+  "title": "A player who knows the characters wins every board 100% (target 85 to 99) and casts only 0.1 to 2.5 times a game (target 2 to 4)",
+  "foundBy": "content lane, simulator",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-007",
+  "severity": "major",
+  "lane": "content",
+  "title": "Vietnamese was written and scored by the same lane. Needs an independent reading before the gate, and a native reader before public launch",
+  "foundBy": "content lane report",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-008",
+  "severity": "minor",
+  "lane": "learn",
+  "title": "w2-l3, w3-l3 and w6-l3 carry five or six sentence patterns each",
+  "foundBy": "content lane report",
   "cycle": 0,
   "status": "open"
  }

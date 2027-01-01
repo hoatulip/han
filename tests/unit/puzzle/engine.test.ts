@@ -1,37 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { addMoves, apply, cast, classify, createGame, finale, findGroups, LANTERN, legalMoves, levelProblems, preview, starsFor, type Effect, type PuzzleEvent, type PuzzleState, type Tile } from '@/puzzle/engine';
+import { addMoves, apply, classify, createGame, finale, LANTERN, legalMoves, levelProblems, preview, starsFor, unfold, type Effect } from '@/puzzle/engine';
 import { bestMove } from '@/puzzle/players';
-import { withPower } from '@/puzzle/powers';
+import { invariants, ofType, plain, replay } from './checks';
 import { boardOf, levels, recipes } from './fixtures';
-
-const ofType = <T extends PuzzleEvent['type']>(ev: PuzzleEvent[], type: T) => ev.filter((e): e is Extract<PuzzleEvent, { type: T }> => e.type === type);
-const rnd = (seed: number) => () => (seed = (Math.imul(seed, 1103515245) + 12345) & 0x7fffffff) / 0x7fffffff;
-
-/** Replays the events on a copy of the board: what the screen draws must end up equal to the state. */
-function replay(before: PuzzleState, events: PuzzleEvent[]): (Tile | null)[] {
-  let b = [...before.board];
-  const at = (k: number) => b.findIndex((t) => t?.k === k);
-  for (const e of events) {
-    if (e.type === 'swap' && e.ok) [b[e.a], b[e.b]] = [b[e.b], b[e.a]];
-    else if (e.type === 'clear') for (const t of e.tiles) { expect(b[t.cell]?.k).toBe(t.k); b[t.cell] = null; }
-    else if (e.type === 'turn') for (const t of e.tiles) { expect(b[t.cell]?.k).toBe(t.tile.k); b[t.cell] = t.tile; }
-    else if (e.type === 'make') { expect(b[e.cell]).toBeNull(); b[e.cell] = e.tile; }
-    else if (e.type === 'fall') { const from = e.moves.map((m) => [m, b[at(m.k)]] as const); for (const [m] of from) b[m.from] = null; for (const [m, t] of from) b[m.to] = t; }
-    else if (e.type === 'spawn') for (const t of e.tiles) { expect(b[t.to]).toBeNull(); b[t.to] = t.tile; }
-    else if (e.type === 'reshuffle') b = [...e.board];
-  }
-  return b;
-}
-const plain = (b: (Tile | null)[]) => b.map((t) => (t ? `${t.k}${t.id}` : '-'));
-
-function invariants(s: PuzzleState) {
-  expect(s.board.every(Boolean)).toBe(true);
-  expect(new Set(s.board.map((t) => t!.k)).size).toBe(s.board.length);
-  expect(s.board.every((t) => t!.id === LANTERN ? t!.sp === 'lantern' : s.tiles.includes(t!.id))).toBe(true);
-  expect(findGroups(s)).toEqual([]);
-  expect(JSON.parse(JSON.stringify(s))).toEqual(s);
-  if (s.status === 'playing') { expect(legalMoves(s).length).toBeGreaterThan(0); expect(s.movesLeft).toBeGreaterThan(0); }
-}
 
 describe('dealing', () => {
   it('never starts with a line made, and always with a legal move', () => {
@@ -142,77 +113,20 @@ describe('specials', () => {
     expect(ofType(apply(s, { a: 12, b: 11 }).events, 'clear')[0].tiles).toHaveLength(25);
   });
 });
-
-describe('powers', () => {
-  const rows = ['山日水木山', '水木月山水', '木山水山木', '山水山水山', '水木山木水'], s = boardOf(rows);
-  const cells = (e: Effect, at = 12) => ofType(cast(s, '火', [e], at).events, 'power')[0].cells.length;
+const rows = ['山日水木山', '水木月山水', '木山水山木', '山水山水山', '水木山木水'];
+describe('effects', () => {
+  const s = boardOf(rows), cells = (e: Effect, at = 12) => ofType(unfold(s, '火', [e], at).events, 'power')[0].cells.length;
   it('reach what they say', () => {
     expect(([{ kind: 'plus' }, { kind: 'area', r: 1 }, { kind: 'row' }, { kind: 'col', width: 1 }, { kind: 'cross' }, { kind: 'tiles', ids: ['日', '月'] }, { kind: 'tiles', ids: ['山'], max: 3 },
       { kind: 'scatter', n: 6 }, { kind: 'sky', rows: 2 }, { kind: 'ground', rows: 1 }, { kind: 'turn', to: ['日'], n: 4 }, { kind: 'mix' }] as Effect[]).map((e) => cells(e)))
       .toEqual([5, 9, 5, 15, 9, 2, 3, 6, 10, 5, 4, 0]);
   });
-  it('cost no move, and leave a sound board that the events redraw', () => {
-    for (const e of [{ kind: 'mix' }, { kind: 'scatter', n: 9 }, { kind: 'turn', to: ['日', '月'], n: 8 }, { kind: 'sky', rows: 3 }, { kind: 'moves', n: 2 }] as Effect[]) for (let seed = 0; seed < 50; seed++) {
-      const g = { ...s, rng: seed }, r = cast(g, '火', [e], seed % 25);
-      expect(r.state.movesLeft).toBe(g.movesLeft + (e.kind === 'moves' ? 2 : 0));
+  it('leave a sound board that the events redraw', () => {
+    for (const e of [{ kind: 'mix' }, { kind: 'scatter', n: 9 }, { kind: 'turn', to: ['日', '月'], n: 8 }, { kind: 'sky', rows: 3 }] as Effect[]) for (let seed = 0; seed < 50; seed++) {
+      const g = { ...s, rng: seed }, r = unfold(g, '火', [e], seed % 25);
+      expect(r.state.movesLeft).toBe(g.movesLeft);
       invariants(r.state);
       expect(plain(replay(g, r.events))).toEqual(plain(r.state.board));
-      expect(cast(g, '火', [e], seed % 25)).toEqual(r);
-    }
-  });
-});
-
-describe('dead boards', () => {
-  it('reshuffles the same way every time', () => {
-    // One useful swap, which leaves a board where a refill may or may not help: run many seeds until reshuffles appear.
-    const lv = { ...levels[4], tiles: [...'日月木山水口'], size: { cols: 4, rows: 4 }, goals: [{ kind: 'score' as const, count: 1e9 }], moves: 400 };
-    let seen = 0;
-    for (let seed = 0; seed < 12; seed++) {
-      let a = createGame(lv, recipes, { seed }), b = createGame(lv, recipes, { seed });
-      while (a.status === 'playing') {
-        const m = legalMoves(a)[0], ra = apply(a, m), rb = apply(b, m);
-        expect(ra).toEqual(rb);
-        seen += ofType(ra.events, 'reshuffle').length;
-        invariants(ra.state);
-        a = ra.state; b = rb.state;
-      }
-    }
-    expect(seen).toBeGreaterThan(10);
-  });
-});
-
-describe('thousands of random games', () => {
-  it('keeps every invariant, and the events redraw the board exactly', () => {
-    let moves = 0;
-    const strong = recipes.map(withPower);
-    for (const l of levels) for (let seed = 1; seed <= 400; seed++) {
-      const r = rnd(seed * 31 + l.moves);
-      let s = createGame(l, seed % 2 ? strong : recipes, { seed });
-      for (let step = 0; s.status === 'playing'; step++) {
-        const list = legalMoves(s), m = list[Math.floor(r() * list.length)], frozen = step === 0 ? JSON.stringify(s) : '';
-        const way = r() < 0.5 ? m : { a: m.b, b: m.a }, done = apply(s, way);
-        if (step === 0) expect(JSON.stringify(s)).toBe(frozen); // the old state is untouched
-        moves++;
-        if (plain(replay(s, done.events)).join() !== plain(done.state.board).join()) throw new Error(`events differ: ${l.id} seed ${seed}`);
-        const gift = ofType(done.events, 'gift').reduce((n, e) => n + e.moves, 0);
-        if (done.state.movesLeft !== s.movesLeft - 1 + gift || done.state.score <= s.score) throw new Error('moves or score wrong');
-        if (findGroups(done.state).length || done.state.board.some((t) => !t) || (done.state.status === 'playing' && !legalMoves(done.state).length)) throw new Error(`bad board: ${l.id} seed ${seed}`);
-        done.state.goals.forEach((g, i) => { if (g.have < s.goals[i].have || g.have > g.count) throw new Error('goal went wrong'); });
-        s = done.state;
-      }
-      invariants(s);
-      if ((s.status === 'won') !== s.goals.every((g) => g.have >= g.count)) throw new Error('wrong ending');
-    }
-    expect(moves).toBeGreaterThan(15000);
-  }, 60000);
-  it('every fixture level can be won', () => {
-    for (const l of levels) {
-      const won = Array.from({ length: 10 }, (_, seed) => {
-        let s = createGame(l, recipes, { seed });
-        while (s.status === 'playing') s = apply(s, bestMove(s)!).state;
-        return s.status;
-      });
-      expect(won).toContain('won');
     }
   });
 });

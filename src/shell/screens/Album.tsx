@@ -2,22 +2,28 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Glyph } from '@/contract/types';
 import { Evolution, Icon } from '@/art';
+import { stagesOf } from '@/cards';
 import { music, say, sfx } from '@/audio';
 import { glyphs, words, worlds } from '@/content';
 import { locale, t, tl } from '@/i18n';
-import { cardFade, glyphGrowth, madeWith, skillGrowth, skills } from '../growth';
+import { cardFade, glyphGrowth, madeWith, playerLevel, skillGrowth, skills } from '../growth';
+import { gloss } from '../levels';
 import { CharCard, Scene } from '../parts';
 import { calm } from '../prefs';
 import { back, go, route } from '../router';
-import { save } from '../store';
+import { isPassed, save } from '../store';
 import { Pinyin, SayButton, toast, ToneLine, Zh } from '../ui/bits';
-import { GrowthMark } from '../ui/Plant';
+import { Gear, GrowthMark } from '../ui/Plant';
+import { giftOf } from './Story';
 import { Sheet } from '../ui/Sheet';
 
 export function AlbumScreen() {
   const s = save.value, r = route.value;
   const taught = useMemo(() => glyphs.filter((g) => g.world !== null), []);
   const met = taught.filter((g) => g.id in s.met).length;
+  const level = playerLevel(s.cards, taught.map((g) => g.id));
+  // The guardians' gifts stand at the top of the page. There is nothing to manage.
+  const tools = worlds.filter((w) => w.levels.some((l) => l.kind === 'boss' && isPassed(s, l.id))).flatMap((w) => giftOf(w.id) ?? []);
   const one = r.at === 'scroll' && r.glyph ? glyphs.find((g) => g.id === r.glyph) : undefined;
   useEffect(() => { music.play('home'); }, []);
   return (
@@ -28,7 +34,9 @@ export function AlbumScreen() {
           <header class="paper-head">
             <h1 class="hl-h1">{t('shell.scroll')}</h1>
             <p class="hl-body">{met === 0 ? t('shell.scrollEmpty') : t('shell.scrollCount', { n: met, all: taught.length })}</p>
+            {level > 0 && <p class="paper-level"><b>{t('shell.level', { n: level })}</b><span>{t('shell.levelNote')}</span></p>}
             <span class="hl-progress" aria-hidden="true"><i style={{ width: `${(met / taught.length) * 100}%` }} /></span>
+            {tools.length > 0 && <ul class="tools" aria-label={t('shell.tools')}>{tools.map((g) => <li key={g.id}><Gear id={g.id} size={54} /><b>{tl(g.name)}</b><small>{tl(g.effect)}</small></li>)}</ul>}
           </header>
           {worlds.map((w) => {
             const here = taught.filter((g) => g.world === w.id);
@@ -49,7 +57,8 @@ export function AlbumScreen() {
 
 function Card({ g, met }: { g: Glyph; met: boolean }) {
   const grown = met ? (Math.max(1, glyphGrowth(save.value.cards, g.id)) as 1 | 2 | 3 | 4) : 0;
-  const name = met ? `${g.id} ${g.pinyin}, ${tl(g.meaning)}. ${t(`shell.growth.${grown}`)}` : t('shell.unmet');
+  const visit = met && grown < 3 && Object.values(save.value.cards).some((c) => c.itemId === g.id && c.due <= Date.now());
+  const name = met ? `${g.id} ${g.pinyin}, ${tl(g.meaning)}. ${t(`shell.growth.${grown}`)}.${visit ? ` ${t('shell.visit')}` : ''}` : t('shell.unmet');
   return (
     <li class={met ? 'char' : 'char unmet'}>
       <button aria-label={name} onClick={() => {
@@ -58,7 +67,8 @@ function Card({ g, met }: { g: Glyph; met: boolean }) {
         else toast(t('shell.unmetTap', { world: tl(worlds.find((w) => w.id === g.world)!.name) }));
       }}>
         <CharCard id={g.id} size={100} faded={cardFade[grown]} />
-        <span class="char-foot" aria-hidden="true">{met ? <><b>{tl(g.meaning)}</b><GrowthMark n={grown} size={22} /></> : <b>?</b>}</span>
+        {visit && <span class="char-visit" aria-hidden="true">{t('shell.visit')}</span>}
+        <span class="char-foot" aria-hidden="true">{met ? <><b>{gloss(tl(g.meaning))}</b><GrowthMark n={grown} size={22} /></> : <b>?</b>}</span>
       </button>
     </li>
   );
@@ -66,22 +76,28 @@ function Card({ g, met }: { g: Glyph; met: boolean }) {
 
 export function GlyphSheet({ g, onClose }: { g: Glyph; onClose: () => void }) {
   const s = save.value;
-  const [at, setAt] = useState(calm() ? 3 : 0);
+  // Only the forms that are really attested for this character. The picture is ours, the last one is today's.
+  const steps = useMemo(() => stagesOf(g.id).map((x) => ['picture', 'oracle', 'seal', 'modern'].indexOf(x)).filter((n) => n >= 0), [g.id]);
+  const last = steps[steps.length - 1] ?? 3;
+  const [at, setAt] = useState(calm() ? last : (steps[0] ?? 3));
   const run = useRef(0);
-  const play = () => {
-    cancelAnimationFrame(run.current);
-    if (calm()) { setAt(3); return; }
+  const stop = () => cancelAnimationFrame(run.current);
+  /** Moves through the given forms, a little over a second each. A jump over a missing form is a cut, not a morph. */
+  const play = (from: number, to: number) => {
+    stop();
+    const path = steps.slice(from, to + 1);
+    if (calm() || path.length < 2) { setAt(path[path.length - 1] ?? last); return; }
     const t0 = performance.now() + 500;
     const step = (now: number) => {
-      const k = Math.max(0, (now - t0) / 1000), whole = Math.min(3, Math.floor(k / 1.2)), part = Math.min(1, ((k / 1.2) % 1) / 0.6);
-      const p = whole >= 3 ? 3 : whole + part * part * (3 - 2 * part);
-      setAt(p);
-      if (p < 3) run.current = requestAnimationFrame(step);
+      const k = Math.max(0, (now - t0) / 1200), i = Math.min(path.length - 1, Math.floor(k)), a = path[i]!, b = path[i + 1];
+      const part = Math.min(1, (k - i) / 0.6), soft = part * part * (3 - 2 * part);
+      setAt(b === undefined ? a : b - a === 1 ? a + soft : part < 0.5 ? a : b);
+      if (b !== undefined) run.current = requestAnimationFrame(step);
     };
-    setAt(0);
+    setAt(path[0]!);
     run.current = requestAnimationFrame(step);
   };
-  useEffect(() => { play(); void say(g.id); return () => cancelAnimationFrame(run.current); }, []);
+  useEffect(() => { play(0, steps.length - 1); void say(g.id); return stop; }, []);
 
   const uses = words.filter((w) => w.glyphs.includes(g.id)).slice(0, 6);
   const made = madeWith(glyphs, g.id).filter((x) => x.world !== null);
@@ -90,14 +106,11 @@ export function GlyphSheet({ g, onClose }: { g: Glyph; onClose: () => void }) {
     <Sheet tall label={`${g.id}, ${tl(g.meaning)}`} onClose={onClose}>
       <article class="detail" data-world={g.world ?? undefined}>
         <div class="detail-pic"><Evolution id={g.id} progress={at} size={170} /></div>
-        <label class="detail-time"><span class="sr">{t('shell.evolution')}</span>
-          <input type="range" min={0} max={3} step={0.01} value={at} aria-valuetext={t(`shell.stage.${stage}`)}
-            onKeyDown={(e) => {
-              const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
-              if (by) { e.preventDefault(); cancelAnimationFrame(run.current); setAt(Math.min(3, Math.max(0, Math.round(at) + by))); }
-            }}
-            onInput={(e) => { cancelAnimationFrame(run.current); setAt(Number(e.currentTarget.value)); }} /></label>
-        <div class="detail-stage"><span class="hl-small">{t(`shell.stage.${stage}`)}</span><button class="hl-btn is-quiet is-small" onClick={play}><Icon name="redo" size={18} />{t('shell.replay')}</button></div>
+        <div class="steps" role="group" aria-label={t('shell.evolution')}>
+          {steps.map((n) => <button key={n} class="step" aria-pressed={stage === n} onClick={() => { sfx('tap'); stop(); setAt(n); }}>{t(`shell.stage.${n}`)}</button>)}
+          <button class="hl-btn is-round" aria-label={t('shell.replay')} onClick={() => play(0, steps.length - 1)}><Icon name="redo" size={20} /></button>
+        </div>
+        {steps.some((n) => n === 1 || n === 2) && <p class="hl-small">{t('shell.redrawn')}</p>}
         <header class="detail-head">
           <Zh class="detail-zh">{g.id}</Zh>
           <div class="detail-say"><div class="row"><Pinyin tone={g.tone}>{g.pinyin}</Pinyin><ToneLine tone={g.tone} /></div><strong class="hl-h3">{tl(g.meaning)}</strong>

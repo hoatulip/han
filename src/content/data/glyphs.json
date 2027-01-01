@@ -255,7 +255,7 @@
   "originConfidence": "attested",
   "story": {
    "en": "Two trees 木 grow so close that the left one pulls in a root. Step between them and you are in the forest.",
-   "vi": "Hai cái cây 木 mọc sát nhau, cây bên trái phải thu bớt rễ lại. Bước vào giữa là bạn đã ở trong rừng."
+   "vi": "Hai cái cây 木 mọc sát nhau, cây đứng trước đành thu bớt một cái rễ. Bước vào giữa là bạn đã ở trong rừng."
   },
   "world": "w1"
  },
@@ -413,8 +413,8 @@
   },
   "originConfidence": "attested",
   "story": {
-   "en": "Dusk on the village wall. I raise my left hand, and my right holds a long hooked lantern pole. \"Me! I am here.\"",
-   "vi": "Chạng vạng trên tường làng. Tay trái tôi giơ lên, tay phải cầm cây sào treo đèn có móc. \"Tôi đây!\""
+   "en": "Dusk at the village gate. I raise my left hand, and my right holds a long hooked lantern pole. \"Me! I am here.\"",
+   "vi": "Chạng vạng ở cổng làng. Tay trái tôi giơ lên, tay phải cầm cây sào treo đèn có móc. \"Tôi đây!\""
   },
   "world": "w2"
  },
@@ -590,7 +590,7 @@
   "tone": 0,
   "meaning": {
    "en": "(plural for people)",
-   "vi": "(số nhiều chỉ người)"
+   "vi": "(số nhiều, chỉ người)"
   },
   "hanViet": "môn",
   "strokes": 5,
@@ -1342,7 +1342,7 @@
   "originConfidence": "attested",
   "story": {
    "en": "Someone comes towards you out of the wheat, and two heavy ears bounce at their shoulders with every step.",
-   "vi": "Có người từ ruộng lúa mì đi về phía bạn, hai bông lúa nặng nảy trên vai theo từng bước chân."
+   "vi": "Có người từ ruộng lúa mì đi về phía bạn, hai bông lúa nặng nhún nhảy trên vai theo từng bước chân."
   },
   "world": "w5"
  },
@@ -2042,7 +2042,7 @@
   "originConfidence": "attested",
   "story": {
    "en": "Four walls, closed all the way round. Whatever stands inside is kept safe.",
-   "vi": "Bốn bức tường khép kín một vòng. Thứ gì ở bên trong đều được giữ an toàn."
+   "vi": "Bốn bức tường khép kín một vòng. Mọi thứ bên trong đều được che chở."
   },
   "world": null
  },
@@ -2279,7 +2279,7 @@
   "originConfidence": "attested",
   "story": {
    "en": "A wild animal rears up at the left edge, back arched, whiskers flying.",
-   "vi": "Con thú hoang chồm lên ở mép trái, lưng cong, ria bay."
+   "vi": "Con thú hoang chồm lên ở mép trái, lưng cong, ria dựng đứng."
   },
   "world": null
  },
@@ -2302,7 +2302,7 @@
   "originConfidence": "attested",
   "story": {
    "en": "An arm curls round an open mouth 口 and brings the words to a stop.",
-   "vi": "Một cánh tay vòng quanh cái miệng 口 đang mở, cho lời nói dừng lại."
+   "vi": "Một cánh tay vòng quanh cái miệng 口 đang mở, và lời nói dừng lại ở đó."
   },
   "world": null
  },
