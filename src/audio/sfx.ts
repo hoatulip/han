@@ -18,8 +18,9 @@ type Out = Pick<Mixer, 'ctx' | 'sfx' | 'sfxRoom'>;
 /** Schedules one effect at time t. root is the midi note of the first degree of the current music (60 to 71). */
 export function renderSfx(m: Out, name: SfxName, lvl: number, t: number, root: number) {
   const { ctx, sfx: out, sfxRoom: room } = m;
+  const boost = name === 'fuse' ? 1.35 : name === 'charDone' || name === 'unlock' ? 1.2 : 1;
   const n = (i: Inst, midi: number, at: number, g: number, send = 0.25, pan = 0, lp?: number) => {
-    const b = note(ctx, i, midi); play(ctx, b.buffer, out, t + at, g, { rate: b.rate, room, send, pan, lp });
+    const b = note(ctx, i, midi); play(ctx, b.buffer, out, t + at, g * boost, { rate: b.rate, room, send, pan, lp });
   };
   const air = (key: string, at: number, g: number, len: number, a: number, b: number, q = 1.1, att = 0.25, send = 0.2, grain = 0, pan = 0) =>
     play(ctx, custom(ctx, `air-${key}`, 0.6, (sr) => breezeData(sr, len, a, b, q, att, 3, grain)), out, t + at, g, { room, send, pan });
@@ -29,11 +30,11 @@ export function renderSfx(m: Out, name: SfxName, lvl: number, t: number, root: n
   const L = Math.max(0, Math.min(16, Math.round(lvl) || 0));
 
   switch (name) {
-    case 'tap': n('wood', root + 12, 0, 0.2, 0.08); break;
-    case 'swap': air('swap', 0, 0.16, 0.14, 900, 2200); n('wood', root + 7, 0.02, 0.17, 0.1); n('wood', root + 12, 0.075, 0.19, 0.1); break;
-    case 'badSwap': n('wood', root + 2, 0, 0.2, 0.08, 0, 900); n('wood', root, 0.1, 0.18, 0.08, 0, 800); break;
+    case 'tap': n('wood', root + 12, 0, 0.3, 0.08); break;
+    case 'swap': air('swap', 0, 0.16, 0.14, 900, 2200); n('wood', root + 7, 0.02, 0.27, 0.1); n('wood', root + 12, 0.075, 0.3, 0.1); break;
+    case 'badSwap': n('wood', root + 2, 0, 0.3, 0.08, 0, 1100); n('wood', root, 0.1, 0.27, 0.08, 0, 1000); break;
     case 'match': case 'cascade': {
-      const k = root + 7 + step(name === 'match' ? Math.min(L, 4) : L), g = name === 'match' ? 0.3 : 0.28 + 0.008 * L;
+      const k = root + 7 + step(name === 'match' ? Math.min(L, 4) : L), g = name === 'match' ? 0.5 : 0.48 + 0.006 * L;
       n('wood', k, 0, g, 0.2); n('pipa', k, 0.004, g * 0.55, 0.3);
       n('jade', k + 12, 0.055, g * 0.34, 0.45, 0.2); if (L >= 3) n('pipa', root + 7 + step(L + 2), 0.07, g * 0.4, 0.4, -0.2);
       if (L >= 6) n('bell', root + 7 + step(L + 4) - 12, 0.1, g * 0.3, 0.5); break;
@@ -43,13 +44,13 @@ export function renderSfx(m: Out, name: SfxName, lvl: number, t: number, root: n
       air('special', 0, 0.2, 0.7, 500, 3600, 0.9, 0.6, 0.5);
       [0, 1, 2, 3, 4, 5, 6, 7].forEach((i) => n('zheng', root + step(i), 0.045 * i, 0.15 + 0.012 * i, 0.45, -0.35 + 0.1 * i));
       n('bell', root + 12, 0.38, 0.24, 0.6); n('drum', 45, 0.36, 0.34, 0.3); break;
-    case 'correct': n('zheng', root + 12 + 4, 0, 0.24, 0.35); n('zheng', root + 12 + 7, 0.09, 0.27, 0.4); n('bell', root + 24, 0.09, 0.12, 0.5); break;
+    case 'correct': n('zheng', root + 12 + 4, 0, 0.42, 0.35); n('zheng', root + 12 + 7, 0.09, 0.46, 0.4); n('bell', root + 24, 0.09, 0.18, 0.5); break;
     case 'wrong': // a low felt note that settles down a step: try again, nothing lost
-      n('piano', root - 5, 0, 0.3, 0.25, 0, 1100); n('piano', root - 8, 0.15, 0.27, 0.3, 0, 900); break;
+      n('piano', root - 5, 0, 0.2, 0.25, 0, 1300); n('piano', root - 8, 0.15, 0.18, 0.3, 0, 1100); break;
     case 'strokeOk': // bristles on paper, then ink sings one step higher for each stroke
       air('stroke', 0, 0.3, 0.26, 1500, 3400, 0.9, 0.18, 0.25, 0.5); air('ink', 0.02, 0.17, 0.34, 420, 760, 1.6, 0.35, 0.3);
-      n('pipa', root + step(L), 0.05, 0.17, 0.4, 0, 2600); n('jade', root + 12 + step(L), 0.06, 0.07, 0.5); break;
-    case 'strokeMiss': air('scratch', 0, 0.24, 0.17, 2600, 1300, 1.4, 0.12, 0.08, 0.9); n('wood', root - 3, 0.04, 0.2, 0.1, 0, 700); break;
+      n('pipa', root + step(L), 0.05, 0.28, 0.4, 0, 2600); n('jade', root + 12 + step(L), 0.06, 0.11, 0.5); break;
+    case 'strokeMiss': air('scratch', 0, 0.24, 0.17, 2600, 1300, 1.4, 0.12, 0.08, 0.9); n('wood', root - 3, 0.04, 0.28, 0.1, 0, 900); break;
     case 'charDone': // one long sweep of the sleeve, and the character rings
       air('sleeve', 0, 0.26, 0.6, 600, 2600, 0.9, 0.4, 0.4);
       [0, 2, 4, 5, 7].forEach((i, j) => n('zheng', root + step(i), 0.1 + 0.05 * j, 0.19, 0.5, -0.2 + 0.1 * j));
@@ -65,7 +66,7 @@ export function renderSfx(m: Out, name: SfxName, lvl: number, t: number, root: n
       [[-5, 0], [0, 0.24], [2, 0.54], [0, 0.8]].forEach(([s, at]) => n('piano', root + s, at, 0.24, 0.5, 0, 1400)); air('fade', 0.5, 0.1, 1, 1400, 500, 0.9, 0.3, 0.5); break;
     case 'unlock': air('gate', 0, 0.2, 0.7, 300, 1500, 1, 0.5, 0.4); n('drum', 43, 0.02, 0.36, 0.3);
       [0, 7, 12, 16, 21, 19].forEach((s, i) => n('zheng', root + s, 0.2 + 0.085 * i, 0.2, 0.5, -0.25 + 0.1 * i)); n('bell', root + 19, 0.64, 0.2, 0.6); break;
-    case 'ink': { const k = root + 12 + step(L % 5); drop(hz(k - 12), 0, 0.26, 0.2, 0.3); n('jade', k, 0.05, 0.06, 0.5); break; } // one drop into the well
+    case 'ink': { const k = root + 12 + step(L % 5); drop(hz(k - 12), 0, 0.42, 0.2, 0.3); n('jade', k, 0.05, 0.1, 0.5); break; } // one drop into the well
     case 'tell': // the boss breathes in: air drawn upward, a low string drawn tight, then a held silence
       play(ctx, custom(ctx, 'inhale', 0.6, (sr) => breezeData(sr, 0.75, 320, 2300, 1.3, 0.86, 9)), out, t, 0.36, { room, send: 0.35 });
       n('drum', 36, 0, 0.3, 0.3); [0, 0.24, 0.42, 0.55, 0.64].forEach((at, i) => n('pipa', root - 12 + (i > 2 ? 1 : 0), at, 0.1 + 0.025 * i, 0.25, 0, 1500)); break;

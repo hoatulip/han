@@ -14,7 +14,7 @@ export interface Mixer {
 }
 
 /** Fixed trims, so that equal slider positions sit well together. Measured by tools/audio/mix-check.mjs. */
-export const TRIM = { sfx: 0.9, music: 1.15, voice: 1 };
+export const TRIM = { sfx: 0.9, music: 0.9, voice: 1 };
 const DUCK = 0.32;
 
 /** Builds the mixer on any context, so the same graph can be rendered offline and measured. */

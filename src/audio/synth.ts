@@ -102,9 +102,11 @@ function render(sr: number, inst: Inst, midi: number): Float32Array {
     case 'bell': return level(partialsData(sr, f, 2.2, BELL), 0.8);
     case 'wood': return level(partialsData(sr, f, 0.5, WOOD, 0.001, 0.4), 0.85);
     case 'jade': return level(partialsData(sr, f, 1.3, JADE, 0.001), 0.8);
-    case 'drum': { // soft hand drum: falling sine and a felt thump
-      const n = Math.floor(sr * 0.7), x = new Float32Array(n), r = noise(11); let ph = 0, lp = 0;
-      for (let i = 0; i < n; i++) { const t = i / sr; ph += 2 * Math.PI * f * (1 + 0.5 * Math.exp(-t * 28)) / sr; lp += 0.05 * (r() - lp); x[i] = (Math.sin(ph) * Math.exp(-t * 7) + lp * 2 * Math.exp(-t * 60)) * Math.min(1, t / 0.003); }
+    case 'drum': { // big skin drum: falling fundamental, upper skin modes so small phone speakers still tell it, and the stick
+      const n = Math.floor(sr * 0.7), x = new Float32Array(n), r = noise(11); let ph = 0, lp = 0, slap = 0;
+      for (let i = 0; i < n; i++) { const t = i / sr; ph += 2 * Math.PI * f * (1 + 0.5 * Math.exp(-t * 28)) / sr; lp += 0.05 * (r() - lp); slap += 0.16 * (r() - slap);
+        x[i] = (Math.sin(ph) * Math.exp(-t * 7) + 0.5 * Math.sin(1.594 * ph) * Math.exp(-t * 13) + 0.42 * Math.sin(2.653 * ph) * Math.exp(-t * 18) + 0.3 * Math.sin(4.06 * ph) * Math.exp(-t * 26) + lp * 2 * Math.exp(-t * 60) + slap * 1.1 * Math.exp(-t * 75)) * Math.min(1, t / 0.0025);
+      }
       return level(fadeEnd(x, 400), 0.85);
     }
     case 'shaker': return level(breezeData(sr, 0.09, 5200, 6400, 1.2, 0.3, 5), 0.5);

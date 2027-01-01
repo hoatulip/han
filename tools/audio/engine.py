@@ -53,8 +53,8 @@ CARRIERS = {
     'listen': ('wo3_men lai2 ting1_yi_ting1,', '.', -1),
     'read': ('zhe4_ge zi4 du2,', '.', -1),
     'again': ('hao3, zai4 shuo1 yi2_bian4,', '.', -1),
-    'mid': ('lao3_shi1 shuo1,', ', wo3_men ye3 shuo1.', -5),
-    'ask': ('ni3 hui4 shuo1,', ', ma?', -2),
+    'mid': ('lao3_shi1 shuo1,', ', wo3_men ye3 shuo1.', -5),  # best by measurement: high tones stay high, nothing is swallowed
+    'xie': ('wo3_men xie3,', ', ni3_men ye3 xie3.', -5),
 }
 
 
@@ -82,4 +82,4 @@ def syllable(base, tone, sid, speed, carrier):
     return None if c is None else dsp.trim(c[0], SR) if len(c[0]) > SR * 0.12 else None
 
 
-def tail(b): return b if b == '.' else b[0] + ' ' + W(b[1:].strip())
+def tail(b): return b if b in '.!' else b[0] + ' ' + W(b[1:].strip())
