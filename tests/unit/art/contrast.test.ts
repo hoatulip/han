@@ -15,6 +15,6 @@ describe('text contrast', () => {
     for (const [, , , d, soft] of rows) { expect(ratio(d, '#fffdf4')).toBeGreaterThanOrEqual(4.5); expect(ratio(d, soft)).toBeGreaterThanOrEqual(4.5); }
   });
   it('button pairs', () => {
-    for (const m of css.matchAll(/--b: (#\w{6}); --b2: (#\w{6}); --lip: #\w{6}; --on: (#\w{6})/g)) { expect(ratio(m[1], m[3]), m[0]).toBeGreaterThanOrEqual(4.5); expect(ratio(m[2], m[3]), m[0]).toBeGreaterThanOrEqual(4.5); }
+    for (const m of css.matchAll(/--b: (#\w{6}); --b2: (#\w{6}); --on: (#\w{6})/g)) { expect(ratio(m[1], m[3]), m[0]).toBeGreaterThanOrEqual(4.5); expect(ratio(m[2], m[3]), m[0]).toBeGreaterThanOrEqual(4.5); }
   });
 });

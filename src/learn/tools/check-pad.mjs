@@ -1,4 +1,5 @@
 // Checks WritePad (CR-03) in a real browser: outcome, review, delay after the last stroke, no page scroll.
+// Then leaves each kind of screen after one answer, before closing its feedback: that answer must be handed over.
 // node src/learn/tools/check-pad.mjs [port] [screenshot.png]
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -36,4 +37,16 @@ await run('water in the air, 280', { char: '水', help: 'none', look: 'air' }, w
 await run('outline', { char: '水', help: 'outline' }, write, { how: 'helped', hinted: true });
 await run('a hint', { char: '水', help: 'none' }, async () => { await page.click('#pad [data-hint]'); return write(); }, { how: 'helped', hinted: true });
 await run('skipped', { char: '水', help: 'none' }, () => page.click('#pad [data-skip]'), { how: 'skipped' });
+for (const id of ['w1-l2', 'w1-b1', 'w1-boss', 'recall']) {
+  await page.goto(`http://localhost:${process.argv[2] ?? 8120}/?level=w1-b1&seed=2`); await page.waitForFunction(() => window.__hanLearn);
+  await page.evaluate(async (id) => { const { mountScreen } = await import('/src/learn/tools/pad-host.tsx'); window.__left = null; mountScreen(id, (x) => { window.__left = x ?? 'nothing'; }); }, id);
+  await page.waitForTimeout(400); if (await page.$('[data-turn]')) await page.click('[data-turn]');
+  const leave = async () => { await page.click('[data-exit]'); await page.click('[data-leave]'); return page.evaluate(() => window.__left); };
+  if (id === 'w1-b1') { await page.waitForSelector('[data-writer]'); await page.waitForFunction(() => !document.querySelector('.lr-demo'), null, { timeout: 15000 }); }
+  const want = id === 'w1-b1' ? 'write' : 1;
+  if (want === 'write') { for (let i = 0; i < 12; i++) { const k = await page.evaluate(() => { const m = window.__hanLearn.writer?.median; if (!m) return null; const e = document.querySelector('[data-writer]').getBoundingClientRect(); return m.map((q) => [e.left + (q[0] * e.width) / 1024, e.top + (q[1] * e.width) / 1024]); }); if (!k) break; await touch('touchStart', k[0]); for (const q of k.slice(1)) await touch('touchMove', q); await touch('touchEnd'); await page.waitForTimeout(60); } await page.waitForTimeout(1300); }
+  else { const o = await page.evaluate(() => window.__hanLearn.current.answer); await page.waitForTimeout(1900); await page.click(`[data-opt="${o}"]`); await page.waitForSelector('[data-next]'); await page.waitForTimeout(300); }
+  const got = await leave(), ok = Array.isArray(got) && got.length === 1 && !!got[0].itemId && got[0].hinted === (id === 'w1-b1'); if (!ok) bad++;
+  console.log(ok ? 'ok  ' : 'FAIL', 'leaving', id, JSON.stringify(got));
+}
 await browser.close(); process.exit(bad ? 1 : 0);

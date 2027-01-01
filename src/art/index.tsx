@@ -1,4 +1,5 @@
 // Art API. Owned by the art lane. Signatures are the contract.
+import './generated/surfaces.css';
 import './tokens.css';
 import './art.css';
 import type { Speaker, WorldId } from '@/contract/types';
