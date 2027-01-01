@@ -1,14 +1,14 @@
 // How well things are known, as the scroll and the recall page show it. Pure.
 import type { Glyph, Skill } from '@/contract/types';
-import { mastery, type SkillCard } from '@/learn/srs';
+import { mastery, skillLevel, type SkillCard } from '@/learn/srs';
 
 export const skills: Skill[] = ['read', 'listen', 'write', 'build'];
 export type Growth = 0 | 1 | 2 | 3 | 4;
 
 /** Bond: 0 not practised, 1 met, 2 remembered, 3 close, 4 kept, for one skill of one item. It is the spaced-repetition strength, nothing else. */
 export function skillGrowth(cards: Record<string, SkillCard>, itemId: string, skill: Skill): Growth {
-  const mine = Object.entries(cards).filter(([, c]) => c.itemId === itemId && c.skill === skill);
-  return mine.length ? mastery(Object.fromEntries(mine), itemId) : 0;
+  const mine = Object.values(cards).filter((c) => c.itemId === itemId && c.skill === skill);
+  return mine.length ? Math.min(...mine.map(skillLevel)) as Growth : 0;
 }
 export const glyphGrowth = (cards: Record<string, SkillCard>, id: string): Growth => mastery(cards, id);
 
