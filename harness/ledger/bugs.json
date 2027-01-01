@@ -74,5 +74,59 @@
   "foundBy": "content lane report",
   "cycle": 0,
   "status": "open"
+ },
+ {
+  "id": "B-009",
+  "severity": "major",
+  "lane": "art",
+  "title": "Dot's brush tail recalls existing characters. Originality rule, must change",
+  "foundBy": "art panel round 1",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-010",
+  "severity": "major",
+  "lane": "art",
+  "title": "Figures look pasted on: grain, neutral light, floating feet, one head for all poses",
+  "foundBy": "art panel round 1",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-011",
+  "severity": "major",
+  "lane": "surface",
+  "title": "Puzzle pieces look like a different, candy-coloured game",
+  "foundBy": "art panel round 1",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-012",
+  "severity": "major",
+  "lane": "surface",
+  "title": "Lesson screens recall an existing app layout",
+  "foundBy": "art panel round 1",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-013",
+  "severity": "minor",
+  "lane": "art",
+  "title": "The map repeats the same bushes and trees and has no time of day",
+  "foundBy": "art panel round 1",
+  "cycle": 0,
+  "status": "open"
+ },
+ {
+  "id": "B-014",
+  "severity": "minor",
+  "lane": "art",
+  "title": "Guardians of worlds 2 to 5 are mascot-like and stiff",
+  "foundBy": "art panel round 1",
+  "cycle": 0,
+  "status": "open"
  }
 ]

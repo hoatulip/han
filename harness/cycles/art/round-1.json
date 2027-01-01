@@ -1,0 +1,1026 @@
+{
+ "round": 1,
+ "subject": "cast, guardians, world 1, pieces, screens",
+ "commit": "2bf7cbb",
+ "judges": "four fresh AI reviewers, blind to earlier scores",
+ "passed": false,
+ "share": 59,
+ "judged": 518,
+ "bySubject": {
+  "1": 60,
+  "2": 75,
+  "3": 91,
+  "4": 44,
+  "5": 56,
+  "6a": 52,
+  "6b": 58,
+  "6c": 71,
+  "6d": 50,
+  "7a": 81,
+  "7b": 45,
+  "7c": 50,
+  "7d": 54,
+  "7e": 71,
+  "7f": 82,
+  "8": 24,
+  "9": 25,
+  "10": 47
+ },
+ "byCheck": {
+  "F1": 75,
+  "F2": 67,
+  "F3": 30,
+  "F4": 79,
+  "F5": 17,
+  "F6": 65,
+  "F7": 76,
+  "S2": 56,
+  "S3": 35,
+  "S5": 92
+ },
+ "meanScores": {
+  "beauty": 3.25,
+  "one_hand": 2.625,
+  "hero": 2.625,
+  "world": 3.5,
+  "original": 3.25
+ },
+ "reviews": {
+  "P1": {
+   "reviewer": "P1 Mia, 19",
+   "checks": {
+    "1": {
+     "F1": true,
+     "F2": true,
+     "F3": false,
+     "F4": true,
+     "F5": true,
+     "F6": false,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": false
+    },
+    "2": {
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "3": {
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "4": {
+     "F1": false,
+     "F2": false,
+     "F4": false,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "5": {
+     "F4": true,
+     "F5": false,
+     "F6": false,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "6a": {
+     "F3": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "6b": {
+     "F3": true,
+     "F6": true,
+     "F7": false,
+     "S2": true,
+     "S3": false,
+     "S5": false
+    },
+    "6c": {
+     "F3": true,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "6d": {
+     "F3": false,
+     "F6": false,
+     "F7": false,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "7a": {
+     "F3": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "7b": {
+     "F3": false,
+     "F4": true,
+     "F5": false,
+     "F6": false,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "7c": {
+     "F3": false,
+     "F5": false,
+     "F6": false,
+     "F7": false,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "7d": {
+     "F3": false,
+     "F6": false,
+     "F7": false,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "7e": {
+     "F3": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "7f": {
+     "F3": true,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "8": {
+     "F5": false,
+     "F6": false,
+     "F7": false,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "9": {
+     "F6": false,
+     "F7": false,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "10": {
+     "F1": true,
+     "F2": true,
+     "F3": false,
+     "F4": true,
+     "F5": true,
+     "F6": false,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": false
+    }
+   },
+   "scores": {
+    "beauty": 3,
+    "one_hand": 2.5,
+    "hero": 2.5,
+    "world": 3.5,
+    "original": 3
+   },
+   "s5_names": [
+    "Okami (1, 6b: glowing brush stroke in the sky, animal with an ink-brush tail)",
+    "Pokemon's Smeargle (6b: brush-tipped tail)",
+    "Duolingo (10: lesson layout, lipped buttons, mascot with speech bubble)"
+   ],
+   "findings": [
+    {
+     "subject": "6a",
+     "severity": "high",
+     "problem": "Mo is stiff and flat next to the scenery. The head is the same three-quarter cutout pasted on every pose, the body is assembled from tubes (sausage scarf, balloon shorts, mitten hands), and the smudge sits on the nose tip so it reads as a dog nose at phone size. This looks like an educational-app vector character, not anime.",
+     "fix": "Redraw each key pose as one gesture from head to back foot, with at least three head angles. Taper the scarf and hair into loose strands, add real cloth folds with one hard shadow shape, and move the smudge to the cheek."
+    },
+    {
+     "subject": "1",
+     "severity": "high",
+     "problem": "Figures and background come from two different hands. Mo and Dot carry heavy salt-and-pepper digital grain and flat local colour, while clouds and hills are smooth painted shapes. The golden arc beside Mo throws no light on the face or coat, and the back shoe hovers over the grass. They look like stickers.",
+     "fix": "Remove the speckle from figures or match it to the background. Paint a warm rim on the brush side and lilac bounce from the clouds, plant both feet in the grass with contact shadows and blades overlapping the shoes."
+    },
+    {
+     "subject": "10",
+     "severity": "high",
+     "problem": "The screens drop the film. Title is a painted sky, then lesson, sheet and scroll are cream cards, rounded chunky font, pill buttons with a thick bottom lip, X plus thin progress bar, and a mascot beside a speech bubble. That is exactly the Duolingo layout I quit.",
+     "fix": "Put the painting into the working screens: a real paper sheet with torn or brushed edges on the valley, a brush-lettered title, ink marks for progress, and flat buttons without the lip."
+    },
+    {
+     "subject": "8",
+     "severity": "high",
+     "problem": "The pieces are puffy, bevelled, sweet-shop shapes in around twenty bright colours. They look like match-3 candy or fridge magnets, and many shapes mean nothing (purple pillow, orange mushroom for person). They share nothing with the painted valley.",
+     "fix": "Make them matte painted stones, leaves, seals or paper cuts in the valley palette. Drop the bevel and highlight, use fewer hues, and keep a shape only if it pictures the meaning."
+    },
+    {
+     "subject": "7b",
+     "severity": "medium",
+     "problem": "Lantern aunt is half a doll stuck on a pumpkin-like lantern. Arms are boneless stubs without fingers, sleeves dissolve into noisy speckle, and the unhappy lantern is dull brown with no glow, so there is no night mood.",
+     "fix": "Let the robe flow into the lantern paper, draw real hands, and light it from inside so that the glow spills on her chin and sleeves, even when dim."
+    },
+    {
+     "subject": "7c",
+     "severity": "medium",
+     "problem": "Fish cook and cat belong in a children's sticker pack. The fish is a tube with an open oval mouth and a front-on symmetrical stare; the cat is a big round head with a pasted grumpy face, glasses stuck on its forehead and a front leg bent like a pipe. They are mascots, not spirits I would be wary of.",
+     "fix": "Give them weight and a diagonal pose, asymmetrical faces, smaller heads, and fur, scale and steam drawn in brush strokes."
+    },
+    {
+     "subject": "6b",
+     "severity": "medium",
+     "problem": "Dot's tail ending in an ink brush is the thing people will call out: Okami's wolf and Pokemon's Smeargle already do it. Dot also stands bolt upright like a meerkat and has the friendly-helper-mascot smile on every screen.",
+     "fix": "Put the ink somewhere else, such as wet inky paws that leave prints, and give Dot a low slinky otter line and moods other than helpful."
+    },
+    {
+     "subject": "10",
+     "severity": "medium",
+     "problem": "On the grey valley screen Mo and Dot stand in the middle of the river with no shadow, ripple or overlap, and at a scale unrelated to the huts. The idea of colour being drained is good, but the placing makes it look like a layout error.",
+     "fix": "Put them on the bank path, add contact shadows and foreground grass over their feet, and let a little colour bleed out from Mo's footsteps."
+    },
+    {
+     "subject": "4",
+     "severity": "medium",
+     "problem": "The map is flat green strips with the same bush clump, same lollipop tree and same wall stamped up both sides. The bridge twists in a different perspective from the path, and there is no sun, shadow direction or time of day.",
+     "fix": "Paint it as one landscape with a clear light from one side, long shadows, varied trees, mist and a far view, and redraw the bridge in the path's perspective."
+    },
+    {
+     "subject": "3",
+     "severity": "low",
+     "problem": "The valley is the best picture, but the clouds are outlined overlapping discs of similar size, like scales or cauliflower, and the same pine and same cloud bank turn up again. Mountains are repeated cones.",
+     "fix": "Merge cloud discs into big lit masses with a few crisp edges and soft lost ones, vary the peaks, and draw a new pine for each scene."
+    }
+   ],
+   "voice": "The lake at dusk and the drained grey valley would make me tap once, and I might even screenshot the lake, but not with Mo standing in it looking like clip art. Then the candy tiles and the owl-app lesson screen show up, and I already broke up with that app twice, so no, not yet."
+  },
+  "P2": {
+   "reviewer": "P2 - Leo, 8, with parent Sam",
+   "checks": {
+    "1": {
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": true,
+     "F7": true,
+     "S3": true,
+     "S5": true,
+     "F3": false,
+     "F6": false,
+     "S2": false
+    },
+    "2": {
+     "F1": true,
+     "F2": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true,
+     "F4": false,
+     "F5": false
+    },
+    "3": {
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "4": {
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S5": true,
+     "F1": false,
+     "F2": false,
+     "F4": false,
+     "F5": false,
+     "S3": false
+    },
+    "5": {
+     "F4": true,
+     "F7": true,
+     "S5": true,
+     "F6": false,
+     "S2": false,
+     "S3": false
+    },
+    "6a": {
+     "F6": true,
+     "F7": true,
+     "S3": true,
+     "S5": true,
+     "F3": false,
+     "S2": false
+    },
+    "6b": {
+     "F3": true,
+     "F6": true,
+     "F7": true,
+     "S3": true,
+     "S5": true,
+     "S2": false
+    },
+    "6c": {
+     "F6": true,
+     "S5": true,
+     "F3": false,
+     "F5": false,
+     "F7": false,
+     "S2": false,
+     "S3": false
+    },
+    "6d": {
+     "F6": true,
+     "F7": true,
+     "S5": true,
+     "F3": false,
+     "S2": false,
+     "S3": false
+    },
+    "7a": {
+     "F4": true,
+     "F6": true,
+     "S2": true,
+     "S3": true,
+     "S5": true,
+     "F3": false,
+     "F5": false,
+     "F7": false
+    },
+    "7b": {
+     "F6": true,
+     "F7": true,
+     "S5": true,
+     "F3": false,
+     "F5": false,
+     "S2": false,
+     "S3": false
+    },
+    "7c": {
+     "F6": true,
+     "F7": true,
+     "S3": true,
+     "S5": true,
+     "F3": false,
+     "F5": false,
+     "S2": false
+    },
+    "7d": {
+     "F3": true,
+     "F6": true,
+     "F7": true,
+     "S3": true,
+     "S5": true,
+     "S2": false
+    },
+    "7e": {
+     "F6": true,
+     "F7": true,
+     "S5": true,
+     "F3": false,
+     "S2": false,
+     "S3": false
+    },
+    "7f": {
+     "F5": true,
+     "F6": true,
+     "S3": true,
+     "S5": true,
+     "F3": false,
+     "F7": false,
+     "S2": false
+    },
+    "8": {
+     "F7": true,
+     "S5": true,
+     "F6": false,
+     "S2": false,
+     "S3": false
+    },
+    "9": {
+     "F7": true,
+     "F6": false,
+     "S2": false,
+     "S3": false,
+     "S5": false
+    },
+    "10": {
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F7": true,
+     "S5": true,
+     "F3": false,
+     "F6": false,
+     "S2": false,
+     "S3": false
+    }
+   },
+   "scores": {
+    "beauty": 3.5,
+    "one_hand": 2.5,
+    "hero": 3,
+    "world": 3.5,
+    "original": 3.5
+   },
+   "s5_names": [
+    "9: the candy-coloured match-three boards recall Candy Crush Saga"
+   ],
+   "findings": [
+    {
+     "subject": "6c, 7f Bai",
+     "severity": "high",
+     "problem": "He is creepy, not cool-scary. Grey-white skin with a grey patch on the cheek, tiny half-shut eyes, and one flat sheet of white hair down only one side, so the head looks like a mask with half missing. The hand holds a flat blade like a kitchen cleaver. The body under the robe is a stiff cone with no feet. Leo did not want to look at the close-up; Sam thinks it is a bedtime problem.",
+     "fix": "Keep the hat and the paper ribbons, which are good. Give him hair on both sides, larger readable eyes with a tired or sad look, a little warmth in the skin, no cheek patch, and make the tool clearly a paper scraper or eraser. Bend the robe with the pose."
+    },
+    {
+     "subject": "1, 6, 7 people against backgrounds",
+     "severity": "high",
+     "problem": "Figures and bosses are covered in coarse speckle like TV static, while clouds, hills and trees are smooth flat shapes. On the title, Mo and the otter look like stickers from another picture. The grain hides faces, hair and cloth folds.",
+     "fix": "Remove most of the grain from the figures, or use the same soft brush texture at the same size on both. Let the gold light and pink cloud light fall on Mo's face and coat."
+    },
+    {
+     "subject": "8, 9 pieces and boards",
+     "severity": "high",
+     "problem": "Puffy bevelled buttons in about a dozen bright colours, on flat dark green squares. It looks like a different game from the painted valley, and like a candy matching game. So many shapes at once that nothing stands out; shapes such as a purple star for 'big' or a mushroom for 'person' do not help.",
+     "fix": "Paint the pieces like stones, wood or paper from the valley, with matte brush edges instead of bevels and fewer, softer colours. Keep the shapes that are pictures of the word (sun, drop, flame, hand, sheep)."
+    },
+    {
+     "subject": "6a Mo",
+     "severity": "medium",
+     "problem": "Title lunge is cool, but the other poses are stiff: head always the same three-quarter view stuck on, same tube-shaped scarf, short skirt-like coat. The grey smudge on the nose reads as a dog nose and the cheek smudge as dirt or a bruise. In the sad pose the eyes are two small lines and the ponytail shrinks to a ball.",
+     "fix": "Turn and tilt the head with each pose, let scarf, hair and coat move differently each time, and move the ink mark off the nose so it clearly looks like ink."
+    },
+    {
+     "subject": "7b lantern aunt",
+     "severity": "medium",
+     "problem": "The sleeves fade into dots, so the sausage-shaped hands float apart from the arms. Her body ends at the lantern rim, so she looks stuck in it. The sad version is dull orange with no light inside. Sam finds the missing arms unsettling; Leo finds her boring.",
+     "fix": "Draw solid sleeves that reach the wrists, hands with fingers, and a faint ember inside the lantern even when sad. Show her robe spreading into the lantern."
+    },
+    {
+     "subject": "10 real screens",
+     "severity": "medium",
+     "problem": "The second screen is almost all grey with pale text over pale cloud, and the tiny hero stands low on it. The next screens are mostly cream boxes and grey question marks. After the exciting title the painting nearly disappears. On the board the pieces are faded except two, so it looks switched off.",
+     "fix": "Keep one patch of colour around Mo and the otter on the grey screen, put a darker wash behind the words, and leave more painted world visible around the board and the cards."
+    },
+    {
+     "subject": "7a, 5 mountain",
+     "severity": "medium",
+     "problem": "Best boss idea, but the awake face has wide staring orange eyes with human lids and a black hole mouth in the beard. It is the scariest face here, and it stares straight at you. Sam would worry about a five or six year old.",
+     "fix": "Make the eyes softer and sleepier, warm amber with less white rim, and make the mouth a yawn or grumble with a visible mossy lip. Keep the happy flower version as it is."
+    },
+    {
+     "subject": "4 map",
+     "severity": "medium",
+     "problem": "A flat green field with the same round bush pushed in at both edges again and again, and a path that looks like a plain ribbon. The bridge tilts a different way from the river and looks stuck on. No time of day and nothing magic to walk to.",
+     "fix": "Change the bushes, add one strong light direction with long shadows, seat the bridge on both banks, and add things to spot such as animals, footprints or a glowing stone."
+    },
+    {
+     "subject": "2 home",
+     "severity": "low",
+     "problem": "Lovely lake and light, but nobody is home. The fire is three flat flame shapes like an icon, the house has no steps or path, and the grass is a plain green hump.",
+     "fix": "Put the otter asleep by the fire and Mo sitting close, paint the flame with loose brush strokes, and throw warm light on the grass, house and stones."
+    },
+    {
+     "subject": "7e crane",
+     "severity": "low",
+     "problem": "Funny idea, but the wing at the back is a fan of hard spikes, the near wing is a mitten, and the stick legs do not hold the egg body. It looks cut from paper.",
+     "fix": "Shape the feathers in soft overlapping layers, bend one leg, and lean the neck and body into one curve."
+    }
+   ],
+   "voice": "Leo: I would press Begin because the big gold brush swoosh is so cool and the otter is the best one, but then it goes all grey and the white man is creepy, not the good kind of scary. Sam: I would open it for the valley and the lake, which feel warm, but I would want Bai and the staring mountain made gentler before bedtime."
+  },
+  "P8": {
+   "reviewer": "Iris (P8)",
+   "checks": {
+    "1": {
+     "F1": true,
+     "F2": false,
+     "F3": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "2": {
+     "F1": false,
+     "F2": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "3": {
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "4": {
+     "F1": false,
+     "F2": false,
+     "F4": false,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "5": {
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "6a": {
+     "F3": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "6b": {
+     "F3": false,
+     "F6": true,
+     "F7": false,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "6c": {
+     "F3": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "6d": {
+     "F3": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "7a": {
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "7b": {
+     "F3": false,
+     "F6": false,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "7c": {
+     "F3": false,
+     "F5": false,
+     "F6": true,
+     "F7": false,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "7d": {
+     "F3": false,
+     "F6": false,
+     "F7": false,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "7e": {
+     "F3": false,
+     "F6": false,
+     "F7": false,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "7f": {
+     "F3": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "8": {
+     "F6": false,
+     "F7": false,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "9": {
+     "F6": false,
+     "F7": false,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "10": {
+     "F1": true,
+     "F2": false,
+     "F4": true,
+     "F5": false,
+     "F6": false,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": false
+    }
+   },
+   "scores": {
+    "beauty": 3,
+    "one_hand": 2.5,
+    "hero": 2.5,
+    "world": 3.5,
+    "original": 3.5
+   },
+   "s5_names": [
+    "10: Duolingo (layout of the writing lesson: cross, progress bar, animal with speech bubble, lipped buttons)"
+   ],
+   "findings": [
+    {
+     "subject": "6a",
+     "severity": "high",
+     "problem": "Mo is assembled, not drawn. The same three-quarter head, with the same fringe and helmet of hair, is pasted onto every pose and never tilts with the neck or looks up at the brush. The ink smudge sits exactly where the nose belongs, so at game size she has a dog's nose. The raised arm in the lunge is a tapering tube with no shoulder or elbow, the tunic hem flares into a stiff lampshade, and the scarf is a padded sausage with one highlight down the middle.",
+     "fix": "Redraw the head for each pose: up and back in the lunge, down in the sad pose, profile in the run. Give her a real nose mark and move the smudge to the cheek. Build shoulder and elbow under the sleeve, and let the scarf turn over to show its underside, with thin and thick passages."
+    },
+    {
+     "subject": "1",
+     "severity": "high",
+     "problem": "Figures and world come from two processes. Mo and Dot carry coarse salt-and-pepper speckle over hair, tunic and fur; the clouds, pine and grass behind them are smooth flat shapes with a roughened edge. The figures look like printed stickers on the landscape, and the speckle muddies the two-tone shading. The same split shows on picture 5, where speckled pavilions and brush posts sit beside a clean mountain.",
+     "fix": "Remove the speckle from figures and props. Use the same dry-brush texture on everything, following the form and only at the shadow edge, at one scale across all pictures."
+    },
+    {
+     "subject": "8, 9",
+     "severity": "high",
+     "problem": "The pieces belong to another product: bevelled, puffy, shadowed candy tiles in about thirty unrelated hues, next to matte landscapes. Shapes are arbitrary for many characters (purple star for 大, house for 今, pillow for 很), and 人 and 亻 share one mushroom shape in neighbouring browns. At board size everything shouts at equal saturation and no family reads first.",
+     "fix": "Drop the bevels and extruded lip. Paint them as flat matte seals, stones or ink-stained paper from the landscape palette, with about six clearly separate values and hues per board, and a shape only where it explains the meaning."
+    },
+    {
+     "subject": "7b, 7d, 7e",
+     "severity": "high",
+     "problem": "Three bosses are flat storybook mascots, not film characters. The lantern aunt is a symmetrical ball head on a lampshade; her sleeves dissolve into noise against the blue, so her hands float free. The cat is a front-view mask stuck on a side-view body, with tube forelegs that have no shoulder and a tail that kinks like a pipe. The crane is an egg in a waistcoat, with a fan of black spikes bursting from its back that belongs to neither wing nor tail.",
+     "fix": "Redraw each from one gesture line. Aunt: weight and sway, sleeves with a clear edge and a lighter value than the sky. Cat: head turned with the body, shoulder blades, a crouch that threatens. Crane: two readable wings with feather groups attached at the shoulder."
+    },
+    {
+     "subject": "1",
+     "severity": "high",
+     "problem": "The light does not agree with itself. A full moon and stars sit top right, a pale yellow sunrise glows at left, the clouds are peach all over, and Mo and Dot are lit by neutral daylight. The great gold stroke, the brightest thing in the frame, puts no light on her face, sleeve, scarf or the grass.",
+     "fix": "Choose night before dawn, lit by the gold stroke. Drop the figures to dusk values, put a warm rim on Mo's raised arm, cheek and scarf, and lay gold on the cloud tops and grass nearest the arc."
+    },
+    {
+     "subject": "1, 2, 3, 4",
+     "severity": "high",
+     "problem": "The elements have no martial or ink quality. The title stroke is a smooth glowing neon band, close to a rainbow, with no pressure, dry bristle or splash. The home fire is a stock flame icon. Water is a flat gradient scattered with torn white dashes; in the valley some of those dashes lie on the grass of the right bank.",
+     "fix": "Draw the title stroke as one brush movement: loaded start, lift, split bristles, flicked drops. Design fire and water with tapered ink lines that follow current and breath, and clip water marks to the river."
+    },
+    {
+     "subject": "6b",
+     "severity": "medium",
+     "problem": "Dot's arms are brown noodles laid on top of the chest with rounded ends and no shoulder, finished with tiny twig claws. Body and brush tail are identical in the sitting and waving poses. In the run the legs bend like a person on all fours. The dot-eyed smiling head is ordinary mascot cuteness.",
+     "fix": "Study otter anatomy: thick neck flowing into the body, short heavy forelegs, webbed paws, a broad tail root. Draw the run as one arching S curve, and give the face curiosity or mischief in place of the constant smile."
+    },
+    {
+     "subject": "4",
+     "severity": "medium",
+     "problem": "The map is a stack of props. The same bush clump repeats down both edges, the lollipop tree is used five or so times, and the green bands are nearly equal in height and value. The path is a beige ribbon of almost constant width, the bridge is pasted over the river in another perspective, and white water marks sit on the grey cliff below it.",
+     "fix": "Group trees into a few large masses and leave real open space. Vary the terrace heights, run light and cloud shadow across the valley, seat the bridge on its banks, and give each stop its own small scene."
+    },
+    {
+     "subject": "10",
+     "severity": "medium",
+     "problem": "The writing lesson copies the Duolingo layout: cross at top left, thick progress bar, small animal with a speech-bubble instruction, chunky buttons with a darker lower lip. On the title screen the tagline runs across the moon. On the place card, white text over pale grey cloud is hard to read. Rounded app panels cover most of the art.",
+     "fix": "Design the lesson as an object in this world: paper on a stone desk, ink level as progress, Mo's brush in hand. Move the tagline clear of the moon, and put a dark ink wash behind the place title."
+    },
+    {
+     "subject": "6c, 7f",
+     "severity": "medium",
+     "problem": "Bai has the best silhouette here, but in battle the paper ribbons are mirrored left and right like a decorative frame, and his robe hangs straight down as if nothing were happening. His hair falls on one side only, like a plank, and the grey cheek patch reads as a stain. On the title he is a speck on a spike, so the threat is lost.",
+     "fix": "Make the paper come from one sweep of the scraper, large on one side and thin on the other, and let hair and robe trail behind that force. Shape the cheek shadow as a plane. On the title make him two or three times larger against a clear patch of sky."
+    }
+   ],
+   "voice": "The valley and the white scraper-man would make me stop for a second, and I might open it once, but the speckled paper-doll heroine and the candy tiles would tell me this is an app wearing a film's coat. Give me one hand, one light and a heroine who is actually drawn in each pose, and I would open it gladly."
+  },
+  "P10": {
+   "reviewer": "P10 Jade, 16, fan artist",
+   "checks": {
+    "1": {
+     "F1": true,
+     "F2": true,
+     "F3": false,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "2": {
+     "F1": true,
+     "F2": true,
+     "F4": false,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "3": {
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "4": {
+     "F1": false,
+     "F2": false,
+     "F4": false,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "5": {
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "6a": {
+     "F3": false,
+     "F5": false,
+     "F6": false,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "6b": {
+     "F3": true,
+     "F6": false,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": false
+    },
+    "6c": {
+     "F3": false,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "6d": {
+     "F3": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "7a": {
+     "F3": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "7b": {
+     "F2": false,
+     "F3": false,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "7c": {
+     "F3": false,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "7d": {
+     "F3": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "7e": {
+     "F3": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "7f": {
+     "F3": true,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "8": {
+     "F6": false,
+     "F7": false,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "9": {
+     "F6": false,
+     "F7": false,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "10": {
+     "F1": true,
+     "F2": true,
+     "F3": false,
+     "F4": true,
+     "F5": false,
+     "F6": false,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    }
+   },
+   "scores": {
+    "beauty": 3.5,
+    "one_hand": 3,
+    "hero": 2.5,
+    "world": 3.5,
+    "original": 3
+   },
+   "s5_names": [
+    "6b Dot: the ink-dipped brush tail recalls Okami (Amaterasu's brush tail) and Pokemon's Smeargle"
+   ],
+   "findings": [
+    {
+     "subject": "6a Mo",
+     "severity": "high",
+     "problem": "I would not draw her yet. Ponytail, red scarf, teal tunic and gold sash is the default young-martial-artist kit. The face is the same three-quarter head with the brows and mouth swapped: round cheek, big evenly lit eyes, no eyelid fold, no change of head angle. All five body poses also turn the same way.",
+     "fix": "Give her one odd thing nobody else has in the silhouette (ink-soaked uneven sleeve, hair tied with a worn brush, one sleeve rolled up) and redraw the heads from new angles: chin down for determined, tipped back for laughing, profile for sad. Shape the eyes with a lid line and a shadow under the fringe."
+    },
+    {
+     "subject": "6a Mo",
+     "severity": "high",
+     "problem": "The grey ink smudge sits right on the tip of her nose, and the other lies along the jaw. At game size it reads as an animal's nose and a bit of stubble, not ink. On the title it is the first thing I see on her face.",
+     "fix": "Take it off the nose. Put one clear brush-shaped streak across a cheekbone, in the dark ink colour, the same place in every picture."
+    },
+    {
+     "subject": "6a Mo",
+     "severity": "high",
+     "problem": "Cloth and hair do not really move. The scarf is a thick tube with one wave, the ponytail is a solid leaf shape, the tunic skirt is a stiff bell, and they look almost the same in standing, walking and striking. The hurt pose stands upright with closed eyes, so it has no weight or impact.",
+     "fix": "Draw the scarf as a flat ribbon that folds over and shows its underside, split the ponytail into three or four tapering locks, and let the hem lag behind the movement. Bend the spine in the hurt pose and throw the head and brush off balance."
+    },
+    {
+     "subject": "1 title",
+     "severity": "high",
+     "problem": "Mo is pasted on, not standing there. Her back shoe hangs over the cliff edge above the grass, the shadow is a separate ellipse lower down than her front shoe, and the blazing gold stroke throws no light on her hair, face or sleeve. She and Dot carry a heavy sandy grain that the smooth clouds and pine do not have.",
+     "fix": "Plant both feet with grass blades over the soles and a shadow touching them. Add a gold rim on the side facing the brush and a cool moonlit shadow on the other. Use the same grain on figures and background."
+    },
+    {
+     "subject": "8 pieces and 9 boards",
+     "severity": "high",
+     "problem": "These come from a different game. They are puffy bevelled buttons with a lit top edge and a thick dark bottom edge, in about ten candy colours on a flat green grid. None of the painted film is in them, and many shapes say nothing about the character (purple star for 大, orange mushroom for 亻, purple pillow for 乞).",
+     "fix": "Flatten the bevel into two matte brush tones like the clouds, give them uneven painted edges, take the colours from the valley and dusk pictures, and make each shape either mean something or be a plain painted stone."
+    },
+    {
+     "subject": "6c Bai",
+     "severity": "medium",
+     "problem": "Best design here: the long crooked hat wings and the blade are a silhouette I would draw. But the face lets him down. The hair is one flat slab on one side like half a curtain, the cheek shadow is a grey blob that looks like a stain, and the calm pose is a straight cone with no body under it.",
+     "fix": "Let hair fall on both sides with loose strands, turn the cheek blob into a sharp cheekbone plane, narrow the eyes with a heavy upper lid, and lean him so that the robe trails behind. Bring some of the battle picture's ribbons into the calm pose."
+    },
+    {
+     "subject": "6d other people",
+     "severity": "medium",
+     "problem": "The white-robed rival and the lilac-haired woman are Mo's head with new hair and colours: same cheek curve, same eyes, same mouth position. The bob is a helmet with one shine patch, and the woman has an old person's white brows on a teenager's face, so I cannot tell how old she is.",
+     "fix": "Give each a different face shape, eye shape and age. Narrow long eyes and a sharper chin for the rival; real age in the eyelids and cheeks for the woman. Break the hair into locks."
+    },
+    {
+     "subject": "5 landmarks, 2 home, 1 title",
+     "severity": "medium",
+     "problem": "Fire, water and the magic stroke do not flow like ink. The campfire is a three-layer flame icon, the waterfall is a white strip with straight sides, and the gold arc is a smooth glowing rainbow with no start, no dry bristles and no change of pressure.",
+     "fix": "Paint them as real brush strokes: a heavy wet start, a thinning middle, broken dry-brush ends and flicked drops. Let the flame lean with the wind and the waterfall break into strands and mist."
+    },
+    {
+     "subject": "4 map",
+     "severity": "medium",
+     "problem": "This is the weakest place. It is stacked flat green bands with the same bush clump copied down both sides, the same small tree about five times, and a bridge that lies at a different angle from the path and river. There is no time of day and nowhere I want to walk to.",
+     "fix": "Pick an hour and light it from one side with long shadows, vary the trees and bushes, overlap the hills so that it has depth, set the bridge square across the river, and add one strange thing to find."
+    },
+    {
+     "subject": "7b lantern aunt, 7c fish cook, 7d cat",
+     "severity": "medium",
+     "problem": "The ideas are good and the acting is stiff. The aunt's arms are short sausages with stub hands, and her unlit body casts no mood into a plain blue background. The cook is a front-facing bottle with tiny fins and a tail stuck on. The cat is a near-copy of an ordinary grumpy cat sticker with its glasses floating on its forehead.",
+     "fix": "Redraw each around one action line: the aunt curling over her last light with real fingers, the cook swinging the ladle with his whole body twisted, the cat low with its shoulders up and the patched cloak spread. Draw glasses that rest on something."
+    }
+   ],
+   "voice": "The valley and those pink clouds would make me tap once, and I would honestly draw Bai in battle with his hat and ribbons, but I would not draw Mo because I have seen that scarf and ponytail a hundred times. Then the candy buttons would show up and I would feel like the poster was for a different game, so I would open it, but I am not sure I would stay."
+  }
+ }
+}

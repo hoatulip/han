@@ -21,3 +21,4 @@ Each entry: what went wrong or slowly, what changed, and whether it helped. Revi
 | 0 | Lanes tested against small seed data. Real content broke three learning tests the moment they met. | Merge content first and early; every lane merges `main` daily and before reporting | Open |
 | 0 | A usage limit stopped nine lanes at once. Seven had work that existed only in the container. | Automatic snapshots to `wip/<lane>`, an hourly restart check, `harness/RESUME.md` | Yes: resumed within minutes of the reset, nothing lost |
 | 0 | Nine lanes at full speed used a five-hour allowance in about one hour. | Design lane retired, lanes told to work economically, priority order for short capacity | Open |
+| 0 | The coordinator gave drawing notes before the panel had seen anything, and one of them (cloth grain on figures) made the work worse. | The coordinator checks facts, rules and gaps. Taste notes come from the panel | Yes, from art round 2 |
