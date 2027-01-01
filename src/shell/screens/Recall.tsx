@@ -15,7 +15,7 @@ import { CanDo, Petals } from './Result';
 import type { LevelResult } from '@/contract/types';
 
 const isGlyph = new Set(glyphs.map((g) => g.id));
-const monthName = (m: string, style: 'long' | 'short') => new Date(`${m}-15T12:00:00`).toLocaleDateString(locale.value, { month: style });
+const monthName = (m: string, style: 'long' | 'short') => new Date(`${m}-15T12:00:00`).toLocaleDateString(locale.value, { month: style }).replace(/^T/, locale.value === 'vi' ? 't' : 'T');
 
 export function RecallHome() {
   const r = route.value, s = save.value;

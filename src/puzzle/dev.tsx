@@ -10,6 +10,7 @@ if (q.get('lang') === 'vi') locale.value = 'vi';
 if (q.get('less')) document.documentElement.dataset.motion = 'less';
 const base = getLevel(q.get('level') ?? allLevels.find((l) => l.kind === 'puzzle')!.id) as PuzzleLevel;
 const level: PuzzleLevel = { ...base, ...JSON.parse(q.get('over') ?? '{}') };
+if (q.get('ink')) setTimeout(() => window.__hanPuzzle!.state.ink = Number(q.get('ink')), 100);
 if (q.get('moves')) level.moves = Number(q.get('moves'));
 const app = document.getElementById('app')!, log = ((window as unknown as { __done: unknown[] }).__done = [] as unknown[]);
 render(<PuzzleScreen level={level} onDone={(r) => { log.push(r); render(<pre>{JSON.stringify(r, null, 1)}</pre>, app); }} onExit={() => { log.push('exit'); render(<p>exit</p>, app); }} />, app);
