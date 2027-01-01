@@ -732,24 +732,6 @@
   "lesson": 3
  },
  {
-  "id": "w3-s20",
-  "tokens": [
-   "鱼",
-   "很",
-   "好吃"
-  ],
-  "end": "。",
-  "pinyin": "Yú hěn hǎo chī.",
-  "spoken": "Yú hén hǎo chī.",
-  "meaning": {
-   "en": "The fish is delicious.",
-   "vi": "Món cá này ngon."
-  },
-  "grammar": "hen-adj",
-  "world": "w3",
-  "lesson": 3
- },
- {
   "id": "w4-s01",
   "tokens": [
    "狗",
@@ -913,7 +895,7 @@
   "spoken": "Mā ma xīn hén hǎo.",
   "meaning": {
    "en": "Mum has a kind heart.",
-   "vi": "Mẹ rất tốt bụng."
+   "vi": "Mẹ tốt bụng lắm."
   },
   "grammar": "hen-adj",
   "world": "w4",
@@ -1318,7 +1300,7 @@
   "pinyin": "Zhōng guó hěn dà.",
   "meaning": {
    "en": "China is big.",
-   "vi": "Trung Quốc rất rộng."
+   "vi": "Trung Quốc rộng lắm."
   },
   "grammar": "hen-adj",
   "world": "w5",
@@ -1632,7 +1614,7 @@
   "spoken": "Mā ma de chá hén hǎo hē.",
   "meaning": {
    "en": "Mum's tea tastes good.",
-   "vi": "Trà của mẹ rất ngon."
+   "vi": "Trà của mẹ ngon lắm."
   },
   "grammar": "de-link",
   "world": "w6",
@@ -1650,7 +1632,7 @@
   "pinyin": "Chē shì wǒ de.",
   "meaning": {
    "en": "The car is mine.",
-   "vi": "Xe là của tôi."
+   "vi": "Chiếc xe là của tôi."
   },
   "grammar": "de-link",
   "world": "w6",
@@ -1778,21 +1760,19 @@
  {
   "id": "w6-s18",
   "tokens": [
-   "你",
+   "我",
    "想",
-   "不",
-   "想",
-   "吃",
-   "鱼"
+   "回",
+   "家"
   ],
-  "end": "？",
-  "pinyin": "Nǐ xiǎng bù xiǎng chī yú?",
-  "spoken": "Ní xiǎng bu xiǎng chī yú?",
+  "end": "。",
+  "pinyin": "Wǒ xiǎng huí jiā.",
+  "spoken": "Wó xiǎng huí jiā.",
   "meaning": {
-   "en": "Would you like to eat fish?",
-   "vi": "Bạn có muốn ăn cá không?"
+   "en": "I would like to go home.",
+   "vi": "Tôi muốn về nhà."
   },
-  "grammar": "a-not-a",
+  "grammar": "hui-xiang",
   "world": "w6",
   "lesson": 3
  },
@@ -1931,13 +1911,13 @@
   ],
   "end": "。",
   "pinyin": "Wǒ bù huì.",
+  "spoken": "Wǒ bú huì.",
   "meaning": {
-   "en": "I can't. I don't know how.",
+   "en": "I don't know how.",
    "vi": "Tôi không biết làm."
   },
-  "world": "w6",
-  "lesson": 3,
   "grammar": "hui-xiang",
-  "spoken": "Wǒ bú huì."
+  "world": "w6",
+  "lesson": 3
  }
 ]

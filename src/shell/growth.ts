@@ -5,12 +5,15 @@ import { mastery, type SkillCard } from '@/learn/srs';
 export const skills: Skill[] = ['read', 'listen', 'write', 'build'];
 export type Growth = 0 | 1 | 2 | 3 | 4;
 
-/** 0 not practised, 1 sketch, 2 ink, 3 colour, 4 seal, for one skill of one item. */
+/** Bond: 0 not practised, 1 met, 2 remembered, 3 close, 4 kept, for one skill of one item. It is the spaced-repetition strength, nothing else. */
 export function skillGrowth(cards: Record<string, SkillCard>, itemId: string, skill: Skill): Growth {
   const mine = Object.entries(cards).filter(([, c]) => c.itemId === itemId && c.skill === skill);
   return mine.length ? mastery(Object.fromEntries(mine), itemId) : 0;
 }
 export const glyphGrowth = (cards: Record<string, SkillCard>, id: string): Growth => mastery(cards, id);
+
+/** The learner's level: how many characters are remembered or better. It only rises by remembering on another day. */
+export const playerLevel = (cards: Record<string, SkillCard>, ids: string[]): number => ids.filter((id) => mastery(cards, id) >= 2).length;
 
 /** How much colour a card is missing at each step. A card just learned already looks good. */
 export const cardFade = [1, 0.4, 0.2, 0, 0] as const;
