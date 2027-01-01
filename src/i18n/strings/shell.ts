@@ -1,6 +1,6 @@
 import type { L10n } from '@/contract/types';
 // Shell strings. English and Vietnamese are written side by side, not translated line by line.
-// The Vietnamese voice: bạn for the learner, mình for the hero and the otter, "bộ phận" for a part, "Vùng Trắng" for the Blank.
+// The Vietnamese voice: bạn for the learner, mình for Mo and Dot, "bộ phận" for a part, "Màn Trắng" for the Blank.
 const s = (en: string, vi: string): L10n => ({ en, vi });
 
 export const shell: Record<string, L10n> = {
@@ -22,6 +22,10 @@ export const shell: Record<string, L10n> = {
   firstSkip: s('Just show me', 'Cho mình xem thôi'),
   firstTold: s('You just wrote your first Chinese character. Over 3,000 years ago people drew the sun, and the drawing became this.',
     'Bạn vừa viết chữ Hán đầu tiên. Đó là "nhật" trong "sinh nhật", "Nhật Bản". Hơn 3.000 năm trước, người ta vẽ mặt trời, rồi hình vẽ dần thành chữ này.'),
+  firstMoon: s('Now the moon', 'Giờ đến mặt trăng'),
+  joinAsk: s('The moon is still up.', 'Mặt trăng vẫn còn đó.'), joinHow: s('Bring the sun to it.', 'Hãy đưa mặt trời lại gần.'),
+  joinLabel: s('Bring the sun to the moon', 'Đưa mặt trời đến mặt trăng'),
+  brightTold: s('Sun and moon together mean bright. Characters are built from parts like these.', 'Mặt trời và mặt trăng đứng cạnh nhau là sáng: "minh" trong "thông minh", "bình minh". Nhiều chữ Hán được ghép từ những bộ phận như vậy.'),
   firstNext: s('Bring back the rest', 'Đem màu sắc trở lại'),
 
   // navigation
@@ -47,9 +51,8 @@ export const shell: Record<string, L10n> = {
   place: s('Place {n}', 'Chặng {n}'),
   talkNext: s('Tap to go on', 'Chạm để tiếp'), talkEnd: s('Tap to continue', 'Chạm để tiếp tục'),
   skip: s('Skip', 'Bỏ qua'), story2: s('Story', 'Câu chuyện'),
-  storySoFar: s('The story so far', 'Câu chuyện đến lúc này'),
+  storySoFar: s('Hear the story', 'Nghe lại câu chuyện'),
   storyNone: s('Nothing has happened here yet. Walk on and see.', 'Ở đây chưa có chuyện gì. Đi tiếp rồi sẽ biết.'),
-  'who.hero': s('You', 'Bạn'), 'who.otter': s('Otter', 'Rái cá'), 'who.scholar': s('The Pale Scholar', 'Bạch Học Sĩ'),
 
   // level sheet
   levelOf: s('{world}, level {n}', '{world}, màn {n}'),
@@ -71,6 +74,7 @@ export const shell: Record<string, L10n> = {
   'lostTip.brush': s('Nothing is lost. Go slowly and follow the order of the strokes.', 'Không mất gì cả. Viết chậm thôi và theo đúng thứ tự nét.'),
   'lostTip.boss': s('Nothing is lost. The guardian heard you! Visit a lesson again, then come back.', 'Không mất gì cả. Thần giữ cửa đã nghe thấy bạn! Ôn lại một bài rồi quay lại nhé.'),
   worldDone: s('{world} has its colour back!', '{world} đã có lại màu sắc!'),
+  gift: s('A gift from the guardian', 'Quà của thần giữ cửa'),
   newFriends: s('New cards in your scroll', 'Thẻ mới trong cuộn tranh'),
   youCanNow: s('You can now', 'Giờ bạn có thể'),
   'can.read': s('read', 'đọc'), 'can.listen': s('hear', 'nghe hiểu'), 'can.write': s('write', 'viết'), 'can.build': s('build', 'ghép'),
@@ -82,16 +86,19 @@ export const shell: Record<string, L10n> = {
   scroll: s('Your scroll', 'Cuộn tranh của bạn'),
   scrollCount: s('{n} of {all} characters restored', 'Đã khôi phục {n} trên {all} chữ'),
   scrollEmpty: s('Blank for now. Every character you learn paints a card here.', 'Giờ còn trắng. Mỗi chữ bạn học sẽ vẽ nên một tấm thẻ ở đây.'),
+  level: s('Level {n}', 'Cấp {n}'), levelNote: s('characters you remembered on another day', 'chữ bạn vẫn nhớ vào một ngày khác'),
+  tools: s('Your writing tools', 'Dụng cụ viết của bạn'), visit: s('Would like a visit', 'Mong gặp lại bạn'),
   unmet: s('A character you have not met yet', 'Một chữ bạn chưa gặp'),
   unmetTap: s('Still blank. You will meet it in {world}.', 'Còn để trắng. Bạn sẽ gặp chữ này ở {world}.'),
   evolution: s('From picture to character', 'Từ hình vẽ đến chữ'),
-  'stage.0': s('The thing itself', 'Vật thật'), 'stage.1': s('Earliest form, simplified drawing', 'Dạng sớm nhất, hình vẽ giản lược'),
-  'stage.2': s('Later ancient form, simplified drawing', 'Dạng cổ về sau, hình vẽ giản lược'), 'stage.3': s('Today', 'Ngày nay'),
+  'stage.0': s('Picture', 'Hình vẽ'), 'stage.1': s('Oracle bone', 'Giáp cốt'),
+  'stage.2': s('Seal', 'Triện'), 'stage.3': s('Today', 'Ngày nay'),
+  redrawn: s('Ancient forms are redrawn and simplified.', 'Các dạng cổ được vẽ lại và giản lược.'),
   replay: s('Replay', 'Xem lại'),
   hear: s('Hear {x}', 'Nghe {x}'), hearSlow: s('Hear {x} slowly', 'Nghe chậm {x}'),
   howStrong: s('How well you know it', 'Bạn nhớ chữ này đến đâu'),
   'skill.read': s('Read', 'Đọc'), 'skill.listen': s('Hear', 'Nghe'), 'skill.write': s('Write', 'Viết'), 'skill.build': s('Build', 'Ghép'),
-  'growth.0': s('Not yet', 'Chưa có'), 'growth.1': s('Sketch', 'Phác'), 'growth.2': s('Ink', 'Mực'), 'growth.3': s('Colour', 'Màu'), 'growth.4': s('Seal', 'Ấn son'),
+  'growth.0': s('Not yet', 'Chưa có'), 'growth.1': s('Met', 'Mới quen'), 'growth.2': s('Remembered', 'Đã nhớ'), 'growth.3': s('Close', 'Thân'), 'growth.4': s('Kept', 'Nhớ mãi'),
   practise: s('Practise writing {x}', 'Luyện viết chữ {x}'),
   practised: s('Lovely. {x} looks brighter already.', 'Đẹp lắm. {x} đã tươi màu hơn rồi.'),
   origin: s('Where it comes from', 'Nguồn gốc'),

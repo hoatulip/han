@@ -196,12 +196,15 @@ export const setSettings = (x: Partial<Settings>) => update((s) => ({ settings: 
 export const unlockEverything = signal(false);
 
 export const isPassed = (s: Save, id: string) => s.levels[id]?.passed === true;
-/** A level opens when the one before it is passed, with any number of stars. A passed level never closes again. */
+/** Two tries at a board are enough: after that it no longer stands in the way, won or not. */
+export const isWalkedRound = (s: Save, l: Level) => l.kind === 'puzzle' && (s.levels[l.id]?.plays ?? 0) >= 2;
+const leadsOn = (s: Save, l: Level) => isPassed(s, l.id) || isWalkedRound(s, l);
+/** A level opens when the one before it is passed with any number of stars. A passed level never closes again. */
 export const isOpen = (s: Save, levels: Level[], i: number): boolean =>
-  unlockEverything.value || i === 0 || isPassed(s, levels[i]!.id) || isPassed(s, levels[i - 1]!.id);
-/** Where the companion waits: the first level not yet passed, or the last level when all are done. */
+  unlockEverything.value || i === 0 || isPassed(s, levels[i]!.id) || leadsOn(s, levels[i - 1]!);
+/** Where the hero waits: the first level that is neither passed nor walked round. At the end, whatever is left, or the last one. */
 export const currentIndex = (s: Save, levels: Level[]): number => {
-  const i = levels.findIndex((l) => !isPassed(s, l.id));
+  const i = levels.findIndex((l) => !leadsOn(s, l));
   return i < 0 ? levels.length - 1 : i;
 };
 export const totalStars = computed(() => Object.values(save.value.levels).reduce((n, l) => n + l.stars, 0));
