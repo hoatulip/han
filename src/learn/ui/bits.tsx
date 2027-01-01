@@ -5,7 +5,7 @@ import { Icon } from '@/art';
 import { audioSettings, say } from '@/audio';
 import type { Glyph } from '@/contract/types';
 import { getGlyph, getSentence, getWord } from '@/content';
-import { t, tl } from '@/i18n';
+import { locale, t, tl } from '@/i18n';
 import { Hanzi } from '../Hanzi';
 import type { ItemRef } from '../session';
 
@@ -49,3 +49,7 @@ export function FullItem({ it, size = 44 }: { it: ItemRef; size?: number }): JSX
     <span class="lr-full-t"><Pinyin tone={x.tone}>{x.spoken ?? x.pinyin}</Pinyin><span class="lr-mean">{x.meaning}</span></span>
   </div>;
 }
+
+// Patterns are written once in the content, in English terms. Vietnamese learners read the terms they know from school.
+const TERMS: [RegExp, string][] = [[/Measure word/g, 'Lượng từ'], [/Adjective/g, 'Tính từ'], [/Animal/g, 'Con vật'], [/Noun/g, 'Danh từ'], [/Number/g, 'Số'], [/Object/g, 'Tân ngữ'], [/Owner/g, 'Chủ sở hữu'], [/Place/g, 'Nơi chốn'], [/Sentence/g, 'Câu'], [/Someone/g, 'Ai đó'], [/Statement/g, 'Câu kể'], [/Subject/g, 'Chủ ngữ'], [/Thing/g, 'Vật'], [/Time/g, 'Thời gian'], [/Verb/g, 'Động từ']];
+export const patternText = (x: string): string => (locale.value === 'vi' ? TERMS.reduce((a, [k, v]) => a.replace(k, v), x) : x);

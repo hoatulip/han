@@ -72,3 +72,13 @@ order given, after the first integrated build. Counts of 72 characters in those 
 
 **D-024 Cards have three layers, and the linguist and creative director are one squad.** Owner refinement of D-019: imagery may overflow onto the background
 (leaves, water) while the character stays grounded in front. The two design each card together and talk directly. Independence is kept by the blind panel.
+
+**D-025 Art round 1 failed at 59 percent (306 of 518), and these things change** (`harness/cycles/art/round-1.json`).
+- One dry-brush texture at one scale on everything. No grain on figures. (The grain came from a coordinator note. That note was wrong.)
+- Light belongs to the picture: whatever glows lights the figures, feet touch the ground, grass overlaps soles.
+- Each pose gets its own head, line of action and cloth. No pasted heads. Mo's ink mark sits on the cheekbone, never the nose.
+- Dot loses the brush tail, because it recalls two existing characters. Dot is a real otter with ink-wet paws that leave dot prints, which also explains the name.
+- Fire, water, light and ink are brush strokes: loaded start, lift, split bristles, flicked drops.
+- Puzzle pieces are flat matte painted stones and seals in landscape colours, about eight hues in all, never two alike on one board. No bevel, no candy.
+- Working screens are objects in this world: paper on a stone desk, an ink level for progress, brush-cut marks. No lipped buttons, no mascot with a speech bubble.
+- New lane `surface` takes pieces, tokens, buttons and paper, using the art lane's kit, so two lanes still draw with one hand.
