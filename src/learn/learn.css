@@ -2,7 +2,7 @@
 .lr { position: fixed; inset: 0; z-index: 5; overflow: hidden; background: var(--paper-2, #fbf0d9); color: var(--ink, #24343a); font: 500 17px/1.45 var(--font-body, system-ui); }
 .lr button { touch-action: manipulation; }
 /* The land stays in sight above, a flat rock is the desk, paper lies on it */
-.lr { --desk: 86px; } .lr[data-kind='boss'] { --desk: 134px; }
+.lr { --desk: 86px; } .lr:has(.lr-boss) { --desk: 162px; } .lr:has(.lr-boss.is-small) { --desk: 124px; }
 .lr-col::before { content: ''; position: absolute; z-index: -1; left: 50%; translate: -50% 0; width: 100vw; top: calc(var(--desk) + env(safe-area-inset-top)); bottom: 0; background: var(--paint-desk) 50% 0 / max(100%, 400px) max(100%, 560px) no-repeat #8b9f9d; }
 .lr-col { position: relative; isolation: isolate; height: 100%; max-width: 620px; margin: 0 auto; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-left)) 0 max(12px, env(safe-area-inset-right)); gap: 8px; }
 .lr :focus-visible { outline: 3px solid var(--sky-d, #1f6585); outline-offset: 2px; }
