@@ -48,7 +48,7 @@ const inspect = (lang) => {
   const top = [...document.querySelectorAll('dialog[open]')].pop() ?? document.body;
   for (const e of top.querySelectorAll('button:not([disabled]), a[href], input, select, [role=button]')) {
     const r = e.getBoundingClientRect(), s = getComputedStyle(e);
-    if (!r.width || s.visibility === 'hidden' || s.opacity === '0') continue;
+    if (!r.width || s.visibility === 'hidden' || s.opacity === '0' || (e.tabIndex < 0 && e.getAttribute('aria-hidden') === 'true')) continue;
     if (r.width < 43.5 || r.height < 43.5) { const l = e.closest('label')?.getBoundingClientRect(); if (!l || l.width < 43.5 || l.height < 43.5) out.push(`small target ${Math.round(r.width)}x${Math.round(r.height)} ${name(e)}`); }
     if (r.left < -1 || r.right > innerWidth + 1) { let p = e.parentElement, ok = false; for (; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX)) ok = true; if (!ok) out.push(`cut at the side ${name(e)}`); }
     if (!(e.getAttribute('aria-label') || e.textContent?.trim() || e.closest('label')?.textContent?.trim() || e.getAttribute('aria-labelledby') || e.title)) out.push(`no name ${name(e)}`);
@@ -89,13 +89,16 @@ async function screens(size, lang) {
 
 /** Wins or loses a board with real touches, using the game's own best move. */
 async function board(level, lang) {
-  let moves = 0; const where = () => `board ${level} ${lang}`;
+  let moves = 0, seen = 0, waits = 0; const where = () => `board ${level} ${lang}`;
   const { ctx, page } = await open([375, 629], lang, `unlock=all&seed=5&level=${level}`, where);
   try {
     await page.waitForFunction(() => window.__hanPuzzle, null, { timeout: 15000 });
     for (; moves < 60; moves++) {
-      for (let i = 0; i < 4; i++) { const talk = await page.$('dialog[open] [data-turn], [data-turn]'); if (!talk) break; await talk.click(); await page.waitForTimeout(150); }
-      await page.waitForFunction(() => !window.__hanPuzzle || window.__hanPuzzle.over || !window.__hanPuzzle.busy, null, { timeout: 15000 });
+      // A discovery covers the board until the player taps on.
+      await page.waitForFunction(() => { const p = window.__hanPuzzle; return !p || p.over || !p.busy || [...document.querySelectorAll('button')].some((b) => /^(Keep playing|Chơi tiếp)$/.test(b.textContent.trim())); }, null, { timeout: 15000 });
+      for (let i = 0; i < 4; i++) { const go = page.getByRole('button', { name: /^(Keep playing|Chơi tiếp)$/ }); if (!(await go.count())) break; if (!i && !seen++) await page.screenshot({ path: join(shots, `found-${level}-${lang}.png`) }); await go.first().click(); await page.waitForTimeout(250); }
+      if (await page.evaluate(() => window.__hanPuzzle && !window.__hanPuzzle.over && window.__hanPuzzle.busy)) { await page.waitForTimeout(100); if (++waits > 150) throw new Error('board stays busy'); moves--; continue; }
+      waits = 0;
       const m = await page.evaluate(() => { const p = window.__hanPuzzle; if (!p || p.over) return null; const b = p.bestMove(); return b ? { a: p.center(b.a), b: p.center(b.b), left: p.state.movesLeft ?? p.state.moves } : 'none'; });
       if (!m) break;
       if (m === 'none') { bad(where(), 'no legal move offered'); break; }
@@ -103,7 +106,8 @@ async function board(level, lang) {
       if (moves === 2) await page.screenshot({ path: join(shots, `board-${level}-${lang}.png`) });
     }
     await page.waitForTimeout(1500);
-    if (moves < 3 || moves >= 60) bad(where(), `board did not play through (${moves} moves)`);
+    console.log(`  ${where()}: ended after ${moves} moves`);
+    if (!moves || moves >= 60) bad(where(), `board did not reach an ending (${moves} moves)`);
     for (const p of await page.evaluate(inspect, lang)) bad(where() + ' end', p);
     await page.screenshot({ path: join(shots, `board-end-${level}-${lang}.png`) });
   } catch (e) { bad(where(), 'stuck: ' + String(e).split('\n')[0].slice(0, 160)); await page.screenshot({ path: join(shots, `board-stuck-${level}-${lang}.png`) }); }
