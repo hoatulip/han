@@ -16,18 +16,32 @@
    "postScore": null
   },
   "world:w1:blurb": {
-   "en": "The mist lifts, and the oldest spirits open their eyes: sun, moon, mountain and water.",
+   "en": "The Blank came in the night. Sun, moon, mountain and water have lost their colour.",
    "first": "Sương tan, những tinh linh cổ xưa nhất mở mắt: mặt trời, mặt trăng, núi và nước.",
    "firstScore": null,
-   "post": "Sương tan, những tinh linh cổ xưa nhất mở mắt: mặt trời, mặt trăng, núi và nước.",
-   "postScore": null
+   "post": "Đêm qua Màn Trắng tràn tới. Mặt trời, mặt trăng, núi và nước đều phai hết màu.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "The mist lifts, and the oldest spirits open their eyes: sun, moon, mountain and water.",
+     "text": "Sương tan, những tinh linh cổ xưa nhất mở mắt: mặt trời, mặt trăng, núi và nước.",
+     "score": null
+    }
+   ]
   },
   "world:w1:guardian": {
-   "en": "Grandpa Moss, the napping mountain",
+   "en": "Grandpa Moss",
    "first": "Ông Rêu, ngọn núi ngủ gật",
    "firstScore": null,
-   "post": "Ông Rêu, ngọn núi ngủ gật",
-   "postScore": null
+   "post": "Ông Rêu",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Grandpa Moss, the napping mountain",
+     "text": "Ông Rêu, ngọn núi ngủ gật",
+     "score": null
+    }
+   ]
   },
   "world:w2:name": {
    "en": "Lantern Village",
@@ -44,18 +58,32 @@
    "postScore": null
   },
   "world:w2:blurb": {
-   "en": "Every window glows, and everyone wants to say hello.",
+   "en": "The lanterns are out, and nobody remembers how to say hello.",
    "first": "Cửa sổ nhà nào cũng sáng đèn, ai cũng muốn chào bạn một câu.",
    "firstScore": null,
-   "post": "Cửa sổ nhà nào cũng sáng đèn, ai cũng muốn chào bạn một câu.",
-   "postScore": null
+   "post": "Đèn lồng tắt hết, chẳng ai còn nhớ cách chào nhau.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Every window glows, and everyone wants to say hello.",
+     "text": "Cửa sổ nhà nào cũng sáng đèn, ai cũng muốn chào bạn một câu.",
+     "score": null
+    }
+   ]
   },
   "world:w2:guardian": {
-   "en": "Auntie Ember, keeper of the lanterns",
+   "en": "Auntie Ember",
    "first": "Dì Đốm Lửa, người giữ đèn lồng",
    "firstScore": null,
-   "post": "Dì Đốm Lửa, người giữ đèn lồng",
-   "postScore": null
+   "post": "Dì Đốm Lửa",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Auntie Ember, keeper of the lanterns",
+     "text": "Dì Đốm Lửa, người giữ đèn lồng",
+     "score": null
+    }
+   ]
   },
   "world:w3:name": {
    "en": "Night Market",
@@ -72,18 +100,32 @@
    "postScore": null
   },
   "world:w3:blurb": {
-   "en": "Steam, lights and sizzling pans. Count the stalls, then count the dumplings.",
+   "en": "Every sign is white and every menu is empty. The stalls wait for someone to order.",
    "first": "Hơi nước nghi ngút, đèn sáng trưng, chảo xèo xèo. Đếm quầy hàng xong thì đếm há cảo.",
    "firstScore": null,
-   "post": "Hơi nước nghi ngút, đèn sáng trưng, chảo xèo xèo. Đếm quầy hàng xong thì đếm sủi cảo.",
-   "postScore": null
+   "post": "Biển hiệu trắng trơn, thực đơn cũng trắng. Hàng quán chờ mãi một người gọi món.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Steam, lights and sizzling pans. Count the stalls, then count the dumplings.",
+     "text": "Hơi nước nghi ngút, đèn sáng trưng, chảo xèo xèo. Đếm quầy hàng xong thì đếm sủi cảo.",
+     "score": null
+    }
+   ]
   },
   "world:w3:guardian": {
-   "en": "Captain Ladle, the soup-cooking carp",
+   "en": "Captain Ladle",
    "first": "Thuyền trưởng Muôi, bác cá chép nấu canh",
    "firstScore": null,
-   "post": "Thuyền trưởng Muôi, bác cá chép nấu canh",
-   "postScore": null
+   "post": "Thuyền trưởng Muôi",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Captain Ladle, the soup-cooking carp",
+     "text": "Thuyền trưởng Muôi, bác cá chép nấu canh",
+     "score": null
+    }
+   ]
   },
   "world:w4:name": {
    "en": "Whisker Woods",
@@ -100,18 +142,32 @@
    "postScore": null
   },
   "world:w4:blurb": {
-   "en": "Something is watching from the bushes. It has paws, whiskers and a very kind heart.",
+   "en": "The trees stand pale and silent. Something with whiskers is watching you.",
    "first": "Có ai đó đang nhìn từ bụi cây: có móng nhỏ, có ria mép và một tấm lòng rất hiền.",
    "firstScore": null,
-   "post": "Có ai đó đang nhìn từ bụi cây: có móng nhỏ, có ria mép và một tấm lòng rất hiền.",
-   "postScore": null
+   "post": "Cây cối bạc màu, im phăng phắc. Có ai đó vểnh ria đang nhìn bạn.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Something is watching from the bushes. It has paws, whiskers and a very kind heart.",
+     "text": "Có ai đó đang nhìn từ bụi cây: có móng nhỏ, có ria mép và một tấm lòng rất hiền.",
+     "score": null
+    }
+   ]
   },
   "world:w4:guardian": {
-   "en": "Granny Tabby, who counts every creature",
+   "en": "Granny Tabby",
    "first": "Bà Mèo Mướp, người đếm muôn loài",
    "firstScore": null,
-   "post": "Bà Mèo Mướp, người đếm muôn loài",
-   "postScore": null
+   "post": "Bà Mướp",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Granny Tabby, who counts every creature",
+     "text": "Bà Mèo Mướp, người đếm muôn loài",
+     "score": null
+    }
+   ]
   },
   "world:w5:name": {
    "en": "Cloud Station",
@@ -128,18 +184,32 @@
    "postScore": null
   },
   "world:w5:blurb": {
-   "en": "The trains here run on clouds. Where are you going, and when will you be home?",
+   "en": "Trains leave through the white fog, and not one of them comes back.",
    "first": "Tàu ở đây chạy trên mây. Bạn đi đâu thế, bao giờ về nhà?",
    "firstScore": null,
-   "post": "Tàu ở đây chạy trên mây. Bạn đi đâu thế, bao giờ về nhà?",
-   "postScore": null
+   "post": "Tàu rời ga, khuất vào màn sương trắng, mà chẳng chuyến nào quay về.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "The trains here run on clouds. Where are you going, and when will you be home?",
+     "text": "Tàu ở đây chạy trên mây. Bạn đi đâu thế, bao giờ về nhà?",
+     "score": null
+    }
+   ]
   },
   "world:w5:guardian": {
-   "en": "Stationmaster Crane, in a cap of cloud",
+   "en": "Stationmaster Crane",
    "first": "Trưởng ga Hạc, đội chiếc mũ bằng mây",
    "firstScore": null,
-   "post": "Trưởng ga Hạc, đội chiếc mũ bằng mây",
-   "postScore": null
+   "post": "Trưởng ga Hạc",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Stationmaster Crane, in a cap of cloud",
+     "text": "Trưởng ga Hạc, đội chiếc mũ bằng mây",
+     "score": null
+    }
+   ]
   },
   "world:w6:name": {
    "en": "Moon Festival",
@@ -156,18 +226,32 @@
    "postScore": null
   },
   "world:w6:blurb": {
-   "en": "The whole valley gathers under one round moon. What will you wish for tomorrow?",
+   "en": "Everything is ready for the festival, but somebody has washed the moon away.",
    "first": "Cả thung lũng quây quần dưới vầng trăng tròn. Ngày mai bạn ước điều gì?",
    "firstScore": null,
-   "post": "Cả thung lũng quây quần dưới vầng trăng tròn. Ngày mai bạn ước điều gì?",
-   "postScore": null
+   "post": "Hội đã bày xong, mà mặt trăng thì bị ai đó rửa mất rồi.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "The whole valley gathers under one round moon. What will you wish for tomorrow?",
+     "text": "Cả thung lũng quây quần dưới vầng trăng tròn. Ngày mai bạn ước điều gì?",
+     "score": null
+    }
+   ]
   },
   "world:w6:guardian": {
-   "en": "The Moon Weaver, who spins lantern light",
+   "en": "Master Bai",
    "first": "Bà Dệt Trăng, người se ánh đèn thành tơ",
    "firstScore": null,
-   "post": "Bà Dệt Trăng, người se ánh đèn thành tơ",
-   "postScore": null
+   "post": "Bạch tiên sinh",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "The Moon Weaver, who spins lantern light",
+     "text": "Bà Dệt Trăng, người se ánh đèn thành tơ",
+     "score": null
+    }
+   ]
   },
   "glyph:日:meaning": {
    "en": "sun, day",
@@ -2255,6 +2339,13 @@
    "post": "núi lớn",
    "postScore": null
   },
+  "word:大水": {
+   "en": "flood",
+   "first": "nước lũ, lũ lụt",
+   "firstScore": null,
+   "post": "nước lũ, lũ lụt",
+   "postScore": null
+  },
   "word:口水": {
    "en": "saliva, drool",
    "first": "nước miếng, nước dãi",
@@ -2274,6 +2365,13 @@
    "first": "núi lửa",
    "firstScore": null,
    "post": "núi lửa",
+   "postScore": null
+  },
+  "word:大火": {
+   "en": "big fire",
+   "first": "đám cháy lớn",
+   "firstScore": null,
+   "post": "đám cháy lớn",
    "postScore": null
   },
   "word:山林": {
@@ -2689,13 +2787,6 @@
    "post": "con dê",
    "postScore": null
   },
-  "word:木马": {
-   "en": "wooden horse, rocking horse",
-   "first": "ngựa gỗ",
-   "firstScore": null,
-   "post": "ngựa gỗ",
-   "postScore": null
-  },
   "word:手": {
    "en": "hand",
    "first": "bàn tay, tay",
@@ -2890,13 +2981,6 @@
    "first": "ở nhà",
    "firstScore": null,
    "post": "ở nhà",
-   "postScore": null
-  },
-  "word:中心": {
-   "en": "centre",
-   "first": "trung tâm",
-   "firstScore": null,
-   "post": "trung tâm",
    "postScore": null
   },
   "word:学": {
@@ -3102,11 +3186,25 @@
    "post": "mưa, trời mưa",
    "postScore": null
   },
+  "word:大雨": {
+   "en": "heavy rain",
+   "first": "mưa to",
+   "firstScore": null,
+   "post": "mưa to",
+   "postScore": null
+  },
   "word:下雪": {
    "en": "to snow",
    "first": "tuyết rơi",
    "firstScore": null,
    "post": "tuyết rơi",
+   "postScore": null
+  },
+  "word:大雪": {
+   "en": "heavy snow",
+   "first": "tuyết rơi dày",
+   "firstScore": null,
+   "post": "tuyết rơi dày",
    "postScore": null
   },
   "word:雪人": {
@@ -3163,13 +3261,6 @@
    "first": "và, với",
    "firstScore": null,
    "post": "và, với",
-   "postScore": null
-  },
-  "word:想要": {
-   "en": "to want, would like",
-   "first": "muốn có, muốn",
-   "firstScore": null,
-   "post": "muốn có, muốn",
    "postScore": null
   },
   "word:学会": {
@@ -3844,13 +3935,6 @@
    "post": "Tôi muốn về nhà.",
    "postScore": null
   },
-  "sentence:我不会。": {
-   "en": "I don't know how.",
-   "first": "Tôi không biết làm.",
-   "firstScore": null,
-   "post": "Tôi không biết làm.",
-   "postScore": null
-  },
   "sentence:明年我会去中国。": {
    "en": "Next year I will go to China.",
    "first": "Sang năm tôi sẽ đi Trung Quốc.",
@@ -3884,6 +3968,13 @@
    "first": "Tôi học được rồi!",
    "firstScore": null,
    "post": "Tôi học được rồi!",
+   "postScore": null
+  },
+  "sentence:我不会。": {
+   "en": "I don't know how.",
+   "first": "Tôi không biết làm.",
+   "firstScore": null,
+   "post": "Tôi không biết làm.",
    "postScore": null
   },
   "grammar:adj-noun:title": {
@@ -4192,6 +4283,1245 @@
    "first": "和 vừa là \"và\" vừa là \"với\", nhưng chỉ nối danh từ: 猫和狗, 我和妈妈. Nối hai câu thì không dùng 和, chỉ cần dấu phẩy: 我喝茶，妈妈喝水。",
    "firstScore": null,
    "post": "和 vừa là \"và\" vừa là \"với\", nhưng chỉ nối danh từ: 猫和狗, 我和妈妈. Nối hai câu thì không dùng 和, chỉ cần dấu phẩy: 我喝茶，妈妈喝水。",
+   "postScore": null
+  },
+  "cast:mo": {
+   "en": "Mo",
+   "first": "Mặc",
+   "firstScore": null,
+   "post": "Mặc",
+   "postScore": null
+  },
+  "cast:dot": {
+   "en": "Dot",
+   "first": "Chấm",
+   "firstScore": null,
+   "post": "Chấm",
+   "postScore": null
+  },
+  "cast:jing": {
+   "en": "Jing",
+   "first": "Tịnh",
+   "firstScore": null,
+   "post": "Tịnh",
+   "postScore": null
+  },
+  "cast:bai": {
+   "en": "Master Bai",
+   "first": "Bạch tiên sinh",
+   "firstScore": null,
+   "post": "Bạch tiên sinh",
+   "postScore": null
+  },
+  "cast:weaver": {
+   "en": "The Moon Weaver",
+   "first": "Bà Dệt Trăng",
+   "firstScore": null,
+   "post": "Bà Dệt Trăng",
+   "postScore": null
+  },
+  "story:w1-arrive:1": {
+   "en": "Mo, wake up! Every page in the house went white last night!",
+   "first": "Mặc ơi! Đêm qua mọi trang giấy trong nhà đều trắng trơn.",
+   "firstScore": null,
+   "post": "Mặc ơi, dậy mau! Đêm qua giấy trong nhà trắng trơn hết rồi!",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Mo! Every page in the house went white last night.",
+     "text": "Mặc ơi! Đêm qua mọi trang giấy trong nhà đều trắng trơn.",
+     "score": null
+    }
+   ]
+  },
+  "story:w1-arrive:2": {
+   "en": "The valley too. Look, the mountain has lost its colour.",
+   "first": "Cả thung lũng nữa. Nhìn kìa, ngọn núi phai hết màu rồi.",
+   "firstScore": null,
+   "post": "Cả thung lũng nữa kìa. Ngọn núi phai hết cả màu rồi.",
+   "postScore": null
+  },
+  "story:w1-arrive:3": {
+   "en": "So many crooked strokes. Let me make it all clean.",
+   "first": "Bao nhiêu nét xiêu vẹo. Ta sẽ làm cho tất cả sạch sẽ.",
+   "firstScore": null,
+   "post": "Bao nhiêu là nét xiêu vẹo. Để ta làm sạch hết cho.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "So many crooked strokes. I will make it all clean.",
+     "text": "Bao nhiêu nét xiêu vẹo. Ta sẽ làm cho tất cả sạch sẽ.",
+     "score": null
+    }
+   ]
+  },
+  "story:w1-arrive:4": {
+   "en": "The Blank takes what nobody remembers. So let's remember. Loudly!",
+   "first": "Màn Trắng lấy đi những gì không ai còn nhớ. Vậy thì mình nhớ lại thôi!",
+   "firstScore": null,
+   "post": "Màn Trắng lấy đi những gì không ai còn nhớ. Thế thì mình nhớ cho nó biết tay!",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "The Blank takes what nobody remembers. So let's remember!",
+     "text": "Màn Trắng lấy đi những gì không ai còn nhớ. Vậy thì mình nhớ lại thôi!",
+     "score": null
+    }
+   ]
+  },
+  "story:w1-after-l1:1": {
+   "en": "Faded characters fall apart. Quick, push the halves together!",
+   "first": "Chữ phai thì rã ra từng mảnh. Đẩy hai nửa lại với nhau đi!",
+   "firstScore": null,
+   "post": "Chữ phai là rã ra từng mảnh. Mau, đẩy hai nửa lại với nhau đi!",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "When characters fade, they fall apart. Push the halves together!",
+     "text": "Chữ phai thì rã ra từng mảnh. Đẩy hai nửa lại với nhau đi!",
+     "score": null
+    }
+   ]
+  },
+  "story:w1-after-l1:2": {
+   "en": "Sun beside moon. I made an awful blot of that one once.",
+   "first": "Mặt trời cạnh mặt trăng. Chữ này mình từng làm nhòe một lần.",
+   "firstScore": null,
+   "post": "Mặt trời với mặt trăng. Chữ này có lần mình làm nhòe tèm lem.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Sun beside moon. I blotted that one once.",
+     "text": "Mặt trời cạnh mặt trăng. Chữ này mình từng làm nhòe một lần.",
+     "score": null
+    }
+   ]
+  },
+  "story:w1-after-l2:1": {
+   "en": "I shouted at the mountain. It only snored.",
+   "first": "Mình hét gọi ngọn núi. Núi chỉ ngáy thôi.",
+   "firstScore": null,
+   "post": "Mình hét gọi ngọn núi. Núi đáp lại bằng tiếng ngáy.",
+   "postScore": null
+  },
+  "story:w1-after-l2:2": {
+   "en": "The mountain is big, the person is small. It can't even hear you!",
+   "first": "Người thì nhỏ, miệng thì to!",
+   "firstScore": null,
+   "post": "Núi thì to, người thì nhỏ. Núi có nghe thấy đâu!",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Small person, big mouth!",
+     "text": "Người thì nhỏ, miệng thì to!",
+     "score": null
+    }
+   ]
+  },
+  "story:w1-after-b1:1": {
+   "en": "That stroke shakes. Shall I wash it away for you?",
+   "first": "Nét kia run rồi. Để ta rửa đi giúp nhé?",
+   "firstScore": null,
+   "post": "Nét kia run rồi. Để ta xóa đi cho nhé?",
+   "postScore": null
+  },
+  "story:w1-after-b1:2": {
+   "en": "No! I wrote it from memory.",
+   "first": "Đừng! Chữ này cháu viết bằng trí nhớ mà.",
+   "firstScore": null,
+   "post": "Đừng! Chữ này cháu tự nhớ mà viết đấy.",
+   "postScore": null
+  },
+  "story:w1-after-b1:3": {
+   "en": "It will not come off. How odd.",
+   "first": "Nó không phai. Lạ thật.",
+   "firstScore": null,
+   "post": "Nó không phai. Lạ thật.",
+   "postScore": null
+  },
+  "story:w1-boss-intro:1": {
+   "en": "Zzz... who am I... zzz.",
+   "first": "Khò... ta là ai... khò.",
+   "firstScore": null,
+   "post": "Khò... ta là ai... khò.",
+   "postScore": null
+  },
+  "story:w1-boss-intro:2": {
+   "en": "Grandpa Moss is a mountain, but his 山 was washed away.",
+   "first": "Ông Rêu là núi, nhưng chữ 山 của ông bị rửa mất rồi.",
+   "firstScore": null,
+   "post": "Ông Rêu là núi đấy, mà chữ 山 của ông bị rửa mất rồi.",
+   "postScore": null
+  },
+  "story:w1-boss-intro:3": {
+   "en": "He mumbles in his sleep. Listen, then catch the right stone.",
+   "first": "Ông nói mớ đấy. Nghe kỹ rồi bắt đúng hòn đá nhé.",
+   "firstScore": null,
+   "post": "Ông đang nói mớ. Nghe cho kỹ rồi bắt đúng hòn đá nhé.",
+   "postScore": null
+  },
+  "story:w1-boss-outro:1": {
+   "en": "Ah! I am a mountain! And I was having such a flat dream.",
+   "first": "À! Ta là núi. Ta vừa mơ một giấc mơ phẳng lì.",
+   "firstScore": null,
+   "post": "À! Ta là núi. Ta vừa mơ một giấc mơ phẳng lì.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Ah! A mountain. I was having such a flat dream.",
+     "text": "À! Ta là núi. Ta vừa mơ một giấc mơ phẳng lì.",
+     "score": null
+    }
+   ]
+  },
+  "story:w1-boss-outro:2": {
+   "en": "Take my inkstone. It holds enough for something big.",
+   "first": "Cầm lấy nghiên mực của ta. Nó chứa đủ mực cho một chữ thật to.",
+   "firstScore": null,
+   "post": "Cầm lấy nghiên mực của ta. Đủ mực cho một chữ thật to đấy.",
+   "postScore": null
+  },
+  "story:w1-boss-outro:3": {
+   "en": "An inkstone, but no ink to grind on it.",
+   "first": "Có nghiên rồi, mà chưa có mực để mài.",
+   "firstScore": null,
+   "post": "Có nghiên rồi, mà lấy đâu ra mực để mài ạ?",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "A stone, but no ink to grind on it.",
+     "text": "Có nghiên rồi, mà chưa có mực để mài.",
+     "score": null
+    }
+   ]
+  },
+  "story:w1-boss-outro:4": {
+   "en": "Auntie Ember makes ink from lamp soot. Follow the lanterns.",
+   "first": "Dì Đốm Lửa làm mực từ muội đèn. Cứ đi theo ánh đèn lồng.",
+   "firstScore": null,
+   "post": "Dì Đốm Lửa làm mực từ muội đèn. Cứ theo ánh đèn lồng mà đi.",
+   "postScore": null
+  },
+  "story:w2-arrive:1": {
+   "en": "Lantern Village! Why is nobody saying hello?",
+   "first": "Làng Đèn Lồng! Sao chẳng ai chào ai thế?",
+   "firstScore": null,
+   "post": "Làng Đèn Lồng đây rồi! Ơ, sao chẳng ai chào ai thế?",
+   "postScore": null
+  },
+  "story:w2-arrive:2": {
+   "en": "Because I tidied up. Names are so messy.",
+   "first": "Vì tớ dọn rồi. Tên với tuổi, bừa bộn lắm.",
+   "firstScore": null,
+   "post": "Vì tớ dọn rồi. Tên với chả tuổi, bừa bộn quá.",
+   "postScore": null
+  },
+  "story:w2-arrive:3": {
+   "en": "Who are you?",
+   "first": "Cậu là ai?",
+   "firstScore": null,
+   "post": "Cậu là ai?",
+   "postScore": null
+  },
+  "story:w2-arrive:4": {
+   "en": "Jing, Master Bai's student. I have never made a mistake.",
+   "first": "Tịnh. Học trò của Bạch tiên sinh. Tớ chưa viết sai bao giờ.",
+   "firstScore": null,
+   "post": "Tịnh, học trò của Bạch tiên sinh. Tớ chưa viết sai bao giờ.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Jing. Master Bai's student. I have never made a mistake.",
+     "text": "Tịnh. Học trò của Bạch tiên sinh. Tớ chưa viết sai bao giờ.",
+     "score": null
+    }
+   ]
+  },
+  "story:w2-after-l1:1": {
+   "en": "Hello! Say it to everyone. Somebody will remember the answer.",
+   "first": "Chào hết mọi người đi. Thế nào cũng có người nhớ cách đáp lại.",
+   "firstScore": null,
+   "post": "Xin chào! Gặp ai cũng chào đi, thế nào cũng có người nhớ cách đáp lại.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Say hello to everyone. Somebody will remember the answer.",
+     "text": "Chào hết mọi người đi. Thế nào cũng có người nhớ cách đáp lại.",
+     "score": null
+    }
+   ]
+  },
+  "story:w2-after-l2:1": {
+   "en": "Your 妈 leans to the left.",
+   "first": "Chữ 妈 của cậu nghiêng sang trái kìa.",
+   "firstScore": null,
+   "post": "Chữ 妈 của cậu nghiêng sang trái kìa.",
+   "postScore": null
+  },
+  "story:w2-after-l2:2": {
+   "en": "So does my mum, when she laughs.",
+   "first": "Mẹ tớ lúc cười cũng nghiêng thế.",
+   "firstScore": null,
+   "post": "Mẹ tớ lúc cười cũng nghiêng y như thế.",
+   "postScore": null
+  },
+  "story:w2-after-b1:1": {
+   "en": "Why do you keep the bad ones?",
+   "first": "Sao cậu giữ lại mấy chữ xấu làm gì?",
+   "firstScore": null,
+   "post": "Mấy chữ xấu thế này, cậu giữ lại làm gì?",
+   "postScore": null
+  },
+  "story:w2-after-b1:2": {
+   "en": "They show me how far I have walked.",
+   "first": "Để tớ biết mình đã đi được bao xa.",
+   "firstScore": null,
+   "post": "Để tớ biết mình đã đi được bao xa.",
+   "postScore": null
+  },
+  "story:w2-boss-intro:1": {
+   "en": "Shadows, only shadows. Who is at my door?",
+   "first": "Toàn là bóng. Ai đứng ngoài cửa đấy?",
+   "firstScore": null,
+   "post": "Toàn bóng là bóng. Ai đứng ngoài cửa đấy?",
+   "postScore": null
+  },
+  "story:w2-boss-intro:2": {
+   "en": "She cannot greet anyone. Her 好 is gone.",
+   "first": "Dì không chào ai được nữa. Chữ 好 của dì mất rồi.",
+   "firstScore": null,
+   "post": "Dì không chào ai được nữa. Chữ 好 của dì mất rồi.",
+   "postScore": null
+  },
+  "story:w2-boss-intro:3": {
+   "en": "Then we introduce them. One sentence, one lantern.",
+   "first": "Vậy mình giới thiệu từng người. Mỗi câu thắp một ngọn đèn.",
+   "firstScore": null,
+   "post": "Vậy mình giới thiệu từng người nhé. Mỗi câu thắp một ngọn đèn.",
+   "postScore": null
+  },
+  "story:w2-boss-outro:1": {
+   "en": "Hello, everyone! Oh, how I missed saying that.",
+   "first": "Chào cả nhà! Ôi, lâu lắm rồi dì mới được nói câu này.",
+   "firstScore": null,
+   "post": "Chào cả nhà! Ôi, lâu lắm rồi dì mới được nói câu này.",
+   "postScore": null
+  },
+  "story:w2-boss-outro:2": {
+   "en": "She said hello to me too.",
+   "first": "Dì ấy chào cả tớ nữa.",
+   "firstScore": null,
+   "post": "Dì ấy chào cả tớ nữa kìa.",
+   "postScore": null
+  },
+  "story:w2-boss-outro:3": {
+   "en": "An ink stick for you, pressed from forty years of lamp soot.",
+   "first": "Tặng cháu thỏi mực, ép từ muội đèn suốt bốn mươi năm.",
+   "firstScore": null,
+   "post": "Tặng cháu thỏi mực, dì ép từ muội đèn bốn mươi năm đấy.",
+   "postScore": null
+  },
+  "story:w2-boss-outro:4": {
+   "en": "Ink needs clean water. Captain Ladle guards the last spring, at the Night Market.",
+   "first": "Mài mực phải có nước sạch. Thuyền trưởng Muôi giữ mạch nước cuối cùng ở Chợ Đêm.",
+   "firstScore": null,
+   "post": "Mài mực cần nước sạch. Ra Chợ Đêm tìm Thuyền trưởng Muôi, bác ấy giữ mạch nước cuối.",
+   "postScore": null
+  },
+  "story:w3-arrive:1": {
+   "en": "I smell dumplings!",
+   "first": "Mình ngửi thấy mùi sủi cảo!",
+   "firstScore": null,
+   "post": "Thơm quá! Có sủi cảo!",
+   "postScore": null
+  },
+  "story:w3-arrive:2": {
+   "en": "But every sign is white. Nobody can order.",
+   "first": "Nhưng biển hiệu trắng hết. Chẳng ai gọi món được.",
+   "firstScore": null,
+   "post": "Mà biển hiệu trắng hết rồi. Chẳng ai gọi được món.",
+   "postScore": null
+  },
+  "story:w3-arrive:3": {
+   "en": "No signs, no mistakes. Master Bai is pleased.",
+   "first": "Không có biển thì không có lỗi. Bạch tiên sinh hài lòng lắm.",
+   "firstScore": null,
+   "post": "Không có chữ thì không có lỗi. Bạch tiên sinh hài lòng lắm.",
+   "postScore": null
+  },
+  "story:w3-arrive:4": {
+   "en": "Is he happy, though?",
+   "first": "Nhưng ông ấy có vui không?",
+   "firstScore": null,
+   "post": "Hài lòng, nhưng ông ấy có vui không?",
+   "postScore": null
+  },
+  "story:w3-arrive:5": {
+   "en": "He is... neat.",
+   "first": "Ông ấy... gọn gàng.",
+   "firstScore": null,
+   "post": "Ông ấy... gọn gàng.",
+   "postScore": null
+  },
+  "story:w3-after-l1:1": {
+   "en": "One is big, one is small. The big one is mine.",
+   "first": "Một cái to, một cái nhỏ. Cái to của mình nhé.",
+   "firstScore": null,
+   "post": "Một cái to, một cái nhỏ. Cái to là của mình nhé!",
+   "postScore": null
+  },
+  "story:w3-after-l2:1": {
+   "en": "Do you want some?",
+   "first": "Cậu có ăn không?",
+   "firstScore": null,
+   "post": "Cậu có ăn không?",
+   "postScore": null
+  },
+  "story:w3-after-l2:2": {
+   "en": "I might get soup on my sleeve.",
+   "first": "Nhỡ canh dây ra tay áo thì sao.",
+   "firstScore": null,
+   "post": "Nhỡ canh dây ra tay áo thì sao?",
+   "postScore": null
+  },
+  "story:w3-after-l2:3": {
+   "en": "That is what sleeves are for.",
+   "first": "Tay áo sinh ra để thế mà.",
+   "firstScore": null,
+   "post": "Thì tay áo sinh ra để thế mà.",
+   "postScore": null
+  },
+  "story:w3-after-b1:1": {
+   "en": "You have a gift, Mo. Stop blotting and I will teach you.",
+   "first": "Con có năng khiếu đấy, Mặc. Thôi làm nhòe đi, ta sẽ dạy cho.",
+   "firstScore": null,
+   "post": "Cháu có năng khiếu đấy, Mặc. Đừng làm nhòe nữa, ta sẽ dạy cho.",
+   "postScore": null
+  },
+  "story:w3-after-b1:2": {
+   "en": "Do you still write?",
+   "first": "Ông còn viết không ạ?",
+   "firstScore": null,
+   "post": "Ông còn viết không ạ?",
+   "postScore": null
+  },
+  "story:w3-after-b1:3": {
+   "en": "I have not risked it for years.",
+   "first": "Nhiều năm rồi ta không dám.",
+   "firstScore": null,
+   "post": "Nhiều năm nay ta không dám nữa.",
+   "postScore": null
+  },
+  "story:w3-boss-intro:1": {
+   "en": "Soup! Who wants soup? And what AM I?",
+   "first": "Canh đây! Ai ăn canh? Mà ta là con gì ấy nhỉ?",
+   "firstScore": null,
+   "post": "Canh đây! Ai ăn canh nào? Mà ta là con gì ấy nhỉ?",
+   "postScore": null
+  },
+  "story:w3-boss-intro:2": {
+   "en": "He is a carp, and he has clean forgotten. His 鱼 is gone.",
+   "first": "Bác ấy là cá chép mà quên mất rồi. Chữ 鱼 bay mất tiêu.",
+   "firstScore": null,
+   "post": "Bác ấy là cá chép mà quên béng mất. Chữ 鱼 của bác trôi đâu rồi.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "He is a carp, and he has forgotten. His 鱼 is gone.",
+     "text": "Bác ấy là cá chép mà quên mất rồi. Chữ 鱼 bay mất tiêu.",
+     "score": null
+    }
+   ]
+  },
+  "story:w3-boss-intro:3": {
+   "en": "He shouts the orders. Hand over the right bowl.",
+   "first": "Bác hô món nào, mình đưa đúng bát ấy.",
+   "firstScore": null,
+   "post": "Bác hô món nào, mình bưng đúng bát ấy.",
+   "postScore": null
+  },
+  "story:w3-boss-outro:1": {
+   "en": "A fish! I am a fish! And I have been selling fish soup?",
+   "first": "Cá! Ta là cá! Thế mà ta đi bán canh cá à?",
+   "firstScore": null,
+   "post": "Cá! Ta là cá! Thế mà bấy lâu ta bán canh cá à?",
+   "postScore": null
+  },
+  "story:w3-boss-outro:2": {
+   "en": "Vegetable soup from tonight. Take my ladle, its water never runs dry.",
+   "first": "Từ nay chỉ bán canh rau. Cầm lấy cái muôi này, nước trong đó không bao giờ cạn.",
+   "firstScore": null,
+   "post": "Từ nay chỉ bán canh rau thôi. Cầm cái muôi này, nước trong đó không bao giờ cạn.",
+   "postScore": null
+  },
+  "story:w3-boss-outro:3": {
+   "en": "Mo, your brush! It split in the steam.",
+   "first": "Mặc ơi, cây bút! Hơi nóng làm nó toè ra rồi.",
+   "firstScore": null,
+   "post": "Mặc ơi, cây bút! Hơi nóng làm nó tòe ra rồi.",
+   "postScore": null
+  },
+  "story:w3-boss-outro:4": {
+   "en": "Granny Tabby mends brushes, in the Whisker Woods. Mind her eyes.",
+   "first": "Bà Mướp ở Rừng Ria Vểnh biết chữa bút. Coi chừng đôi mắt của bà.",
+   "firstScore": null,
+   "post": "Tìm Bà Mướp ở Rừng Ria Vểnh mà chữa bút. Coi chừng đôi mắt của bà nhé.",
+   "postScore": null
+  },
+  "story:w4-arrive:1": {
+   "en": "One child. One otter. One... what are you?",
+   "first": "Một đứa trẻ. Một con rái cá. Một... cháu là gì thế?",
+   "firstScore": null,
+   "post": "Một đứa trẻ. Một con rái cá. Một... cháu là cái gì thế?",
+   "postScore": null
+  },
+  "story:w4-arrive:2": {
+   "en": "Perfectly clean.",
+   "first": "Cháu hoàn toàn sạch sẽ.",
+   "firstScore": null,
+   "post": "Cháu ấy ạ? Cháu sạch tinh.",
+   "postScore": null
+  },
+  "story:w4-arrive:3": {
+   "en": "My brush wobbles now. I will manage.",
+   "first": "Bút của tớ giờ lung lay rồi. Không sao, tớ viết được.",
+   "firstScore": null,
+   "post": "Bút của tớ giờ cứ run run. Không sao, tớ viết được.",
+   "postScore": null
+  },
+  "story:w4-arrive:4": {
+   "en": "You always wobbled!",
+   "first": "Trước giờ cậu vẫn lung lay mà!",
+   "firstScore": null,
+   "post": "Trước giờ cậu vẫn run mà!",
+   "postScore": null
+  },
+  "story:w4-after-l1:1": {
+   "en": "The horse wants water. Good thing we have a ladle.",
+   "first": "Ngựa muốn uống nước. May mà mình có cái muôi.",
+   "firstScore": null,
+   "post": "Ngựa muốn uống nước. May mà mình có cái muôi!",
+   "postScore": null
+  },
+  "story:w4-after-l2:1": {
+   "en": "Your hands are covered in ink. Mine never were.",
+   "first": "Tay cậu dính đầy mực. Tay tớ thì chưa bao giờ.",
+   "firstScore": null,
+   "post": "Tay cậu dính đầy mực. Tay tớ thì chưa dính bao giờ.",
+   "postScore": null
+  },
+  "story:w4-after-l2:2": {
+   "en": "Here. Hold my brush a minute.",
+   "first": "Này. Cầm bút một lát đi.",
+   "firstScore": null,
+   "post": "Này, cầm bút hộ tớ một lát.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Here. Hold the brush a minute.",
+     "text": "Này. Cầm bút một lát đi.",
+     "score": null
+    }
+   ]
+  },
+  "story:w4-after-b1:1": {
+   "en": "I wrote 心. One dot slipped, so I hid it.",
+   "first": "Tớ viết chữ 心. Một chấm bị lệch nên tớ giấu đi.",
+   "firstScore": null,
+   "post": "Tớ viết chữ 心. Một chấm bị lệch nên tớ giấu đi.",
+   "postScore": null
+  },
+  "story:w4-after-b1:2": {
+   "en": "Show me. Oh! It looks alive.",
+   "first": "Cho tớ xem nào. Ồ! Trông nó như đang đập ấy.",
+   "firstScore": null,
+   "post": "Cho tớ xem nào. Ồ! Trông như nó đang đập ấy.",
+   "postScore": null
+  },
+  "story:w4-after-b1:3": {
+   "en": "Do not tell Master Bai.",
+   "first": "Đừng kể với Bạch tiên sinh nhé.",
+   "firstScore": null,
+   "post": "Đừng mách Bạch tiên sinh nhé.",
+   "postScore": null
+  },
+  "story:w4-boss-intro:1": {
+   "en": "Paws! Tails! Out of my woods, all of you!",
+   "first": "Móng! Đuôi! Ra khỏi rừng của ta hết!",
+   "firstScore": null,
+   "post": "Nào móng, nào đuôi! Ra khỏi rừng của ta hết!",
+   "postScore": null
+  },
+  "story:w4-boss-intro:2": {
+   "en": "She was the kindest cat in the woods. Her 心 is gone.",
+   "first": "Bà từng là cô mèo hiền nhất rừng. Chữ 心 của bà mất rồi.",
+   "firstScore": null,
+   "post": "Bà vốn hiền nhất khu rừng này. Chữ 心 của bà mất rồi.",
+   "postScore": null
+  },
+  "story:w4-boss-intro:3": {
+   "en": "Things peek out and hide. Remember what you saw.",
+   "first": "Chữ ló ra rồi trốn mất. Nhớ kỹ cái mình vừa thấy nhé.",
+   "firstScore": null,
+   "post": "Chữ ló ra rồi trốn mất. Thấy gì thì nhớ kỹ nhé.",
+   "postScore": null
+  },
+  "story:w4-boss-outro:1": {
+   "en": "Oh, kittens. Was I horrible?",
+   "first": "Ôi, mấy đứa mèo con. Lúc nãy bà dữ lắm hả?",
+   "firstScore": null,
+   "post": "Ôi, mấy đứa mèo con của bà. Lúc nãy bà dữ lắm hả?",
+   "postScore": null
+  },
+  "story:w4-boss-outro:2": {
+   "en": "One of my whiskers for your brush. It bends and never breaks.",
+   "first": "Cho cháu một sợi ria để chữa bút. Nó chỉ uốn cong chứ không gãy.",
+   "firstScore": null,
+   "post": "Bà cho cháu sợi ria để chữa bút. Nó chỉ cong chứ không gãy.",
+   "postScore": null
+  },
+  "story:w4-boss-outro:3": {
+   "en": "I am coming with you. Somebody must watch your strokes.",
+   "first": "Tớ đi cùng cậu. Phải có người trông mấy nét bút của cậu chứ.",
+   "firstScore": null,
+   "post": "Tớ đi cùng cậu. Phải có người trông mấy nét bút của cậu chứ.",
+   "postScore": null
+  },
+  "story:w4-boss-outro:4": {
+   "en": "You still need paper. Only the cloud makers have any left. Catch the train.",
+   "first": "Còn thiếu giấy nữa. Chỉ những người làm mây là còn giấy. Lên tàu đi các cháu.",
+   "firstScore": null,
+   "post": "Còn thiếu giấy nữa. Giờ chỉ xứ mây là còn giấy thôi. Lên tàu đi các cháu.",
+   "postScore": null
+  },
+  "story:w5-arrive:1": {
+   "en": "A station in the sky. I am an otter. I do not like this at all.",
+   "first": "Nhà ga ở trên trời. Mình là rái cá mà. Mình không thích thế này.",
+   "firstScore": null,
+   "post": "Nhà ga mà ở tận trên trời. Mình là rái cá cơ mà. Mình không thích đâu.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "A station in the sky. I am an otter. I do not like this.",
+     "text": "Nhà ga ở trên trời. Mình là rái cá mà. Mình không thích thế này.",
+     "score": null
+    }
+   ]
+  },
+  "story:w5-arrive:2": {
+   "en": "Trains leave, but not one ever comes back.",
+   "first": "Tàu cứ đi, mà chẳng chuyến nào quay về.",
+   "firstScore": null,
+   "post": "Tàu cứ đi, mà chẳng thấy chuyến nào về.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Trains leave, but no train ever comes back.",
+     "text": "Tàu cứ đi, mà chẳng chuyến nào quay về.",
+     "score": null
+    }
+   ]
+  },
+  "story:w5-arrive:3": {
+   "en": "Master Bai came this way. He took all the paper.",
+   "first": "Bạch tiên sinh đã qua đây. Ông ấy lấy hết giấy rồi.",
+   "firstScore": null,
+   "post": "Bạch tiên sinh qua đây rồi. Ông ấy lấy hết giấy.",
+   "postScore": null
+  },
+  "story:w5-after-l1:1": {
+   "en": "Everyone on board!",
+   "first": "Mọi người lên tàu nào!",
+   "firstScore": null,
+   "post": "Mọi người lên tàu nào!",
+   "postScore": null
+  },
+  "story:w5-after-l1:2": {
+   "en": "In what order?",
+   "first": "Lên theo thứ tự nào?",
+   "firstScore": null,
+   "post": "Lên theo thứ tự nào cơ?",
+   "postScore": null
+  },
+  "story:w5-after-l2:1": {
+   "en": "I'm not going, you go.",
+   "first": "Mình không đi đâu, cậu đi đi.",
+   "firstScore": null,
+   "post": "Mình không đi đâu, cậu đi đi.",
+   "postScore": null
+  },
+  "story:w5-after-l2:2": {
+   "en": "All of us, or none of us.",
+   "first": "Đi thì đi cả, không thì thôi.",
+   "firstScore": null,
+   "post": "Đi thì cùng đi, không thì thôi.",
+   "postScore": null
+  },
+  "story:w5-after-b1:1": {
+   "en": "Jing. There is ink on your hand.",
+   "first": "Tịnh. Tay con dính mực kìa.",
+   "firstScore": null,
+   "post": "Tịnh. Tay con dính mực kìa.",
+   "postScore": null
+  },
+  "story:w5-after-b1:2": {
+   "en": "Yes, Master. I like it there.",
+   "first": "Vâng, thưa thầy. Con thích thế.",
+   "firstScore": null,
+   "post": "Vâng, thưa thầy. Con thích để thế ạ.",
+   "postScore": null
+  },
+  "story:w5-after-b1:3": {
+   "en": "Then I have no student left.",
+   "first": "Vậy là ta chẳng còn học trò nào nữa.",
+   "firstScore": null,
+   "post": "Vậy là ta chẳng còn học trò nào nữa.",
+   "postScore": null
+  },
+  "story:w5-boss-intro:1": {
+   "en": "All aboard! All aboard! Nobody ever returns!",
+   "first": "Tàu chạy! Tàu chạy! Chẳng ai quay về bao giờ!",
+   "firstScore": null,
+   "post": "Tàu chạy! Tàu chạy! Chẳng ai về bao giờ đâu!",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Departing! Departing! Nobody ever returns!",
+     "text": "Tàu chạy! Tàu chạy! Chẳng ai quay về bao giờ!",
+     "score": null
+    }
+   ]
+  },
+  "story:w5-boss-intro:2": {
+   "en": "The Stationmaster has lost 回, the word for going back.",
+   "first": "Trưởng ga mất chữ 回, nghĩa là quay về.",
+   "firstScore": null,
+   "post": "Trưởng ga mất chữ 回 rồi. 回 là quay về đấy.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "The Stationmaster has lost 回, to go back.",
+     "text": "Trưởng ga mất chữ 回, nghĩa là quay về.",
+     "score": null
+    }
+   ]
+  },
+  "story:w5-boss-intro:3": {
+   "en": "The train goes where our sentence says. Careful!",
+   "first": "Câu mình xếp nói đi đâu, tàu chạy đến đó. Cẩn thận nhé!",
+   "firstScore": null,
+   "post": "Câu mình xếp chỉ đâu, tàu chạy đến đó. Cẩn thận nhé!",
+   "postScore": null
+  },
+  "story:w5-boss-outro:1": {
+   "en": "Let's go home! All trains are coming home!",
+   "first": "Về nhà thôi! Tàu đều đang về nhà cả rồi!",
+   "firstScore": null,
+   "post": "Mình về nhà thôi! Tàu nào cũng đang về nhà rồi!",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "We are going home! All trains are coming home!",
+     "text": "Về nhà thôi! Tàu đều đang về nhà cả rồi!",
+     "score": null
+    }
+   ]
+  },
+  "story:w5-boss-outro:2": {
+   "en": "I hid one sheet of cloud paper. Only one, so please, no...",
+   "first": "Tôi giấu được một tờ giấy mây. Chỉ một tờ thôi, nên xin đừng...",
+   "firstScore": null,
+   "post": "Bác giấu được một tờ giấy mây. Có mỗi một tờ, nên xin đừng...",
+   "postScore": null
+  },
+  "story:w5-boss-outro:3": {
+   "en": "Mistakes? I will make a few.",
+   "first": "Viết sai ạ? Chắc cháu sẽ sai vài nét.",
+   "firstScore": null,
+   "post": "Viết sai ấy ạ? Chắc cháu sẽ sai vài nét.",
+   "postScore": null
+  },
+  "story:w5-boss-outro:4": {
+   "en": "The last train goes to the Moon Festival. He is there.",
+   "first": "Chuyến cuối đi đến Hội Trăng Rằm. Ông ấy ở đó.",
+   "firstScore": null,
+   "post": "Chuyến cuối chạy tới Hội Trăng Rằm. Ông ấy ở đó.",
+   "postScore": null
+  },
+  "story:w6-arrive:1": {
+   "en": "I have no light to weave. He washed the moon off the sky.",
+   "first": "Ta chẳng còn ánh sáng mà dệt. Ông ấy đã rửa mất mặt trăng trên trời.",
+   "firstScore": null,
+   "post": "Bà chẳng còn ánh trăng mà dệt. Ông ấy rửa mất mặt trăng trên trời rồi.",
+   "postScore": null
+  },
+  "story:w6-arrive:2": {
+   "en": "It was his own moon, from the first festival. One stroke shook.",
+   "first": "Trăng đó do chính ông ấy viết cho hội trăng đầu tiên. Có một nét bị run.",
+   "firstScore": null,
+   "post": "Trăng ấy là ông viết, hồi hội trăng đầu tiên. Có một nét bị run.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "It was his own moon. He wrote it for the first festival, and one stroke shook.",
+     "text": "Trăng đó do chính ông ấy viết cho hội trăng đầu tiên. Có một nét bị run.",
+     "score": null
+    }
+   ]
+  },
+  "story:w6-arrive:3": {
+   "en": "Did people laugh?",
+   "first": "Mọi người có cười không?",
+   "firstScore": null,
+   "post": "Mọi người có cười không?",
+   "postScore": null
+  },
+  "story:w6-arrive:4": {
+   "en": "Nobody even noticed. Only he could not forgive it.",
+   "first": "Chẳng ai để ý cả. Chỉ có ông ấy không tha thứ cho mình.",
+   "firstScore": null,
+   "post": "Có ai để ý đâu. Chỉ có ông ấy không tha thứ cho mình.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Nobody even noticed. He never forgave himself.",
+     "text": "Chẳng ai để ý cả. Chỉ có ông ấy không tha thứ cho mình.",
+     "score": null
+    }
+   ]
+  },
+  "story:w6-after-l2:1": {
+   "en": "It's very windy today. Hold my tail!",
+   "first": "Hôm nay gió to quá. Giữ đuôi mình với!",
+   "firstScore": null,
+   "post": "Hôm nay gió to quá. Giữ đuôi mình với!",
+   "postScore": null
+  },
+  "story:w6-after-l3:1": {
+   "en": "I would like to go home.",
+   "first": "Tớ nhớ nhà rồi.",
+   "firstScore": null,
+   "post": "Tớ muốn về nhà.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "I miss home.",
+     "text": "Tớ nhớ nhà rồi.",
+     "score": null
+    }
+   ]
+  },
+  "story:w6-after-l3:2": {
+   "en": "After this. All of us together.",
+   "first": "Xong việc này đã. Rồi mình cùng về.",
+   "firstScore": null,
+   "post": "Xong việc này đã. Rồi mình cùng về.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "After this. All of us.",
+     "text": "Xong việc này đã. Rồi mình cùng về.",
+     "score": null
+    }
+   ]
+  },
+  "story:w6-after-b1:1": {
+   "en": "We came to help. Mountains are not fast walkers.",
+   "first": "Mọi người đến giúp đây. Núi thì đi không nhanh được.",
+   "firstScore": null,
+   "post": "Ông đến giúp đây. Núi đi thì hơi chậm.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "We came to help. A mountain does not walk quickly.",
+     "text": "Mọi người đến giúp đây. Núi thì đi không nhanh được.",
+     "score": null
+    }
+   ]
+  },
+  "story:w6-after-b1:2": {
+   "en": "I brought soup. Vegetable.",
+   "first": "Ta mang canh đến. Canh rau.",
+   "firstScore": null,
+   "post": "Ta mang canh đến này. Canh rau nhé.",
+   "postScore": null
+  },
+  "story:w6-boss-intro:1": {
+   "en": "One sheet of paper, and a child covered in blots.",
+   "first": "Một tờ giấy, và một đứa trẻ đầy vết mực.",
+   "firstScore": null,
+   "post": "Một tờ giấy, với một đứa trẻ lấm lem mực.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "One sheet of paper, and a child full of blots.",
+     "text": "Một tờ giấy, và một đứa trẻ đầy vết mực.",
+     "score": null
+    }
+   ]
+  },
+  "story:w6-boss-intro:2": {
+   "en": "We came to write the moon back.",
+   "first": "Chúng cháu đến để viết lại mặt trăng.",
+   "firstScore": null,
+   "post": "Chúng cháu đến để viết lại mặt trăng.",
+   "postScore": null
+  },
+  "story:w6-boss-intro:3": {
+   "en": "Then I will wipe away every stroke that shakes.",
+   "first": "Vậy thì nét nào run, ta xóa nét đó.",
+   "firstScore": null,
+   "post": "Vậy thì nét nào run, ta xóa nét ấy.",
+   "postScore": null
+  },
+  "story:w6-boss-intro:4": {
+   "en": "He takes one stroke at a time. Put it back, Mo!",
+   "first": "Ông ấy xóa từng nét một. Viết bù lại đi, Mặc!",
+   "firstScore": null,
+   "post": "Ông ấy xóa từng nét một. Viết bù lại đi, Mặc!",
+   "postScore": null
+  },
+  "story:w6-boss-outro:1": {
+   "en": "It is crooked.",
+   "first": "Nó xiêu vẹo quá.",
+   "firstScore": null,
+   "post": "Nó xiêu vẹo quá.",
+   "postScore": null
+  },
+  "story:w6-boss-outro:2": {
+   "en": "It is yours.",
+   "first": "Nhưng là chữ của ông.",
+   "firstScore": null,
+   "post": "Nhưng là chữ của ông.",
+   "postScore": null
+  },
+  "story:w6-boss-outro:3": {
+   "en": "I've learned it!",
+   "first": "Ta viết được rồi!",
+   "firstScore": null,
+   "post": "Ta học được rồi!",
+   "postScore": null
+  },
+  "story:w6-boss-outro:4": {
+   "en": "Look up. A moon, and a little lopsided.",
+   "first": "Ngẩng lên xem. Trăng kìa, hơi méo một chút.",
+   "firstScore": null,
+   "post": "Ngẩng lên xem. Trăng kìa, hơi méo một tí.",
+   "postScore": null
+  },
+  "story:w6-boss-outro:5": {
+   "en": "Best one yet.",
+   "first": "Trăng đẹp nhất từ trước đến giờ.",
+   "firstScore": null,
+   "post": "Trăng đẹp nhất từ trước đến giờ!",
+   "postScore": null
+  },
+  "story:w6-boss-outro:6": {
+   "en": "Other lands went quiet because of me. I should go and say sorry.",
+   "first": "Còn những miền đất khác cũng lặng im vì ta. Ta phải đi xin lỗi thôi.",
+   "firstScore": null,
+   "post": "Vì ta mà bao miền đất khác cũng lặng im. Ta phải đi xin lỗi thôi.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Other lands have gone quiet because of me. I should go and say sorry.",
+     "text": "Còn những miền đất khác cũng lặng im vì ta. Ta phải đi xin lỗi thôi.",
+     "score": null
+    }
+   ]
+  },
+  "boss:w1:name": {
+   "en": "Rolling stones",
+   "first": "Đá lăn",
+   "firstScore": null,
+   "post": "Đá lăn",
+   "postScore": null
+  },
+  "boss:w1:tell": {
+   "en": "He breathes in, then mumbles a sound.",
+   "first": "Ông hít vào rồi lẩm bẩm một âm.",
+   "firstScore": null,
+   "post": "Ông hít vào rồi lẩm bẩm một âm.",
+   "postScore": null
+  },
+  "boss:w1:twist": {
+   "en": "Zzz... two sounds now... zzz.",
+   "first": "Khò... giờ thì hai âm... khò.",
+   "firstScore": null,
+   "post": "Khò... giờ thì hai âm... khò.",
+   "postScore": null
+  },
+  "boss:w1:finale1": {
+   "en": "Three strokes. The tall one in the middle first.",
+   "first": "Ba nét. Nét cao viết trước.",
+   "firstScore": null,
+   "post": "Ba nét. Nét cao ở giữa viết trước.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Three strokes. The tall one first.",
+     "text": "Ba nét. Nét cao viết trước.",
+     "score": null
+    }
+   ]
+  },
+  "boss:w1:gift": {
+   "en": "Inkstone",
+   "first": "Nghiên mực",
+   "firstScore": null,
+   "post": "Nghiên mực",
+   "postScore": null
+  },
+  "boss:w1:effect": {
+   "en": "Holds a second brushful",
+   "first": "Chứa thêm một lần chấm mực",
+   "firstScore": null,
+   "post": "Giữ được thêm một lượt mực",
+   "postScore": null
+  },
+  "boss:w2:name": {
+   "en": "Shadow guests",
+   "first": "Khách bóng đêm",
+   "firstScore": null,
+   "post": "Những vị khách bóng",
+   "postScore": null
+  },
+  "boss:w2:tell": {
+   "en": "A shadow knocks and a lantern swings up, dark.",
+   "first": "Một chiếc bóng gõ cửa, ngọn đèn lồng đung đưa, tối om.",
+   "firstScore": null,
+   "post": "Một chiếc bóng gõ cửa, ngọn đèn lồng đung đưa, tối om.",
+   "postScore": null
+  },
+  "boss:w2:twist": {
+   "en": "The wind! It blew a word out of every line!",
+   "first": "Gió! Gió thổi bay mỗi câu một chữ rồi!",
+   "firstScore": null,
+   "post": "Gió! Gió thổi bay mỗi câu một chữ rồi!",
+   "postScore": null
+  },
+  "boss:w2:finale1": {
+   "en": "We know both halves already. 女, then 子.",
+   "first": "Hai nửa mình đều biết rồi. 女 trước, 子 sau.",
+   "firstScore": null,
+   "post": "Hai nửa mình đều biết rồi. 女 trước, 子 sau.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Two halves you know already. 女, then 子.",
+     "text": "Hai nửa mình đều biết rồi. 女 trước, 子 sau.",
+     "score": null
+    }
+   ]
+  },
+  "boss:w2:gift": {
+   "en": "Ink stick",
+   "first": "Thỏi mực",
+   "firstScore": null,
+   "post": "Thỏi mực",
+   "postScore": null
+  },
+  "boss:w2:effect": {
+   "en": "Every board starts with a little ink",
+   "first": "Mỗi bàn bắt đầu với một ít mực",
+   "firstScore": null,
+   "post": "Ván nào cũng có sẵn một ít mực",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Every board starts with some ink",
+     "text": "Mỗi bàn bắt đầu với một ít mực",
+     "score": null
+    }
+   ]
+  },
+  "boss:w3:name": {
+   "en": "Flying orders",
+   "first": "Món bay",
+   "firstScore": null,
+   "post": "Gọi món tới tấp",
+   "postScore": null
+  },
+  "boss:w3:tell": {
+   "en": "He bangs the pot and shouts an order.",
+   "first": "Ông gõ nồi và hô to một món.",
+   "firstScore": null,
+   "post": "Bác gõ nồi và hô to một món.",
+   "postScore": null
+  },
+  "boss:w3:twist": {
+   "en": "Write that order down! My head is soup!",
+   "first": "Ghi món đó lại! Đầu ta toàn là canh!",
+   "firstScore": null,
+   "post": "Ghi món lại đi! Đầu ta toàn canh là canh!",
+   "postScore": null
+  },
+  "boss:w3:finale1": {
+   "en": "Tell him what he is!",
+   "first": "Nói cho bác biết bác là gì đi!",
+   "firstScore": null,
+   "post": "Nói cho bác ấy biết bác là con gì đi!",
+   "postScore": null
+  },
+  "boss:w3:gift": {
+   "en": "Endless ladle",
+   "first": "Muôi không cạn",
+   "firstScore": null,
+   "post": "Muôi không cạn",
+   "postScore": null
+  },
+  "boss:w3:effect": {
+   "en": "Every board starts with more ink",
+   "first": "Mỗi bàn bắt đầu với nhiều mực hơn",
+   "firstScore": null,
+   "post": "Ván nào cũng có sẵn nhiều mực hơn",
+   "postScore": null
+  },
+  "boss:w4:name": {
+   "en": "Peek and pounce",
+   "first": "Ló ra rồi vồ",
+   "firstScore": null,
+   "post": "Rình và vồ",
+   "postScore": null
+  },
+  "boss:w4:tell": {
+   "en": "Two eyes open in the dark. A character flashes, then hides.",
+   "first": "Hai con mắt mở ra trong bóng tối. Một chữ loé lên rồi trốn mất.",
+   "firstScore": null,
+   "post": "Hai con mắt mở ra trong bóng tối. Một chữ lóe lên rồi trốn mất.",
+   "postScore": null
+  },
+  "boss:w4:twist": {
+   "en": "Two at a time now, sharp eyes!",
+   "first": "Giờ thì hai chữ một lúc nhé, mấy đôi mắt bé con!",
+   "firstScore": null,
+   "post": "Giờ thì hai chữ một lúc nhé, mấy đứa tinh mắt!",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "Two at a time, little eyes!",
+     "text": "Giờ thì hai chữ một lúc nhé, mấy đôi mắt bé con!",
+     "score": null
+    }
+   ]
+  },
+  "boss:w4:finale1": {
+   "en": "One dot always slips. Write it anyway.",
+   "first": "Lúc nào cũng có một chấm bị lệch. Cứ viết đi.",
+   "firstScore": null,
+   "post": "Lúc nào cũng có một chấm bị lệch. Cứ viết đi.",
+   "postScore": null
+  },
+  "boss:w4:gift": {
+   "en": "Whisker brush",
+   "first": "Bút ria mèo",
+   "firstScore": null,
+   "post": "Bút ria mèo",
+   "postScore": null
+  },
+  "boss:w4:effect": {
+   "en": "Writing from memory gives back more ink",
+   "first": "Viết bằng trí nhớ được trả lại nhiều mực hơn",
+   "firstScore": null,
+   "post": "Nhớ mà viết được thì nhận lại nhiều mực hơn",
+   "postScore": null
+  },
+  "boss:w5:name": {
+   "en": "Departures",
+   "first": "Tàu rời ga",
+   "firstScore": null,
+   "post": "Tàu rời ga",
+   "postScore": null
+  },
+  "boss:w5:tell": {
+   "en": "The signal drops and a train whistles.",
+   "first": "Tín hiệu hạ xuống, tàu hú còi.",
+   "firstScore": null,
+   "post": "Tín hiệu hạ xuống, tàu hú còi.",
+   "postScore": null
+  },
+  "boss:w5:twist": {
+   "en": "Fog on the line! Listen for the way!",
+   "first": "Sương mù trên đường ray! Nghe mà tìm đường!",
+   "firstScore": null,
+   "post": "Sương mù trên đường ray! Nghe mà tìm đường!",
+   "postScore": null
+  },
+  "boss:w5:finale1": {
+   "en": "A small box inside a big one. Close the big one last.",
+   "first": "Khung nhỏ nằm trong khung lớn. Nét đóng khung lớn viết sau cùng.",
+   "firstScore": null,
+   "post": "Khung nhỏ nằm trong khung lớn. Nét đóng khung lớn để viết sau cùng.",
+   "postScore": null
+  },
+  "boss:w5:gift": {
+   "en": "Cloud paper",
+   "first": "Giấy mây",
+   "firstScore": null,
+   "post": "Giấy mây",
+   "postScore": null
+  },
+  "boss:w5:effect": {
+   "en": "One sheet, for the moon",
+   "first": "Một tờ duy nhất, dành cho mặt trăng",
+   "firstScore": null,
+   "post": "Một tờ duy nhất, dành cho mặt trăng",
+   "postScore": null
+  },
+  "boss:w6:name": {
+   "en": "The white sleeve",
+   "first": "Chiếc khăn lau",
+   "firstScore": null,
+   "post": "Tay áo trắng",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "The eraser",
+     "text": "Chiếc khăn lau",
+     "score": null
+    }
+   ]
+  },
+  "boss:w6:tell": {
+   "en": "He lifts a sleeve and one stroke disappears.",
+   "first": "Ông phất tay áo trắng, một nét biến mất.",
+   "firstScore": null,
+   "post": "Ông phất tay áo, một nét biến mất.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "He lifts a white sleeve and one stroke disappears.",
+     "text": "Ông phất tay áo trắng, một nét biến mất.",
+     "score": null
+    }
+   ]
+  },
+  "boss:w6:twist": {
+   "en": "Then whole words. Let us see what you have left.",
+   "first": "Vậy thì xóa cả chữ. Để xem con còn lại gì.",
+   "firstScore": null,
+   "post": "Vậy thì xóa cả chữ. Để xem cháu còn lại gì.",
+   "postScore": null
+  },
+  "boss:w6:finale1": {
+   "en": "I don't know how. Look, my hand shakes.",
+   "first": "Ta không viết được. Nhìn xem, tay ta run.",
+   "firstScore": null,
+   "post": "Ta không biết viết. Nhìn xem, tay ta run.",
+   "postScore": null,
+   "revisions": [
+    {
+     "en": "I can't. Look, my hand shakes.",
+     "text": "Ta không viết được. Nhìn xem, tay ta run.",
+     "score": null
+    }
+   ]
+  },
+  "boss:w6:finale2": {
+   "en": "Mine too. Let's write it together.",
+   "first": "Tay cháu cũng run. Mình viết cùng nhau nhé.",
+   "firstScore": null,
+   "post": "Tay cháu cũng run. Mình viết cùng nhau nhé.",
    "postScore": null
   }
  },

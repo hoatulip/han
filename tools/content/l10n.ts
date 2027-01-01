@@ -9,7 +9,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { getGlyph, getSentence, getWord, glyphs, grammar, joinNote, sentenceText, sentences, words, worlds } from '../../src/content/index';
+import { cast, getGlyph, getSentence, getWord, glyphs, grammar, joinNote, sentenceText, sentences, storyBeats, bossSpec, words, worlds } from '../../src/content/index';
 import type { L10n } from '../../src/contract/types';
 
 export interface Line {
@@ -36,6 +36,14 @@ export function strings(): Map<string, L10n> {
   for (const w of words) put(`word:${w.id}`, w.meaning);
   for (const s of sentences) put(`sentence:${sentenceText(s)}`, s.meaning);
   for (const g of grammar) for (const f of ['title', 'explain'] as const) put(`grammar:${g.id}:${f}`, g[f]);
+  for (const c of cast) put(`cast:${c.id}`, c.name);
+  for (const b of storyBeats) b.lines.forEach((l, i) => put(`story:${b.id}:${i + 1}`, l.text));
+  for (const w of worlds) {
+    const b = bossSpec(w.id);
+    put(`boss:${w.id}:name`, b.pattern.name); put(`boss:${w.id}:tell`, b.pattern.tell); put(`boss:${w.id}:twist`, b.twist.line.text);
+    b.finale.lines.forEach((l, i) => put(`boss:${w.id}:finale${i + 1}`, l.text));
+    if (b.gift) { put(`boss:${w.id}:gift`, b.gift.name); put(`boss:${w.id}:effect`, b.gift.effect); }
+  }
   return m;
 }
 
@@ -46,6 +54,10 @@ export function screens(): Map<string, { keys: string[]; text: string }> {
     m.set(id, { keys, text: keys.map((k) => `${zh(k)}\n    en ${all.get(k)!.en}\n    vi ${all.get(k)!.vi}`).join('\n') });
   for (const w of worlds) {
     build(w.id, (['name', 'domain', 'blurb', 'guardian'] as const).map((f) => `world:${w.id}:${f}`), (k) => k);
+    // The whole chapter in playing order, with who speaks: the only way to hear whether the voices and the pronouns hold.
+    const who = new Map(storyBeats.flatMap((b) => b.lines.map((l, i) => [`story:${b.id}:${i + 1}`, `${b.when} ${l.who}${l.zh ? ` ${sentenceText(getSentence(l.zh))}` : ''}`] as const)));
+    const keys = [...all.keys()], beats = keys.filter((k) => k.startsWith(`story:${w.id}-`)), at = beats.findIndex((k) => k.includes('boss-outro'));
+    build(`${w.id}-story`, [...beats.slice(0, at), ...keys.filter((k) => k.startsWith(`boss:${w.id}:`)), ...beats.slice(at)], (k) => who.get(k) ?? k);
     for (const l of w.levels) if (l.kind === 'lesson') {
       const gram = [...new Set(l.sentences.map((s) => getSentence(s).grammar))];
       build(l.id, [

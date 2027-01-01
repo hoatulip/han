@@ -62,6 +62,15 @@ export function joinNote(id: string): L10n | undefined {
   return { en: `${s.id} gave the sound long ago. You can no longer hear it.`, vi: `${s.id} từng chỉ âm từ rất lâu. Nay không còn nghe ra nữa.` };
 }
 
+/** Names for the speech box. Guardians are named by getWorld(id).guardian, see speakerName. */
+export const cast = storyData.cast as { id: string; name: L10n }[];
+/** Who is speaking in this world: a cast member, a guardian (at home or visiting), or a character by its own id. */
+export const speakerName = (who: string, world: WorldId): L10n => {
+  const guest = /^guardian(?:-(w[1-6]))?$/.exec(who);
+  if (guest) return getWorld((guest[1] ?? world) as WorldId).guardian;
+  return cast.find((c) => c.id === who)?.name ?? { en: who, vi: who };
+};
+
 /** Story beats and guardian fights. See docs/STORY.md. */
 export const storyBeats = storyData.beats as unknown as StoryBeat[];
 export const beatAt = (world: WorldId, when: StoryBeat['when']) => storyBeats.find((b) => b.world === world && b.when === when);
