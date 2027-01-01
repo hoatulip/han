@@ -1,0 +1,200 @@
+{
+ "cast": [
+  {"id": "mo", "name": {"en": "Mo", "vi": "Mặc"}},
+  {"id": "dot", "name": {"en": "Dot", "vi": "Chấm"}},
+  {"id": "jing", "name": {"en": "Jing", "vi": "Tịnh"}},
+  {"id": "bai", "name": {"en": "Master Bai", "vi": "Bạch tiên sinh"}},
+  {"id": "weaver", "name": {"en": "The Moon Weaver", "vi": "Bà Dệt Trăng"}}
+ ],
+ "beats": [
+  {"id": "w1-arrive", "world": "w1", "when": "arrive", "lines": [
+    {"who": "dot", "text": {"en": "Mo! Every page in the house went white last night.", "vi": "Mặc ơi! Đêm qua mọi trang giấy trong nhà đều trắng trơn."}},
+    {"who": "mo", "text": {"en": "The valley too. Look, the mountain has lost its colour.", "vi": "Cả thung lũng nữa. Nhìn kìa, ngọn núi phai hết màu rồi."}},
+    {"who": "bai", "text": {"en": "So many crooked strokes. I will make it all clean.", "vi": "Bao nhiêu nét xiêu vẹo. Ta sẽ làm cho tất cả sạch sẽ."}},
+    {"who": "dot", "text": {"en": "The Blank takes what nobody remembers. So let's remember!", "vi": "Màn Trắng lấy đi những gì không ai còn nhớ. Vậy thì mình nhớ lại thôi!"}}
+  ]},
+  {"id": "w1-after-l1", "world": "w1", "when": "after:w1-l1", "lines": [
+    {"who": "dot", "text": {"en": "When characters fade, they fall apart. Push the halves together!", "vi": "Chữ phai thì rã ra từng mảnh. Đẩy hai nửa lại với nhau đi!"}},
+    {"who": "mo", "text": {"en": "Sun beside moon. I blotted that one once.", "vi": "Mặt trời cạnh mặt trăng. Chữ này mình từng làm nhòe một lần."}}
+  ]},
+  {"id": "w1-after-l2", "world": "w1", "when": "after:w1-l2", "lines": [
+    {"who": "mo", "text": {"en": "I shouted at the mountain. It only snored.", "vi": "Mình hét gọi ngọn núi. Núi chỉ ngáy thôi."}},
+    {"who": "dot", "text": {"en": "Small person, big mouth!", "vi": "Người thì nhỏ, miệng thì to!"}, "zh": "w1-s02"}
+  ]},
+  {"id": "w1-after-b1", "world": "w1", "when": "after:w1-b1", "lines": [
+    {"who": "bai", "text": {"en": "That stroke shakes. Shall I wash it away for you?", "vi": "Nét kia run rồi. Để ta rửa đi giúp nhé?"}},
+    {"who": "mo", "text": {"en": "No! I wrote it from memory.", "vi": "Đừng! Chữ này cháu viết bằng trí nhớ mà."}},
+    {"who": "bai", "text": {"en": "It will not come off. How odd.", "vi": "Nó không phai. Lạ thật."}}
+  ]},
+  {"id": "w1-boss-intro", "world": "w1", "when": "boss-intro", "lines": [
+    {"who": "guardian", "text": {"en": "Zzz... who am I... zzz.", "vi": "Khò... ta là ai... khò."}},
+    {"who": "dot", "text": {"en": "Grandpa Moss is a mountain, but his 山 was washed away.", "vi": "Ông Rêu là núi, nhưng chữ 山 của ông bị rửa mất rồi."}},
+    {"who": "mo", "text": {"en": "He mumbles in his sleep. Listen, then catch the right stone.", "vi": "Ông nói mớ đấy. Nghe kỹ rồi bắt đúng hòn đá nhé."}}
+  ]},
+  {"id": "w1-boss-outro", "world": "w1", "when": "boss-outro", "lines": [
+    {"who": "guardian", "text": {"en": "Ah! A mountain. I was having such a flat dream.", "vi": "À! Ta là núi. Ta vừa mơ một giấc mơ phẳng lì."}},
+    {"who": "guardian", "text": {"en": "Take my inkstone. It holds enough for something big.", "vi": "Cầm lấy nghiên mực của ta. Nó chứa đủ mực cho một chữ thật to."}},
+    {"who": "mo", "text": {"en": "A stone, but no ink to grind on it.", "vi": "Có nghiên rồi, mà chưa có mực để mài."}},
+    {"who": "guardian", "text": {"en": "Auntie Ember makes ink from lamp soot. Follow the lanterns.", "vi": "Dì Đốm Lửa làm mực từ muội đèn. Cứ đi theo ánh đèn lồng."}}
+  ]},
+  {"id": "w2-arrive", "world": "w2", "when": "arrive", "lines": [
+    {"who": "dot", "text": {"en": "Lantern Village! Why is nobody saying hello?", "vi": "Làng Đèn Lồng! Sao chẳng ai chào ai thế?"}},
+    {"who": "jing", "text": {"en": "Because I tidied up. Names are so messy.", "vi": "Vì tớ dọn rồi. Tên với tuổi, bừa bộn lắm."}},
+    {"who": "mo", "text": {"en": "Who are you?", "vi": "Cậu là ai?"}},
+    {"who": "jing", "text": {"en": "Jing. Master Bai's student. I have never made a mistake.", "vi": "Tịnh. Học trò của Bạch tiên sinh. Tớ chưa viết sai bao giờ."}}
+  ]},
+  {"id": "w2-after-l1", "world": "w2", "when": "after:w2-l1", "lines": [
+    {"who": "dot", "text": {"en": "Say hello to everyone. Somebody will remember the answer.", "vi": "Chào hết mọi người đi. Thế nào cũng có người nhớ cách đáp lại."}, "zh": "w2-s01"}
+  ]},
+  {"id": "w2-after-l2", "world": "w2", "when": "after:w2-l2", "lines": [
+    {"who": "jing", "text": {"en": "Your 妈 leans to the left.", "vi": "Chữ 妈 của cậu nghiêng sang trái kìa."}},
+    {"who": "mo", "text": {"en": "So does my mum, when she laughs.", "vi": "Mẹ tớ lúc cười cũng nghiêng thế."}}
+  ]},
+  {"id": "w2-after-b1", "world": "w2", "when": "after:w2-b1", "lines": [
+    {"who": "jing", "text": {"en": "Why do you keep the bad ones?", "vi": "Sao cậu giữ lại mấy chữ xấu làm gì?"}},
+    {"who": "mo", "text": {"en": "They show me how far I have walked.", "vi": "Để tớ biết mình đã đi được bao xa."}}
+  ]},
+  {"id": "w2-boss-intro", "world": "w2", "when": "boss-intro", "lines": [
+    {"who": "guardian", "text": {"en": "Shadows, only shadows. Who is at my door?", "vi": "Toàn là bóng. Ai đứng ngoài cửa đấy?"}},
+    {"who": "dot", "text": {"en": "She cannot greet anyone. Her 好 is gone.", "vi": "Dì không chào ai được nữa. Chữ 好 của dì mất rồi."}},
+    {"who": "mo", "text": {"en": "Then we introduce them. One sentence, one lantern.", "vi": "Vậy mình giới thiệu từng người. Mỗi câu thắp một ngọn đèn."}}
+  ]},
+  {"id": "w2-boss-outro", "world": "w2", "when": "boss-outro", "lines": [
+    {"who": "guardian", "text": {"en": "Hello, everyone! Oh, how I missed saying that.", "vi": "Chào cả nhà! Ôi, lâu lắm rồi dì mới được nói câu này."}, "zh": "w2-s10"},
+    {"who": "jing", "text": {"en": "She said hello to me too.", "vi": "Dì ấy chào cả tớ nữa."}},
+    {"who": "guardian", "text": {"en": "An ink stick for you, pressed from forty years of lamp soot.", "vi": "Tặng cháu thỏi mực, ép từ muội đèn suốt bốn mươi năm."}},
+    {"who": "guardian", "text": {"en": "Ink needs clean water. Captain Ladle guards the last spring, at the Night Market.", "vi": "Mài mực phải có nước sạch. Thuyền trưởng Muôi giữ mạch nước cuối cùng ở Chợ Đêm."}}
+  ]},
+  {"id": "w3-arrive", "world": "w3", "when": "arrive", "lines": [
+    {"who": "dot", "text": {"en": "I smell dumplings!", "vi": "Mình ngửi thấy mùi sủi cảo!"}},
+    {"who": "mo", "text": {"en": "But every sign is white. Nobody can order.", "vi": "Nhưng biển hiệu trắng hết. Chẳng ai gọi món được."}},
+    {"who": "jing", "text": {"en": "No signs, no mistakes. Master Bai is pleased.", "vi": "Không có biển thì không có lỗi. Bạch tiên sinh hài lòng lắm."}},
+    {"who": "dot", "text": {"en": "Is he happy, though?", "vi": "Nhưng ông ấy có vui không?"}},
+    {"who": "jing", "text": {"en": "He is... neat.", "vi": "Ông ấy... gọn gàng."}}
+  ]},
+  {"id": "w3-after-l1", "world": "w3", "when": "after:w3-l1", "lines": [
+    {"who": "dot", "text": {"en": "One is big, one is small. The big one is mine.", "vi": "Một cái to, một cái nhỏ. Cái to của mình nhé."}, "zh": "w3-s03"}
+  ]},
+  {"id": "w3-after-l2", "world": "w3", "when": "after:w3-l2", "lines": [
+    {"who": "mo", "text": {"en": "Do you want some?", "vi": "Cậu có ăn không?"}, "zh": "w3-s12"},
+    {"who": "jing", "text": {"en": "I might get soup on my sleeve.", "vi": "Nhỡ canh dây ra tay áo thì sao."}},
+    {"who": "dot", "text": {"en": "That is what sleeves are for.", "vi": "Tay áo sinh ra để thế mà."}}
+  ]},
+  {"id": "w3-after-b1", "world": "w3", "when": "after:w3-b1", "lines": [
+    {"who": "bai", "text": {"en": "You have a gift, Mo. Stop blotting and I will teach you.", "vi": "Con có năng khiếu đấy, Mặc. Thôi làm nhòe đi, ta sẽ dạy cho."}},
+    {"who": "mo", "text": {"en": "Do you still write?", "vi": "Ông còn viết không ạ?"}},
+    {"who": "bai", "text": {"en": "I have not risked it for years.", "vi": "Nhiều năm rồi ta không dám."}}
+  ]},
+  {"id": "w3-boss-intro", "world": "w3", "when": "boss-intro", "lines": [
+    {"who": "guardian", "text": {"en": "Soup! Who wants soup? And what AM I?", "vi": "Canh đây! Ai ăn canh? Mà ta là con gì ấy nhỉ?"}},
+    {"who": "dot", "text": {"en": "He is a carp, and he has forgotten. His 鱼 is gone.", "vi": "Bác ấy là cá chép mà quên mất rồi. Chữ 鱼 bay mất tiêu."}},
+    {"who": "mo", "text": {"en": "He shouts the orders. Hand over the right bowl.", "vi": "Bác hô món nào, mình đưa đúng bát ấy."}}
+  ]},
+  {"id": "w3-boss-outro", "world": "w3", "when": "boss-outro", "lines": [
+    {"who": "guardian", "text": {"en": "A fish! I am a fish! And I have been selling fish soup?", "vi": "Cá! Ta là cá! Thế mà ta đi bán canh cá à?"}},
+    {"who": "guardian", "text": {"en": "Vegetable soup from tonight. Take my ladle, its water never runs dry.", "vi": "Từ nay chỉ bán canh rau. Cầm lấy cái muôi này, nước trong đó không bao giờ cạn."}},
+    {"who": "dot", "text": {"en": "Mo, your brush! It split in the steam.", "vi": "Mặc ơi, cây bút! Hơi nóng làm nó toè ra rồi."}},
+    {"who": "guardian", "text": {"en": "Granny Tabby mends brushes, in the Whisker Woods. Mind her eyes.", "vi": "Bà Mướp ở Rừng Ria Vểnh biết chữa bút. Coi chừng đôi mắt của bà."}}
+  ]},
+  {"id": "w4-arrive", "world": "w4", "when": "arrive", "lines": [
+    {"who": "guardian", "text": {"en": "One child. One otter. One... what are you?", "vi": "Một đứa trẻ. Một con rái cá. Một... cháu là gì thế?"}},
+    {"who": "jing", "text": {"en": "Perfectly clean.", "vi": "Cháu hoàn toàn sạch sẽ."}},
+    {"who": "mo", "text": {"en": "My brush wobbles now. I will manage.", "vi": "Bút của tớ giờ lung lay rồi. Không sao, tớ viết được."}},
+    {"who": "dot", "text": {"en": "You always wobbled!", "vi": "Trước giờ cậu vẫn lung lay mà!"}}
+  ]},
+  {"id": "w4-after-l1", "world": "w4", "when": "after:w4-l1", "lines": [
+    {"who": "dot", "text": {"en": "The horse wants water. Good thing we have a ladle.", "vi": "Ngựa muốn uống nước. May mà mình có cái muôi."}, "zh": "w4-s03"}
+  ]},
+  {"id": "w4-after-l2", "world": "w4", "when": "after:w4-l2", "lines": [
+    {"who": "jing", "text": {"en": "Your hands are covered in ink. Mine never were.", "vi": "Tay cậu dính đầy mực. Tay tớ thì chưa bao giờ."}},
+    {"who": "mo", "text": {"en": "Here. Hold the brush a minute.", "vi": "Này. Cầm bút một lát đi."}}
+  ]},
+  {"id": "w4-after-b1", "world": "w4", "when": "after:w4-b1", "lines": [
+    {"who": "jing", "text": {"en": "I wrote 心. One dot slipped, so I hid it.", "vi": "Tớ viết chữ 心. Một chấm bị lệch nên tớ giấu đi."}},
+    {"who": "mo", "text": {"en": "Show me. Oh! It looks alive.", "vi": "Cho tớ xem nào. Ồ! Trông nó như đang đập ấy."}},
+    {"who": "jing", "text": {"en": "Do not tell Master Bai.", "vi": "Đừng kể với Bạch tiên sinh nhé."}}
+  ]},
+  {"id": "w4-boss-intro", "world": "w4", "when": "boss-intro", "lines": [
+    {"who": "guardian", "text": {"en": "Paws! Tails! Out of my woods, all of you!", "vi": "Móng! Đuôi! Ra khỏi rừng của ta hết!"}},
+    {"who": "dot", "text": {"en": "She was the kindest cat in the woods. Her 心 is gone.", "vi": "Bà từng là cô mèo hiền nhất rừng. Chữ 心 của bà mất rồi."}},
+    {"who": "mo", "text": {"en": "Things peek out and hide. Remember what you saw.", "vi": "Chữ ló ra rồi trốn mất. Nhớ kỹ cái mình vừa thấy nhé."}}
+  ]},
+  {"id": "w4-boss-outro", "world": "w4", "when": "boss-outro", "lines": [
+    {"who": "guardian", "text": {"en": "Oh, kittens. Was I horrible?", "vi": "Ôi, mấy đứa mèo con. Lúc nãy bà dữ lắm hả?"}},
+    {"who": "guardian", "text": {"en": "One of my whiskers for your brush. It bends and never breaks.", "vi": "Cho cháu một sợi ria để chữa bút. Nó chỉ uốn cong chứ không gãy."}},
+    {"who": "jing", "text": {"en": "I am coming with you. Somebody must watch your strokes.", "vi": "Tớ đi cùng cậu. Phải có người trông mấy nét bút của cậu chứ."}},
+    {"who": "guardian", "text": {"en": "You still need paper. Only the cloud makers have any left. Catch the train.", "vi": "Còn thiếu giấy nữa. Chỉ những người làm mây là còn giấy. Lên tàu đi các cháu."}}
+  ]},
+  {"id": "w5-arrive", "world": "w5", "when": "arrive", "lines": [
+    {"who": "dot", "text": {"en": "A station in the sky. I am an otter. I do not like this.", "vi": "Nhà ga ở trên trời. Mình là rái cá mà. Mình không thích thế này."}},
+    {"who": "mo", "text": {"en": "Trains leave, but no train ever comes back.", "vi": "Tàu cứ đi, mà chẳng chuyến nào quay về."}},
+    {"who": "jing", "text": {"en": "Master Bai came this way. He took all the paper.", "vi": "Bạch tiên sinh đã qua đây. Ông ấy lấy hết giấy rồi."}}
+  ]},
+  {"id": "w5-after-l1", "world": "w5", "when": "after:w5-l1", "lines": [
+    {"who": "dot", "text": {"en": "Everyone on board!", "vi": "Mọi người lên tàu nào!"}, "zh": "w5-s06"},
+    {"who": "jing", "text": {"en": "In what order?", "vi": "Lên theo thứ tự nào?"}}
+  ]},
+  {"id": "w5-after-l2", "world": "w5", "when": "after:w5-l2", "lines": [
+    {"who": "dot", "text": {"en": "I'm not going, you go.", "vi": "Mình không đi đâu, cậu đi đi."}, "zh": "w5-s12"},
+    {"who": "mo", "text": {"en": "All of us, or none of us.", "vi": "Đi thì đi cả, không thì thôi."}}
+  ]},
+  {"id": "w5-after-b1", "world": "w5", "when": "after:w5-b1", "lines": [
+    {"who": "bai", "text": {"en": "Jing. There is ink on your hand.", "vi": "Tịnh. Tay con dính mực kìa."}},
+    {"who": "jing", "text": {"en": "Yes, Master. I like it there.", "vi": "Vâng, thưa thầy. Con thích thế."}},
+    {"who": "bai", "text": {"en": "Then I have no student left.", "vi": "Vậy là ta chẳng còn học trò nào nữa."}}
+  ]},
+  {"id": "w5-boss-intro", "world": "w5", "when": "boss-intro", "lines": [
+    {"who": "guardian", "text": {"en": "Departing! Departing! Nobody ever returns!", "vi": "Tàu chạy! Tàu chạy! Chẳng ai quay về bao giờ!"}},
+    {"who": "dot", "text": {"en": "The Stationmaster has lost 回, to go back.", "vi": "Trưởng ga mất chữ 回, nghĩa là quay về."}},
+    {"who": "mo", "text": {"en": "The train goes where our sentence says. Careful!", "vi": "Câu mình xếp nói đi đâu, tàu chạy đến đó. Cẩn thận nhé!"}}
+  ]},
+  {"id": "w5-boss-outro", "world": "w5", "when": "boss-outro", "lines": [
+    {"who": "guardian", "text": {"en": "We are going home! All trains are coming home!", "vi": "Về nhà thôi! Tàu đều đang về nhà cả rồi!"}, "zh": "w5-s15"},
+    {"who": "guardian", "text": {"en": "I hid one sheet of cloud paper. Only one, so please, no...", "vi": "Tôi giấu được một tờ giấy mây. Chỉ một tờ thôi, nên xin đừng..."}},
+    {"who": "mo", "text": {"en": "Mistakes? I will make a few.", "vi": "Viết sai ạ? Chắc cháu sẽ sai vài nét."}},
+    {"who": "jing", "text": {"en": "The last train goes to the Moon Festival. He is there.", "vi": "Chuyến cuối đi đến Hội Trăng Rằm. Ông ấy ở đó."}}
+  ]},
+  {"id": "w6-arrive", "world": "w6", "when": "arrive", "lines": [
+    {"who": "weaver", "text": {"en": "I have no light to weave. He washed the moon off the sky.", "vi": "Ta chẳng còn ánh sáng mà dệt. Ông ấy đã rửa mất mặt trăng trên trời."}},
+    {"who": "jing", "text": {"en": "It was his own moon. He wrote it for the first festival, and one stroke shook.", "vi": "Trăng đó do chính ông ấy viết cho hội trăng đầu tiên. Có một nét bị run."}},
+    {"who": "dot", "text": {"en": "Did people laugh?", "vi": "Mọi người có cười không?"}},
+    {"who": "jing", "text": {"en": "Nobody even noticed. He never forgave himself.", "vi": "Chẳng ai để ý cả. Chỉ có ông ấy không tha thứ cho mình."}}
+  ]},
+  {"id": "w6-after-l2", "world": "w6", "when": "after:w6-l2", "lines": [
+    {"who": "dot", "text": {"en": "It's very windy today. Hold my tail!", "vi": "Hôm nay gió to quá. Giữ đuôi mình với!"}, "zh": "w6-s08"}
+  ]},
+  {"id": "w6-after-l3", "world": "w6", "when": "after:w6-l3", "lines": [
+    {"who": "jing", "text": {"en": "I miss home.", "vi": "Tớ nhớ nhà rồi."}, "zh": "w6-s18"},
+    {"who": "mo", "text": {"en": "After this. All of us.", "vi": "Xong việc này đã. Rồi mình cùng về."}}
+  ]},
+  {"id": "w6-after-b1", "world": "w6", "when": "after:w6-b1", "lines": [
+    {"who": "guardian-w1", "text": {"en": "We came to help. A mountain does not walk quickly.", "vi": "Mọi người đến giúp đây. Núi thì đi không nhanh được."}},
+    {"who": "guardian-w3", "text": {"en": "I brought soup. Vegetable.", "vi": "Ta mang canh đến. Canh rau."}}
+  ]},
+  {"id": "w6-boss-intro", "world": "w6", "when": "boss-intro", "lines": [
+    {"who": "bai", "text": {"en": "One sheet of paper, and a child full of blots.", "vi": "Một tờ giấy, và một đứa trẻ đầy vết mực."}},
+    {"who": "mo", "text": {"en": "We came to write the moon back.", "vi": "Chúng cháu đến để viết lại mặt trăng."}},
+    {"who": "bai", "text": {"en": "Then I will wipe away every stroke that shakes.", "vi": "Vậy thì nét nào run, ta xóa nét đó."}},
+    {"who": "jing", "text": {"en": "He takes one stroke at a time. Put it back, Mo!", "vi": "Ông ấy xóa từng nét một. Viết bù lại đi, Mặc!"}}
+  ]},
+  {"id": "w6-boss-outro", "world": "w6", "when": "boss-outro", "lines": [
+    {"who": "bai", "text": {"en": "It is crooked.", "vi": "Nó xiêu vẹo quá."}},
+    {"who": "mo", "text": {"en": "It is yours.", "vi": "Nhưng là chữ của ông."}},
+    {"who": "bai", "text": {"en": "I've learned it!", "vi": "Ta viết được rồi!"}, "zh": "w6-s23"},
+    {"who": "weaver", "text": {"en": "Look up. A moon, and a little lopsided.", "vi": "Ngẩng lên xem. Trăng kìa, hơi méo một chút."}},
+    {"who": "dot", "text": {"en": "Best one yet.", "vi": "Trăng đẹp nhất từ trước đến giờ."}},
+    {"who": "bai", "text": {"en": "Other lands have gone quiet because of me. I should go and say sorry.", "vi": "Còn những miền đất khác cũng lặng im vì ta. Ta phải đi xin lỗi thôi."}}
+  ]}
+ ],
+ "bosses": [
+  {"world": "w1", "who": "guardian", "bleached": "山", "pattern": {"name": {"en": "Rolling stones", "vi": "Đá lăn"}, "tell": {"en": "He breathes in, then mumbles a sound.", "vi": "Ông hít vào rồi lẩm bẩm một âm."}, "task": "hear-glyph", "beats": 4}, "twist": {"task": "hear-word", "beats": 3, "line": {"who": "guardian", "text": {"en": "Zzz... two sounds now... zzz.", "vi": "Khò... giờ thì hai âm... khò."}}}, "finale": {"glyph": "山", "lines": [{"who": "mo", "text": {"en": "Three strokes. The tall one first.", "vi": "Ba nét. Nét cao viết trước."}}]}, "gift": {"id": "inkstone", "name": {"en": "Inkstone", "vi": "Nghiên mực"}, "effect": {"en": "Holds a second brushful", "vi": "Chứa thêm một lần chấm mực"}}},
+  {"world": "w2", "who": "guardian", "bleached": "好", "pattern": {"name": {"en": "Shadow guests", "vi": "Khách bóng đêm"}, "tell": {"en": "A shadow knocks and a lantern swings up, dark.", "vi": "Một chiếc bóng gõ cửa, ngọn đèn lồng đung đưa, tối om."}, "task": "build", "beats": 4}, "twist": {"task": "gap", "beats": 3, "line": {"who": "guardian", "text": {"en": "The wind! It blew a word out of every line!", "vi": "Gió! Gió thổi bay mỗi câu một chữ rồi!"}}}, "finale": {"glyph": "好", "lines": [{"who": "mo", "text": {"en": "Two halves you know already. 女, then 子.", "vi": "Hai nửa mình đều biết rồi. 女 trước, 子 sau."}}]}, "gift": {"id": "inkstick", "name": {"en": "Ink stick", "vi": "Thỏi mực"}, "effect": {"en": "Every board starts with some ink", "vi": "Mỗi bàn bắt đầu với một ít mực"}}},
+  {"world": "w3", "who": "guardian", "bleached": "鱼", "pattern": {"name": {"en": "Flying orders", "vi": "Món bay"}, "tell": {"en": "He bangs the pot and shouts an order.", "vi": "Ông gõ nồi và hô to một món."}, "task": "hear-sentence", "beats": 4}, "twist": {"task": "build-by-ear", "beats": 3, "line": {"who": "guardian", "text": {"en": "Write that order down! My head is soup!", "vi": "Ghi món đó lại! Đầu ta toàn là canh!"}}}, "finale": {"glyph": "鱼", "lines": [{"who": "dot", "text": {"en": "Tell him what he is!", "vi": "Nói cho bác biết bác là gì đi!"}}]}, "gift": {"id": "ladle", "name": {"en": "Endless ladle", "vi": "Muôi không cạn"}, "effect": {"en": "Every board starts with more ink", "vi": "Mỗi bàn bắt đầu với nhiều mực hơn"}}},
+  {"world": "w4", "who": "guardian", "bleached": "心", "pattern": {"name": {"en": "Peek and pounce", "vi": "Ló ra rồi vồ"}, "tell": {"en": "Two eyes open in the dark. A character flashes, then hides.", "vi": "Hai con mắt mở ra trong bóng tối. Một chữ loé lên rồi trốn mất."}, "task": "peek", "beats": 4}, "twist": {"task": "peek-pair", "beats": 3, "line": {"who": "guardian", "text": {"en": "Two at a time, little eyes!", "vi": "Giờ thì hai chữ một lúc nhé, mấy đôi mắt bé con!"}}}, "finale": {"glyph": "心", "lines": [{"who": "jing", "text": {"en": "One dot always slips. Write it anyway.", "vi": "Lúc nào cũng có một chấm bị lệch. Cứ viết đi."}}]}, "gift": {"id": "whisker", "name": {"en": "Whisker brush", "vi": "Bút ria mèo"}, "effect": {"en": "Writing from memory gives back more ink", "vi": "Viết bằng trí nhớ được trả lại nhiều mực hơn"}}},
+  {"world": "w5", "who": "guardian", "bleached": "回", "pattern": {"name": {"en": "Departures", "vi": "Tàu rời ga"}, "tell": {"en": "The signal drops and a train whistles.", "vi": "Tín hiệu hạ xuống, tàu hú còi."}, "task": "build", "beats": 4}, "twist": {"task": "build-by-ear", "beats": 3, "line": {"who": "guardian", "text": {"en": "Fog on the line! Listen for the way!", "vi": "Sương mù trên đường ray! Nghe mà tìm đường!"}}}, "finale": {"glyph": "回", "lines": [{"who": "mo", "text": {"en": "A small box inside a big one. Close the big one last.", "vi": "Khung nhỏ nằm trong khung lớn. Nét đóng khung lớn viết sau cùng."}}]}, "gift": {"id": "paper", "name": {"en": "Cloud paper", "vi": "Giấy mây"}, "effect": {"en": "One sheet, for the moon", "vi": "Một tờ duy nhất, dành cho mặt trăng"}}},
+  {"world": "w6", "who": "bai", "bleached": "月", "pattern": {"name": {"en": "The eraser", "vi": "Chiếc khăn lau"}, "tell": {"en": "He lifts a white sleeve and one stroke disappears.", "vi": "Ông phất tay áo trắng, một nét biến mất."}, "task": "missing", "beats": 4}, "twist": {"task": "reunion", "beats": 3, "line": {"who": "bai", "text": {"en": "Then whole words. Let us see what you have left.", "vi": "Vậy thì xóa cả chữ. Để xem con còn lại gì."}}}, "finale": {"glyph": "会", "lines": [{"who": "bai", "text": {"en": "I can't. Look, my hand shakes.", "vi": "Ta không viết được. Nhìn xem, tay ta run."}, "zh": "w6-s24"}, {"who": "mo", "text": {"en": "Mine too. Let's write it together.", "vi": "Tay cháu cũng run. Mình viết cùng nhau nhé."}}], "frame": "w6-s23"}}
+ ],
+ "newSentences": [
+  {"id": "w6-s24", "tokens": ["我", "不", "会"], "end": "。", "pinyin": "Wǒ bú huì.", "meaning": {"en": "I can't. I don't know how.", "vi": "Tôi không biết làm."}, "world": "w6", "lesson": 3}
+ ]
+}
