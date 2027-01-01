@@ -1,5 +1,129 @@
 [
  {
+  "id": "山",
+  "pinyin": "shān",
+  "meaning": {
+   "en": "mountain",
+   "vi": "núi"
+  },
+  "glyphs": [
+   "山"
+  ],
+  "world": "w1",
+  "lesson": 1
+ },
+ {
+  "id": "水",
+  "pinyin": "shuǐ",
+  "meaning": {
+   "en": "water",
+   "vi": "nước"
+  },
+  "glyphs": [
+   "水"
+  ],
+  "world": "w1",
+  "lesson": 1
+ },
+ {
+  "id": "山水",
+  "pinyin": "shān shuǐ",
+  "meaning": {
+   "en": "landscape; mountains and rivers",
+   "vi": "phong cảnh non nước"
+  },
+  "hanViet": "sơn thủy",
+  "glyphs": [
+   "山",
+   "水"
+  ],
+  "world": "w1",
+  "lesson": 1
+ },
+ {
+  "id": "日月",
+  "pinyin": "rì yuè",
+  "meaning": {
+   "en": "sun and moon",
+   "vi": "mặt trời và mặt trăng"
+  },
+  "hanViet": "nhật nguyệt",
+  "glyphs": [
+   "日",
+   "月"
+  ],
+  "world": "w1",
+  "lesson": 1
+ },
+ {
+  "id": "人",
+  "pinyin": "rén",
+  "meaning": {
+   "en": "person; people",
+   "vi": "người"
+  },
+  "glyphs": [
+   "人"
+  ],
+  "world": "w1",
+  "lesson": 2
+ },
+ {
+  "id": "大",
+  "pinyin": "dà",
+  "meaning": {
+   "en": "big",
+   "vi": "to, lớn"
+  },
+  "glyphs": [
+   "大"
+  ],
+  "world": "w1",
+  "lesson": 2
+ },
+ {
+  "id": "小",
+  "pinyin": "xiǎo",
+  "meaning": {
+   "en": "small",
+   "vi": "nhỏ, bé"
+  },
+  "glyphs": [
+   "小"
+  ],
+  "world": "w1",
+  "lesson": 2
+ },
+ {
+  "id": "大人",
+  "pinyin": "dà ren",
+  "meaning": {
+   "en": "grown-up, adult",
+   "vi": "người lớn"
+  },
+  "glyphs": [
+   "大",
+   "人"
+  ],
+  "world": "w1",
+  "lesson": 2
+ },
+ {
+  "id": "人口",
+  "pinyin": "rén kǒu",
+  "meaning": {
+   "en": "population",
+   "vi": "dân số"
+  },
+  "hanViet": "nhân khẩu",
+  "glyphs": [
+   "人",
+   "口"
+  ],
+  "world": "w1",
+  "lesson": 2
+ },
+ {
   "id": "大山",
   "pinyin": "dà shān",
   "meaning": {
@@ -14,18 +138,1853 @@
   "lesson": 2
  },
  {
-  "id": "山水",
-  "pinyin": "shān shuǐ",
+  "id": "口水",
+  "pinyin": "kǒu shuǐ",
+  "spoken": "kóu shuǐ",
   "meaning": {
-   "en": "landscape",
-   "vi": "phong cảnh sơn thủy"
+   "en": "saliva, drool",
+   "vi": "nước miếng, nước dãi"
   },
-  "hanViet": "sơn thủy",
   "glyphs": [
-   "山",
+   "口",
    "水"
   ],
   "world": "w1",
+  "lesson": 2
+ },
+ {
+  "id": "火",
+  "pinyin": "huǒ",
+  "meaning": {
+   "en": "fire",
+   "vi": "lửa"
+  },
+  "glyphs": [
+   "火"
+  ],
+  "world": "w1",
+  "lesson": 3
+ },
+ {
+  "id": "火山",
+  "pinyin": "huǒ shān",
+  "meaning": {
+   "en": "volcano",
+   "vi": "núi lửa"
+  },
+  "hanViet": "hỏa sơn",
+  "glyphs": [
+   "火",
+   "山"
+  ],
+  "world": "w1",
+  "lesson": 3
+ },
+ {
+  "id": "山林",
+  "pinyin": "shān lín",
+  "meaning": {
+   "en": "mountain forest",
+   "vi": "rừng núi"
+  },
+  "hanViet": "sơn lâm",
+  "glyphs": [
+   "山",
+   "林"
+  ],
+  "world": "w1",
+  "lesson": 3
+ },
+ {
+  "id": "林木",
+  "pinyin": "lín mù",
+  "meaning": {
+   "en": "trees of a forest",
+   "vi": "cây rừng"
+  },
+  "hanViet": "lâm mộc",
+  "glyphs": [
+   "林",
+   "木"
+  ],
+  "world": "w1",
+  "lesson": 3
+ },
+ {
+  "id": "明月",
+  "pinyin": "míng yuè",
+  "meaning": {
+   "en": "bright moon",
+   "vi": "trăng sáng"
+  },
+  "hanViet": "minh nguyệt",
+  "glyphs": [
+   "明",
+   "月"
+  ],
+  "world": "w1",
+  "lesson": 3
+ },
+ {
+  "id": "你",
+  "pinyin": "nǐ",
+  "meaning": {
+   "en": "you",
+   "vi": "bạn"
+  },
+  "glyphs": [
+   "你"
+  ],
+  "world": "w2",
   "lesson": 1
+ },
+ {
+  "id": "好",
+  "pinyin": "hǎo",
+  "meaning": {
+   "en": "good, well",
+   "vi": "tốt, khỏe"
+  },
+  "glyphs": [
+   "好"
+  ],
+  "world": "w2",
+  "lesson": 1
+ },
+ {
+  "id": "你好",
+  "pinyin": "nǐ hǎo",
+  "spoken": "ní hǎo",
+  "meaning": {
+   "en": "hello",
+   "vi": "xin chào"
+  },
+  "glyphs": [
+   "你",
+   "好"
+  ],
+  "world": "w2",
+  "lesson": 1
+ },
+ {
+  "id": "好人",
+  "pinyin": "hǎo rén",
+  "meaning": {
+   "en": "good person",
+   "vi": "người tốt"
+  },
+  "glyphs": [
+   "好",
+   "人"
+  ],
+  "world": "w2",
+  "lesson": 1
+ },
+ {
+  "id": "女人",
+  "pinyin": "nǚ rén",
+  "meaning": {
+   "en": "woman",
+   "vi": "phụ nữ"
+  },
+  "hanViet": "nữ nhân",
+  "glyphs": [
+   "女",
+   "人"
+  ],
+  "world": "w2",
+  "lesson": 1
+ },
+ {
+  "id": "子女",
+  "pinyin": "zǐ nǚ",
+  "spoken": "zí nǚ",
+  "meaning": {
+   "en": "sons and daughters, children",
+   "vi": "con cái"
+  },
+  "glyphs": [
+   "子",
+   "女"
+  ],
+  "world": "w2",
+  "lesson": 1
+ },
+ {
+  "id": "日子",
+  "pinyin": "rì zi",
+  "meaning": {
+   "en": "day; days, life",
+   "vi": "ngày; cuộc sống"
+  },
+  "glyphs": [
+   "日",
+   "子"
+  ],
+  "world": "w2",
+  "lesson": 1
+ },
+ {
+  "id": "我",
+  "pinyin": "wǒ",
+  "meaning": {
+   "en": "I, me",
+   "vi": "tôi, mình"
+  },
+  "glyphs": [
+   "我"
+  ],
+  "world": "w2",
+  "lesson": 2
+ },
+ {
+  "id": "是",
+  "pinyin": "shì",
+  "meaning": {
+   "en": "to be (am, is, are)",
+   "vi": "là"
+  },
+  "glyphs": [
+   "是"
+  ],
+  "world": "w2",
+  "lesson": 2
+ },
+ {
+  "id": "妈妈",
+  "pinyin": "mā ma",
+  "meaning": {
+   "en": "mum",
+   "vi": "mẹ, má"
+  },
+  "glyphs": [
+   "妈",
+   "妈"
+  ],
+  "world": "w2",
+  "lesson": 2
+ },
+ {
+  "id": "爸爸",
+  "pinyin": "bà ba",
+  "meaning": {
+   "en": "dad",
+   "vi": "bố, ba"
+  },
+  "glyphs": [
+   "爸",
+   "爸"
+  ],
+  "world": "w2",
+  "lesson": 2
+ },
+ {
+  "id": "爸妈",
+  "pinyin": "bà mā",
+  "meaning": {
+   "en": "mum and dad, parents",
+   "vi": "bố mẹ, ba má"
+  },
+  "glyphs": [
+   "爸",
+   "妈"
+  ],
+  "world": "w2",
+  "lesson": 2
+ },
+ {
+  "id": "不",
+  "pinyin": "bù",
+  "meaning": {
+   "en": "not, no",
+   "vi": "không"
+  },
+  "glyphs": [
+   "不"
+  ],
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "很",
+  "pinyin": "hěn",
+  "meaning": {
+   "en": "very; (links a noun and an adjective)",
+   "vi": "rất; (nối danh từ với tính từ)"
+  },
+  "glyphs": [
+   "很"
+  ],
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "家",
+  "pinyin": "jiā",
+  "meaning": {
+   "en": "home; family",
+   "vi": "nhà; gia đình"
+  },
+  "glyphs": [
+   "家"
+  ],
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "我们",
+  "pinyin": "wǒ men",
+  "meaning": {
+   "en": "we, us",
+   "vi": "chúng tôi, chúng ta"
+  },
+  "glyphs": [
+   "我",
+   "们"
+  ],
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "你们",
+  "pinyin": "nǐ men",
+  "meaning": {
+   "en": "you (plural)",
+   "vi": "các bạn"
+  },
+  "glyphs": [
+   "你",
+   "们"
+  ],
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "大家",
+  "pinyin": "dà jiā",
+  "meaning": {
+   "en": "everyone",
+   "vi": "mọi người"
+  },
+  "glyphs": [
+   "大",
+   "家"
+  ],
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "家人",
+  "pinyin": "jiā rén",
+  "meaning": {
+   "en": "family members",
+   "vi": "người nhà"
+  },
+  "glyphs": [
+   "家",
+   "人"
+  ],
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "很好",
+  "pinyin": "hěn hǎo",
+  "spoken": "hén hǎo",
+  "meaning": {
+   "en": "very good; fine",
+   "vi": "rất tốt; khỏe"
+  },
+  "glyphs": [
+   "很",
+   "好"
+  ],
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "大家好",
+  "pinyin": "dà jiā hǎo",
+  "meaning": {
+   "en": "hello everyone",
+   "vi": "chào mọi người"
+  },
+  "glyphs": [
+   "大",
+   "家",
+   "好"
+  ],
+  "world": "w2",
+  "lesson": 3
+ },
+ {
+  "id": "一",
+  "pinyin": "yī",
+  "meaning": {
+   "en": "one",
+   "vi": "một"
+  },
+  "glyphs": [
+   "一"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "二",
+  "pinyin": "èr",
+  "meaning": {
+   "en": "two",
+   "vi": "hai"
+  },
+  "glyphs": [
+   "二"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "三",
+  "pinyin": "sān",
+  "meaning": {
+   "en": "three",
+   "vi": "ba"
+  },
+  "glyphs": [
+   "三"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "两",
+  "pinyin": "liǎng",
+  "meaning": {
+   "en": "two (of something)",
+   "vi": "hai (khi đếm đồ vật, người)"
+  },
+  "glyphs": [
+   "两"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "个",
+  "pinyin": "gè",
+  "meaning": {
+   "en": "(general measure word)",
+   "vi": "cái, chiếc (lượng từ)"
+  },
+  "glyphs": [
+   "个"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "一个",
+  "pinyin": "yī gè",
+  "spoken": "yí gè",
+  "meaning": {
+   "en": "one (of something)",
+   "vi": "một cái, một chiếc"
+  },
+  "glyphs": [
+   "一",
+   "个"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "两个",
+  "pinyin": "liǎng gè",
+  "meaning": {
+   "en": "two (of something)",
+   "vi": "hai cái, hai chiếc"
+  },
+  "glyphs": [
+   "两",
+   "个"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "二月",
+  "pinyin": "èr yuè",
+  "meaning": {
+   "en": "February",
+   "vi": "tháng hai"
+  },
+  "glyphs": [
+   "二",
+   "月"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "三月",
+  "pinyin": "sān yuè",
+  "meaning": {
+   "en": "March",
+   "vi": "tháng ba"
+  },
+  "glyphs": [
+   "三",
+   "月"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "一个人",
+  "pinyin": "yī gè rén",
+  "spoken": "yí gè rén",
+  "meaning": {
+   "en": "one person; alone",
+   "vi": "một người; một mình"
+  },
+  "glyphs": [
+   "一",
+   "个",
+   "人"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "一家人",
+  "pinyin": "yī jiā rén",
+  "spoken": "yì jiā rén",
+  "meaning": {
+   "en": "one family",
+   "vi": "người một nhà"
+  },
+  "glyphs": [
+   "一",
+   "家",
+   "人"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "个子",
+  "pinyin": "gè zi",
+  "meaning": {
+   "en": "height, build (of a person)",
+   "vi": "vóc dáng, chiều cao"
+  },
+  "glyphs": [
+   "个",
+   "子"
+  ],
+  "world": "w3",
+  "lesson": 1
+ },
+ {
+  "id": "吃",
+  "pinyin": "chī",
+  "meaning": {
+   "en": "to eat",
+   "vi": "ăn"
+  },
+  "glyphs": [
+   "吃"
+  ],
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "喝",
+  "pinyin": "hē",
+  "meaning": {
+   "en": "to drink",
+   "vi": "uống"
+  },
+  "glyphs": [
+   "喝"
+  ],
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "茶",
+  "pinyin": "chá",
+  "meaning": {
+   "en": "tea",
+   "vi": "trà, chè"
+  },
+  "glyphs": [
+   "茶"
+  ],
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "大米",
+  "pinyin": "dà mǐ",
+  "meaning": {
+   "en": "rice (uncooked)",
+   "vi": "gạo"
+  },
+  "glyphs": [
+   "大",
+   "米"
+  ],
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "小米",
+  "pinyin": "xiǎo mǐ",
+  "spoken": "xiáo mǐ",
+  "meaning": {
+   "en": "millet",
+   "vi": "hạt kê"
+  },
+  "glyphs": [
+   "小",
+   "米"
+  ],
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "喝茶",
+  "pinyin": "hē chá",
+  "meaning": {
+   "en": "to drink tea",
+   "vi": "uống trà"
+  },
+  "glyphs": [
+   "喝",
+   "茶"
+  ],
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "喝水",
+  "pinyin": "hē shuǐ",
+  "meaning": {
+   "en": "to drink water",
+   "vi": "uống nước"
+  },
+  "glyphs": [
+   "喝",
+   "水"
+  ],
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "好吃",
+  "pinyin": "hǎo chī",
+  "meaning": {
+   "en": "tasty (food)",
+   "vi": "ngon (đồ ăn)"
+  },
+  "glyphs": [
+   "好",
+   "吃"
+  ],
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "好喝",
+  "pinyin": "hǎo hē",
+  "meaning": {
+   "en": "tasty (drinks)",
+   "vi": "ngon (đồ uống)"
+  },
+  "glyphs": [
+   "好",
+   "喝"
+  ],
+  "world": "w3",
+  "lesson": 2
+ },
+ {
+  "id": "鱼",
+  "pinyin": "yú",
+  "meaning": {
+   "en": "fish",
+   "vi": "cá"
+  },
+  "glyphs": [
+   "鱼"
+  ],
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "有",
+  "pinyin": "yǒu",
+  "meaning": {
+   "en": "to have; there is",
+   "vi": "có"
+  },
+  "glyphs": [
+   "有"
+  ],
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "要",
+  "pinyin": "yào",
+  "meaning": {
+   "en": "to want; to need",
+   "vi": "muốn; cần"
+  },
+  "glyphs": [
+   "要"
+  ],
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "吗",
+  "pinyin": "ma",
+  "meaning": {
+   "en": "(makes a yes or no question)",
+   "vi": "...không? (tạo câu hỏi)"
+  },
+  "glyphs": [
+   "吗"
+  ],
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "有人",
+  "pinyin": "yǒu rén",
+  "meaning": {
+   "en": "there is someone; occupied",
+   "vi": "có người; có ai đó"
+  },
+  "glyphs": [
+   "有",
+   "人"
+  ],
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "不要",
+  "pinyin": "bù yào",
+  "spoken": "bú yào",
+  "meaning": {
+   "en": "don't want; don't",
+   "vi": "không muốn; đừng"
+  },
+  "glyphs": [
+   "不",
+   "要"
+  ],
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "好吗",
+  "pinyin": "hǎo ma",
+  "meaning": {
+   "en": "okay?; is that all right?",
+   "vi": "được không?"
+  },
+  "glyphs": [
+   "好",
+   "吗"
+  ],
+  "world": "w3",
+  "lesson": 3
+ },
+ {
+  "id": "马",
+  "pinyin": "mǎ",
+  "meaning": {
+   "en": "horse",
+   "vi": "ngựa"
+  },
+  "glyphs": [
+   "马"
+  ],
+  "world": "w4",
+  "lesson": 1
+ },
+ {
+  "id": "羊",
+  "pinyin": "yáng",
+  "meaning": {
+   "en": "sheep, goat",
+   "vi": "cừu, dê"
+  },
+  "glyphs": [
+   "羊"
+  ],
+  "world": "w4",
+  "lesson": 1
+ },
+ {
+  "id": "鸟",
+  "pinyin": "niǎo",
+  "meaning": {
+   "en": "bird",
+   "vi": "chim"
+  },
+  "glyphs": [
+   "鸟"
+  ],
+  "world": "w4",
+  "lesson": 1
+ },
+ {
+  "id": "狗",
+  "pinyin": "gǒu",
+  "meaning": {
+   "en": "dog",
+   "vi": "chó"
+  },
+  "glyphs": [
+   "狗"
+  ],
+  "world": "w4",
+  "lesson": 1
+ },
+ {
+  "id": "小狗",
+  "pinyin": "xiǎo gǒu",
+  "spoken": "xiáo gǒu",
+  "meaning": {
+   "en": "puppy, little dog",
+   "vi": "chó con, cún con"
+  },
+  "glyphs": [
+   "小",
+   "狗"
+  ],
+  "world": "w4",
+  "lesson": 1
+ },
+ {
+  "id": "小鸟",
+  "pinyin": "xiǎo niǎo",
+  "spoken": "xiáo niǎo",
+  "meaning": {
+   "en": "little bird",
+   "vi": "chim nhỏ"
+  },
+  "glyphs": [
+   "小",
+   "鸟"
+  ],
+  "world": "w4",
+  "lesson": 1
+ },
+ {
+  "id": "山羊",
+  "pinyin": "shān yáng",
+  "meaning": {
+   "en": "goat",
+   "vi": "con dê"
+  },
+  "glyphs": [
+   "山",
+   "羊"
+  ],
+  "world": "w4",
+  "lesson": 1
+ },
+ {
+  "id": "木马",
+  "pinyin": "mù mǎ",
+  "meaning": {
+   "en": "wooden horse, rocking horse",
+   "vi": "ngựa gỗ"
+  },
+  "hanViet": "mộc mã",
+  "glyphs": [
+   "木",
+   "马"
+  ],
+  "world": "w4",
+  "lesson": 1
+ },
+ {
+  "id": "手",
+  "pinyin": "shǒu",
+  "meaning": {
+   "en": "hand",
+   "vi": "bàn tay, tay"
+  },
+  "glyphs": [
+   "手"
+  ],
+  "world": "w4",
+  "lesson": 2
+ },
+ {
+  "id": "心",
+  "pinyin": "xīn",
+  "meaning": {
+   "en": "heart",
+   "vi": "tim; tấm lòng"
+  },
+  "glyphs": [
+   "心"
+  ],
+  "world": "w4",
+  "lesson": 2
+ },
+ {
+  "id": "小心",
+  "pinyin": "xiǎo xīn",
+  "meaning": {
+   "en": "careful; watch out",
+   "vi": "cẩn thận"
+  },
+  "glyphs": [
+   "小",
+   "心"
+  ],
+  "world": "w4",
+  "lesson": 2
+ },
+ {
+  "id": "水手",
+  "pinyin": "shuǐ shǒu",
+  "spoken": "shuí shǒu",
+  "meaning": {
+   "en": "sailor",
+   "vi": "thủy thủ"
+  },
+  "hanViet": "thủy thủ",
+  "glyphs": [
+   "水",
+   "手"
+  ],
+  "world": "w4",
+  "lesson": 2
+ },
+ {
+  "id": "木耳",
+  "pinyin": "mù ěr",
+  "meaning": {
+   "en": "wood ear mushroom",
+   "vi": "mộc nhĩ, nấm mèo"
+  },
+  "hanViet": "mộc nhĩ",
+  "glyphs": [
+   "木",
+   "耳"
+  ],
+  "world": "w4",
+  "lesson": 2
+ },
+ {
+  "id": "猫",
+  "pinyin": "māo",
+  "meaning": {
+   "en": "cat",
+   "vi": "mèo"
+  },
+  "glyphs": [
+   "猫"
+  ],
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "只",
+  "pinyin": "zhī",
+  "meaning": {
+   "en": "(measure word for animals)",
+   "vi": "con (lượng từ)"
+  },
+  "glyphs": [
+   "只"
+  ],
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "爱",
+  "pinyin": "ài",
+  "meaning": {
+   "en": "to love",
+   "vi": "yêu"
+  },
+  "glyphs": [
+   "爱"
+  ],
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "看",
+  "pinyin": "kàn",
+  "meaning": {
+   "en": "to look; to watch; to visit",
+   "vi": "nhìn; xem; thăm"
+  },
+  "glyphs": [
+   "看"
+  ],
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "一只",
+  "pinyin": "yī zhī",
+  "spoken": "yì zhī",
+  "meaning": {
+   "en": "one (animal)",
+   "vi": "một con"
+  },
+  "glyphs": [
+   "一",
+   "只"
+  ],
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "小猫",
+  "pinyin": "xiǎo māo",
+  "meaning": {
+   "en": "kitten, little cat",
+   "vi": "mèo con"
+  },
+  "glyphs": [
+   "小",
+   "猫"
+  ],
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "好看",
+  "pinyin": "hǎo kàn",
+  "meaning": {
+   "en": "good-looking, nice to look at",
+   "vi": "đẹp, ưa nhìn"
+  },
+  "glyphs": [
+   "好",
+   "看"
+  ],
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "看看",
+  "pinyin": "kàn kan",
+  "meaning": {
+   "en": "to have a look",
+   "vi": "xem thử, ngó qua"
+  },
+  "glyphs": [
+   "看",
+   "看"
+  ],
+  "world": "w4",
+  "lesson": 3
+ },
+ {
+  "id": "门",
+  "pinyin": "mén",
+  "meaning": {
+   "en": "door, gate",
+   "vi": "cửa, cổng"
+  },
+  "glyphs": [
+   "门"
+  ],
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "车",
+  "pinyin": "chē",
+  "meaning": {
+   "en": "car, vehicle",
+   "vi": "xe"
+  },
+  "glyphs": [
+   "车"
+  ],
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "上",
+  "pinyin": "shàng",
+  "meaning": {
+   "en": "up, on; to get on",
+   "vi": "trên; lên"
+  },
+  "glyphs": [
+   "上"
+  ],
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "下",
+  "pinyin": "xià",
+  "meaning": {
+   "en": "down, under; to get off",
+   "vi": "dưới; xuống"
+  },
+  "glyphs": [
+   "下"
+  ],
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "大门",
+  "pinyin": "dà mén",
+  "meaning": {
+   "en": "main gate, front door",
+   "vi": "cổng chính"
+  },
+  "glyphs": [
+   "大",
+   "门"
+  ],
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "门口",
+  "pinyin": "mén kǒu",
+  "meaning": {
+   "en": "doorway, entrance",
+   "vi": "cửa ra vào, trước cửa"
+  },
+  "glyphs": [
+   "门",
+   "口"
+  ],
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "火车",
+  "pinyin": "huǒ chē",
+  "meaning": {
+   "en": "train",
+   "vi": "tàu hỏa"
+  },
+  "hanViet": "hỏa xa",
+  "glyphs": [
+   "火",
+   "车"
+  ],
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "上车",
+  "pinyin": "shàng chē",
+  "meaning": {
+   "en": "to get in, to get on (a vehicle)",
+   "vi": "lên xe"
+  },
+  "glyphs": [
+   "上",
+   "车"
+  ],
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "下车",
+  "pinyin": "xià chē",
+  "meaning": {
+   "en": "to get out, to get off (a vehicle)",
+   "vi": "xuống xe"
+  },
+  "glyphs": [
+   "下",
+   "车"
+  ],
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "山上",
+  "pinyin": "shān shàng",
+  "meaning": {
+   "en": "on the mountain",
+   "vi": "trên núi"
+  },
+  "glyphs": [
+   "山",
+   "上"
+  ],
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "马上",
+  "pinyin": "mǎ shàng",
+  "meaning": {
+   "en": "right away",
+   "vi": "ngay lập tức"
+  },
+  "glyphs": [
+   "马",
+   "上"
+  ],
+  "world": "w5",
+  "lesson": 1
+ },
+ {
+  "id": "来",
+  "pinyin": "lái",
+  "meaning": {
+   "en": "to come",
+   "vi": "đến, tới"
+  },
+  "glyphs": [
+   "来"
+  ],
+  "world": "w5",
+  "lesson": 2
+ },
+ {
+  "id": "去",
+  "pinyin": "qù",
+  "meaning": {
+   "en": "to go",
+   "vi": "đi"
+  },
+  "glyphs": [
+   "去"
+  ],
+  "world": "w5",
+  "lesson": 2
+ },
+ {
+  "id": "在",
+  "pinyin": "zài",
+  "meaning": {
+   "en": "to be at, in",
+   "vi": "ở"
+  },
+  "glyphs": [
+   "在"
+  ],
+  "world": "w5",
+  "lesson": 2
+ },
+ {
+  "id": "在家",
+  "pinyin": "zài jiā",
+  "meaning": {
+   "en": "at home",
+   "vi": "ở nhà"
+  },
+  "glyphs": [
+   "在",
+   "家"
+  ],
+  "world": "w5",
+  "lesson": 2
+ },
+ {
+  "id": "中心",
+  "pinyin": "zhōng xīn",
+  "meaning": {
+   "en": "centre",
+   "vi": "trung tâm"
+  },
+  "hanViet": "trung tâm",
+  "glyphs": [
+   "中",
+   "心"
+  ],
+  "world": "w5",
+  "lesson": 2
+ },
+ {
+  "id": "学",
+  "pinyin": "xué",
+  "meaning": {
+   "en": "to study, to learn",
+   "vi": "học"
+  },
+  "glyphs": [
+   "学"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "回",
+  "pinyin": "huí",
+  "meaning": {
+   "en": "to return",
+   "vi": "về, trở lại"
+  },
+  "glyphs": [
+   "回"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "中国",
+  "pinyin": "zhōng guó",
+  "meaning": {
+   "en": "China",
+   "vi": "Trung Quốc"
+  },
+  "hanViet": "Trung Quốc",
+  "glyphs": [
+   "中",
+   "国"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "国家",
+  "pinyin": "guó jiā",
+  "meaning": {
+   "en": "country",
+   "vi": "đất nước, quốc gia"
+  },
+  "hanViet": "quốc gia",
+  "glyphs": [
+   "国",
+   "家"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "中文",
+  "pinyin": "zhōng wén",
+  "meaning": {
+   "en": "Chinese (language)",
+   "vi": "tiếng Trung"
+  },
+  "hanViet": "Trung văn",
+  "glyphs": [
+   "中",
+   "文"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "中国人",
+  "pinyin": "zhōng guó rén",
+  "meaning": {
+   "en": "Chinese person",
+   "vi": "người Trung Quốc"
+  },
+  "glyphs": [
+   "中",
+   "国",
+   "人"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "大学",
+  "pinyin": "dà xué",
+  "meaning": {
+   "en": "university",
+   "vi": "trường đại học"
+  },
+  "hanViet": "đại học",
+  "glyphs": [
+   "大",
+   "学"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "小学",
+  "pinyin": "xiǎo xué",
+  "meaning": {
+   "en": "primary school",
+   "vi": "trường tiểu học"
+  },
+  "hanViet": "tiểu học",
+  "glyphs": [
+   "小",
+   "学"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "上学",
+  "pinyin": "shàng xué",
+  "meaning": {
+   "en": "to go to school",
+   "vi": "đi học"
+  },
+  "glyphs": [
+   "上",
+   "学"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "回家",
+  "pinyin": "huí jiā",
+  "meaning": {
+   "en": "to go home",
+   "vi": "về nhà"
+  },
+  "glyphs": [
+   "回",
+   "家"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "回来",
+  "pinyin": "huí lái",
+  "meaning": {
+   "en": "to come back",
+   "vi": "trở về, quay lại"
+  },
+  "glyphs": [
+   "回",
+   "来"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "回去",
+  "pinyin": "huí qù",
+  "meaning": {
+   "en": "to go back",
+   "vi": "quay về, trở về"
+  },
+  "glyphs": [
+   "回",
+   "去"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "文学",
+  "pinyin": "wén xué",
+  "meaning": {
+   "en": "literature",
+   "vi": "văn học"
+  },
+  "hanViet": "văn học",
+  "glyphs": [
+   "文",
+   "学"
+  ],
+  "world": "w5",
+  "lesson": 3
+ },
+ {
+  "id": "天",
+  "pinyin": "tiān",
+  "meaning": {
+   "en": "day; sky",
+   "vi": "ngày; trời"
+  },
+  "glyphs": [
+   "天"
+  ],
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "年",
+  "pinyin": "nián",
+  "meaning": {
+   "en": "year",
+   "vi": "năm"
+  },
+  "glyphs": [
+   "年"
+  ],
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "今天",
+  "pinyin": "jīn tiān",
+  "meaning": {
+   "en": "today",
+   "vi": "hôm nay"
+  },
+  "glyphs": [
+   "今",
+   "天"
+  ],
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "明天",
+  "pinyin": "míng tiān",
+  "meaning": {
+   "en": "tomorrow",
+   "vi": "ngày mai"
+  },
+  "glyphs": [
+   "明",
+   "天"
+  ],
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "今年",
+  "pinyin": "jīn nián",
+  "meaning": {
+   "en": "this year",
+   "vi": "năm nay"
+  },
+  "glyphs": [
+   "今",
+   "年"
+  ],
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "明年",
+  "pinyin": "míng nián",
+  "meaning": {
+   "en": "next year",
+   "vi": "năm sau, sang năm"
+  },
+  "glyphs": [
+   "明",
+   "年"
+  ],
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "天天",
+  "pinyin": "tiān tiān",
+  "meaning": {
+   "en": "every day",
+   "vi": "ngày nào cũng, hằng ngày"
+  },
+  "glyphs": [
+   "天",
+   "天"
+  ],
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "天上",
+  "pinyin": "tiān shàng",
+  "meaning": {
+   "en": "in the sky",
+   "vi": "trên trời"
+  },
+  "glyphs": [
+   "天",
+   "上"
+  ],
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "生日",
+  "pinyin": "shēng rì",
+  "meaning": {
+   "en": "birthday",
+   "vi": "sinh nhật"
+  },
+  "hanViet": "sinh nhật",
+  "glyphs": [
+   "生",
+   "日"
+  ],
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "学生",
+  "pinyin": "xué sheng",
+  "meaning": {
+   "en": "student",
+   "vi": "học sinh, sinh viên"
+  },
+  "hanViet": "học sinh",
+  "glyphs": [
+   "学",
+   "生"
+  ],
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "大学生",
+  "pinyin": "dà xué shēng",
+  "meaning": {
+   "en": "university student",
+   "vi": "sinh viên đại học"
+  },
+  "glyphs": [
+   "大",
+   "学",
+   "生"
+  ],
+  "world": "w6",
+  "lesson": 1
+ },
+ {
+  "id": "雨",
+  "pinyin": "yǔ",
+  "meaning": {
+   "en": "rain",
+   "vi": "mưa"
+  },
+  "glyphs": [
+   "雨"
+  ],
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "雪",
+  "pinyin": "xuě",
+  "meaning": {
+   "en": "snow",
+   "vi": "tuyết"
+  },
+  "glyphs": [
+   "雪"
+  ],
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "风",
+  "pinyin": "fēng",
+  "meaning": {
+   "en": "wind",
+   "vi": "gió"
+  },
+  "glyphs": [
+   "风"
+  ],
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "的",
+  "pinyin": "de",
+  "meaning": {
+   "en": "(links owner and thing)",
+   "vi": "của; (trợ từ)"
+  },
+  "glyphs": [
+   "的"
+  ],
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "下雨",
+  "pinyin": "xià yǔ",
+  "meaning": {
+   "en": "to rain",
+   "vi": "mưa, trời mưa"
+  },
+  "glyphs": [
+   "下",
+   "雨"
+  ],
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "下雪",
+  "pinyin": "xià xuě",
+  "meaning": {
+   "en": "to snow",
+   "vi": "tuyết rơi"
+  },
+  "glyphs": [
+   "下",
+   "雪"
+  ],
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "雪人",
+  "pinyin": "xuě rén",
+  "meaning": {
+   "en": "snowman",
+   "vi": "người tuyết"
+  },
+  "glyphs": [
+   "雪",
+   "人"
+  ],
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "我的",
+  "pinyin": "wǒ de",
+  "meaning": {
+   "en": "my, mine",
+   "vi": "của tôi"
+  },
+  "glyphs": [
+   "我",
+   "的"
+  ],
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "好的",
+  "pinyin": "hǎo de",
+  "meaning": {
+   "en": "okay, all right",
+   "vi": "được, vâng"
+  },
+  "glyphs": [
+   "好",
+   "的"
+  ],
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "风水",
+  "pinyin": "fēng shuǐ",
+  "meaning": {
+   "en": "feng shui",
+   "vi": "phong thủy"
+  },
+  "hanViet": "phong thủy",
+  "glyphs": [
+   "风",
+   "水"
+  ],
+  "world": "w6",
+  "lesson": 2
+ },
+ {
+  "id": "了",
+  "pinyin": "le",
+  "meaning": {
+   "en": "(done; something changed)",
+   "vi": "rồi; đã"
+  },
+  "glyphs": [
+   "了"
+  ],
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "会",
+  "pinyin": "huì",
+  "meaning": {
+   "en": "will; can, know how to",
+   "vi": "sẽ; biết (làm)"
+  },
+  "glyphs": [
+   "会"
+  ],
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "想",
+  "pinyin": "xiǎng",
+  "meaning": {
+   "en": "would like to; to think",
+   "vi": "muốn; nghĩ"
+  },
+  "glyphs": [
+   "想"
+  ],
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "和",
+  "pinyin": "hé",
+  "meaning": {
+   "en": "and, with",
+   "vi": "và, với"
+  },
+  "glyphs": [
+   "和"
+  ],
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "想要",
+  "pinyin": "xiǎng yào",
+  "meaning": {
+   "en": "to want, would like",
+   "vi": "muốn có, muốn"
+  },
+  "glyphs": [
+   "想",
+   "要"
+  ],
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "学会",
+  "pinyin": "xué huì",
+  "meaning": {
+   "en": "to learn, to master",
+   "vi": "học được, học thành thạo"
+  },
+  "glyphs": [
+   "学",
+   "会"
+  ],
+  "world": "w6",
+  "lesson": 3
+ },
+ {
+  "id": "好了",
+  "pinyin": "hǎo le",
+  "meaning": {
+   "en": "done; that's enough; all better",
+   "vi": "xong rồi; được rồi; khỏi rồi"
+  },
+  "glyphs": [
+   "好",
+   "了"
+  ],
+  "world": "w6",
+  "lesson": 3
  }
 ]

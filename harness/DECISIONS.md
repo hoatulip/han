@@ -64,3 +64,11 @@ tool, so that 95 percent cannot be reached by generous scoring.
 **D-020 Art is split in two lanes.** `art` keeps cast, worlds, map, tiles, interface. New `cards` lane draws the character cards and evolutions.
 
 **D-021 The beta is published on GitHub Pages**, as the owner asked. It goes live when the beta gate passes.
+
+**D-022 Game design and story approved** (`docs/GDD.md`, `docs/STORY.md`, `docs/design/CHANGE-REQUESTS.md`). All seven P0 requests go to the lanes. P1 in the
+order given, after the first integrated build. Counts of 72 characters in those files mean 73 since D-017.
+
+**D-023 Anime and painted-film look is a pass or fail check** (F1 to F7 in the art loop), for every visual lane, under the same 95 percent rule.
+
+**D-024 Cards have three layers, and the linguist and creative director are one squad.** Owner refinement of D-019: imagery may overflow onto the background
+(leaves, water) while the character stays grounded in front. The two design each card together and talk directly. Independence is kept by the blind panel.

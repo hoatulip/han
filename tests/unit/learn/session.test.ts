@@ -1,0 +1,122 @@
+import { describe, expect, it } from 'vitest';
+import type { BossLevel, BrushLevel, LessonLevel, Locale } from '@/contract/types';
+import { allLevels, getGlyph, getSentence, getWord } from '@/content';
+import { adapt, answer, buildBoss, buildBrush, buildRecall, buildSession, currentStep, fromSoundAlone, glyphOf, historyBefore, isRetrieval, LOOKALIKES, orderOk, plain, progress, result, showsPicture, startRun, type History, type Step, type StepOf } from '@/learn/session';
+
+const CURR = ['日月山水', '人口大小', '火木林明', '我你好女', '子妈爸是', '不很家们', '一二三个', '吃喝米茶', '鱼有要吗', '马羊鸟狗', '手目耳心', '猫只爱看', '门车上下', '来去在中', '国学文回', '今天年生', '雨雪风的', '了会想和'].map((x) => [...x]);
+const real = allLevels.filter((l): l is LessonLevel => l.kind === 'lesson');
+// Glyph-only lessons for the whole curriculum, so this lane's rules are tested even where the content is still arriving.
+const cases: { level: LessonLevel; h: (l: Locale) => History }[] = [
+  ...real.map((level) => ({ level, h: (l: Locale) => historyBefore(level, l) })),
+  ...CURR.map((glyphs, i) => ({ level: { kind: 'lesson', id: `x${i}`, world: 'w1', lesson: 1, glyphs, words: [], sentences: [] } as LessonLevel, h: (locale: Locale) => ({ glyphs: CURR.slice(0, i).flat(), words: [], sentences: [], grammar: [], locale, lessons: i }) })),
+];
+const SEEDS = 25;
+type Case = (typeof cases)[number];
+const built = cases.flatMap((c) => (['en', 'vi'] as Locale[]).flatMap((loc) => { const h = c.h(loc); return Array.from({ length: SEEDS }, (_, i) => ({ s: buildSession(c.level, h, i + 1), c, h, seed: i + 1 })); }));
+const each = (f: (s: Step[], c: Case, h: History, seed: number) => void) => built.forEach((b) => f(b.s, b.c, b.h, b.seed));
+
+describe('lesson sessions, every lesson, both languages, 25 seeds', () => {
+  it('is deterministic and ids are unique', () => {
+    const c = cases[0]; expect(buildSession(c.level, c.h('en'), 5)).toEqual(buildSession(c.level, c.h('en'), 5)); expect(buildSession(c.level, c.h('en'), 5)).not.toEqual(buildSession(c.level, c.h('en'), 6));
+    each((s) => expect(new Set(s.map((x) => x.id)).size).toBe(s.length));
+  });
+  it('R-01 at least 70% retrieval, and R-22 at least a quarter of it from sound alone', () => each((s, c) => {
+    const r = s.filter(isRetrieval); expect(r.length / s.length, c.level.id).toBeGreaterThanOrEqual(0.7 - 1e-9); expect(r.filter(fromSoundAlone).length / r.length, c.level.id).toBeGreaterThanOrEqual(0.25);
+  }));
+  it('R-02 each new character is retrieved 3 to 5 times with two other steps between', () => each((s, c) => {
+    for (const g of c.level.glyphs) {
+      const at = s.flatMap((x, i) => (isRetrieval(x) && glyphOf(x) === g ? [i] : []));
+      expect(at.length, c.level.id + g).toBeGreaterThanOrEqual(3); expect(at.length, c.level.id + g).toBeLessThanOrEqual(5);
+      at.forEach((v, i) => { if (i) expect(v - at[i - 1], `${c.level.id} ${g}`).toBeGreaterThanOrEqual(3); });
+    }
+  }));
+  it('meets each character once, in order, traces it at once, and never asks before teaching', () => each((s, c, h) => {
+    const met = new Set(h.glyphs), parts = (x: string) => getGlyph(x).parts;
+    expect(s.filter((x) => x.kind === 'meet').map((x) => glyphOf(x))).toEqual(c.level.glyphs);
+    s.forEach((x, i) => {
+      if (x.kind === 'meet') { met.add(x.glyph); expect(s[i + 1]).toMatchObject({ kind: 'write', mode: 'trace', glyph: x.glyph }); return; }
+      const shown = x.kind === 'choose' && x.item.type === 'glyph' ? x.options : x.kind === 'match' ? x.glyphs : x.kind === 'cloze' ? x.options : x.kind === 'word' ? x.options : glyphOf(x) ? [glyphOf(x)!] : [];
+      for (const g of shown) expect(met.has(g), `${c.level.id} ${x.kind} shows ${g}`).toBe(true);
+      if (x.kind === 'parts') for (const p of x.options) expect(met.has(p) || [...met].some((m) => parts(m).includes(p)), p).toBe(true);
+    });
+  }));
+  it('options always hold the answer once, with no second right answer', () => each((s) => s.forEach((x) => {
+    if (x.kind === 'choose') {
+      expect(x.options.filter((o) => o === x.item.id)).toHaveLength(1); expect(new Set(x.options).size).toBe(x.options.length); expect(x.options.length).toBeGreaterThan(1);
+      if (x.item.type === 'glyph') { const a = getGlyph(x.item.id); for (const o of x.options) if (o !== a.id) { expect(getGlyph(o).meaning.en).not.toBe(a.meaning.en); if (x.ask === 'sound') expect(getGlyph(o).pinyin, a.id + o).not.toBe(a.pinyin); } }
+    }
+    if (x.kind === 'tone') { const t = getGlyph(x.glyph).tone; expect(t).not.toBe(0); expect(x.options).toContain(t); }
+    if (x.kind === 'parts') for (const p of getGlyph(x.glyph).parts) expect(x.options).toContain(p);
+    if (x.kind === 'word') for (const p of getWord(x.word).glyphs) expect(x.options).toContain(p);
+    if (x.kind === 'order') { const sen = getSentence(x.sentence); expect([...x.options].sort()).toEqual(sen.tokens.map(plain).sort()); expect(orderOk(sen, x.options)).toBe(false); }
+    if (x.kind === 'cloze') expect(x.options).toContain(plain(getSentence(x.sentence).tokens[x.gap]));
+  })));
+  it('R-15 at most one reading item in four shows the picture', () => each((s) => {
+    const read = s.filter((x) => x.kind === 'choose' && x.ask !== 'sound'); expect(s.filter(showsPicture).length).toBeLessThanOrEqual(Math.max(2, Math.ceil(read.length / 4)));
+  }));
+  it('R-20 tone items train the contrasts this learner confuses', () => each((s) => s.forEach((x) => { if (x.kind === 'tone' && x.options.length === 2) expect(['1,4', '2,3']).toContain(x.options.join()); })));
+  it('R-24 a new pattern is understood twice before it is built, with the tip in between', () => each((s, _c, h) => {
+    s.forEach((x, i) => { if (x.kind !== 'order' && x.kind !== 'cloze') return; const g = getSentence(x.sentence).grammar; if (h.grammar.includes(g)) return;
+      expect(s.slice(0, i).some((y) => y.kind === 'tip' && y.grammar === g)).toBe(true); });
+    s.forEach((x, i) => { if (x.kind === 'tip') { const u = s.slice(0, i).filter((y) => y.kind === 'choose' && y.item.type === 'sentence' && getSentence(y.item.id).grammar === x.grammar).length; const total = s.filter((y) => y.kind === 'choose' && y.item.type === 'sentence' && getSentence(y.item.id).grammar === x.grammar).length; expect(u).toBe(total); } });
+  }));
+  it('R-08 at most two full writes of a character, and a length of 3 to 5 minutes', () => each((s, c) => {
+    for (const g of c.level.glyphs) expect(s.filter((x) => x.kind === 'write' && x.glyph === g).length).toBeLessThanOrEqual(2);
+    const sec: Record<string, number> = { meet: 14, write: 9, tip: 9, choose: 6, tone: 6, match: 14, parts: 8, word: 8, order: 11, cloze: 8, missing: 6 }; const t = s.reduce((n, x) => n + sec[x.kind], 0);
+    expect(t, c.level.id).toBeGreaterThan(165); expect(t, c.level.id).toBeLessThan(360);
+  }));
+  it('is not monotonous: never three of one kind of question in a row, ends by making something', () => each((s, c, _h, seed) => {
+    const k = (x: Step) => x.kind + ('ask' in x ? x.ask : '') + (x.kind === 'write' ? x.mode : '');
+    for (let i = 2; i < s.length; i++) expect(k(s[i]) === k(s[i - 1]) && k(s[i]) === k(s[i - 2]), `${c.level.id} seed ${seed} at ${i}: ${s.map(k)}`).toBe(false);
+    expect(['order', 'write']).toContain(s[s.length - 1].kind);
+  }));
+  it('R-12 look-alikes never meet as options until one of them is older than this lesson', () => each((s, c, h) => {
+    const firsts = new Set<string>();
+    for (const x of s) if (x.kind === 'choose' && x.item.type === 'glyph' && !firsts.has(x.item.id) && !h.glyphs.includes(x.item.id)) {
+      firsts.add(x.item.id);
+      const spare = [...h.glyphs, ...c.level.glyphs].length > 8;
+      if (spare) for (const o of x.options) if (o !== x.item.id && !h.glyphs.includes(o)) expect(LOOKALIKES.some((l) => l.includes(o) && l.includes(x.item.id)), `${x.item.id} ${o}`).toBe(false);
+    }
+  }));
+});
+
+describe('boss, brush and recall', () => {
+  it('boss has at least 8 rounds with one character from memory and ends on the hardest thing', () => {
+    for (const l of allLevels.filter((x): x is BossLevel => x.kind === 'boss')) for (let seed = 1; seed < 60; seed++) {
+      const s = buildBoss(l, historyBefore(l, 'en'), seed); expect(s.length, l.id).toBeGreaterThanOrEqual(l.glyphs.length >= 8 ? 8 : 5);
+      expect(s.filter((x) => x.kind === 'write' && x.mode === 'memory')).toHaveLength(1); expect(s.every(isRetrieval)).toBe(true);
+      if (l.sentences.length) expect(s.at(-1)!.kind).toBe('order');
+    }
+  });
+  it('brush goes trace, help, memory for every character', () => {
+    for (const l of allLevels.filter((x): x is BrushLevel => x.kind === 'brush')) { const s = buildBrush(l, historyBefore(l, 'en'), 1) as StepOf<'write'>[]; for (const g of l.glyphs) expect(s.filter((x) => x.glyph === g).map((x) => x.mode)).toEqual(['trace', 'help', 'memory']); }
+  });
+  it('recall makes one step per due item, tolerates unknown ids, and stays short', () => {
+    const h = historyBefore(allLevels[0], 'en');
+    const due = [...CURR.flat()].map((itemId, i) => ({ itemId, itemType: 'glyph' as const, skill: (['read', 'listen', 'write', 'build'] as const)[i % 4] }));
+    const s = buildRecall([{ itemId: '??', itemType: 'glyph', skill: 'write' }, ...due], h, 3); expect(s.length).toBeGreaterThan(10); expect(s.length).toBeLessThanOrEqual(15);
+    expect(buildRecall([], h, 1)).toEqual([]);
+    expect(buildRecall([{ itemId: '日', itemType: 'glyph', skill: 'read' }], h, 1)).toHaveLength(1);
+  });
+});
+
+describe('running a session', () => {
+  const level = real[0], h = historyBefore(level, 'en');
+  const play = (right: (s: Step, n: number) => boolean) => { let run = startRun(buildSession(level, h, 2)), n = 0; const seen: Step[] = [], p: number[] = []; for (let s = currentStep(run); s && n < 300; s = currentStep(run)) { seen.push(s); run = answer(run, { correct: right(s, n++), ms: 1, hinted: false, reviews: [] }); p.push(progress(run)); } return { run, seen, p }; };
+  it('a perfect run has no repeats and three stars', () => { const { run, seen, p } = play(() => true); expect(seen).toHaveLength(run.planned); expect(result(level, run)).toMatchObject({ stars: 3, score: 100, passed: true }); expect(p.at(-1)).toBe(1); });
+  it('R-09 a miss returns three to six steps later and the session always ends', () => {
+    let first = true; const { seen } = play((s) => { if (isRetrieval(s) && first) { first = false; return false; } return true; });
+    const i = seen.findIndex(isRetrieval), j = seen.findIndex((s) => s.id === seen[i].id + 'r1'); expect(j - i).toBeGreaterThanOrEqual(3); expect(j - i).toBeLessThanOrEqual(6);
+    const bad = play((s) => !isRetrieval(s)); expect(bad.seen.length).toBeLessThan(100); expect(result(level, bad.run).stars).toBe(1); for (let k = 1; k < bad.p.length; k++) expect(bad.p[k]).toBeGreaterThanOrEqual(bad.p[k - 1]);
+  });
+  it('R-11 offers fewer choices to someone who is struggling', () => {
+    let run = startRun(buildSession(level, h, 2)); const steps = run.queue;
+    for (let i = 0; i < 18; i++) run = answer(run, { correct: false, ms: 1, hinted: false, reviews: [] });
+    const big = steps.find((s): s is StepOf<'choose'> => s.kind === 'choose' && s.options.length >= 3)!; const small = adapt(big, run) as StepOf<'choose'>;
+    expect(small.options).toHaveLength(2); expect(small.options).toContain(big.item.id);
+  });
+  it('accepts other right orders and ignores punctuation on tokens', () => {
+    const s = { tokens: ['山', '大，', '人', '小'], altOrders: [['人', '小，', '山', '大']] } as any;
+    expect(orderOk(s, ['山', '大', '人', '小'])).toBe(true); expect(orderOk(s, ['人', '小', '山', '大'])).toBe(true); expect(orderOk(s, ['大', '山', '人', '小'])).toBe(false);
+  });
+});

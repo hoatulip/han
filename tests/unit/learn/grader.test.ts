@@ -1,0 +1,78 @@
+import { describe, expect, it } from 'vitest';
+import { describeStroke, gradeStroke, hookStart, type Pt } from '@/learn/strokes/grader';
+import { strokeChars, strokeData } from '@/learn/strokes/data';
+import { glyphs } from '@/content';
+import { draw, FINGER, junk, reversed, rng, withoutHook, WOBBLY } from '@/learn/tools/synth';
+
+const every = strokeChars.flatMap((c) => strokeData(c)!.m.map((m, i) => ({ c, i, m, all: strokeData(c)!.m })));
+const rate = (bad: number, n: number) => bad / n;
+
+describe('stroke data', () => {
+  it('covers every glyph in the content, with the right number of strokes', () => {
+    for (const g of glyphs) { const d = strokeData(g.id); expect(d, g.id).toBeDefined(); expect(d!.m.length, g.id).toBe(g.strokes); expect(d!.s.length).toBe(g.strokes); }
+  });
+  it('describes every stroke in at least one plain movement', () => {
+    for (const { m, c, i } of every) expect(describeStroke(m).dirs.length, c + (i + 1)).toBeGreaterThan(0);
+    const d = (c: string, n: number) => describeStroke(strokeData(c)!.m[n - 1]);
+    expect(d('一', 1)).toEqual({ dirs: ['right'], hook: false });
+    expect(d('口', 2)).toEqual({ dirs: ['right', 'down'], hook: false });
+    expect(d('人', 1).dirs).toEqual(['downLeft']);
+    expect(d('小', 1)).toEqual({ dirs: ['down'], hook: true });
+  });
+});
+
+describe('stroke grader over every stroke of every character', () => {
+  it('accepts the model stroke itself', () => { for (const { c, i, m, all } of every) expect(gradeStroke(m, m, { all, index: i }).ok, c + (i + 1)).toBe(true); });
+  it('rejects natural handwriting less than 1 time in 100, and very wobbly less than 5 in 100', () => {
+    const r = rng(7); let n = 0, a = 0, b = 0, w = 0;
+    for (const { i, m, all } of every) for (let k = 0; k < 4; k++) {
+      n++; if (!gradeStroke(draw(m, FINGER, r), m, { all, index: i }).ok) a++;
+      if (!gradeStroke(draw(m, FINGER, r), m, { all, index: i, leniency: 1.3 }).ok) b++;
+      if (!gradeStroke(draw(m, WOBBLY, r), m, { all, index: i }).ok) w++;
+    }
+    expect(rate(a, n)).toBeLessThan(0.01); expect(rate(b, n)).toBeLessThan(0.01); expect(rate(w, n)).toBeLessThan(0.05);
+  });
+  it('accepts a stroke whose hook was left out, and says so most of the time', () => {
+    const r = rng(8); let n = 0, ok = 0, told = 0;
+    for (const { i, m, all } of every) { const h = withoutHook(m); if (!h) continue; n++; const g = gradeStroke(draw(h, FINGER, r), m, { all, index: i }); ok += +g.ok; told += +!!g.missedHook; }
+    expect(ok / n).toBeGreaterThan(0.97); expect(told / n).toBeGreaterThan(0.75);
+  });
+  it('always catches a reversed stroke and names it', () => {
+    const r = rng(9); let n = 0, named = 0;
+    for (const { c, i, m, all } of every) { const g = gradeStroke(draw(reversed(m), FINGER, r), m, { all, index: i, leniency: 1.3 }); n++; expect(g.ok, c + (i + 1)).toBe(false); named += +(g.reason === 'direction'); }
+    expect(named / n).toBeGreaterThan(0.99);
+  });
+  it('never lets junk through, even at memory leniency', () => {
+    const r = rng(10);
+    for (const [name, f] of Object.entries(junk)) { let n = 0, ok = 0; for (const { i, m, all } of every) { n++; ok += +gradeStroke(f(m, r), m, { all, index: i, leniency: 1.3 }).ok; } expect(ok / n, name).toBeLessThan(0.005); }
+  });
+  it('catches a stroke out of order and says which one it was', () => {
+    const r = rng(11); let n = 0, ok = 0, named = 0;
+    for (const { i, all, m } of every) all.forEach((other, j) => {
+      if (j === i) return; n++;
+      const g = gradeStroke(draw(other, FINGER, r), m, { all, index: i, leniency: 1.3 });
+      ok += +g.ok; named += +(g.matched === j && g.reason === (j > i ? 'order' : 'repeat'));
+    });
+    expect(ok / n).toBeLessThan(0.01); expect(named / n).toBeGreaterThan(0.97);
+  });
+  it('speed does not matter: three points or three hundred', () => {
+    for (const { c, i, m, all } of every) {
+      const dense: Pt[] = m.flatMap((p, k) => (k ? Array.from({ length: 30 }, (_, q) => [m[k - 1][0] + ((p[0] - m[k - 1][0]) * (q + 1)) / 30, m[k - 1][1] + ((p[1] - m[k - 1][1]) * (q + 1)) / 30] as Pt) : [p]));
+      expect(gradeStroke(dense, m, { all, index: i }).ok, c + (i + 1)).toBe(true);
+    }
+    const m = strokeData('一')!.m[0]; expect(gradeStroke([m[0], m[m.length - 1]], m).ok).toBe(true);
+  });
+  it('gives the specific reason a teacher would', () => {
+    const d = strokeData('三')!.m, [a, b, c] = d;
+    expect(gradeStroke(c, a, { all: d, index: 0 })).toMatchObject({ reason: 'order', matched: 2 });
+    expect(gradeStroke(a, b, { all: d, index: 1 })).toMatchObject({ reason: 'repeat', matched: 0 });
+    expect(gradeStroke([[500, 500]], a).reason).toBe('short');
+    expect(gradeStroke([], a).reason).toBe('short');
+    expect(gradeStroke([[NaN, 1], [2, NaN]], a).reason).toBe('short');
+    const one = strokeData('一')!.m;
+    expect(gradeStroke(one[0].map((p) => [p[0], p[1] + 380] as Pt), one[0], { all: one, index: 0 }).reason).toBe('place');
+  });
+  it('finds hooks where there are hooks', () => {
+    for (const [c, n, yes] of [['小', 1, true], ['水', 1, true], ['家', 3, true], ['心', 2, true], ['日', 2, false], ['木', 2, false], ['人', 1, false], ['中', 2, false], ['要', 3, false], ['宀', 3, true]] as const) expect(hookStart(strokeData(c)!.m[n - 1]) > 0, c + n).toBe(yes);
+  });
+});
