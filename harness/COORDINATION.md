@@ -17,3 +17,4 @@ Each entry: what went wrong or slowly, what changed, and whether it helped. Revi
 | 0 | The hand-written ledger could not keep up with eight lanes. | Generated ledger with validation | Open |
 | 0 | Art was specified in words, and the first drawings came back in a different style from the one intended. | The coordinator looks at rendered sheets after the first dozen pieces of any visual set, before the rest are made | Yes: the owner rejected the style at 12 of 72 drawings |
 | 0 | Describing a style in words failed twice. | The coordinator draws a benchmark in the real medium, and lanes match it | Open |
+| 0 | One art lane had cast, 73 cards, scenes, map and icons. | Split in two, with a separate judge | Open |
