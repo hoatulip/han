@@ -3,7 +3,7 @@
   const { rng, fbm, lerp, clamp, mix, ramp, poly, line } = window.Brush;
   // A karst tower in the blue and green manner: azurite crown, malachite body, warm bare foot; lit left face, shaded right face.
   const tower = (K, { x, y, yb = 900, w = 60, foot = 110, lean = 0, seed = 1, pal }) => {
-    const r = rng(seed), H = yb - y, n = 26, side = (s) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; const e = w * (1 - Math.exp(-t * (s < 0 ? 9 : 7) * (H / 600))) + (foot - w) * t ** 1.7; return [x + lean * t + s * e * (1 + 0.1 * fbm(t * 9, s * 3, seed)), y + H * t]; });
+    const r = rng(seed), H = yb - y, n = 26, side = (s) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; const e = w * (1 - Math.exp(-t * (s < 0 ? 9 : 7) * (H / 600))) + (foot - w) * t ** 1.7; return [x + lean * t + s * e * (1 + 0.2 * fbm(t * 11, s * 3, seed)), y + H * t]; });
     const l = side(-1), rr = side(1), out = [...l.slice().reverse(), ...rr]; let q = 0; const ridge = Array.from({ length: n + 1 }, (_, i) => { const t = i / n; q += (r() - 0.46) * w * 0.3; return [x + lean * t + clamp(q, -w * 0.3, w * 0.45) + w * 0.12 * t, y + H * t]; });
     const lit = ramp([0, pal[0]], [0.16, pal[1]], [0.5, pal[2]], [1, pal[3]]), sh = ramp([0, pal[4]], [0.3, pal[5]], [0.75, pal[6]], [1, pal[3]]);
     const gl = (c, p0) => { c.fillStyle = K.grad(0, y, 0, yb, ...p0); c.fillRect(-100, y - 20, 1300, H + 60); };
@@ -17,8 +17,8 @@
       const crown = [...l.slice(0, 15).reverse(), ...rr.slice(0, 12)]; K.pull(window.Brush.rough(crown, 6, 26, 2), (t) => 5 * Math.sin(Math.PI * t) ** 0.6 + 0.5, '#143a52', { a: 0.9, dry: 0.25, seed, n: 6 });
     });
   };
-  const AZ = ['#2c6f96', '#3a8ca0', '#4d9c86', '#86964f', '#143a5c', '#1b566c', '#387664'];
-  const GR = ['#3d8f8e', '#56a088', '#6aa06f', '#8c9a52', '#1a515e', '#2a6b66', '#54855a'];
+  const AZ = ['#2c6f96', '#3a8ca0', '#4d9c86', '#7b8c47', '#143a5c', '#1b566c', '#387664'];
+  const GR = ['#3d8f8e', '#56a088', '#6aa06f', '#7c8d47', '#1a515e', '#2a6b66', '#54855a'];
   const pine = (K, x, y, h, col) => { for (let k = 0; k < 5; k++) { const t = k / 5, w = h * (0.09 + 0.2 * t), Y = y - h + h * 0.84 * t; K.fill(`M${x},${Y - h * 0.1} Q${x + w * 0.4},${Y + h * 0.12} ${x + w},${Y + h * 0.19} Q${x},${Y + h * 0.15} ${x - w},${Y + h * 0.19} Q${x - w * 0.4},${Y + h * 0.12} ${x},${Y - h * 0.1}Z`, col, { r: 1.5 }); } K.fill(`M${x - h * 0.02},${y - h * 0.2}h${h * 0.04}V${y}h${-h * 0.04}Z`, col, { r: 0 }); };
   window.Draw.山 = (K) => {
     K.ground([[0, '#a9d3d3'], [0.34, '#dcebd9'], [0.62, '#fbe9c6'], [1, '#f8d9b4']], { seed: 4 });
@@ -28,14 +28,20 @@
     K.on(K.fig, () => {
       const cut = (d, fn) => K.form(() => K.fill(d, '#000', { r: 5 }), fn);
       cut('M300,20 H720 L640,690 Q520,690 400,740 Z', () => { tower(K, { x: 506, y: 34, yb: 800, w: 66, foot: 104, lean: 10, seed: 12, pal: AZ }); tower(K, { x: 474, y: 300, yb: 800, w: 40, foot: 70, lean: -6, seed: 21, pal: AZ }); tower(K, { x: 560, y: 420, yb: 800, w: 38, foot: 74, lean: 14, seed: 24, pal: GR }); });
+// snow lies on the face of each summit, inside its dark contour
+      const snow = (x, y, k, lean, sd) => { const r = rng(sd), q = (a, b) => [x + (a * 0.86 + b * lean) * k, y + b * k]; K.c.globalCompositeOperation = 'source-atop';
+        K.fill([[q(1, 20), q(12, 44), q(24, 84), q(31, 126), q(20, 106), q(13, 146), q(3, 112), q(-5, 166), q(-13, 118), q(-21, 140), q(-25, 104), q(-18, 66), q(-9, 38)]], '#f8f8ef', { r: 4, wl: 16, seed: sd }); K.fill([[q(2, 24), q(12, 46), q(24, 84), q(31, 126), q(20, 106), q(14, 138), q(9, 100), q(12, 74), q(4, 52)]], '#a8c8d4', { r: 4, wl: 16, seed: sd });
+        K.c.globalCompositeOperation = 'source-over'; };
+      snow(507, 40, 1, 0.02, 3);
       cut('M700,290 H1000 V800 Q900,900 800,888 Q730,870 720,700 Z', () => { tower(K, { x: 838, y: 312, yb: 930, w: 64, foot: 92, lean: -16, seed: 33, pal: AZ }); tower(K, { x: 800, y: 520, yb: 930, w: 40, foot: 70, lean: -10, seed: 36, pal: AZ }); tower(K, { x: 866, y: 610, yb: 930, w: 36, foot: 50, lean: -14, seed: 39, pal: GR }); });
       cut('M100,400 H330 L330,800 Q280,826 250,846 Q180,876 130,820 Z', () => { tower(K, { x: 212, y: 412, yb: 900, w: 62, foot: 100, lean: 8, seed: 43, pal: AZ }); tower(K, { x: 182, y: 640, yb: 900, w: 34, foot: 60, seed: 48, pal: GR }); });
+      snow(837, 320, 0.86, -0.02, 5);
       // stroke 2 is one piece of rock: the left peak's shoulder runs down, round the corner and out along the foothill
       const spine = [[222, 430], [252, 486], [262, 548], [286, 590], [296, 640], [326, 676], [360, 690], [404, 664], [440, 672], [486, 640], [520, 648], [560, 668], [604, 650], [650, 620], [694, 604], [732, 622], [780, 634], [850, 642]];
       const body = [...spine, [846, 714], [770, 724], [690, 732], [620, 750], [540, 764], [460, 776], [390, 794], [320, 818], [256, 846], [210, 850], [150, 800], [170, 640], [200, 480]];
       K.form(() => K.fill([body], '#000', { r: 9, wl: 30, seed: 4 }), (c) => {
         const H = (x, y) => clamp((y - lerp(470, 610, clamp((x - 240) / 200))) / lerp(360, 130, clamp((x - 240) / 200)));
-        const col = ramp([0, AZ[1]], [0.25, '#45917f'], [0.6, '#5d9468'], [1, '#809252']), dk = ramp([0, AZ[5]], [0.5, '#2b6a66'], [1, '#55804f']);
+        const col = ramp([0, AZ[1]], [0.25, '#45917f'], [0.6, '#5d9468'], [1, '#78894a']), dk = ramp([0, AZ[5]], [0.5, '#2b6a66'], [1, '#55804f']);
         c.fillStyle = window.Brush.css('#4a8a78'); c.fillRect(0, 0, 1100, 1100);
         K.dabs({ box: [140, 430, 870, 870], n: 3200, len: 48, w: 7, dir: (x, y) => (x < 300 ? 1.5 : 1.15) + 0.5 * fbm(x / 60, y / 60, 3), col: (x, y) => col(H(x, y) + 0.2 * fbm(x / 30, y / 40, 5)), a: 0.65, dry: 0.4, seed: 51 });
         // every bump of the crest has a lit left face and a shaded right face
@@ -43,6 +49,9 @@
         K.pull(window.Brush.rough(window.Brush.catmull(spine, 6), 9, 30, 4), (t) => 3.6 + 1.6 * Math.sin(t * 17), '#143a52', { a: 0.85, dry: 0.28, seed: 7, n: 6, taper: false });
       });
       K.form(() => K.fill('M100,400 H246 C250,560 236,700 300,800 Q280,826 250,846 Q180,876 130,820 Z', '#000', { r: 5 }), () => { tower(K, { x: 212, y: 412, yb: 900, w: 62, foot: 100, lean: 8, seed: 43, pal: AZ }); tower(K, { x: 176, y: 620, yb: 900, w: 34, foot: 60, seed: 48, pal: GR }); });
+      snow(213, 420, 0.8, 0.02, 7);
+      // pines on the ledges give the scale
+      for (const [x, y, h] of [[300, 660, 30], [318, 674, 24], [470, 648, 28], [556, 664, 26], [574, 660, 32], [676, 608, 30], [748, 624, 28], [766, 628, 22], [396, 664, 26]]) pine(K, x, y + 12, h, '#17414c');
     });
     K.on(K.fl, () => { for (const [x0, x1, y, w] of [[250, 640, 800, 13], [560, 800, 770, 10]]) K.pull(line(`M${x0},${y} C${lerp(x0, x1, 0.3)},${y - 18} ${lerp(x0, x1, 0.7)},${y - 6} ${x1},${y - 26}`), (t) => w * Math.sin(Math.PI * t) ** 0.5, '#fffaf0', { a: 0.9, dry: 0.3, seed: y }); });
   };
@@ -87,26 +96,26 @@
   };
 
   window.Draw.火 = (K) => {
-    K.ground([[0, '#1f1a3c'], [0.55, '#3a1f42'], [1, '#5a2740']], { seed: 5, amt: 0.012 });
+    K.ground([[0, '#1c1838'], [0.55, '#301b3c'], [1, '#431f38']], { seed: 5, amt: 0.012 });
     const s2 = 'M552,-22 C546,40 586,96 578,166 C572,220 560,256 560,310 C576,286 588,268 590,240 C610,306 588,372 568,424 C556,474 548,524 528,584 C500,672 440,752 350,812 C290,852 220,882 146,890 C128,884 134,866 156,854 C200,832 236,806 252,772 C260,752 256,730 264,706 C276,734 296,742 318,732 C352,706 372,668 378,628 C382,606 376,592 384,566 C396,590 410,594 422,580 C440,520 446,440 446,360 C446,290 450,240 438,196 C424,164 414,140 418,116 C424,90 452,84 478,74 C514,60 540,36 552,-22 Z';
     const s3 = 'M500,496 C520,500 534,530 560,562 C584,592 612,616 634,620 C648,612 648,596 642,574 C672,600 686,636 704,668 C724,696 750,714 776,716 C796,712 800,696 796,672 C824,702 838,744 862,778 C886,808 918,830 950,852 C966,866 960,888 936,892 C880,900 820,906 758,908 C720,900 690,856 650,800 C590,716 536,620 498,556 C490,530 488,498 500,496 Z';
     const s0 = 'M168,244 C176,308 236,340 284,376 C330,406 372,446 364,500 C360,540 330,562 304,552 C262,536 232,474 198,424 C168,384 156,310 168,244 Z';
     const s1 = 'M838,124 C826,200 850,266 838,328 C828,374 780,376 730,410 C680,440 630,484 596,498 C568,502 562,476 580,456 C630,400 686,350 690,304 C694,270 712,246 744,234 C790,216 824,186 838,124 Z';
-    const L = ['#e6531f', '#f5812a', '#fdbb46', '#fff0bd'];
+    const L = ['#f47231', '#fb9a3a', '#fdbb46', '#fff0bd'];
     const tongues = (d, col, dark, seed, r = 7) => K.form(() => K.fill(d, '#000', { r, wl: 50 }), (c) => { c.fillStyle = window.Brush.css(col); c.fillRect(-100, -100, 1300, 1300); K.dabs({ n: 700, len: 90, w: 11, dir: (x, y) => -1.57 + 0.7 * fbm(x / 110, y / 110, seed), col: (x, y) => mix(col, dark, clamp(0.5 + 0.8 * fbm(x / 70, y / 110, seed))), a: 0.5, seed }); });
-    K.on(K.bg, () => { K.glow(510, 700, 620, '#b23a33', 0.55); });
+    K.on(K.bg, () => { K.glow(510, 640, 560, '#8e2f33', 0.45); });
     // the blaze behind: low dark flames, quiet against the strokes
     K.on(K.fl, () => {
       const deep = K.canvas(); K.on(deep, () => { tongues('M60,930 C10,820 60,740 50,640 C100,690 130,720 150,700 C160,640 110,600 110,500 C170,560 240,600 250,680 C300,640 330,580 300,480 C360,520 400,600 396,690 C440,620 470,540 440,420 C540,520 570,600 560,700 C600,640 640,580 620,500 C690,560 720,620 716,700 C770,660 820,600 800,470 C880,540 900,640 890,720 C930,690 960,650 960,580 C1010,660 1040,800 980,930 C820,1010 240,1010 60,930 Z', '#6a2036', '#521b36', 3);
-      tongues('M150,940 C110,860 150,800 140,730 C190,770 220,800 240,780 C290,740 300,700 300,640 C350,700 370,760 360,820 C430,760 470,700 470,600 C540,690 560,760 550,820 C600,790 640,740 640,690 C690,750 700,800 690,840 C760,810 800,760 810,690 C860,760 880,860 830,950 C700,990 300,990 150,940 Z', '#842836', '#662036', 4); }); deep.globalCompositeOperation = 'destination-out'; const g = deep.createLinearGradient(0, 700, 0, 985); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); deep.fillStyle = g; deep.fillRect(-100, 700, 1300, 500); K.stamp(deep, K.c, 0.92);
+      tongues('M150,940 C110,860 150,800 140,730 C190,770 220,800 240,780 C290,740 300,700 300,640 C350,700 370,760 360,820 C430,760 470,700 470,600 C540,690 560,760 550,820 C600,790 640,740 640,690 C690,750 700,800 690,840 C760,810 800,760 810,690 C860,760 880,860 830,950 C700,990 300,990 150,940 Z', '#6c2436', '#521d34', 4); }); deep.globalCompositeOperation = 'destination-out'; const g = deep.createLinearGradient(0, 700, 0, 985); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); deep.fillStyle = g; deep.fillRect(-100, 700, 1300, 500); K.stamp(deep, K.c, 0.7);
       const lick = (x, y, h, l, w) => `M${x - w},${y} C${x - w * 1.3},${y - h * 0.3} ${x - w * 0.1 + l * 0.2},${y - h * 0.46} ${x + l * 0.4 - w * 0.3},${y - h * 0.68} C${x + l * 0.6},${y - h * 0.82} ${x + l * 0.8},${y - h * 0.92} ${x + l},${y - h} C${x + l * 0.7 + w * 0.5},${y - h * 0.8} ${x + l * 0.2 + w * 1.3},${y - h * 0.62} ${x + w * 1.1},${y - h * 0.38} C${x + w * 1.35},${y - h * 0.2} ${x + w * 1.1},${y} ${x + w * 0.9},${y + 20}Z`;
-      for (const [x, y, h, l, w] of [[300, 790, 190, -40, 34], [410, 660, 170, 26, 30], [660, 660, 180, 30, 30], [780, 760, 190, -20, 36], [880, 850, 170, 36, 32], [190, 860, 150, -30, 28], [540, 120, 170, 60, 34], [270, 400, 130, -24, 26], [780, 270, 150, 46, 26]]) K.form(() => K.fill(lick(x, y, h, l, w), '#000', { r: 4 }), (c) => { c.fillStyle = K.grad(0, y, 0, y - h, [0, '#7c2a34'], [0.5, '#8a2f35'], [1, '#6a2338']); c.fillRect(-100, -100, 1300, 1300); K.dabs({ box: [x - 90, y - h - 10, x + 110, y + 20], n: 130, len: 60, w: 7, dir: (X, Y) => -1.5 + 0.5 * fbm(X / 40, Y / 60, 2), col: (X, Y) => mix('#8c3035', '#6a2338', clamp((y - Y) / h + 0.3 * fbm(X / 24, Y / 40, 4))), a: 0.6, seed: x }); });
+      for (const [x, y, h, l, w] of [[300, 790, 190, -40, 34], [410, 660, 170, 26, 30], [660, 660, 180, 30, 30], [780, 760, 190, -20, 36], [880, 850, 170, 36, 32], [190, 860, 150, -30, 28], [540, 120, 170, 60, 34], [270, 400, 130, -24, 26], [780, 270, 150, 46, 26]]) K.form(() => K.fill(lick(x, y, h, l, w), '#000', { r: 4 }), (c) => { c.fillStyle = K.grad(0, y, 0, y - h, [0, '#5a1f36'], [0.5, '#7c2b36'], [1, '#64213a']); c.fillRect(-100, -100, 1300, 1300); K.dabs({ box: [x - 90, y - h - 10, x + 110, y + 20], n: 130, len: 60, w: 7, dir: (X, Y) => -1.5 + 0.5 * fbm(X / 40, Y / 60, 2), col: (X, Y) => mix('#742834', '#5f2038', clamp((y - Y) / h + 0.3 * fbm(X / 24, Y / 40, 4))), a: 0.6, seed: x }); });
       const r = rng(9); for (const [x, y, s] of [[300, 210, 9], [660, 110, 8], [640, 250, 6], [912, 330, 9], [100, 440, 8], [392, 330, 6], [930, 480, 8], [60, 250, 6], [330, 90, 6], [930, 150, 6], [200, 130, 5], [740, 40, 5], [392, 500, 6], [690, 470, 6]]) K.fill(`M${x},${y - s * 2.6} Q${x + s * 1.3},${y - s * 0.3} ${x + s * 0.2},${y + s} Q${x - s * 1.2},${y} ${x},${y - s * 2.6}Z`, r() > 0.45 ? L[2] : L[1]);
     });
     const flame = (i, d) => {
       const inner = (e, dx, dy) => (c) => { const ps = K.P(d, 4); K.trace(ps); c.fillStyle = '#000'; c.fill(); c.globalCompositeOperation = 'destination-out'; c.lineWidth = e * 2; K.trace(ps); c.stroke(); c.globalCompositeOperation = 'destination-in'; K.trace(ps.map((p) => p.map(([x, y]) => [x + dx, y + dy]))); c.fill(); c.globalCompositeOperation = 'source-over'; };
       const coat = (col, dark, n, seed) => () => { K.c.fillStyle = window.Brush.css(col); K.c.fillRect(-100, -100, 1300, 1300); K.dabs({ n, len: 76, w: 7, dir: (x, y) => K.near(i, x, y).ang + 0.2 * fbm(x / 60, y / 60, 3), col: (x, y) => { const q = K.near(i, x, y); return q.d > 110 ? null : mix(col, dark, clamp(0.35 + 0.6 * fbm(x / 50, y / 50, seed))); }, a: 0.6, seed }); };
-      K.form(() => K.fill(d, '#000', { r: 4 }), coat(L[0], '#d4421c', 600, 1 + i)); K.form(inner(9, 2, 12), coat(L[1], '#ee6a22', 500, 11 + i)); K.form(inner(18, 4, 28), coat(L[2], '#f5922c', 400, 21 + i)); K.form(inner(30, 4, 50), coat(L[3], '#ffdd85', 250, 31 + i));
+      K.form(() => K.fill(d, '#000', { r: 4 }), coat(L[0], '#ea6226', 600, 1 + i)); K.form(inner(9, 2, 12), coat(L[1], '#f48230', 500, 11 + i)); K.form(inner(18, 4, 28), coat(L[2], '#f5922c', 400, 21 + i)); K.form(inner(30, 4, 50), coat(L[3], '#ffdd85', 250, 31 + i));
       for (const [s0, t0, t1, w, col] of [[0.25, 0.3, 0.8, 4, '#fbc25a'], [-0.3, 0.45, 0.95, 3.4, '#fbc25a'], [0.0, 0.12, 0.5, 3, '#ffd988']]) K.pull(K.path(i, t0, t1, (u) => s0 + 0.16 * Math.sin(u * 7 + i)), (t) => w * Math.sin(Math.PI * t) + 0.3, col, { a: 0.9, dry: 0.1, seed: i + w * 10, n: 7 });
     };
     K.on(K.fig, () => { flame(0, s0); flame(1, s1); flame(3, s3); flame(2, s2); });
