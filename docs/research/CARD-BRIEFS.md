@@ -2,7 +2,7 @@
 
 For the creative director, the blind panel and the judge. One brief per character; the same content as data is in `card-briefs.json` (the data wins if the two ever differ).
 
-Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 们 两 个 吃 喝 茶 有 要 吗 狗 猫 只 爱 看 来 去 在 国 学 今 雪 风 的 了 会 想 和.
+Status: 73 of 73 characters.
 
 ## How to read a brief
 - **Strokes** are numbered in writing order, and the descriptions were checked against the stroke shapes we ship (hanzi-writer-data). Left and right mean the viewer's left and right.
@@ -196,6 +196,39 @@ Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 
 
 ## World 2
 
+### 你 (7 strokes, memory)
+- **Oldest form:** Tang era, regular script. Nothing pictured: 亻 person for meaning plus 尔 for an old sound. *(later-form)*
+- **Picture:** Two friends meeting: the one on the left leans forward in greeting, the one on the right, under a broad straw hat, opens both hands: you!
+- **Strokes:**
+  1. left friend: head and arm, sweeping forward
+  2. left friend: straight body and leg
+  3. right friend: the left slope of the straw hat
+  4. right friend: the hat brim, its turned-down tip
+  5. right friend: body and legs, the hook is the turned foot
+  6. right friend: the left hand, open
+  7. right friend: the right hand, open
+- **Flourish:** Sleeves hanging softly behind the two hands, a hat ribbon blowing right, warm light between the friends. False stroke risk: arms drawn dark enough to join hands 6 and 7 to the body, a straw hat on the left friend too.
+- **Oracle form:** none to draw
+- **Avoid:** No pointing finger as an extra stroke. Do not call it an old picture. 6 and 7 stay free of 5.
+- **Blind:** **you** · I, me · they · good
+- **Look-alikes:** 们 我 很
+
+### 好 (6 strokes, historical)
+- **Oldest form:** Oracle bone. A woman and a child together. Why this came to mean good is not certain. *(attested)*
+- **Picture:** A mother turning to her baby, the baby reaching both arms back to her.
+- **Strokes:**
+  1. mother: head, back and folded leg
+  2. mother: front of the robe, sweeping down to the hem
+  3. mother: arms and sleeves, held level, short on the baby's side
+  4. baby: big head, crown and cheek
+  5. baby: body and wrapped legs, the hook is the tucked-up feet
+  6. baby: both arms, stretched out, one toward the mother
+- **Flourish:** Mother's sleeve cloth curling behind the baby without covering it, soft shared glow. False stroke risk: a sleeve that joins stroke 3 to stroke 6 into one long arm line.
+- **Oracle form:** A kneeling woman in side view with a small baby beside her: big head, raised arms. The baby may stand on either side.
+- **Avoid:** No claim that a son is what makes things good. Use the same woman and baby as on the 女 and 子 cards.
+- **Blind:** child · **good** · woman · family
+- **Look-alikes:** 女 子 妈
+
 ### 女 (3 strokes, historical)
 - **Oldest form:** Oracle bone. A woman with folded arms, often kneeling. *(attested)*
 - **Picture:** A woman in a low, poised stance, wide sleeves held level, knees bent and crossing under her robe.
@@ -221,6 +254,148 @@ Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 
 - **Avoid:** Arms must be long and clear: without them it is 了. Do not separate the legs.
 - **Blind:** says baby / child
 - **Look-alikes:** 了 好 学
+
+### 我 (7 strokes, memory)
+- **Oldest form:** Oracle bone. A weapon with a toothed or three-part blade; the word for I was borrowed from it by sound. *(attested)*
+- **Picture:** Our young hero in a proud stance: here I am! One arm swings out level, the tall brush banner stands planted at the side.
+- **Strokes:**
+  1. the banner: its tip, blown to the left
+  2. both arms, one long level line from the banner hand to the open hand
+  3. the banner: its tall pole, the hook is its curled foot
+  4. the banner: a tassel cord, tied across low and rising to the right
+  5. the hero: head, long back and trailing leg, the hook is the lifted heel
+  6. the hero: front leg, crossing under
+  7. the hero's hair tuft, flying free at the upper right
+- **Flourish:** Scarf and banner cloth streaming left from 1 and 2, ink swirl rising from the lifted heel. False stroke risk: a scarf as thick as stroke 2, a shadow or ground line under the feet, a second dot near 7.
+- **Oracle form:** A tall upright shaft with a blade on one side near the top, the blade cut into three teeth or prongs.
+- **Avoid:** Never caption it as a hand (手) holding a spear (戈): that is folk etymology. No fighting pose aimed at someone. If the old form is shown, say: a toothed weapon, borrowed for its sound.
+- **Blind:** **I, me** · you · to go · hand
+- **Look-alikes:** 你 爱 手
+- **Backup:** The old toothed halberd itself, leaning on a rack, as a historical picture with the note that only its sound was borrowed.
+
+### 是 (9 strokes, memory)
+- **Oldest form:** Bronze. Unclear. No agreed picture. *(debated)*
+- **Picture:** Noon sun right over a level horizon, and below it a traveller who has arrived, one arm pointing at the spot: yes, this is it!
+- **Strokes:**
+  1. sun: left edge of the rim
+  2. sun: top and right edge of the rim
+  3. sun: the bright bar across its face
+  4. sun: bottom edge of the rim
+  5. the long horizon line
+  6. the traveller's upright body
+  7. the arm, pointing straight out to the right
+  8. the back leg, bent to the lower left
+  9. the front leg, a long firm step to the lower right
+- **Flourish:** Sun glow above the horizon, dust from the front foot, coat hem behind 8. False stroke risk: a head drawn big under the horizon as a dot, a shadow under the long front leg, sun rays touching stroke 5.
+- **Oracle form:** none to draw
+- **Avoid:** Do not say sun plus correct is the origin: that explains a later shape. Keep the head tiny, tucked under stroke 5 at the top of stroke 6.
+- **Blind:** not · **is, yes, that is right** · very · to go
+- **Look-alikes:** 明 日 看
+
+### 妈 (6 strokes, memory)
+- **Oldest form:** Late, regular script. Nothing pictured as a whole: 女 woman for meaning plus 马 for the sound. *(later-form)*
+- **Picture:** A mother with level sleeves, a young horse galloping in beside her and nosing up to her hand.
+- **Strokes:**
+  1. mother: head, back and folded leg
+  2. mother: front of the robe, sweeping down to the hem
+  3. mother: arms and sleeves, held level
+  4. horse: ears, forelock and mane
+  5. horse: chest, long back, hind leg, the hook is the hoof
+  6. horse: foreleg and belly, stretched low and level
+- **Flourish:** Mane and sleeve cloth blowing the same way, to the right. False stroke risk: reins or a rope between the two, sleeve joining the horse's line 5.
+- **Oracle form:** none to draw
+- **Avoid:** Never a joke about a mother working like a horse. Caption: 马 mǎ is here for its sound. Same woman and horse as on their own cards.
+- **Blind:** horse · woman · **mum** · good
+- **Look-alikes:** 吗 好 马
+
+### 爸 (8 strokes, memory)
+- **Oldest form:** Late, regular script. Nothing pictured as a whole: 父 father for meaning plus 巴 for the sound. *(later-form)*
+- **Picture:** A father bending over, his two long arms crossing and spreading like a roof over the small child sitting in the basket below.
+- **Strokes:**
+  1. father: left shoulder, a flick of his cape
+  2. father: right shoulder, a flick of his cape
+  3. father: one arm, sweeping down to the lower left
+  4. father: the other arm, crossing over it to the lower right
+  5. child: top and right side of the bundled head and back
+  6. child: the fold of the blanket down the middle
+  7. child: lower edge of the blanket
+  8. the basket: down its left side, along the bottom, up into the curled handle
+- **Flourish:** Cape cloth hanging pale behind the arms, father's calm face in the gap between 1 and 2, basket straw at the rim. False stroke risk: a dark head outline that joins 1 to 2, a hat above the shoulders.
+- **Oracle form:** none to draw
+- **Avoid:** Do not explain 巴 as clinging or hoping: it gives the sound bā. The child's face is small and pale, inside 5 to 7.
+- **Blind:** love · family · home · **dad**
+- **Look-alikes:** 爱 茶 是
+- **Backup:** Arms 3 and 4 as the long crossed sleeves of a father sitting, 8 as his folded legs, with the child asleep in his lap.
+
+### 不 (4 strokes, memory)
+- **Oldest form:** Oracle bone. Usually read as part of a plant, the base of a flower (others say roots); not was borrowed by sound. *(debated)*
+- **Picture:** A gatekeeper under a closed bar, feet together, both arms sweeping down and out with flat palms: no, not this way!
+- **Strokes:**
+  1. the closed bar across the top
+  2. the long left arm and sleeve, sweeping down and out to a flat palm
+  3. the straight body, feet together
+  4. the right arm, shorter, palm pushed out to the lower right
+- **Flourish:** Sleeve cloth swinging from 2 and 4, a rope and tassels hanging short from the bar. False stroke risk: a foot or leg sweeping out at the bottom, cloth that links 4 to the body, tassels as thick as dots.
+- **Oracle form:** A level line or small triangle at the top, with three lines hanging from it: the middle one straight, the outer two curving outward.
+- **Avoid:** No crossed-out sign or red cross. No bird flying away as history. The head sits small just under the bar, where 2 and 3 begin.
+- **Blind:** **not, no** · down · big · to go
+- **Look-alikes:** 下 木 小
+- **Backup:** A shoot trying to come up under a heavy stone slab: 1 is the slab, 3 the stem, 2 a long leaf, 4 a short leaf. Closer to the old plant reading.
+
+### 很 (9 strokes, memory)
+- **Oldest form:** Seal. Nothing pictured as a whole: 彳 step for meaning plus 艮 for the sound. Very is a much later use. *(later-form)*
+- **Picture:** A porter bent under a tower of boxes, one leg driving forward, while a friend behind pushes with both arms: very, very heavy!
+- **Strokes:**
+  1. friend: head and upper arm, pushing
+  2. friend: lower arm and back, pushing
+  3. friend: the braced leg
+  4. the load: top box, across and down its right side
+  5. the load: the seam between the boxes
+  6. the load: the bottom edge of the boxes
+  7. porter: the long straight back under the load, the kick at the foot is the planted heel
+  8. porter: the arm, reaching back to hold the load
+  9. porter: the long driving leg, out to the lower right
+- **Flourish:** Straw and ribbon ends blowing from the boxes, dust at both feet. False stroke risk: a second seam inside the load (makes 目), a rope hanging from the top box, hands that join friend and porter into one shape.
+- **Oracle form:** none to draw
+- **Avoid:** No tale about walking very far. Boxes, not an eye or a sun: wood grain helps.
+- **Blind:** to come · **very** · not · to eat
+- **Look-alikes:** 狗 是 你
+
+### 家 (10 strokes, historical)
+- **Oldest form:** Oracle bone. A roof with a pig under it; the pig part probably also gave the sound. *(debated)*
+- **Picture:** A happy pig under a warm curved roof, lantern on the ridge: home.
+- **Strokes:**
+  1. the ridge lantern on top of the roof
+  2. the left eave, turned down
+  3. the long roof line, then the right eave, turned down
+  4. pig: the flat brow and ears
+  5. pig: the snout and cheek, pushed out to the left
+  6. pig: the long curved back, the hook is its curly tail
+  7. pig: the front leg
+  8. pig: the long hind leg
+  9. pig: a tuft of bristles on the right
+  10. pig: the round haunch, stretched out to the lower right
+- **Flourish:** Smoke or blossom drifting from the ridge, a pale pink pig body wash behind strokes 4 to 10, lamplight under the roof. False stroke risk: walls drawn down from the eaves, a floor line, a hard outline round the pig.
+- **Oracle form:** A house seen from the front as a pointed roof with two walls, and inside it a pig in side view with a round belly, short legs and a hanging tail.
+- **Avoid:** Say: the pig part probably also gave the sound. No claim that the reason is settled. Keep the three left strokes of the pig (5, 7, 8) clearly apart.
+- **Blind:** school · rain · **home, family** · pig
+- **Look-alikes:** 学 爱 国
+
+### 们 (5 strokes, memory)
+- **Oldest form:** Song era. Nothing pictured: 亻 person for meaning plus 门 for the sound. *(later-form)*
+- **Picture:** A friend leaning in at an open gate and calling the others to come along: all of us.
+- **Strokes:**
+  1. the friend: head and arm, waving toward the gate
+  2. the friend: straight body and leg
+  3. the gate: the small lantern at the top left corner
+  4. the gate: the left post
+  5. the gate: the lintel, then the right post, its hook the door stone
+- **Flourish:** Small pale friends far back in the opening, seen in the light; vines on the right post. False stroke risk: any figure in the opening dark enough to be a stroke, an arm that touches the gate post.
+- **Oracle form:** none to draw
+- **Avoid:** Caption: 门 mén is here for its sound. Same gate as on the 门 card. Not history.
+- **Blind:** door · you · to return · **more than one person, a group**
+- **Look-alikes:** 门 你 很
+- **Backup:** Three friends arm in arm: 1 and 2 the first, 3 and 4 the second (head, body), 5 the tall third whose long arm reaches over the others.
 
 ## World 3
 
@@ -248,6 +423,23 @@ Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 
 - **Blind:** one · **two** · three · long
 - **Look-alikes:** 一 三 上
 
+### 两 (7 strokes, memory)
+- **Oldest form:** Bronze. Unclear. Often linked to the paired yokes of a chariot; another view is two copies of one sign side by side. *(debated)*
+- **Picture:** Two friends sitting side by side in a small covered stall booth, under one awning: a pair.
+- **Strokes:**
+  1. the awning pole across the top
+  2. the left post of the booth
+  3. the curtain rail across, then the right post, its hook the turned foot of the post
+  4. left friend: head and back, leaning
+  5. left friend: the knee, tucked in
+  6. right friend: head and back, leaning
+  7. right friend: the knee, tucked in
+- **Flourish:** Awning cloth fluttering up from stroke 1, steam from two small cups low in front. False stroke risk: a bench or table line closing the foot, a third figure, a lantern inside the frame.
+- **Oracle form:** none to draw
+- **Avoid:** No claim of a settled origin. Two friends in two clearly different colours so the count is instant. Not rain drops (that is 雨).
+- **Blind:** one · rain · **two of something, a pair** · door
+- **Look-alikes:** 雨 二 门
+
 ### 三 (3 strokes, historical)
 - **Oldest form:** Oracle bone. Three lines: three. *(attested)*
 - **Picture:** Three golden fried dough sticks with air between them, the longest at the bottom.
@@ -260,6 +452,58 @@ Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 
 - **Avoid:** Heaven, earth and human is later philosophy. The middle one is the shortest: do not draw a neat staircase.
 - **Blind:** two · one · many · **three**
 - **Look-alikes:** 二 一 羊
+
+### 个 (3 strokes, memory)
+- **Oldest form:** Short form of older 箇. Usually explained as half of 竹 bamboo: one stalk. *(later-form)*
+- **Picture:** One single bamboo stalk with two long leaves falling from its top: just one of it.
+- **Strokes:**
+  1. the left leaf, long and arching down
+  2. the right leaf, arching down the other way
+  3. the stalk, straight, with two or three joints
+- **Flourish:** Two or three thin pale leaves far behind, dew falling from the leaf tips. False stroke risk: a second stalk anywhere, a side twig on the stalk (makes 木), joints drawn as bars.
+- **Oracle form:** none to draw
+- **Avoid:** Do not teach it as a person plus one stroke. There must be exactly one stalk. Keep the small gap between leaves and stalk.
+- **Blind:** **one single thing (counting word)** · many · tree · big
+- **Look-alikes:** 人 今 木
+- **Backup:** One open paper umbrella: 1 and 2 the canopy, 3 the handle.
+
+### 吃 (6 strokes, memory)
+- **Oldest form:** Seal. Nothing pictured as a whole: 口 mouth for meaning plus 乞 for the sound. *(later-form)*
+- **Picture:** An open mouth on the left and, lifted toward it by chopsticks, one very long looping noodle.
+- **Strokes:**
+  1. mouth: left corner
+  2. mouth: upper lip and right corner
+  3. mouth: lower lip
+  4. one chopstick, slanting down from the top
+  5. the other chopstick, reaching out to the right
+  6. the one long noodle: across, looping down and round, its end flicking up
+- **Flourish:** Steam and drops of broth rising from the noodle, a pale bowl behind the bottom of the loop, chilli flecks. False stroke risk: a second noodle line, a bowl rim as dark as 6, chopsticks drawn long enough to cross the mouth.
+- **Oracle form:** none to draw
+- **Avoid:** No begging story. The noodle is one unbroken stroke. Chopstick 4 and 5 touch only where the strokes do.
+- **Blind:** to drink · **to eat** · fish · to ask
+- **Look-alikes:** 喝 吗 和
+
+### 喝 (12 strokes, memory)
+- **Oldest form:** Seal. Nothing pictured as a whole: 口 mouth for meaning plus 曷 for the sound. Drink is a late use. *(later-form)*
+- **Picture:** An open mouth on the left; on the right a tall jar tips, and a big arm curls round it to pour into a cup.
+- **Strokes:**
+  1. mouth: left corner
+  2. mouth: upper lip and right corner
+  3. mouth: lower lip
+  4. jar: left side
+  5. jar: top rim and right side
+  6. jar: the painted band
+  7. jar: the bottom edge
+  8. the jar's spout, tipping down to the left
+  9. the pourer's sleeve and arm, curling right round the cup, the hook is the hand
+  10. the pouring drink, a stream to the left
+  11. the pouring drink, a splash to the right
+  12. the cup: down its left side and along its base
+- **Flourish:** Drops leaping from the cup, steam curling toward the mouth, sleeve cloth outside 9. False stroke risk: drops the size of 10 or 11, a second band on the jar (makes 目), a cup rim closing the top.
+- **Oracle form:** none to draw
+- **Avoid:** Not history. The jar is not a sun here: give it a glazed band, cool colours. Twelve strokes: keep the props almost empty.
+- **Blind:** to eat · mouth · **to drink** · to return
+- **Look-alikes:** 吃 吗 明
 
 ### 米 (6 strokes, historical)
 - **Oldest form:** Oracle bone. Hulled grains; a middle line that may be a sieve. *(attested)*
@@ -276,6 +520,25 @@ Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 
 - **Avoid:** No tree, leaves or roots (that is 木). No star or snowflake look: show grain shapes. Eight, ten, eight is later wordplay.
 - **Blind:** says rice / grains / grain
 - **Look-alikes:** 木 来 茶
+
+### 茶 (9 strokes, memory)
+- **Oldest form:** Mid Tang, from older 荼. Nothing pictured as a whole: 艹 plant for meaning plus an old sound part. *(later-form)*
+- **Picture:** A tea picker walking under a wide straw hat, fresh tea leaves above, a basket swinging from each end of the carrying pole.
+- **Strokes:**
+  1. the row of tea bushes across the top
+  2. a tea shoot, left
+  3. a tea shoot, right
+  4. the left slope of the wide hat
+  5. the right slope of the wide hat
+  6. the carrying pole
+  7. the picker's body and legs, the hook is the turned foot
+  8. the left basket
+  9. the right basket
+- **Flourish:** Fresh two-leaf tips sprouting from 1, 2 and 3, loose leaves floating down, mist of a tea hill behind. False stroke risk: ropes from pole to baskets drawn dark, a leaf as big as a basket, a face under the hat as a dot.
+- **Oracle form:** none to draw
+- **Avoid:** Say: a picture to remember, not the origin. Baskets do not touch the pole or the body.
+- **Blind:** **tea** · rice · tree · to eat
+- **Look-alikes:** 米 木 爸
 
 ### 鱼 (8 strokes, historical)
 - **Oldest form:** Oracle bone. A whole fish with head, scales, fins and tail, usually upright. *(attested)*
@@ -294,6 +557,57 @@ Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 
 - **Avoid:** The bottom stroke is the tail, not water and not a plate. No window inside: strokes 5 and 6 are scales. No fish lying on its side.
 - **Blind:** says fish
 - **Look-alikes:** 鸟 马 两
+
+### 有 (6 strokes, historical)
+- **Oldest form:** Oracle bone. First just a hand 又; later a hand with a piece of meat below it. *(debated)*
+- **Picture:** A strong hand reaching in from the upper right and holding up a fine side of ribs: I have it!
+- **Strokes:**
+  1. the fingers, closed across the top of the meat
+  2. the forearm and thumb, one long slant down to the lower left
+  3. the meat: left edge
+  4. the meat: top and right edge, the hook is the curled end
+  5. a rib across the meat
+  6. a second rib across the meat
+- **Flourish:** Sleeve cloth falling from the arm, drops of glaze and a little smoke from the ribs. False stroke risk: a third rib (makes 目), a butcher's hook above stroke 1, string hanging from the foot.
+- **Oracle form:** Just a right hand in side view: three fingers spread to the left from one curving line for the wrist and forearm.
+- **Avoid:** It is not the moon: red-brown meat with pale ribs, no glow, no clouds. Mention that the meat is a later addition.
+- **Blind:** moon · hand · **to have** · to eat
+- **Look-alikes:** 月 手 看
+
+### 要 (9 strokes, memory)
+- **Oldest form:** Early script (date not confirmed). Two hands at a woman's waist: the old word for waist. Want was borrowed by sound. *(debated)*
+- **Picture:** A girl at the night market hugging a big steamer basket on top of her head with both hands: I want this one!
+- **Strokes:**
+  1. the steamer's lid
+  2. the steamer: left side
+  3. the steamer: top rim and right side
+  4. her left hand and wrist, gripping the steamer
+  5. her right hand and wrist, gripping the steamer
+  6. the steamer: bottom edge, resting on her head
+  7. girl: head, back and folded leg
+  8. girl: front of the robe, sweeping down to the hem
+  9. girl: wide sleeves, held level
+- **Flourish:** Steam billowing from the lid, sleeves fluttering at the ends of 9. False stroke risk: arms drawn dark from 9 up to the hands outside the steamer, a third slat inside the basket.
+- **Oracle form:** none to draw
+- **Avoid:** Not a woman who wants to go west. The grip of the two hands inside the basket is the true echo of the old form, so make the fingers clear.
+- **Blind:** woman · to have · west · **to want**
+- **Look-alikes:** 女 好 会
+
+### 吗 (6 strokes, memory)
+- **Oldest form:** Modern. Nothing pictured: 口 mouth shows a spoken word, 马 gives the sound. *(later-form)*
+- **Picture:** An open mouth calls out a question, and a young horse turns its head toward the voice, ears up: hm?
+- **Strokes:**
+  1. mouth: left corner
+  2. mouth: upper lip and right corner
+  3. mouth: lower lip
+  4. horse: ears, forelock and mane
+  5. horse: chest, long back, hind leg, the hook is the hoof
+  6. horse: foreleg and belly, stretched low and level
+- **Flourish:** A pale ribbon of voice leaving the mouth and curling upward at its end, like a rising question, passing above the horse. False stroke risk: a ribbon drawn as a printed question mark with a dot, a ribbon crossing the horse.
+- **Oracle form:** none to draw
+- **Avoid:** Caption: 马 mǎ is here for its sound. Same mouth and horse as on their own cards.
+- **Blind:** **turns a sentence into a question** · horse · to eat · not
+- **Look-alikes:** 妈 马 吃
 
 ## World 4
 
@@ -340,6 +654,24 @@ Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 
 - **Avoid:** The eye dot must be a clear separate mark: without it this is another character. The bottom stroke is a twig here, not feet or fire.
 - **Blind:** says bird
 - **Look-alikes:** 马 鱼 风
+
+### 狗 (8 strokes, memory)
+- **Oldest form:** Late Shang bronze, common later; the older word is 犬. 犭 dog for meaning plus 句 for the sound. *(later-form)*
+- **Picture:** A lively dog reared up on its hind legs on the left, begging at the arm that curls round its food bowl.
+- **Strokes:**
+  1. dog: ear and muzzle, lifted
+  2. dog: neck, curved back and hind leg, the hook is the foot
+  3. dog: the tail or hind leg, sweeping to the lower left
+  4. the owner: head and shoulder, leaning in
+  5. the owner: the long arm, over and down round the bowl, the hook is the hand
+  6. bowl: left side
+  7. bowl: rim and right side
+  8. bowl: bottom
+- **Flourish:** Shaggy pale fur along the outside of stroke 2, a wagging blur near 3, sleeve cloth outside 5. False stroke risk: a lead or rope to the dog, a front paw dark enough to be a fourth dog stroke, food heaped as a dot.
+- **Oracle form:** none to draw
+- **Avoid:** No sentence or speech bubble as history. The animal part is the same pose as in 猫, so give the dog floppy ears, a blunt muzzle and a brown coat.
+- **Blind:** **dog** · cat · horse · hand
+- **Look-alikes:** 猫 很 的
 
 ### 手 (4 strokes, historical)
 - **Oldest form:** Bronze. A hand with five fingers; the top stroke is the bent middle finger. *(attested)* Bronze form: one upright line for the wrist, curling at the foot, with two pairs of fingers curving up from it and a fifth finger at the top.
@@ -402,6 +734,81 @@ Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 
 - **Blind:** says heart
 - **Look-alikes:** 小 火 水
 
+### 猫 (11 strokes, memory)
+- **Oldest form:** Late, from older 貓. 犭 animal for meaning plus 苗 for the sound miáo. *(later-form)*
+- **Picture:** A cat reared up on the left, back arched, paw lifted, peeping over a small field of green seedlings.
+- **Strokes:**
+  1. cat: ear and lifted head
+  2. cat: neck, arched back and hind leg, the hook is the foot
+  3. cat: the long tail, sweeping to the lower left
+  4. the line of young leaves above the field
+  5. a seedling, left
+  6. a seedling, right
+  7. the field: left edge
+  8. the field: top and right edge
+  9. the field: the path across
+  10. the field: the path down the middle
+  11. the field: bottom edge
+- **Flourish:** Whiskers fine as hair, leaf tips springing from 4, 5 and 6, a butterfly above. False stroke risk: a tail curling up as a second sweep, field crops filling the four squares so the paths vanish.
+- **Oracle form:** none to draw
+- **Avoid:** Not a cat guarding crops as history. Pointed ears, slim grey or orange coat: clearly not the dog of 狗.
+- **Blind:** dog · **cat** · grass · bird
+- **Look-alikes:** 狗 鸟 茶
+
+### 只 (5 strokes, memory)
+- **Oldest form:** Oracle bone for 隻, the word meant here; the shape 只 is a different, later sign. 隻: one bird held in a hand. The modern shape was borrowed. *(later-form)*
+- **Picture:** One plump square chick standing on two thin legs, feet spread: one little animal.
+- **Strokes:**
+  1. chick: left side of the body
+  2. chick: top of the head and the right side
+  3. chick: the round belly line at the bottom
+  4. the left leg, stepping out
+  5. the right leg, stepping out
+- **Flourish:** Yellow down puffing out past the frame, two tiny pale wings, seeds on the ground. False stroke risk: wings as side strokes, a beak big enough to be a dot, an eye line across the body (makes 日 with legs).
+- **Oracle form:** For 隻 only: a bird in side view sitting on, or held by, a right hand with three fingers. Label it as the old word, not as this shape.
+- **Avoid:** Not a mouth with a moustache. Exactly one chick. The legs do not touch the body: keep the gap small and clean.
+- **Blind:** mouth · two · **one (counting word for animals)** · person
+- **Look-alikes:** 口 个 鸟
+
+### 爱 (10 strokes, memory)
+- **Oldest form:** Warring States, as 㤅. 旡 for the sound plus 心 heart. Today's shape dropped the heart. *(later-form)*
+- **Picture:** A gentle hand lowers a blanket over a sleeping friend, tucking them in.
+- **Strokes:**
+  1. the back of the hand, resting along the top
+  2. a fingertip, left
+  3. a fingertip, middle
+  4. a fingertip, right
+  5. the blanket's left corner, hanging down
+  6. the blanket's top edge, then its right corner, hanging down
+  7. the friend: shoulders and arm under the blanket
+  8. the friend: back and long leg, stretched to the lower left
+  9. the friend: folded knees, curving down to the left
+  10. the friend: the other leg, stretched to the lower right
+- **Flourish:** A soft warm glow under the blanket, blanket fringe, petals falling. False stroke risk: a heart symbol anywhere, a fourth fingertip, blanket folds as dark lines.
+- **Oracle form:** none to draw
+- **Avoid:** If the caption speaks of friendship, call it a picture to remember. The sleeping face is small, at the start of stroke 8.
+- **Blind:** friend · to see · cold · **to love**
+- **Look-alikes:** 爸 学 看
+
+### 看 (9 strokes, historical)
+- **Oldest form:** Seal. A hand above an eye, shading it to look far. *(attested)* Seal form: a hand with five fingers directly above an upright eye.
+- **Picture:** A hand held slanting above a large eye, shading it from the light.
+- **Strokes:**
+  1. the middle finger, its tip bent to the left
+  2. the upper pair of fingers
+  3. the lower pair of fingers, spread wide
+  4. the wrist and forearm, slanting down to the lower left
+  5. eye: one eyelid, the left side
+  6. eye: the top corner, then the other eyelid down the right side
+  7. eye: the upper edge of the iris
+  8. eye: the lower edge of the iris
+  9. eye: the bottom corner
+- **Flourish:** Light rays breaking on the hand, its soft shadow over the eye, sleeve cloth from the foot of 4. False stroke risk: an eyebrow (an extra bar), lashes as thick as strokes, rays crossing the hand.
+- **Oracle form:** none to draw
+- **Avoid:** Do not call it an oracle bone character. Same hand and eye as on the 手 and 目 cards. The arm tapers and does not hook here.
+- **Blind:** **to look, to see** · hand · eye · to have
+- **Look-alikes:** 目 手 有
+
 ## World 5
 
 ### 门 (3 strokes, historical)
@@ -458,6 +865,55 @@ Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 
 - **Blind:** **down, below** · up, above · not · rain
 - **Look-alikes:** 上 不 小
 
+### 来 (7 strokes, memory)
+- **Oldest form:** Oracle bone. A wheat plant. Come was borrowed by sound. *(attested)*
+- **Picture:** A runner coming straight at us with arms wide and two ears of wheat bobbing from the hat: I'm coming!
+- **Strokes:**
+  1. the hat brim
+  2. an ear of wheat, bobbing on the left
+  3. an ear of wheat, bobbing on the right
+  4. both arms, flung wide in welcome
+  5. head, body and the straight line down the middle
+  6. the left leg, flying out
+  7. the right leg, flying out
+- **Flourish:** Wheat awns fine as hair from 2 and 3, sleeves streaming back, dust behind the feet. False stroke risk: a third wheat ear on top, coat tails as extra legs, a ground line.
+- **Oracle form:** A wheat plant: one upright stem, a drooping ear or leaf bending down on each side near the top, short roots spreading at the foot.
+- **Avoid:** Not rice coming. If the old form is shown, say: wheat, borrowed for its sound. Ears of wheat must not touch the arms or the brim.
+- **Blind:** to go · **to come** · rice · tree
+- **Look-alikes:** 米 木 年
+- **Backup:** The wheat plant itself, as a historical picture: 1 top leaves, 2 and 3 grain ears, 4 wide leaves, 5 stem, 6 and 7 drooping lower leaves.
+
+### 去 (5 strokes, memory)
+- **Oldest form:** Oracle bone. A person 大 above an opening 口. Read as leaving, or as the first form of open the mouth. *(debated)*
+- **Picture:** A traveller with a pack, seen from behind, crossing the horizon, the path zigzagging away from us.
+- **Strokes:**
+  1. the pack and shoulders
+  2. the traveller's head and straight back
+  3. the long horizon line, the edge being crossed
+  4. the path: slanting down to the left, then turning sharply back to the right
+  5. a milestone beside the path
+- **Flourish:** Cloak lifting in the wind, grass leaning along the path, birds flying the same way. False stroke risk: path edges drawn as two dark lines, footprints the size of 5, a sun on the horizon.
+- **Oracle form:** A front view person, arms and legs spread, standing directly above an open mouth or pit shape, a U with a line across.
+- **Avoid:** No claim that the top is earth (土): it was a person. The figure faces away: no face.
+- **Blind:** to come · to sit · **to go** · up
+- **Look-alikes:** 会 在 来
+
+### 在 (6 strokes, memory)
+- **Oldest form:** Oracle bone, written as 才; 士 added later. Two sound parts. 才 itself may show a sprout or a stake. *(attested)*
+- **Picture:** A traveller sitting quietly at camp under a lean-to: still here.
+- **Strokes:**
+  1. the ridge pole of the lean-to
+  2. the long sloping canvas, down to the lower left
+  3. the tent post under it
+  4. the sitter's arms, resting level
+  5. the sitter's straight back and head
+  6. the ground mat they sit on
+- **Flourish:** Pale canvas falling between 2 and 3, campfire smoke, grass round the mat. False stroke risk: canvas edges as new lines, a fire or kettle as a dot, legs drawn in front of the mat.
+- **Oracle form:** For 才: one upright line with a short level line across its upper part, and a small solid or open triangle where they cross.
+- **Avoid:** Not a sprout in the soil, so to exist: 土 here is a later slip. Keep the sitter clear of the canvas.
+- **Blind:** to go · up · big · **to be at, in a place**
+- **Look-alikes:** 去 有 生
+
 ### 中 (4 strokes, historical)
 - **Oldest form:** Oracle bone. Usually read as a flagpole with a drum or frame in the middle. *(debated)*
 - **Picture:** A tall signal pole passing straight through the middle of a broad red drum.
@@ -471,6 +927,42 @@ Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 
 - **Avoid:** No arrow in a target. The pole must cut the drum exactly in half. Say usually read as, not is.
 - **Blind:** **middle, centre** · up · mouth · country
 - **Look-alikes:** 口 国 回
+
+### 国 (8 strokes, memory)
+- **Oldest form:** Early Western Zhou bronze, as 國. A border plus 或, which gave the sound and was itself an old form. 玉 inside is modern. *(later-form)*
+- **Picture:** A walled city seen from the front, a three-tiered tower inside, one small lamp lit at its side.
+- **Strokes:**
+  1. the city wall: left side
+  2. the city wall: top and right side
+  3. the tower: top tier
+  4. the tower: middle tier
+  5. the tower: its central pillar
+  6. the tower: bottom tier, the widest
+  7. the lamp, hanging by the lower tier
+  8. the city wall: bottom, closing the city
+- **Flourish:** Banners on the outside of the wall, clouds drifting behind, green hills beyond. False stroke risk: a gate drawn in the bottom wall, battlements that break the smooth wall, more lamps.
+- **Oracle form:** none to draw
+- **Avoid:** Not jade treasure as ancient history. The tower never touches the wall. If tiers look like a face or a window, add roof tiles.
+- **Blind:** house · **country** · mouth · middle
+- **Look-alikes:** 回 中 口
+
+### 学 (8 strokes, memory)
+- **Oldest form:** Oracle bone, as 學. Two hands with 爻 (sound) at a building; the child was added in bronze. *(attested)*
+- **Picture:** A child with arms out under a study roof, three bright drops of ink leaping above: learning!
+- **Strokes:**
+  1. a leaping ink drop, left
+  2. a leaping ink drop, middle
+  3. a leaping ink drop, right, with a longer tail
+  4. the left eave of the roof
+  5. the long roof line, then the right eave, turned down
+  6. child: big head, crown and cheek
+  7. child: body and legs, the hook is the tucked-up feet
+  8. child: both arms, stretched wide
+- **Flourish:** Ink trails curling behind the drops into little written shapes, paper sheets fluttering, lamplight under the roof. False stroke risk: a fourth drop, paper edges as bars, walls or a desk line.
+- **Oracle form:** Two hands reaching down from the left and right toward two crossed marks (like an X, sometimes two), above a simple roof.
+- **Avoid:** Do not give the three top strokes an old meaning: today they only shorten the old hands. Same baby pose as 子, a little older.
+- **Blind:** child · home · **to learn, to study** · snow
+- **Look-alikes:** 子 家 爱
 
 ### 文 (4 strokes, historical)
 - **Oldest form:** Oracle bone. A person with a marked, painted or tattooed chest: first pattern, then writing. *(attested)*
@@ -504,6 +996,20 @@ Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 
 - **Backup:** A garden path that loops right round a small house and comes back to its door.
 
 ## World 6
+
+### 今 (4 strokes, memory)
+- **Oldest form:** Oracle bone. Unclear. Often read as a closed mouth, 曰 upside down. Now was borrowed by sound. *(debated)*
+- **Picture:** A night traveller sheltering under a steep little roof, one drop falling, a bent arm held out to catch it at this very instant: now!
+- **Strokes:**
+  1. the left slope of the roof
+  2. the right slope of the roof
+  3. the single drop, caught in mid-air
+  4. the arm: the level upper arm, then bending sharply down to the cupped hand
+- **Flourish:** Sleeve cloth hanging behind 4, a tiny ring of light round the drop, moonlit silver grass beyond. False stroke risk: a second drop, a pillar under the roof (makes 个), a sleeve edge that closes the arm into a box.
+- **Oracle form:** A peaked roof shape, like an upside-down V, with one short level line under it.
+- **Avoid:** Not people under a roof as history. Just one drop: it is the moment.
+- **Blind:** house · **now, today** · rain · to eat
+- **Look-alikes:** 会 个 人
 
 ### 天 (4 strokes, memory)
 - **Oldest form:** Oracle bone. A person with a large head; first top of the head, then sky. *(attested)*
@@ -567,3 +1073,126 @@ Status: 37 of 73 characters. Still to come: 你 好 我 是 妈 爸 不 很 家 
 - **Avoid:** No window with rain behind it, no umbrella. All four drops separate and slanting as the strokes do.
 - **Blind:** says rain / rain cloud
 - **Look-alikes:** 雪 两 门
+
+### 雪 (11 strokes, historical)
+- **Oldest form:** Oracle bone. 雨 rain above 彗 (the sound, and the word for broom), now cut down to 彐. *(attested)*
+- **Picture:** A snow cloud dropping soft flakes onto a big bristle broom that sweeps the snow aside.
+- **Strokes:**
+  1. the flat top of the cloud
+  2. the left edge of the cloud, hanging down
+  3. the belly of the cloud, then its right edge, turned down
+  4. the streak of falling snow in the middle
+  5. upper left flake
+  6. lower left flake
+  7. upper right flake
+  8. lower right flake
+  9. broom: the top row of bristles, then the binding down the right side
+  10. broom: the middle row of bristles
+  11. broom: the bottom row of bristles
+- **Flourish:** Powder snow flying left off the bristle ends of 9, 10 and 11, cloud billowing up from 1. False stroke risk: a broom handle drawn dark (an extra line), a fourth row of bristles, a snow bank line at the foot.
+- **Oracle form:** Falling drops or flakes above two feathery brooms standing side by side.
+- **Avoid:** Not snow you can hold in a hand as history. Flakes are soft dabs, not six-pointed stars. The bristle rows point left and stay open on the left.
+- **Blind:** rain · tea · **snow** · wind
+- **Look-alikes:** 雨 学 要
+
+### 风 (4 strokes, memory)
+- **Oldest form:** Oracle bone, borrowing 鳳. A phoenix, which stood for the same-sounding word wind. *(attested)*
+- **Picture:** A great gust curling round a bird with crossed, swept wings: you see the wind by what it carries.
+- **Strokes:**
+  1. the left gust, sweeping down and out to the lower left
+  2. the great gust: over the top, down the right side and curling up at its end
+  3. one wing of the bird, sweeping down to the left
+  4. the other wing and tail, crossing over it to the lower right
+- **Flourish:** Loose long tail plumes, leaves and silver grass seeds streaming along the outside of stroke 2. False stroke risk: a third line crossing the wings, a closed foot, plumes as thick as the wings.
+- **Oracle form:** A tall bird with a crest on its head and long tail feathers ending in eye shapes.
+- **Avoid:** Not wind brings insects. If the old form is shown, say: a phoenix, borrowed for its sound. Small crested head at the crossing, pale.
+- **Blind:** gate · rain · moon · **wind**
+- **Look-alikes:** 门 月 文
+
+### 的 (8 strokes, memory)
+- **Oldest form:** Seal, as 旳. 日 for meaning plus 勺 for the sound: bright. The particle was borrowed. *(later-form)*
+- **Picture:** A child bending right over to hug a round paper lantern with its little name tag: this one is mine!
+- **Strokes:**
+  1. the lantern's hanging loop
+  2. the lantern: left side
+  3. the lantern: top and right side
+  4. the lantern: the paper rib across
+  5. the lantern: bottom edge
+  6. the child: head and shoulder, leaning in
+  7. the child: the long curved back and leg, the hook is the foot
+  8. the name tag, swinging in between
+- **Flourish:** Lantern glow on the child's sleeve, tassel threads under the lantern, scarf flying right from 7. False stroke risk: arms drawn dark from child to lantern, a tag string, a second rib (makes 目).
+- **Oracle form:** none to draw
+- **Avoid:** Not a white spoon as history. The lantern is paper, not the sun of 明: cool white paper with a warm centre.
+- **Blind:** **of, belonging to (mine, yours)** · bright · white · to see
+- **Look-alikes:** 明 狗 日
+
+### 了 (2 strokes, memory)
+- **Oldest form:** Seal. By tradition a child with arms or legs wrapped. Finish was probably borrowed by sound. *(debated)*
+- **Picture:** A little child wrapped tight in a quilt, arms tucked away, standing asleep: the day is done.
+- **Strokes:**
+  1. the head: crown across the top, then the cheek folding back to the neck
+  2. the wrapped body in one bundle, the hook is the tucked-up feet
+- **Flourish:** Quilt corner and tie hanging loose from the hook, a sleepy pale face behind stroke 1, moonlight and silver grass. False stroke risk: any arm, elbow or quilt fold to the side: that makes 子.
+- **Oracle form:** none to draw
+- **Avoid:** No firm claim about the origin. Same child as 子 so that the missing arms are the joke. No clock, no tick mark.
+- **Blind:** child · **done, finished** · small · no
+- **Look-alikes:** 子 不 小
+
+### 会 (6 strokes, memory)
+- **Oldest form:** Bronze or earlier, as 會. 合 meet, with a part read as a steamer or as the sound. Today's shape comes from fast handwriting. *(later-form)*
+- **Picture:** An acrobat under a peaked tent, squatting on one bent leg, balancing a long plank and a tray on the head: I can do it!
+- **Strokes:**
+  1. the left slope of the tent
+  2. the right slope of the tent
+  3. the small tray, balanced on top
+  4. the long plank, balanced level
+  5. the acrobat: back slanting down to the hip, then the thigh pushed forward
+  6. the acrobat: the lower leg and foot, held out to the right
+- **Flourish:** Sash ribbons curling from the hip, lanterns glowing faintly outside the tent, sparkles of applause. False stroke risk: cups on the tray as dots, arms drawn dark up to the plank, a tent pole down the middle.
+- **Oracle form:** none to draw
+- **Avoid:** Not people speaking under a roof as history. The head is small, just under the plank at the start of 5. 3 is clearly shorter than 4 and they do not touch.
+- **Blind:** to go · now · **can, know how to** · home
+- **Look-alikes:** 今 去 个
+- **Backup:** Two friends meeting under one roof, bowing to each other: 3 and 4 the table between them, 5 and 6 one friend's folded legs.
+
+### 想 (13 strokes, memory)
+- **Oldest form:** Seal. Nothing pictured as a whole: 心 heart for meaning plus 相 for the sound. *(later-form)*
+- **Picture:** An eye gazing at a far tree while a heart beats underneath: thinking of someone.
+- **Strokes:**
+  1. tree: the bough
+  2. tree: the trunk
+  3. tree: the left root
+  4. tree: a short right root, pulled in
+  5. eye: one eyelid, the left side
+  6. eye: the top corner, then the other eyelid down the right side
+  7. eye: the upper edge of the iris
+  8. eye: the lower edge of the iris
+  9. eye: the bottom corner
+  10. heart: the pulse on the left
+  11. heart: the rounded cup, its hook the turned-up tip on the right
+  12. heart: the pulse in the middle
+  13. heart: the pulse on the right
+- **Flourish:** Leaves drifting from the tree past the eye and down into the heart, all behind the strokes; a red glow under the heart. False stroke risk: a tear as large as a pulse, a drifting leaf near 12 that counts as another pulse.
+- **Oracle form:** none to draw
+- **Avoid:** Caption: 相 xiāng is here for its sound. Same tree, eye and heart as on their own cards. Thirteen strokes: almost no props.
+- **Blind:** to see · forest · heart · **to think, to miss someone**
+- **Look-alikes:** 林 看 心
+
+### 和 (8 strokes, memory)
+- **Oldest form:** Bronze; 龢 may be older. 口 mouth for meaning plus 禾 for the sound. *(attested)*
+- **Picture:** A tall stalk of ripe rice nodding toward an open singing mouth: the field and the song together.
+- **Strokes:**
+  1. the heavy ear of rice, nodding to the left
+  2. the long leaves, spread level
+  3. the stalk
+  4. the long left root
+  5. the short right root, pulled in beside the mouth
+  6. mouth: left corner
+  7. mouth: upper lip and right corner
+  8. mouth: lower lip
+- **Flourish:** Rice grains fine along stroke 1, a pale ribbon of song from the mouth winding behind the stalk, joining the two. False stroke risk: a ribbon that reads as a bar, a second drooping ear, grains falling as dots beside 5.
+- **Oracle form:** none to draw
+- **Avoid:** Not grain in the mouth brings peace as history. The ear and leaves must set it apart from the tree of 木. Caption: 禾 hé is here for its sound.
+- **Blind:** **and, with** · to eat · rice field · to drink
+- **Look-alikes:** 米 吗 吃

@@ -413,6 +413,83 @@
     ]
   },
   {
+    "id": "你",
+    "world": "w2",
+    "strokes": 7,
+    "oldest": {
+      "script": "Tang era, regular script",
+      "depicts": "Nothing pictured: 亻 person for meaning plus 尔 for an old sound.",
+      "confidence": "later-form"
+    },
+    "picture": "Two friends meeting: the one on the left leans forward in greeting, the one on the right, under a broad straw hat, opens both hands: you!",
+    "strokeMap": [
+      "left friend: head and arm, sweeping forward",
+      "left friend: straight body and leg",
+      "right friend: the left slope of the straw hat",
+      "right friend: the hat brim, its turned-down tip",
+      "right friend: body and legs, the hook is the turned foot",
+      "right friend: the left hand, open",
+      "right friend: the right hand, open"
+    ],
+    "flourish": "Sleeves hanging softly behind the two hands, a hat ribbon blowing right, warm light between the friends. False stroke risk: arms drawn dark enough to join hands 6 and 7 to the body, a straw hat on the left friend too.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "No pointing finger as an extra stroke. Do not call it an old picture. 6 and 7 stay free of 5.",
+    "blind": {
+      "mode": "choose",
+      "answer": "you",
+      "options": [
+        "you",
+        "I, me",
+        "they",
+        "good"
+      ]
+    },
+    "lookalikes": [
+      "们",
+      "我",
+      "很"
+    ]
+  },
+  {
+    "id": "好",
+    "world": "w2",
+    "strokes": 6,
+    "oldest": {
+      "script": "Oracle bone",
+      "depicts": "A woman and a child together. Why this came to mean good is not certain.",
+      "confidence": "attested"
+    },
+    "picture": "A mother turning to her baby, the baby reaching both arms back to her.",
+    "strokeMap": [
+      "mother: head, back and folded leg",
+      "mother: front of the robe, sweeping down to the hem",
+      "mother: arms and sleeves, held level, short on the baby's side",
+      "baby: big head, crown and cheek",
+      "baby: body and wrapped legs, the hook is the tucked-up feet",
+      "baby: both arms, stretched out, one toward the mother"
+    ],
+    "flourish": "Mother's sleeve cloth curling behind the baby without covering it, soft shared glow. False stroke risk: a sleeve that joins stroke 3 to stroke 6 into one long arm line.",
+    "type": "historical",
+    "oracle": "A kneeling woman in side view with a small baby beside her: big head, raised arms. The baby may stand on either side.",
+    "avoid": "No claim that a son is what makes things good. Use the same woman and baby as on the 女 and 子 cards.",
+    "blind": {
+      "mode": "choose",
+      "answer": "good",
+      "options": [
+        "child",
+        "good",
+        "woman",
+        "family"
+      ]
+    },
+    "lookalikes": [
+      "女",
+      "子",
+      "妈"
+    ]
+  },
+  {
     "id": "女",
     "world": "w2",
     "strokes": 3,
@@ -476,6 +553,324 @@
       "好",
       "学"
     ]
+  },
+  {
+    "id": "我",
+    "world": "w2",
+    "strokes": 7,
+    "oldest": {
+      "script": "Oracle bone",
+      "depicts": "A weapon with a toothed or three-part blade; the word for I was borrowed from it by sound.",
+      "confidence": "attested"
+    },
+    "picture": "Our young hero in a proud stance: here I am! One arm swings out level, the tall brush banner stands planted at the side.",
+    "strokeMap": [
+      "the banner: its tip, blown to the left",
+      "both arms, one long level line from the banner hand to the open hand",
+      "the banner: its tall pole, the hook is its curled foot",
+      "the banner: a tassel cord, tied across low and rising to the right",
+      "the hero: head, long back and trailing leg, the hook is the lifted heel",
+      "the hero: front leg, crossing under",
+      "the hero's hair tuft, flying free at the upper right"
+    ],
+    "flourish": "Scarf and banner cloth streaming left from 1 and 2, ink swirl rising from the lifted heel. False stroke risk: a scarf as thick as stroke 2, a shadow or ground line under the feet, a second dot near 7.",
+    "type": "memory",
+    "oracle": "A tall upright shaft with a blade on one side near the top, the blade cut into three teeth or prongs.",
+    "avoid": "Never caption it as a hand (手) holding a spear (戈): that is folk etymology. No fighting pose aimed at someone. If the old form is shown, say: a toothed weapon, borrowed for its sound.",
+    "blind": {
+      "mode": "choose",
+      "answer": "I, me",
+      "options": [
+        "I, me",
+        "you",
+        "to go",
+        "hand"
+      ]
+    },
+    "lookalikes": [
+      "你",
+      "爱",
+      "手"
+    ],
+    "backup": "The old toothed halberd itself, leaning on a rack, as a historical picture with the note that only its sound was borrowed."
+  },
+  {
+    "id": "是",
+    "world": "w2",
+    "strokes": 9,
+    "oldest": {
+      "script": "Bronze",
+      "depicts": "Unclear. No agreed picture.",
+      "confidence": "debated"
+    },
+    "picture": "Noon sun right over a level horizon, and below it a traveller who has arrived, one arm pointing at the spot: yes, this is it!",
+    "strokeMap": [
+      "sun: left edge of the rim",
+      "sun: top and right edge of the rim",
+      "sun: the bright bar across its face",
+      "sun: bottom edge of the rim",
+      "the long horizon line",
+      "the traveller's upright body",
+      "the arm, pointing straight out to the right",
+      "the back leg, bent to the lower left",
+      "the front leg, a long firm step to the lower right"
+    ],
+    "flourish": "Sun glow above the horizon, dust from the front foot, coat hem behind 8. False stroke risk: a head drawn big under the horizon as a dot, a shadow under the long front leg, sun rays touching stroke 5.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Do not say sun plus correct is the origin: that explains a later shape. Keep the head tiny, tucked under stroke 5 at the top of stroke 6.",
+    "blind": {
+      "mode": "choose",
+      "answer": "is, yes, that is right",
+      "options": [
+        "not",
+        "is, yes, that is right",
+        "very",
+        "to go"
+      ]
+    },
+    "lookalikes": [
+      "明",
+      "日",
+      "看"
+    ]
+  },
+  {
+    "id": "妈",
+    "world": "w2",
+    "strokes": 6,
+    "oldest": {
+      "script": "Late, regular script",
+      "depicts": "Nothing pictured as a whole: 女 woman for meaning plus 马 for the sound.",
+      "confidence": "later-form"
+    },
+    "picture": "A mother with level sleeves, a young horse galloping in beside her and nosing up to her hand.",
+    "strokeMap": [
+      "mother: head, back and folded leg",
+      "mother: front of the robe, sweeping down to the hem",
+      "mother: arms and sleeves, held level",
+      "horse: ears, forelock and mane",
+      "horse: chest, long back, hind leg, the hook is the hoof",
+      "horse: foreleg and belly, stretched low and level"
+    ],
+    "flourish": "Mane and sleeve cloth blowing the same way, to the right. False stroke risk: reins or a rope between the two, sleeve joining the horse's line 5.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Never a joke about a mother working like a horse. Caption: 马 mǎ is here for its sound. Same woman and horse as on their own cards.",
+    "blind": {
+      "mode": "choose",
+      "answer": "mum",
+      "options": [
+        "horse",
+        "woman",
+        "mum",
+        "good"
+      ]
+    },
+    "lookalikes": [
+      "吗",
+      "好",
+      "马"
+    ]
+  },
+  {
+    "id": "爸",
+    "world": "w2",
+    "strokes": 8,
+    "oldest": {
+      "script": "Late, regular script",
+      "depicts": "Nothing pictured as a whole: 父 father for meaning plus 巴 for the sound.",
+      "confidence": "later-form"
+    },
+    "picture": "A father bending over, his two long arms crossing and spreading like a roof over the small child sitting in the basket below.",
+    "strokeMap": [
+      "father: left shoulder, a flick of his cape",
+      "father: right shoulder, a flick of his cape",
+      "father: one arm, sweeping down to the lower left",
+      "father: the other arm, crossing over it to the lower right",
+      "child: top and right side of the bundled head and back",
+      "child: the fold of the blanket down the middle",
+      "child: lower edge of the blanket",
+      "the basket: down its left side, along the bottom, up into the curled handle"
+    ],
+    "flourish": "Cape cloth hanging pale behind the arms, father's calm face in the gap between 1 and 2, basket straw at the rim. False stroke risk: a dark head outline that joins 1 to 2, a hat above the shoulders.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Do not explain 巴 as clinging or hoping: it gives the sound bā. The child's face is small and pale, inside 5 to 7.",
+    "blind": {
+      "mode": "choose",
+      "answer": "dad",
+      "options": [
+        "love",
+        "family",
+        "home",
+        "dad"
+      ]
+    },
+    "lookalikes": [
+      "爱",
+      "茶",
+      "是"
+    ],
+    "backup": "Arms 3 and 4 as the long crossed sleeves of a father sitting, 8 as his folded legs, with the child asleep in his lap."
+  },
+  {
+    "id": "不",
+    "world": "w2",
+    "strokes": 4,
+    "oldest": {
+      "script": "Oracle bone",
+      "depicts": "Usually read as part of a plant, the base of a flower (others say roots); not was borrowed by sound.",
+      "confidence": "debated"
+    },
+    "picture": "A gatekeeper under a closed bar, feet together, both arms sweeping down and out with flat palms: no, not this way!",
+    "strokeMap": [
+      "the closed bar across the top",
+      "the long left arm and sleeve, sweeping down and out to a flat palm",
+      "the straight body, feet together",
+      "the right arm, shorter, palm pushed out to the lower right"
+    ],
+    "flourish": "Sleeve cloth swinging from 2 and 4, a rope and tassels hanging short from the bar. False stroke risk: a foot or leg sweeping out at the bottom, cloth that links 4 to the body, tassels as thick as dots.",
+    "type": "memory",
+    "oracle": "A level line or small triangle at the top, with three lines hanging from it: the middle one straight, the outer two curving outward.",
+    "avoid": "No crossed-out sign or red cross. No bird flying away as history. The head sits small just under the bar, where 2 and 3 begin.",
+    "blind": {
+      "mode": "choose",
+      "answer": "not, no",
+      "options": [
+        "not, no",
+        "down",
+        "big",
+        "to go"
+      ]
+    },
+    "lookalikes": [
+      "下",
+      "木",
+      "小"
+    ],
+    "backup": "A shoot trying to come up under a heavy stone slab: 1 is the slab, 3 the stem, 2 a long leaf, 4 a short leaf. Closer to the old plant reading."
+  },
+  {
+    "id": "很",
+    "world": "w2",
+    "strokes": 9,
+    "oldest": {
+      "script": "Seal",
+      "depicts": "Nothing pictured as a whole: 彳 step for meaning plus 艮 for the sound. Very is a much later use.",
+      "confidence": "later-form"
+    },
+    "picture": "A porter bent under a tower of boxes, one leg driving forward, while a friend behind pushes with both arms: very, very heavy!",
+    "strokeMap": [
+      "friend: head and upper arm, pushing",
+      "friend: lower arm and back, pushing",
+      "friend: the braced leg",
+      "the load: top box, across and down its right side",
+      "the load: the seam between the boxes",
+      "the load: the bottom edge of the boxes",
+      "porter: the long straight back under the load, the kick at the foot is the planted heel",
+      "porter: the arm, reaching back to hold the load",
+      "porter: the long driving leg, out to the lower right"
+    ],
+    "flourish": "Straw and ribbon ends blowing from the boxes, dust at both feet. False stroke risk: a second seam inside the load (makes 目), a rope hanging from the top box, hands that join friend and porter into one shape.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "No tale about walking very far. Boxes, not an eye or a sun: wood grain helps.",
+    "blind": {
+      "mode": "choose",
+      "answer": "very",
+      "options": [
+        "to come",
+        "very",
+        "not",
+        "to eat"
+      ]
+    },
+    "lookalikes": [
+      "狗",
+      "是",
+      "你"
+    ]
+  },
+  {
+    "id": "家",
+    "world": "w2",
+    "strokes": 10,
+    "oldest": {
+      "script": "Oracle bone",
+      "depicts": "A roof with a pig under it; the pig part probably also gave the sound.",
+      "confidence": "debated"
+    },
+    "picture": "A happy pig under a warm curved roof, lantern on the ridge: home.",
+    "strokeMap": [
+      "the ridge lantern on top of the roof",
+      "the left eave, turned down",
+      "the long roof line, then the right eave, turned down",
+      "pig: the flat brow and ears",
+      "pig: the snout and cheek, pushed out to the left",
+      "pig: the long curved back, the hook is its curly tail",
+      "pig: the front leg",
+      "pig: the long hind leg",
+      "pig: a tuft of bristles on the right",
+      "pig: the round haunch, stretched out to the lower right"
+    ],
+    "flourish": "Smoke or blossom drifting from the ridge, a pale pink pig body wash behind strokes 4 to 10, lamplight under the roof. False stroke risk: walls drawn down from the eaves, a floor line, a hard outline round the pig.",
+    "type": "historical",
+    "oracle": "A house seen from the front as a pointed roof with two walls, and inside it a pig in side view with a round belly, short legs and a hanging tail.",
+    "avoid": "Say: the pig part probably also gave the sound. No claim that the reason is settled. Keep the three left strokes of the pig (5, 7, 8) clearly apart.",
+    "blind": {
+      "mode": "choose",
+      "answer": "home, family",
+      "options": [
+        "school",
+        "rain",
+        "home, family",
+        "pig"
+      ]
+    },
+    "lookalikes": [
+      "学",
+      "爱",
+      "国"
+    ]
+  },
+  {
+    "id": "们",
+    "world": "w2",
+    "strokes": 5,
+    "oldest": {
+      "script": "Song era",
+      "depicts": "Nothing pictured: 亻 person for meaning plus 门 for the sound.",
+      "confidence": "later-form"
+    },
+    "picture": "A friend leaning in at an open gate and calling the others to come along: all of us.",
+    "strokeMap": [
+      "the friend: head and arm, waving toward the gate",
+      "the friend: straight body and leg",
+      "the gate: the small lantern at the top left corner",
+      "the gate: the left post",
+      "the gate: the lintel, then the right post, its hook the door stone"
+    ],
+    "flourish": "Small pale friends far back in the opening, seen in the light; vines on the right post. False stroke risk: any figure in the opening dark enough to be a stroke, an arm that touches the gate post.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Caption: 门 mén is here for its sound. Same gate as on the 门 card. Not history.",
+    "blind": {
+      "mode": "choose",
+      "answer": "more than one person, a group",
+      "options": [
+        "door",
+        "you",
+        "to return",
+        "more than one person, a group"
+      ]
+    },
+    "lookalikes": [
+      "门",
+      "你",
+      "很"
+    ],
+    "backup": "Three friends arm in arm: 1 and 2 the first, 3 and 4 the second (head, body), 5 the tall third whose long arm reaches over the others."
   },
   {
     "id": "一",
@@ -546,6 +941,45 @@
     ]
   },
   {
+    "id": "两",
+    "world": "w3",
+    "strokes": 7,
+    "oldest": {
+      "script": "Bronze",
+      "depicts": "Unclear. Often linked to the paired yokes of a chariot; another view is two copies of one sign side by side.",
+      "confidence": "debated"
+    },
+    "picture": "Two friends sitting side by side in a small covered stall booth, under one awning: a pair.",
+    "strokeMap": [
+      "the awning pole across the top",
+      "the left post of the booth",
+      "the curtain rail across, then the right post, its hook the turned foot of the post",
+      "left friend: head and back, leaning",
+      "left friend: the knee, tucked in",
+      "right friend: head and back, leaning",
+      "right friend: the knee, tucked in"
+    ],
+    "flourish": "Awning cloth fluttering up from stroke 1, steam from two small cups low in front. False stroke risk: a bench or table line closing the foot, a third figure, a lantern inside the frame.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "No claim of a settled origin. Two friends in two clearly different colours so the count is instant. Not rain drops (that is 雨).",
+    "blind": {
+      "mode": "choose",
+      "answer": "two of something, a pair",
+      "options": [
+        "one",
+        "rain",
+        "two of something, a pair",
+        "door"
+      ]
+    },
+    "lookalikes": [
+      "雨",
+      "二",
+      "门"
+    ]
+  },
+  {
     "id": "三",
     "world": "w3",
     "strokes": 3,
@@ -578,6 +1012,124 @@
       "二",
       "一",
       "羊"
+    ]
+  },
+  {
+    "id": "个",
+    "world": "w3",
+    "strokes": 3,
+    "oldest": {
+      "script": "Short form of older 箇",
+      "depicts": "Usually explained as half of 竹 bamboo: one stalk.",
+      "confidence": "later-form"
+    },
+    "picture": "One single bamboo stalk with two long leaves falling from its top: just one of it.",
+    "strokeMap": [
+      "the left leaf, long and arching down",
+      "the right leaf, arching down the other way",
+      "the stalk, straight, with two or three joints"
+    ],
+    "flourish": "Two or three thin pale leaves far behind, dew falling from the leaf tips. False stroke risk: a second stalk anywhere, a side twig on the stalk (makes 木), joints drawn as bars.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Do not teach it as a person plus one stroke. There must be exactly one stalk. Keep the small gap between leaves and stalk.",
+    "blind": {
+      "mode": "choose",
+      "answer": "one single thing (counting word)",
+      "options": [
+        "one single thing (counting word)",
+        "many",
+        "tree",
+        "big"
+      ]
+    },
+    "lookalikes": [
+      "人",
+      "今",
+      "木"
+    ],
+    "backup": "One open paper umbrella: 1 and 2 the canopy, 3 the handle."
+  },
+  {
+    "id": "吃",
+    "world": "w3",
+    "strokes": 6,
+    "oldest": {
+      "script": "Seal",
+      "depicts": "Nothing pictured as a whole: 口 mouth for meaning plus 乞 for the sound.",
+      "confidence": "later-form"
+    },
+    "picture": "An open mouth on the left and, lifted toward it by chopsticks, one very long looping noodle.",
+    "strokeMap": [
+      "mouth: left corner",
+      "mouth: upper lip and right corner",
+      "mouth: lower lip",
+      "one chopstick, slanting down from the top",
+      "the other chopstick, reaching out to the right",
+      "the one long noodle: across, looping down and round, its end flicking up"
+    ],
+    "flourish": "Steam and drops of broth rising from the noodle, a pale bowl behind the bottom of the loop, chilli flecks. False stroke risk: a second noodle line, a bowl rim as dark as 6, chopsticks drawn long enough to cross the mouth.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "No begging story. The noodle is one unbroken stroke. Chopstick 4 and 5 touch only where the strokes do.",
+    "blind": {
+      "mode": "choose",
+      "answer": "to eat",
+      "options": [
+        "to drink",
+        "to eat",
+        "fish",
+        "to ask"
+      ]
+    },
+    "lookalikes": [
+      "喝",
+      "吗",
+      "和"
+    ]
+  },
+  {
+    "id": "喝",
+    "world": "w3",
+    "strokes": 12,
+    "oldest": {
+      "script": "Seal",
+      "depicts": "Nothing pictured as a whole: 口 mouth for meaning plus 曷 for the sound. Drink is a late use.",
+      "confidence": "later-form"
+    },
+    "picture": "An open mouth on the left; on the right a tall jar tips, and a big arm curls round it to pour into a cup.",
+    "strokeMap": [
+      "mouth: left corner",
+      "mouth: upper lip and right corner",
+      "mouth: lower lip",
+      "jar: left side",
+      "jar: top rim and right side",
+      "jar: the painted band",
+      "jar: the bottom edge",
+      "the jar's spout, tipping down to the left",
+      "the pourer's sleeve and arm, curling right round the cup, the hook is the hand",
+      "the pouring drink, a stream to the left",
+      "the pouring drink, a splash to the right",
+      "the cup: down its left side and along its base"
+    ],
+    "flourish": "Drops leaping from the cup, steam curling toward the mouth, sleeve cloth outside 9. False stroke risk: drops the size of 10 or 11, a second band on the jar (makes 目), a cup rim closing the top.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Not history. The jar is not a sun here: give it a glazed band, cool colours. Twelve strokes: keep the props almost empty.",
+    "blind": {
+      "mode": "choose",
+      "answer": "to drink",
+      "options": [
+        "to eat",
+        "mouth",
+        "to drink",
+        "to return"
+      ]
+    },
+    "lookalikes": [
+      "吃",
+      "吗",
+      "明"
     ]
   },
   {
@@ -617,6 +1169,47 @@
     ]
   },
   {
+    "id": "茶",
+    "world": "w3",
+    "strokes": 9,
+    "oldest": {
+      "script": "Mid Tang, from older 荼",
+      "depicts": "Nothing pictured as a whole: 艹 plant for meaning plus an old sound part.",
+      "confidence": "later-form"
+    },
+    "picture": "A tea picker walking under a wide straw hat, fresh tea leaves above, a basket swinging from each end of the carrying pole.",
+    "strokeMap": [
+      "the row of tea bushes across the top",
+      "a tea shoot, left",
+      "a tea shoot, right",
+      "the left slope of the wide hat",
+      "the right slope of the wide hat",
+      "the carrying pole",
+      "the picker's body and legs, the hook is the turned foot",
+      "the left basket",
+      "the right basket"
+    ],
+    "flourish": "Fresh two-leaf tips sprouting from 1, 2 and 3, loose leaves floating down, mist of a tea hill behind. False stroke risk: ropes from pole to baskets drawn dark, a leaf as big as a basket, a face under the hat as a dot.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Say: a picture to remember, not the origin. Baskets do not touch the pole or the body.",
+    "blind": {
+      "mode": "choose",
+      "answer": "tea",
+      "options": [
+        "tea",
+        "rice",
+        "tree",
+        "to eat"
+      ]
+    },
+    "lookalikes": [
+      "米",
+      "木",
+      "爸"
+    ]
+  },
+  {
     "id": "鱼",
     "world": "w3",
     "strokes": 8,
@@ -650,6 +1243,123 @@
       "鸟",
       "马",
       "两"
+    ]
+  },
+  {
+    "id": "有",
+    "world": "w3",
+    "strokes": 6,
+    "oldest": {
+      "script": "Oracle bone",
+      "depicts": "First just a hand 又; later a hand with a piece of meat below it.",
+      "confidence": "debated"
+    },
+    "picture": "A strong hand reaching in from the upper right and holding up a fine side of ribs: I have it!",
+    "strokeMap": [
+      "the fingers, closed across the top of the meat",
+      "the forearm and thumb, one long slant down to the lower left",
+      "the meat: left edge",
+      "the meat: top and right edge, the hook is the curled end",
+      "a rib across the meat",
+      "a second rib across the meat"
+    ],
+    "flourish": "Sleeve cloth falling from the arm, drops of glaze and a little smoke from the ribs. False stroke risk: a third rib (makes 目), a butcher's hook above stroke 1, string hanging from the foot.",
+    "type": "historical",
+    "oracle": "Just a right hand in side view: three fingers spread to the left from one curving line for the wrist and forearm.",
+    "avoid": "It is not the moon: red-brown meat with pale ribs, no glow, no clouds. Mention that the meat is a later addition.",
+    "blind": {
+      "mode": "choose",
+      "answer": "to have",
+      "options": [
+        "moon",
+        "hand",
+        "to have",
+        "to eat"
+      ]
+    },
+    "lookalikes": [
+      "月",
+      "手",
+      "看"
+    ]
+  },
+  {
+    "id": "要",
+    "world": "w3",
+    "strokes": 9,
+    "oldest": {
+      "script": "Early script (date not confirmed)",
+      "depicts": "Two hands at a woman's waist: the old word for waist. Want was borrowed by sound.",
+      "confidence": "debated"
+    },
+    "picture": "A girl at the night market hugging a big steamer basket on top of her head with both hands: I want this one!",
+    "strokeMap": [
+      "the steamer's lid",
+      "the steamer: left side",
+      "the steamer: top rim and right side",
+      "her left hand and wrist, gripping the steamer",
+      "her right hand and wrist, gripping the steamer",
+      "the steamer: bottom edge, resting on her head",
+      "girl: head, back and folded leg",
+      "girl: front of the robe, sweeping down to the hem",
+      "girl: wide sleeves, held level"
+    ],
+    "flourish": "Steam billowing from the lid, sleeves fluttering at the ends of 9. False stroke risk: arms drawn dark from 9 up to the hands outside the steamer, a third slat inside the basket.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Not a woman who wants to go west. The grip of the two hands inside the basket is the true echo of the old form, so make the fingers clear.",
+    "blind": {
+      "mode": "choose",
+      "answer": "to want",
+      "options": [
+        "woman",
+        "to have",
+        "west",
+        "to want"
+      ]
+    },
+    "lookalikes": [
+      "女",
+      "好",
+      "会"
+    ]
+  },
+  {
+    "id": "吗",
+    "world": "w3",
+    "strokes": 6,
+    "oldest": {
+      "script": "Modern",
+      "depicts": "Nothing pictured: 口 mouth shows a spoken word, 马 gives the sound.",
+      "confidence": "later-form"
+    },
+    "picture": "An open mouth calls out a question, and a young horse turns its head toward the voice, ears up: hm?",
+    "strokeMap": [
+      "mouth: left corner",
+      "mouth: upper lip and right corner",
+      "mouth: lower lip",
+      "horse: ears, forelock and mane",
+      "horse: chest, long back, hind leg, the hook is the hoof",
+      "horse: foreleg and belly, stretched low and level"
+    ],
+    "flourish": "A pale ribbon of voice leaving the mouth and curling upward at its end, like a rising question, passing above the horse. False stroke risk: a ribbon drawn as a printed question mark with a dot, a ribbon crossing the horse.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Caption: 马 mǎ is here for its sound. Same mouth and horse as on their own cards.",
+    "blind": {
+      "mode": "choose",
+      "answer": "turns a sentence into a question",
+      "options": [
+        "turns a sentence into a question",
+        "horse",
+        "to eat",
+        "not"
+      ]
+    },
+    "lookalikes": [
+      "妈",
+      "马",
+      "吃"
     ]
   },
   {
@@ -750,6 +1460,46 @@
       "马",
       "鱼",
       "风"
+    ]
+  },
+  {
+    "id": "狗",
+    "world": "w4",
+    "strokes": 8,
+    "oldest": {
+      "script": "Late Shang bronze, common later; the older word is 犬",
+      "depicts": "犭 dog for meaning plus 句 for the sound.",
+      "confidence": "later-form"
+    },
+    "picture": "A lively dog reared up on its hind legs on the left, begging at the arm that curls round its food bowl.",
+    "strokeMap": [
+      "dog: ear and muzzle, lifted",
+      "dog: neck, curved back and hind leg, the hook is the foot",
+      "dog: the tail or hind leg, sweeping to the lower left",
+      "the owner: head and shoulder, leaning in",
+      "the owner: the long arm, over and down round the bowl, the hook is the hand",
+      "bowl: left side",
+      "bowl: rim and right side",
+      "bowl: bottom"
+    ],
+    "flourish": "Shaggy pale fur along the outside of stroke 2, a wagging blur near 3, sleeve cloth outside 5. False stroke risk: a lead or rope to the dog, a front paw dark enough to be a fourth dog stroke, food heaped as a dot.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "No sentence or speech bubble as history. The animal part is the same pose as in 猫, so give the dog floppy ears, a blunt muzzle and a brown coat.",
+    "blind": {
+      "mode": "choose",
+      "answer": "dog",
+      "options": [
+        "dog",
+        "cat",
+        "horse",
+        "hand"
+      ]
+    },
+    "lookalikes": [
+      "猫",
+      "很",
+      "的"
     ]
   },
   {
@@ -884,6 +1634,170 @@
       "小",
       "火",
       "水"
+    ]
+  },
+  {
+    "id": "猫",
+    "world": "w4",
+    "strokes": 11,
+    "oldest": {
+      "script": "Late, from older 貓",
+      "depicts": "犭 animal for meaning plus 苗 for the sound miáo.",
+      "confidence": "later-form"
+    },
+    "picture": "A cat reared up on the left, back arched, paw lifted, peeping over a small field of green seedlings.",
+    "strokeMap": [
+      "cat: ear and lifted head",
+      "cat: neck, arched back and hind leg, the hook is the foot",
+      "cat: the long tail, sweeping to the lower left",
+      "the line of young leaves above the field",
+      "a seedling, left",
+      "a seedling, right",
+      "the field: left edge",
+      "the field: top and right edge",
+      "the field: the path across",
+      "the field: the path down the middle",
+      "the field: bottom edge"
+    ],
+    "flourish": "Whiskers fine as hair, leaf tips springing from 4, 5 and 6, a butterfly above. False stroke risk: a tail curling up as a second sweep, field crops filling the four squares so the paths vanish.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Not a cat guarding crops as history. Pointed ears, slim grey or orange coat: clearly not the dog of 狗.",
+    "blind": {
+      "mode": "choose",
+      "answer": "cat",
+      "options": [
+        "dog",
+        "cat",
+        "grass",
+        "bird"
+      ]
+    },
+    "lookalikes": [
+      "狗",
+      "鸟",
+      "茶"
+    ]
+  },
+  {
+    "id": "只",
+    "world": "w4",
+    "strokes": 5,
+    "oldest": {
+      "script": "Oracle bone for 隻, the word meant here; the shape 只 is a different, later sign",
+      "depicts": "隻: one bird held in a hand. The modern shape was borrowed.",
+      "confidence": "later-form"
+    },
+    "picture": "One plump square chick standing on two thin legs, feet spread: one little animal.",
+    "strokeMap": [
+      "chick: left side of the body",
+      "chick: top of the head and the right side",
+      "chick: the round belly line at the bottom",
+      "the left leg, stepping out",
+      "the right leg, stepping out"
+    ],
+    "flourish": "Yellow down puffing out past the frame, two tiny pale wings, seeds on the ground. False stroke risk: wings as side strokes, a beak big enough to be a dot, an eye line across the body (makes 日 with legs).",
+    "type": "memory",
+    "oracle": "For 隻 only: a bird in side view sitting on, or held by, a right hand with three fingers. Label it as the old word, not as this shape.",
+    "avoid": "Not a mouth with a moustache. Exactly one chick. The legs do not touch the body: keep the gap small and clean.",
+    "blind": {
+      "mode": "choose",
+      "answer": "one (counting word for animals)",
+      "options": [
+        "mouth",
+        "two",
+        "one (counting word for animals)",
+        "person"
+      ]
+    },
+    "lookalikes": [
+      "口",
+      "个",
+      "鸟"
+    ]
+  },
+  {
+    "id": "爱",
+    "world": "w4",
+    "strokes": 10,
+    "oldest": {
+      "script": "Warring States, as 㤅",
+      "depicts": "旡 for the sound plus 心 heart. Today's shape dropped the heart.",
+      "confidence": "later-form"
+    },
+    "picture": "A gentle hand lowers a blanket over a sleeping friend, tucking them in.",
+    "strokeMap": [
+      "the back of the hand, resting along the top",
+      "a fingertip, left",
+      "a fingertip, middle",
+      "a fingertip, right",
+      "the blanket's left corner, hanging down",
+      "the blanket's top edge, then its right corner, hanging down",
+      "the friend: shoulders and arm under the blanket",
+      "the friend: back and long leg, stretched to the lower left",
+      "the friend: folded knees, curving down to the left",
+      "the friend: the other leg, stretched to the lower right"
+    ],
+    "flourish": "A soft warm glow under the blanket, blanket fringe, petals falling. False stroke risk: a heart symbol anywhere, a fourth fingertip, blanket folds as dark lines.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "If the caption speaks of friendship, call it a picture to remember. The sleeping face is small, at the start of stroke 8.",
+    "blind": {
+      "mode": "choose",
+      "answer": "to love",
+      "options": [
+        "friend",
+        "to see",
+        "cold",
+        "to love"
+      ]
+    },
+    "lookalikes": [
+      "爸",
+      "学",
+      "看"
+    ]
+  },
+  {
+    "id": "看",
+    "world": "w4",
+    "strokes": 9,
+    "oldest": {
+      "script": "Seal",
+      "depicts": "A hand above an eye, shading it to look far.",
+      "confidence": "attested",
+      "form": "Seal form: a hand with five fingers directly above an upright eye."
+    },
+    "picture": "A hand held slanting above a large eye, shading it from the light.",
+    "strokeMap": [
+      "the middle finger, its tip bent to the left",
+      "the upper pair of fingers",
+      "the lower pair of fingers, spread wide",
+      "the wrist and forearm, slanting down to the lower left",
+      "eye: one eyelid, the left side",
+      "eye: the top corner, then the other eyelid down the right side",
+      "eye: the upper edge of the iris",
+      "eye: the lower edge of the iris",
+      "eye: the bottom corner"
+    ],
+    "flourish": "Light rays breaking on the hand, its soft shadow over the eye, sleeve cloth from the foot of 4. False stroke risk: an eyebrow (an extra bar), lashes as thick as strokes, rays crossing the hand.",
+    "type": "historical",
+    "oracle": null,
+    "avoid": "Do not call it an oracle bone character. Same hand and eye as on the 手 and 目 cards. The arm tapers and does not hook here.",
+    "blind": {
+      "mode": "choose",
+      "answer": "to look, to see",
+      "options": [
+        "to look, to see",
+        "hand",
+        "eye",
+        "to have"
+      ]
+    },
+    "lookalikes": [
+      "目",
+      "手",
+      "有"
     ]
   },
   {
@@ -1025,6 +1939,121 @@
     ]
   },
   {
+    "id": "来",
+    "world": "w5",
+    "strokes": 7,
+    "oldest": {
+      "script": "Oracle bone",
+      "depicts": "A wheat plant. Come was borrowed by sound.",
+      "confidence": "attested"
+    },
+    "picture": "A runner coming straight at us with arms wide and two ears of wheat bobbing from the hat: I'm coming!",
+    "strokeMap": [
+      "the hat brim",
+      "an ear of wheat, bobbing on the left",
+      "an ear of wheat, bobbing on the right",
+      "both arms, flung wide in welcome",
+      "head, body and the straight line down the middle",
+      "the left leg, flying out",
+      "the right leg, flying out"
+    ],
+    "flourish": "Wheat awns fine as hair from 2 and 3, sleeves streaming back, dust behind the feet. False stroke risk: a third wheat ear on top, coat tails as extra legs, a ground line.",
+    "type": "memory",
+    "oracle": "A wheat plant: one upright stem, a drooping ear or leaf bending down on each side near the top, short roots spreading at the foot.",
+    "avoid": "Not rice coming. If the old form is shown, say: wheat, borrowed for its sound. Ears of wheat must not touch the arms or the brim.",
+    "blind": {
+      "mode": "choose",
+      "answer": "to come",
+      "options": [
+        "to go",
+        "to come",
+        "rice",
+        "tree"
+      ]
+    },
+    "lookalikes": [
+      "米",
+      "木",
+      "年"
+    ],
+    "backup": "The wheat plant itself, as a historical picture: 1 top leaves, 2 and 3 grain ears, 4 wide leaves, 5 stem, 6 and 7 drooping lower leaves."
+  },
+  {
+    "id": "去",
+    "world": "w5",
+    "strokes": 5,
+    "oldest": {
+      "script": "Oracle bone",
+      "depicts": "A person 大 above an opening 口. Read as leaving, or as the first form of open the mouth.",
+      "confidence": "debated"
+    },
+    "picture": "A traveller with a pack, seen from behind, crossing the horizon, the path zigzagging away from us.",
+    "strokeMap": [
+      "the pack and shoulders",
+      "the traveller's head and straight back",
+      "the long horizon line, the edge being crossed",
+      "the path: slanting down to the left, then turning sharply back to the right",
+      "a milestone beside the path"
+    ],
+    "flourish": "Cloak lifting in the wind, grass leaning along the path, birds flying the same way. False stroke risk: path edges drawn as two dark lines, footprints the size of 5, a sun on the horizon.",
+    "type": "memory",
+    "oracle": "A front view person, arms and legs spread, standing directly above an open mouth or pit shape, a U with a line across.",
+    "avoid": "No claim that the top is earth (土): it was a person. The figure faces away: no face.",
+    "blind": {
+      "mode": "choose",
+      "answer": "to go",
+      "options": [
+        "to come",
+        "to sit",
+        "to go",
+        "up"
+      ]
+    },
+    "lookalikes": [
+      "会",
+      "在",
+      "来"
+    ]
+  },
+  {
+    "id": "在",
+    "world": "w5",
+    "strokes": 6,
+    "oldest": {
+      "script": "Oracle bone, written as 才; 士 added later",
+      "depicts": "Two sound parts. 才 itself may show a sprout or a stake.",
+      "confidence": "attested"
+    },
+    "picture": "A traveller sitting quietly at camp under a lean-to: still here.",
+    "strokeMap": [
+      "the ridge pole of the lean-to",
+      "the long sloping canvas, down to the lower left",
+      "the tent post under it",
+      "the sitter's arms, resting level",
+      "the sitter's straight back and head",
+      "the ground mat they sit on"
+    ],
+    "flourish": "Pale canvas falling between 2 and 3, campfire smoke, grass round the mat. False stroke risk: canvas edges as new lines, a fire or kettle as a dot, legs drawn in front of the mat.",
+    "type": "memory",
+    "oracle": "For 才: one upright line with a short level line across its upper part, and a small solid or open triangle where they cross.",
+    "avoid": "Not a sprout in the soil, so to exist: 土 here is a later slip. Keep the sitter clear of the canvas.",
+    "blind": {
+      "mode": "choose",
+      "answer": "to be at, in a place",
+      "options": [
+        "to go",
+        "up",
+        "big",
+        "to be at, in a place"
+      ]
+    },
+    "lookalikes": [
+      "去",
+      "有",
+      "生"
+    ]
+  },
+  {
     "id": "中",
     "world": "w5",
     "strokes": 4,
@@ -1058,6 +2087,86 @@
       "口",
       "国",
       "回"
+    ]
+  },
+  {
+    "id": "国",
+    "world": "w5",
+    "strokes": 8,
+    "oldest": {
+      "script": "Early Western Zhou bronze, as 國",
+      "depicts": "A border plus 或, which gave the sound and was itself an old form. 玉 inside is modern.",
+      "confidence": "later-form"
+    },
+    "picture": "A walled city seen from the front, a three-tiered tower inside, one small lamp lit at its side.",
+    "strokeMap": [
+      "the city wall: left side",
+      "the city wall: top and right side",
+      "the tower: top tier",
+      "the tower: middle tier",
+      "the tower: its central pillar",
+      "the tower: bottom tier, the widest",
+      "the lamp, hanging by the lower tier",
+      "the city wall: bottom, closing the city"
+    ],
+    "flourish": "Banners on the outside of the wall, clouds drifting behind, green hills beyond. False stroke risk: a gate drawn in the bottom wall, battlements that break the smooth wall, more lamps.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Not jade treasure as ancient history. The tower never touches the wall. If tiers look like a face or a window, add roof tiles.",
+    "blind": {
+      "mode": "choose",
+      "answer": "country",
+      "options": [
+        "house",
+        "country",
+        "mouth",
+        "middle"
+      ]
+    },
+    "lookalikes": [
+      "回",
+      "中",
+      "口"
+    ]
+  },
+  {
+    "id": "学",
+    "world": "w5",
+    "strokes": 8,
+    "oldest": {
+      "script": "Oracle bone, as 學",
+      "depicts": "Two hands with 爻 (sound) at a building; the child was added in bronze.",
+      "confidence": "attested"
+    },
+    "picture": "A child with arms out under a study roof, three bright drops of ink leaping above: learning!",
+    "strokeMap": [
+      "a leaping ink drop, left",
+      "a leaping ink drop, middle",
+      "a leaping ink drop, right, with a longer tail",
+      "the left eave of the roof",
+      "the long roof line, then the right eave, turned down",
+      "child: big head, crown and cheek",
+      "child: body and legs, the hook is the tucked-up feet",
+      "child: both arms, stretched wide"
+    ],
+    "flourish": "Ink trails curling behind the drops into little written shapes, paper sheets fluttering, lamplight under the roof. False stroke risk: a fourth drop, paper edges as bars, walls or a desk line.",
+    "type": "memory",
+    "oracle": "Two hands reaching down from the left and right toward two crossed marks (like an X, sometimes two), above a simple roof.",
+    "avoid": "Do not give the three top strokes an old meaning: today they only shorten the old hands. Same baby pose as 子, a little older.",
+    "blind": {
+      "mode": "choose",
+      "answer": "to learn, to study",
+      "options": [
+        "child",
+        "home",
+        "to learn, to study",
+        "snow"
+      ]
+    },
+    "lookalikes": [
+      "子",
+      "家",
+      "爱"
     ]
   },
   {
@@ -1135,6 +2244,42 @@
       "日"
     ],
     "backup": "A garden path that loops right round a small house and comes back to its door."
+  },
+  {
+    "id": "今",
+    "world": "w6",
+    "strokes": 4,
+    "oldest": {
+      "script": "Oracle bone",
+      "depicts": "Unclear. Often read as a closed mouth, 曰 upside down. Now was borrowed by sound.",
+      "confidence": "debated"
+    },
+    "picture": "A night traveller sheltering under a steep little roof, one drop falling, a bent arm held out to catch it at this very instant: now!",
+    "strokeMap": [
+      "the left slope of the roof",
+      "the right slope of the roof",
+      "the single drop, caught in mid-air",
+      "the arm: the level upper arm, then bending sharply down to the cupped hand"
+    ],
+    "flourish": "Sleeve cloth hanging behind 4, a tiny ring of light round the drop, moonlit silver grass beyond. False stroke risk: a second drop, a pillar under the roof (makes 个), a sleeve edge that closes the arm into a box.",
+    "type": "memory",
+    "oracle": "A peaked roof shape, like an upside-down V, with one short level line under it.",
+    "avoid": "Not people under a roof as history. Just one drop: it is the moment.",
+    "blind": {
+      "mode": "choose",
+      "answer": "now, today",
+      "options": [
+        "house",
+        "now, today",
+        "rain",
+        "to eat"
+      ]
+    },
+    "lookalikes": [
+      "会",
+      "个",
+      "人"
+    ]
   },
   {
     "id": "天",
@@ -1282,6 +2427,283 @@
       "雪",
       "两",
       "门"
+    ]
+  },
+  {
+    "id": "雪",
+    "world": "w6",
+    "strokes": 11,
+    "oldest": {
+      "script": "Oracle bone",
+      "depicts": "雨 rain above 彗 (the sound, and the word for broom), now cut down to 彐.",
+      "confidence": "attested"
+    },
+    "picture": "A snow cloud dropping soft flakes onto a big bristle broom that sweeps the snow aside.",
+    "strokeMap": [
+      "the flat top of the cloud",
+      "the left edge of the cloud, hanging down",
+      "the belly of the cloud, then its right edge, turned down",
+      "the streak of falling snow in the middle",
+      "upper left flake",
+      "lower left flake",
+      "upper right flake",
+      "lower right flake",
+      "broom: the top row of bristles, then the binding down the right side",
+      "broom: the middle row of bristles",
+      "broom: the bottom row of bristles"
+    ],
+    "flourish": "Powder snow flying left off the bristle ends of 9, 10 and 11, cloud billowing up from 1. False stroke risk: a broom handle drawn dark (an extra line), a fourth row of bristles, a snow bank line at the foot.",
+    "type": "historical",
+    "oracle": "Falling drops or flakes above two feathery brooms standing side by side.",
+    "avoid": "Not snow you can hold in a hand as history. Flakes are soft dabs, not six-pointed stars. The bristle rows point left and stay open on the left.",
+    "blind": {
+      "mode": "choose",
+      "answer": "snow",
+      "options": [
+        "rain",
+        "tea",
+        "snow",
+        "wind"
+      ]
+    },
+    "lookalikes": [
+      "雨",
+      "学",
+      "要"
+    ]
+  },
+  {
+    "id": "风",
+    "world": "w6",
+    "strokes": 4,
+    "oldest": {
+      "script": "Oracle bone, borrowing 鳳",
+      "depicts": "A phoenix, which stood for the same-sounding word wind.",
+      "confidence": "attested"
+    },
+    "picture": "A great gust curling round a bird with crossed, swept wings: you see the wind by what it carries.",
+    "strokeMap": [
+      "the left gust, sweeping down and out to the lower left",
+      "the great gust: over the top, down the right side and curling up at its end",
+      "one wing of the bird, sweeping down to the left",
+      "the other wing and tail, crossing over it to the lower right"
+    ],
+    "flourish": "Loose long tail plumes, leaves and silver grass seeds streaming along the outside of stroke 2. False stroke risk: a third line crossing the wings, a closed foot, plumes as thick as the wings.",
+    "type": "memory",
+    "oracle": "A tall bird with a crest on its head and long tail feathers ending in eye shapes.",
+    "avoid": "Not wind brings insects. If the old form is shown, say: a phoenix, borrowed for its sound. Small crested head at the crossing, pale.",
+    "blind": {
+      "mode": "choose",
+      "answer": "wind",
+      "options": [
+        "gate",
+        "rain",
+        "moon",
+        "wind"
+      ]
+    },
+    "lookalikes": [
+      "门",
+      "月",
+      "文"
+    ]
+  },
+  {
+    "id": "的",
+    "world": "w6",
+    "strokes": 8,
+    "oldest": {
+      "script": "Seal, as 旳",
+      "depicts": "日 for meaning plus 勺 for the sound: bright. The particle was borrowed.",
+      "confidence": "later-form"
+    },
+    "picture": "A child bending right over to hug a round paper lantern with its little name tag: this one is mine!",
+    "strokeMap": [
+      "the lantern's hanging loop",
+      "the lantern: left side",
+      "the lantern: top and right side",
+      "the lantern: the paper rib across",
+      "the lantern: bottom edge",
+      "the child: head and shoulder, leaning in",
+      "the child: the long curved back and leg, the hook is the foot",
+      "the name tag, swinging in between"
+    ],
+    "flourish": "Lantern glow on the child's sleeve, tassel threads under the lantern, scarf flying right from 7. False stroke risk: arms drawn dark from child to lantern, a tag string, a second rib (makes 目).",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Not a white spoon as history. The lantern is paper, not the sun of 明: cool white paper with a warm centre.",
+    "blind": {
+      "mode": "choose",
+      "answer": "of, belonging to (mine, yours)",
+      "options": [
+        "of, belonging to (mine, yours)",
+        "bright",
+        "white",
+        "to see"
+      ]
+    },
+    "lookalikes": [
+      "明",
+      "狗",
+      "日"
+    ]
+  },
+  {
+    "id": "了",
+    "world": "w6",
+    "strokes": 2,
+    "oldest": {
+      "script": "Seal",
+      "depicts": "By tradition a child with arms or legs wrapped. Finish was probably borrowed by sound.",
+      "confidence": "debated"
+    },
+    "picture": "A little child wrapped tight in a quilt, arms tucked away, standing asleep: the day is done.",
+    "strokeMap": [
+      "the head: crown across the top, then the cheek folding back to the neck",
+      "the wrapped body in one bundle, the hook is the tucked-up feet"
+    ],
+    "flourish": "Quilt corner and tie hanging loose from the hook, a sleepy pale face behind stroke 1, moonlight and silver grass. False stroke risk: any arm, elbow or quilt fold to the side: that makes 子.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "No firm claim about the origin. Same child as 子 so that the missing arms are the joke. No clock, no tick mark.",
+    "blind": {
+      "mode": "choose",
+      "answer": "done, finished",
+      "options": [
+        "child",
+        "done, finished",
+        "small",
+        "no"
+      ]
+    },
+    "lookalikes": [
+      "子",
+      "不",
+      "小"
+    ]
+  },
+  {
+    "id": "会",
+    "world": "w6",
+    "strokes": 6,
+    "oldest": {
+      "script": "Bronze or earlier, as 會",
+      "depicts": "合 meet, with a part read as a steamer or as the sound. Today's shape comes from fast handwriting.",
+      "confidence": "later-form"
+    },
+    "picture": "An acrobat under a peaked tent, squatting on one bent leg, balancing a long plank and a tray on the head: I can do it!",
+    "strokeMap": [
+      "the left slope of the tent",
+      "the right slope of the tent",
+      "the small tray, balanced on top",
+      "the long plank, balanced level",
+      "the acrobat: back slanting down to the hip, then the thigh pushed forward",
+      "the acrobat: the lower leg and foot, held out to the right"
+    ],
+    "flourish": "Sash ribbons curling from the hip, lanterns glowing faintly outside the tent, sparkles of applause. False stroke risk: cups on the tray as dots, arms drawn dark up to the plank, a tent pole down the middle.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Not people speaking under a roof as history. The head is small, just under the plank at the start of 5. 3 is clearly shorter than 4 and they do not touch.",
+    "blind": {
+      "mode": "choose",
+      "answer": "can, know how to",
+      "options": [
+        "to go",
+        "now",
+        "can, know how to",
+        "home"
+      ]
+    },
+    "lookalikes": [
+      "今",
+      "去",
+      "个"
+    ],
+    "backup": "Two friends meeting under one roof, bowing to each other: 3 and 4 the table between them, 5 and 6 one friend's folded legs."
+  },
+  {
+    "id": "想",
+    "world": "w6",
+    "strokes": 13,
+    "oldest": {
+      "script": "Seal",
+      "depicts": "Nothing pictured as a whole: 心 heart for meaning plus 相 for the sound.",
+      "confidence": "later-form"
+    },
+    "picture": "An eye gazing at a far tree while a heart beats underneath: thinking of someone.",
+    "strokeMap": [
+      "tree: the bough",
+      "tree: the trunk",
+      "tree: the left root",
+      "tree: a short right root, pulled in",
+      "eye: one eyelid, the left side",
+      "eye: the top corner, then the other eyelid down the right side",
+      "eye: the upper edge of the iris",
+      "eye: the lower edge of the iris",
+      "eye: the bottom corner",
+      "heart: the pulse on the left",
+      "heart: the rounded cup, its hook the turned-up tip on the right",
+      "heart: the pulse in the middle",
+      "heart: the pulse on the right"
+    ],
+    "flourish": "Leaves drifting from the tree past the eye and down into the heart, all behind the strokes; a red glow under the heart. False stroke risk: a tear as large as a pulse, a drifting leaf near 12 that counts as another pulse.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Caption: 相 xiāng is here for its sound. Same tree, eye and heart as on their own cards. Thirteen strokes: almost no props.",
+    "blind": {
+      "mode": "choose",
+      "answer": "to think, to miss someone",
+      "options": [
+        "to see",
+        "forest",
+        "heart",
+        "to think, to miss someone"
+      ]
+    },
+    "lookalikes": [
+      "林",
+      "看",
+      "心"
+    ]
+  },
+  {
+    "id": "和",
+    "world": "w6",
+    "strokes": 8,
+    "oldest": {
+      "script": "Bronze; 龢 may be older",
+      "depicts": "口 mouth for meaning plus 禾 for the sound.",
+      "confidence": "attested"
+    },
+    "picture": "A tall stalk of ripe rice nodding toward an open singing mouth: the field and the song together.",
+    "strokeMap": [
+      "the heavy ear of rice, nodding to the left",
+      "the long leaves, spread level",
+      "the stalk",
+      "the long left root",
+      "the short right root, pulled in beside the mouth",
+      "mouth: left corner",
+      "mouth: upper lip and right corner",
+      "mouth: lower lip"
+    ],
+    "flourish": "Rice grains fine along stroke 1, a pale ribbon of song from the mouth winding behind the stalk, joining the two. False stroke risk: a ribbon that reads as a bar, a second drooping ear, grains falling as dots beside 5.",
+    "type": "memory",
+    "oracle": null,
+    "avoid": "Not grain in the mouth brings peace as history. The ear and leaves must set it apart from the tree of 木. Caption: 禾 hé is here for its sound.",
+    "blind": {
+      "mode": "choose",
+      "answer": "and, with",
+      "options": [
+        "and, with",
+        "to eat",
+        "rice field",
+        "to drink"
+      ]
+    },
+    "lookalikes": [
+      "米",
+      "吗",
+      "吃"
     ]
   }
 ]

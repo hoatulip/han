@@ -1,4 +1,4 @@
-# Etymology audit, 72 characters
+# Etymology audit, 73 characters
 
 For art (what may be drawn as history), content (`kind`, `origin`, `originConfidence`) and puzzle (which fusions are history and which are only today's shape).
 
@@ -57,6 +57,7 @@ For art (what may be drawn as history), content (`kind`, `origin`, `originConfid
 | 一 | Oracle bone | One stroke | ideograph | attested | Cosmology ("the unity of heaven and earth") | W |
 | 二 | Oracle bone | Two strokes, once equal in length | ideograph | attested | Same | W |
 | 三 | Oracle bone | Three strokes. Four strokes (亖) once meant four | ideograph | attested | "Heaven, earth, human" is later philosophy | W |
+| 两 | Bronze (recalled; date not retrieved), as 兩 | Unclear. Often linked to the paired yokes of a chariot (recalled); W cites a view that it is two 丙 side by side, which also gave the sound. 两 is simplified | compound | debated | Any settled origin story, "two people under a roof" as history | W (兩) |
 | 个 | 箇 is the older full form; 个 is a short form | Usually explained as half of 竹 "bamboo", a stalk. Traditional 個 is 亻 + 固 (sound) | loan | later-form | "A person (人) with one stroke, so one person". Nice `story`, not history | W, D |
 | 吃 | Seal (SW: "to stammer", recalled) | 口 mouth + 乞 (sound). "Eat" was usually written 喫; 吃 took over | phono-semantic | later-form | "A mouth begging (乞) for food" as history | D, zh.W |
 | 喝 | Seal | 口 mouth + 曷 (sound). "Drink" is a late use; early sense disputed (SW gloss about thirst or a hoarse voice, recalled) | phono-semantic | later-form | Any picture of drinking | zh.W |
