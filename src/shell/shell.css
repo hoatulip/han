@@ -41,8 +41,9 @@ small { font-size: var(--fs-xs); }
 
 /* ---------- the first character ---------- */
 .first { background: #f4ecd9; }
-.first-colour { position: absolute; inset: 0; clip-path: circle(0 at 50% 30%); } .first:is([data-phase='sun'], [data-phase='join']) .first-colour { clip-path: circle(42% at 50% 30%); transition: clip-path 1.6s cubic-bezier(.3, 0, .3, 1); } .first[data-phase='bright'] .first-colour { clip-path: circle(150% at 50% 42%); transition: clip-path 2.2s cubic-bezier(.3, 0, .3, 1); }
-.first-ask { position: absolute; z-index: 1; left: 20px; right: 20px; top: calc(var(--safe-t) + 4%); text-align: center; display: grid; gap: 4px; } .first-ask b { font: 800 var(--fs-xl)/1.2 var(--font-display); } .first-ask span { font: 700 var(--fs-lg)/1.35 var(--font-body); color: var(--ink-2); }
+@property --lit { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.first-colour { --lit: 0%; position: absolute; inset: 0; mask-image: radial-gradient(circle farthest-side at 50% 38%, #000 calc(var(--lit) - 22%), #0000 var(--lit)); } .first:is([data-phase='sun'], [data-phase='join']) .first-colour { --lit: 78%; transition: --lit 1.6s cubic-bezier(.3, 0, .3, 1); } .first[data-phase='bright'] .first-colour { --lit: 260%; transition: --lit 2.4s cubic-bezier(.3, 0, .3, 1); }
+.first-ask { position: absolute; z-index: 1; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100% - 24px); top: calc(var(--safe-t) + 14px); text-align: center; display: grid; gap: 2px; padding: 8px 20px 11px; } .first-ask b { font: 800 var(--fs-xl)/1.2 var(--font-display); } .first-ask span { font: 700 var(--fs-lg)/1.35 var(--font-body); color: var(--ink-2); }
 .first-write { position: absolute; left: 50%; top: 53%; translate: -50% -50%; }
 .join-row { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; display: flex; justify-content: center; align-items: center; gap: 6%; }
 .join-sun { position: relative; z-index: 1; padding: 0; border: 0; border-radius: 18px; background: none; cursor: grab; touch-action: none; transition: transform .3s var(--ease-pop); filter: drop-shadow(0 8px 10px #4a351044); animation: nudge 1.9s 1s ease-in-out infinite; } @keyframes nudge { 30% { translate: 12px 0; } 60% { translate: 0 0; } }
@@ -62,6 +63,8 @@ small { font-size: var(--fs-xs); }
 .talk-zh { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; } .talk-zh > div { display: grid; } .talk-zh .hl-hanzi { font-size: calc(var(--fs-xl) * 1.16); line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; } .talk-zh .hl-btn { position: relative; z-index: 1; }
 
 /* ---------- map ---------- */
+/* A small paper plate for text over the painting. */
+.plate { background: #fffaf0eb; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1.5px #ffffffb3, var(--sh-2); color: var(--ink); }
 .hud { position: absolute; z-index: 5; left: 0; right: 0; top: 0; max-width: 620px; margin: 0 auto; padding: calc(var(--safe-t) + 10px) 12px 0; display: flex; align-items: center; gap: 8px; pointer-events: none; }
 .hud > * { pointer-events: auto; }
 .hud-world { flex: 0 1 auto; min-width: 0; margin-right: auto; padding: 5px 16px 7px; display: grid; }
@@ -114,7 +117,7 @@ small { font-size: var(--fs-xs); }
 .talk { position: absolute; z-index: 25; inset: auto 0 0; padding: 0 12px calc(var(--safe-b) + 14px); display: grid; justify-items: center; }
 .talk-go { position: absolute; inset: 0; width: 100%; border: 0; border-radius: inherit; background: none; cursor: pointer; }
 .talk-box { position: relative; width: 100%; max-width: 560px; min-height: 124px; padding: 26px 20px 24px; border: 0; border-radius: 20px 26px 19px 27px; background: var(--paper); color: var(--ink); text-align: left; cursor: pointer; box-shadow: inset 0 0 0 2px #d9c294, inset 0 0 0 6px var(--paper), inset 0 0 0 7px #e9d5aa, 0 6px 0 #6b472666, var(--sh-3); animation: hl-rise .28s var(--ease-pop) both; }
-.talk-box:has(.talk-face) { padding-left: 118px; } .talk-face, .talk-text > :not(.talk-zh), .talk-zh > div { pointer-events: none; }
+.talk-box:has(.talk-face) { padding-left: 126px; } .talk-box:has(.talk-face) .talk-zh { margin-left: -100px; } .talk-face, .talk-text > :not(.talk-zh), .talk-zh > div { pointer-events: none; }
 .talk-face { position: absolute; left: 12px; bottom: 14px; width: 98px; display: grid; place-items: end center; animation: hl-pop .3s var(--ease-pop) both; }
 .talk-who { position: absolute; left: 20px; top: -17px; padding: 4px 16px 6px; border-radius: 11px 14px 10px 15px; background: var(--cinnabar-d); color: #fff8e6; font: 700 var(--fs-md)/1.2 var(--font-display); box-shadow: 0 3px 0 #741d0e; }
 .talk-box:has(.talk-face) .talk-who { left: 112px; }

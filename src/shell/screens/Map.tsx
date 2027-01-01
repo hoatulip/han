@@ -121,8 +121,8 @@ export function MapScreen() {
   return (
     <main class="screen map" data-world={world.id}>
       <header class="hud">
-        <div class="hud-world hl-veil"><span class="hud-name">{tl(world.name)}</span><span class="hud-domain">{tl(world.domain)}</span></div>
-        <span class="hud-stars hl-veil" role="img" aria-label={t('shell.totalStars', { n: totalStars.value })}><span class="lit"><Icon name="star" size={20} /></span>{totalStars.value}</span>
+        <div class="hud-world plate"><span class="hud-name">{tl(world.name)}</span><span class="hud-domain">{tl(world.domain)}</span></div>
+        <span class="hud-stars plate" role="img" aria-label={t('shell.totalStars', { n: totalStars.value })}><span class="lit"><Icon name="star" size={20} /></span>{totalStars.value}</span>
         <button class="hl-btn is-round" aria-label={t('shell.settings')} onClick={() => go({ at: 'settings' })}><Icon name="settings" /></button>
       </header>
       <div class="map-scroll" ref={scroller} onScroll={onScroll} tabIndex={-1}>
