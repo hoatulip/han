@@ -50,7 +50,7 @@ let uid = 0; export const id = (k = 'i') => k + (uid++).toString(36);
 /** Flat cloth or skin: one tone, one clean shadow on the side away from the light, and a coloured line that is only there on the shaded edge.
  *  o.sh [dx,dy] size of the shade, o.in extra marks clipped inside, o.ln line weight, o.line, o.dark colours. */
 export function form(p, c, o = {}) {
-  const q = P(p), d = curve(q), k = id('f'), [sx, sy] = o.sh ?? [-9, -11], dark = o.dark ?? lo(c, .3), ln = o.line ?? lo(c, .62), w = o.ln ?? 2;
+  const q = P(p), d = curve(q), k = id('f'), [sx, sy] = o.sh ?? [-9, -11], dark = o.dark ?? lo(c, .3), ln = mix(o.line ?? lo(c, .62), dark, .34), w = o.ln ?? 2;
   const X = q.map(v => v.x), Y = q.map(v => v.y), x0 = Math.min(...X) - 30, x1 = Math.max(...X) + 30, y0 = Math.min(...Y) - 30, y1 = Math.max(...Y) + 30, big = Math.min(x1 - x0, y1 - y0) > 95 && !o.flat;
   return `<clipPath id="${k}"><path d="${d}"/></clipPath>` + (w ? `<path d="${d}" fill="${ln}" stroke="${ln}" stroke-width="${w * .55}" stroke-linejoin="round" transform="translate(${w * .55} ${w * .75})"/>` : '') + `<path d="${d}" fill="${c}"/><g clip-path="url(#${k})">`
     + (sx || sy ? `<path d="M${f1(x0)} ${f1(y0)}H${f1(x1)}V${f1(y1)}H${f1(x0)}Z${curve(move(q, sx, sy))}" fill-rule="evenodd" fill="${dark}"${big ? ' filter="url(#drybrush)"' : ''}/>` : '') + (o.in ?? '') + '</g>';
@@ -94,12 +94,13 @@ export function stroke(pts, w, c, o = {}) {
   for (let i = 0; i < (o.drops ?? 5); i++) { const d = (8 + 62 * r()) * K * (o.fling ?? 1), b = a + (r() - .5) * 1.1, z = (4 + 9 * r() * r()) * K * (o.drop ?? .6); out.push(at(shape('-1.9,0! -.2,-.55 .8,-.5 1.1,0 .8,.5 -.2,.55', r() < .4 ? lt : md), f1(ex + Math.cos(b) * d), f1(ey + Math.sin(b) * d), f1(z), Math.round(b * 57.3))); }
   return out.join('');
 }
-/** Puts a figure into the light of its place: a cast over all of it, then a rim on the side of the glow.
- *  cast: '#rrggbb' multiplied in, by how much; rim: colour; dx, dy: where the glow is, in pixels of rim. Returns [filter definition, id]. */
+/** Marks a part that stays finely drawn when the figure goes under the brush. k: how far beyond its middle that reaches. */
+export const face = (s, k = 1) => `<g data-face="${k}">${s}</g>`;
+/** Puts a figure into the light of its place: a cast over all of it, then light only where the form turns to the glow: a broad broken plane, and along it an edge that swells and dies.
+ *  cast: '#rrggbb' multiplied in, by how much; rim: colour; dx, dy: toward the glow, in pixels of rim; wash: strength of the broad plane. */
 export function lit(s, { cast = '#8f9cc8', by = .6, rim = '#ffd27a', dx = 7, dy = -7, soft = .6, wash: w = 0 } = {}) {
-  const k = id('lit'), c = hx(cast).map(v => (1 - by + by * v / 255).toFixed(3));
-  return `<filter id="${k}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" values="${c[0]} 0 0 0 0  0 ${c[1]} 0 0 0  0 0 ${c[2]} 0 0  0 0 0 1 0" result="d"/>`
-    + `<feOffset in="SourceAlpha" dx="${-dx}" dy="${-dy}" result="o"/><feGaussianBlur in="o" stdDeviation="${soft}" result="o1"/><feComposite in="SourceAlpha" in2="o1" operator="out" result="e"/><feFlood flood-color="${rim}"/><feComposite in2="e" operator="in" result="r"/>`
-    + (w ? `<feOffset in="SourceAlpha" dx="${-dx * 5}" dy="${-dy * 5}" result="p"/><feGaussianBlur in="p" stdDeviation="${Math.abs(dx) * 2.4}" result="p1"/><feComposite in="SourceAlpha" in2="p1" operator="out" result="e2"/><feFlood flood-color="${rim}" flood-opacity="${w}"/><feComposite in2="e2" operator="in" result="g"/>` : '')
+  const k = id('lit'), c = hx(cast).map(v => (1 - by + by * v / 255).toFixed(3)), plane = (n, f, blur, rag, a) => `<feOffset in="SourceAlpha" dx="${f1(-dx * f)}" dy="${f1(-dy * f)}" result="${n}o"/><feGaussianBlur in="${n}o" stdDeviation="${blur}" result="${n}p"/><feDisplacementMap in="${n}p" in2="n" scale="${rag}" xChannelSelector="R" yChannelSelector="G" result="${n}q"/><feComposite in="SourceAlpha" in2="${n}q" operator="out" result="${n}r"/><feFlood flood-color="${rim}" flood-opacity="${a}"/><feComposite in2="${n}r" operator="in" result="${n}"/>`;
+  return `<filter id="${k}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".014 .022" numOctaves="3" seed="8" result="n"/><feColorMatrix in="SourceGraphic" values="${c[0]} 0 0 0 0  0 ${c[1]} 0 0 0  0 0 ${c[2]} 0 0  0 0 0 1 0" result="d"/>`
+    + (w ? plane('g', 3.4, soft * 2, Math.max(Math.abs(dx), Math.abs(dy)) * 7, w) : '') + plane('r', 1, soft, Math.max(Math.abs(dx), Math.abs(dy)) * 2.6, 1)
     + `<feMerge><feMergeNode in="d"/>${w ? '<feMergeNode in="g"/>' : ''}<feMergeNode in="r"/></feMerge></filter><g filter="url(#${k})">${s}</g>`;
 }
