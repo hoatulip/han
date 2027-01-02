@@ -28,22 +28,22 @@ For the cards lane: oracle bone and small seal stages. All twelve have both, and
 
 ## Captions in Vietnamese
 
-Written by the research lane, not yet read by a native speaker. The content lane owns the final wording.
+Written by the research lane and checked by the content agent. **Not yet read by a native speaker.**
 
 | | Giáp cốt | Tiểu triện |
 |---|---|---|
-| 日 | Mặt trời có một vạch bên trong. Khắc bằng dao trên xương nên vòng tròn hơi vuông. | Mặt trời cao lên, vạch giữa chạm cả hai bên. |
-| 月 | Vầng trăng khuyết. Có dạng cổ thêm một vạch ngắn bên trong, có dạng không. | Trăng khuyết nghiêng đi và mọc thêm cái đuôi dài. |
-| 山 | Ba đỉnh núi đứng cạnh nhau. | Các đỉnh núi thành nét. Đỉnh cao nhất vẫn đứng giữa. |
-| 水 | Một dòng suối uốn lượn, hai bên đều có nước. | Vẫn dòng suối ấy, các giọt nước kéo dài thành nét cong. |
-| 人 | Một người nhìn từ bên cạnh: một nét là thân, một nét là tay. | Thân và tay kéo dài, gần bằng nhau. |
+| 日 | Mặt trời có một vạch bên trong. Vì khắc bằng dao lên xương nên vòng tròn thành hơi vuông. | Mặt trời thuôn dài ra, vạch giữa chạm cả hai bên. |
+| 月 | Vầng trăng khuyết. Có dạng cổ thêm một vạch ngắn bên trong, có dạng thì không. | Trăng khuyết nghiêng đi và mọc thêm cái đuôi dài. |
+| 山 | Ba đỉnh núi đứng cạnh nhau. | Ba đỉnh núi giờ chỉ còn là nét. Đỉnh cao nhất vẫn đứng giữa. |
+| 水 | Một dòng suối uốn lượn, hai bên là những vệt nước. | Vẫn dòng suối ấy, những vệt nước hai bên kéo dài thành nét cong. |
+| 人 | Một người nhìn nghiêng: một nét là thân, một nét là tay. | Thân và tay kéo dài, gần bằng nhau. |
 | 口 | Cái miệng đang mở. | Vẫn cái miệng ấy, sâu hơn và tròn hơn. |
-| 大 | Một người lớn nhìn từ phía trước. | Vẫn người ấy, nét mềm và đều. |
-| 小 | Ba hạt li ti. Có dạng cổ xếp ba vạch cạnh nhau. | Ba hạt dài ra thành ba nét. |
-| 火 | Ngọn lửa, đáy tròn. Chữ 山 (núi) thời ấy gần giống hệt, nhưng đáy phẳng. | Ngọn lửa giờ có bốn nét, đến nay vẫn vậy. |
+| 大 | Một người lớn nhìn từ phía trước. | Vẫn người ấy, nét vẽ mềm và đều hơn. |
+| 小 | Ba hạt li ti. Có dạng cổ khác xếp ba vạch cạnh nhau. | Ba hạt kéo dài thành ba nét. |
+| 火 | Ngọn lửa có đáy tròn. Chữ 山 (núi) thời ấy trông gần giống hệt, nhưng đáy phẳng. | Ngọn lửa giờ có bốn nét, đến nay vẫn vậy. |
 | 木 | Cái cây: trên là cành, dưới là rễ. | Cành và rễ thành hai nét cong mềm. |
 | 林 | Hai cái cây. | Vẫn là hai cái cây. |
-| 明 | Mặt trời và mặt trăng bên nhau. Có dạng cổ khác vẽ cửa sổ và mặt trăng. | Mặt trời và mặt trăng theo lối tiểu triện. Từ điển cổ Thuyết văn (khoảng năm 100) lấy 朙, có cửa sổ, làm dạng chính. |
+| 明 | Mặt trời và mặt trăng bên nhau. Có dạng cổ khác vẽ cửa sổ và mặt trăng. | Mặt trời và mặt trăng trong chữ tiểu triện. Từ điển cổ Thuyết văn (khoảng năm 100) lấy 朙, có cửa sổ, làm dạng chính. |
 
 ## Rules for showing them
 - Order: oracle bone, small seal, today. Label the stages "Oracle bone, over 3,000 years ago" and "Small seal, over 2,000 years ago". In Vietnamese: "Giáp cốt, hơn 3.000 năm trước", "Tiểu triện, hơn 2.000 năm trước".

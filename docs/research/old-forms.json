@@ -1,6 +1,7 @@
 [
  {
   "id": "日",
+  "viStatus": "checked by the content agent, not yet read by a native speaker",
   "oracle": {
    "shape": "One closed ring, wider than tall with soft corners, and one short level line in the middle that touches nothing.",
    "paths": [
@@ -9,7 +10,7 @@
    ],
    "caption": {
     "en": "The sun with a mark inside. Cutting bone with a knife made the circle a little square.",
-    "vi": "Mặt trời có một vạch bên trong. Khắc bằng dao trên xương nên vòng tròn hơi vuông."
+    "vi": "Mặt trời có một vạch bên trong. Vì khắc bằng dao lên xương nên vòng tròn thành hơi vuông."
    },
    "checkedAgainst": [
     "jgw-1203 entry 495",
@@ -24,7 +25,7 @@
    ],
    "caption": {
     "en": "The sun grows tall, and the mark reaches both sides.",
-    "vi": "Mặt trời cao lên, vạch giữa chạm cả hai bên."
+    "vi": "Mặt trời thuôn dài ra, vạch giữa chạm cả hai bên."
    },
    "checkedAgainst": [
     "Chong Xi Small Seal",
@@ -34,6 +35,7 @@
  },
  {
   "id": "月",
+  "viStatus": "checked by the content agent, not yet read by a native speaker",
   "oracle": {
    "shape": "Two lines: one almost straight upright, and one bow to its right whose two ends run a little past the upright at top and bottom.",
    "paths": [
@@ -42,7 +44,7 @@
    ],
    "caption": {
     "en": "A crescent moon. Some old forms have a short line inside, some have none.",
-    "vi": "Vầng trăng khuyết. Có dạng cổ thêm một vạch ngắn bên trong, có dạng không."
+    "vi": "Vầng trăng khuyết. Có dạng cổ thêm một vạch ngắn bên trong, có dạng thì không."
    },
    "checkedAgainst": [
     "jgw-1203 entry 515",
@@ -68,6 +70,7 @@
  },
  {
   "id": "山",
+  "viStatus": "checked by the content agent, not yet read by a native speaker",
   "oracle": {
    "shape": "Three pointed peaks on one level base, the middle one tallest and in front: the inner sides of the small peaks stop at its slopes.",
    "paths": [
@@ -94,7 +97,7 @@
    ],
    "caption": {
     "en": "The peaks become lines. The tallest still stands in the middle.",
-    "vi": "Các đỉnh núi thành nét. Đỉnh cao nhất vẫn đứng giữa."
+    "vi": "Ba đỉnh núi giờ chỉ còn là nét. Đỉnh cao nhất vẫn đứng giữa."
    },
    "checkedAgainst": [
     "Chong Xi Small Seal"
@@ -103,6 +106,7 @@
  },
  {
   "id": "水",
+  "viStatus": "checked by the content agent, not yet read by a native speaker",
   "oracle": {
    "shape": "One long winding line from top to bottom; two short slanting dashes on each side, none touching it.",
    "paths": [
@@ -114,7 +118,7 @@
    ],
    "caption": {
     "en": "A winding stream with water on both sides.",
-    "vi": "Một dòng suối uốn lượn, hai bên đều có nước."
+    "vi": "Một dòng suối uốn lượn, hai bên là những vệt nước."
    },
    "checkedAgainst": [
     "jgw-1203 entry 772",
@@ -132,7 +136,7 @@
    ],
    "caption": {
     "en": "The same stream, its drops drawn out into long curves.",
-    "vi": "Vẫn dòng suối ấy, các giọt nước kéo dài thành nét cong."
+    "vi": "Vẫn dòng suối ấy, những vệt nước hai bên kéo dài thành nét cong."
    },
    "checkedAgainst": [
     "Chong Xi Small Seal",
@@ -142,6 +146,7 @@
  },
  {
   "id": "人",
+  "viStatus": "checked by the content agent, not yet read by a native speaker",
   "oracle": {
    "shape": "Two lines: head, bent back and leg in one line; one arm slanting down to the left from the shoulder. The figure faces left.",
    "paths": [
@@ -150,7 +155,7 @@
    ],
    "caption": {
     "en": "A person seen from the side: one line for the body, one for the arm.",
-    "vi": "Một người nhìn từ bên cạnh: một nét là thân, một nét là tay."
+    "vi": "Một người nhìn nghiêng: một nét là thân, một nét là tay."
    },
    "checkedAgainst": [
     "jgw-1203 entry 585",
@@ -175,6 +180,7 @@
  },
  {
   "id": "口",
+  "viStatus": "checked by the content agent, not yet read by a native speaker",
   "oracle": {
    "shape": "A wide U with square sides, and one level line across it below the top: both sides stand above the line.",
    "paths": [
@@ -207,6 +213,7 @@
  },
  {
   "id": "大",
+  "viStatus": "checked by the content agent, not yet read by a native speaker",
   "oracle": {
    "shape": "One upright for head and body; two arms slanting down from it; two legs opening from its foot.",
    "paths": [
@@ -232,7 +239,7 @@
    ],
    "caption": {
     "en": "The same person in smooth, even lines.",
-    "vi": "Vẫn người ấy, nét mềm và đều."
+    "vi": "Vẫn người ấy, nét vẽ mềm và đều hơn."
    },
    "checkedAgainst": [
     "Chong Xi Small Seal",
@@ -242,6 +249,7 @@
  },
  {
   "id": "小",
+  "viStatus": "checked by the content agent, not yet read by a native speaker",
   "oracle": {
    "shape": "Three short upright marks that touch nothing: one above, two below.",
    "paths": [
@@ -251,7 +259,7 @@
    ],
    "caption": {
     "en": "Three tiny grains. Other old forms set the three marks side by side.",
-    "vi": "Ba hạt li ti. Có dạng cổ xếp ba vạch cạnh nhau."
+    "vi": "Ba hạt li ti. Có dạng cổ khác xếp ba vạch cạnh nhau."
    },
    "checkedAgainst": [
     "jgw-1203 entry 55",
@@ -267,7 +275,7 @@
    ],
    "caption": {
     "en": "The three grains grow into three long lines.",
-    "vi": "Ba hạt dài ra thành ba nét."
+    "vi": "Ba hạt kéo dài thành ba nét."
    },
    "checkedAgainst": [
     "Chong Xi Small Seal",
@@ -277,6 +285,7 @@
  },
  {
   "id": "火",
+  "viStatus": "checked by the content agent, not yet read by a native speaker",
   "oracle": {
    "shape": "A rounded base like a bowl, its two ends rising to points; a taller middle point whose sides run down inside; each outer point has a short line running down to the middle one.",
    "paths": [
@@ -287,7 +296,7 @@
    ],
    "caption": {
     "en": "Flames on a round base. Old mountain is nearly the same, but its base is flat.",
-    "vi": "Ngọn lửa, đáy tròn. Chữ 山 (núi) thời ấy gần giống hệt, nhưng đáy phẳng."
+    "vi": "Ngọn lửa có đáy tròn. Chữ 山 (núi) thời ấy trông gần giống hệt, nhưng đáy phẳng."
    },
    "checkedAgainst": [
     "jgw-1203 entry 732",
@@ -313,6 +322,7 @@
  },
  {
   "id": "木",
+  "viStatus": "checked by the content agent, not yet read by a native speaker",
   "oracle": {
    "shape": "One upright; a V of two branches meeting it in the upper half; an upside-down V of two roots leaving it in the lower half.",
    "paths": [
@@ -347,6 +357,7 @@
  },
  {
   "id": "林",
+  "viStatus": "checked by the content agent, not yet read by a native speaker",
   "oracle": {
    "shape": "The old tree twice, side by side, same size, not touching.",
    "paths": [
@@ -387,6 +398,7 @@
  },
  {
   "id": "明",
+  "viStatus": "checked by the content agent, not yet read by a native speaker",
   "oracle": {
    "shape": "A small square sun with a short level mark inside, and the old crescent with one short upright mark inside. Sun left or right: both exist.",
    "paths": [
@@ -416,7 +428,7 @@
    ],
    "caption": {
     "en": "Sun and moon in seal style. The old dictionary Shuowen, about 100 AD, gives 朙, with the window, as the main form.",
-    "vi": "Mặt trời và mặt trăng theo lối tiểu triện. Từ điển cổ Thuyết văn (khoảng năm 100) lấy 朙, có cửa sổ, làm dạng chính."
+    "vi": "Mặt trời và mặt trăng trong chữ tiểu triện. Từ điển cổ Thuyết văn (khoảng năm 100) lấy 朙, có cửa sổ, làm dạng chính."
    },
    "checkedAgainst": [
     "Chong Xi Small Seal",

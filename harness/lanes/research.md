@@ -64,3 +64,7 @@
   - New: 会, and the relatives 或 (for 国) and 龢 (for 和), each labelled as what it is.
   - 雪 rests on one glyph set. 手 是 回 看 两 想 了 have no oracle form in either set, as the briefs already said. 要 has one in only one set, so it stays empty.
 - **Blind round 3 (76%):** 日, 口, 小 get new ideas, agreed with the cards lane before painting: 日 strokes and inside as one low sun, no second disc; 口 pulled back to Mo yawning; 小 three goslings before their huge mother. Each has a second rough, and fresh eyes name the roughs first.
+- **Old forms drawn by the cards lane:** 24 compared with the references, 23 pass; 大 oracle needs its body joined to the legs.
+- **Captions in English and Vietnamese:** the content agent checked all 24 Vietnamese captions and 12 were changed (日 seal had the wrong sense). Not yet read by a native speaker; `viStatus` in `old-forms.json` says so.
+- **Corrected:** our 明 seal caption called 朙 the dictionary form "of the time". The dictionary, Shuowen, is about 100 AD, later than small seal. Reworded.
+- **Process slip:** commit 11f6bcf went out without its log lines, because the script stopped on an error after writing the files and the push was a separate step. The report said nothing of it. Script fixed; lines added here.
