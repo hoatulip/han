@@ -85,5 +85,9 @@
   "scene-home": {"w":864,"h":1536,"bytes":108194,"hash":"3dcb719702"},
   "scene-title": {"w":864,"h":1536,"bytes":128354,"hash":"3c2efc654d"},
   "scene-w1": {"w":864,"h":1536,"bytes":126084,"hash":"6fb27575c9"},
-  "scene-w2": {"w":864,"h":1536,"bytes":115714,"hash":"73b4923139"}
+  "scene-w2": {"w":864,"h":1536,"bytes":115714,"hash":"73b4923139"},
+  "scene-w3": {"w":864,"h":1536,"bytes":102420,"hash":"cdfa2204c9"},
+  "scene-w4": {"w":864,"h":1536,"bytes":108202,"hash":"98fd446f40"},
+  "scene-w5": {"w":864,"h":1536,"bytes":104566,"hash":"02bacb6de1"},
+  "scene-w6": {"w":864,"h":1536,"bytes":114282,"hash":"6fd1349653"}
 }

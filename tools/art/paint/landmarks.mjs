@@ -4,6 +4,10 @@ import { disc, edge, grass, halo, lantern, leaves } from './land.mjs';
 const stone = '#a7b5a8', wood = '#7a4a36';
 export const look = { w1: { leaf: ['#2a6a52', '#4f9a55', '#a3cf62'], roof: '#b8402c', cloth: '#cf4630', fl: ['#f6b0a8', '#ffe08a'] },
   w2: { leaf: ['#18344c', '#2c5a60', '#8a9a68'], roof: '#4a5c98', cloth: '#cf4630', fl: ['#f0909a', '#ffd07a'], sh: '#141f4c', lamp: 1, light: { cast: '#a3a0d0', by: .55, rim: '#ffbf80' } },
+  w3: { leaf: ['#1f1c48', '#3f3a70', '#8a5f8a'], roof: '#c93f3a', cloth: '#e8a03c', fl: ['#f08a9a', '#ffc86a'], sh: '#120c34', lamp: 1, light: { cast: '#b09ad0', by: .5, rim: '#ff9a5c' } },
+  w4: { leaf: ['#0e343a', '#1f5f54', '#6aa860'], roof: '#3f7a5c', cloth: '#d98a3c', fl: ['#a8f4d8', '#f0e890'], sh: '#061f28', light: { cast: '#a0c8b8', by: .45, rim: '#eef0a0' } },
+  w5: { leaf: ['#3f7a56', '#74ad5c', '#d0e07c'], roof: '#3f7a8a', cloth: '#cf4630', fl: ['#ffffff', '#f6b0a0'], sh: '#3f6a94' },
+  w6: { leaf: ['#1f3068', '#5068a4', '#d0daf0'], roof: '#5a4f98', cloth: '#d0584a', fl: ['#eef2fa', '#ffd890'], sh: '#080f34', lamp: 1, light: { cast: '#a0b0e0', by: .55, rim: '#e6ecff' } },
 };
 const flower = (x, y, c, k = 1) => at([0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-8" rx="5" ry="8" fill="${c}" transform="rotate(${a})"/>`).join('') + disc(0, 0, 4, '#e8953a'), x, y, k);
 const base = L => shape('26,222 110,206 196,206 250,214 250,236 150,234 60,232', L.sh ?? '#173f42', 'opacity=".4"');
