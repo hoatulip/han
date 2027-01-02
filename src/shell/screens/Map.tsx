@@ -131,9 +131,11 @@ export function MapScreen() {
           : <span class="hud-stars plate" role="img" aria-label={t('shell.totalStars', { n: totalStars.value })}><span class="lit"><Icon name="star" size={20} /></span>{totalStars.value}</span>}
         <button class="hl-btn is-round" aria-label={t('shell.settings')} onClick={() => go({ at: 'settings' })}><Icon name="settings" /></button>
       </header>
+      <div class="map-mist" aria-hidden="true" />
       <div class="map-scroll" ref={scroller} onScroll={onScroll} tabIndex={-1}>
         <div class="map-land" style={{ height: px(map.height) }}>
           {map.sections.map((x, w) => <WorldPart key={x.world.id} x={x} u={u} wide={size.w > MAP_W * 2 * u} near={Math.abs(w - seen) <= 1} now={now} top={w === map.sections.length - 1} open={open} />)}
+          <i class="map-glow" aria-hidden="true" style={{ left: left(spot.x - side * (aside + 14)), bottom: px(spot.y + 8), '--u': u } as never} />
           <div class="walkers" ref={group} style={{ zIndex: 20, '--u': u } as never}>
             <button class="buddy" tabIndex={-1} aria-hidden="true" style={{ left: left(spot.x - side * aside), bottom: px(spot.y - 14) }} onClick={() => open(now)}>
               {!isPassed(s, allLevels[now]!.id) && <span class="buddy-say">{t(now === 0 ? 'shell.start' : 'shell.next')}</span>}
