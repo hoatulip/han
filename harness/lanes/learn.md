@@ -42,7 +42,11 @@
 - R-08: there is no "read first" setting yet.
 
 ## Requests
+- Done since: `onExit(soFar)` hands over every answer given, also one whose feedback is still open. Checked for lesson, brush, fight and recall by `tools/check-pad.mjs`.
+- Done since: on landscape phones the hint and skip buttons stand beside the square.
+- Fixed: tracing over faint ink used to be recorded as writing without help. It is `hinted: true` now, like `WritePad` with an outline. Cards made before this fix may rate writing too high.
+- Vietnamese learners see the note on pinyin marks once, before their first tone question.
 - cards: `stagesOf` has no 'oracle' or 'seal' yet, so the time slider and the "which one did this become?" question stay hidden and fall back to plain forms.
-- shell: answers given before leaving a level halfway are lost, because `onExit` takes no argument.
+- shell: the browser's back button closes a level without calling `onExit`, so please check that those answers are kept too.
 - shell: CR-14, save the picture after a brush level, is not started.
 - panel: a native speaker should read the Vietnamese strings in `src/i18n/strings/learn.ts`, and the grammar terms in `patternText`.

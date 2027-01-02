@@ -6,7 +6,7 @@ import { stagesOf } from '@/cards';
 import { say, sfx } from '@/audio';
 import type { Glyph, ReviewEvent } from '@/contract/types';
 import { getGlyph, getGrammar, getSentence, getWord } from '@/content';
-import { t, tl } from '@/i18n';
+import { locale, t, tl } from '@/i18n';
 import { Hanzi } from '../Hanzi';
 import { calm } from '../probe';
 import { itemOf, orderOk, plain, skillOf, type Step, type StepOf } from '../session';
@@ -151,12 +151,24 @@ function Choose({ step, done, onAnswer, openPinyin }: StepProps<StepOf<'choose'>
   </Body>;
 }
 
-function Tone({ step, done, onAnswer }: StepProps<StepOf<'tone'>>): JSX.Element {
+// Vietnamese has tone marks that look the same and sound different. Said once, before the first tone question.
+const NOTED = 'hanling.pinyin.note';
+let noted = false;
+const needsNote = () => { if (locale.peek() !== 'vi' || noted) return false; try { return !localStorage.getItem(NOTED); } catch { return true; } };
+function Tone(p: StepProps<StepOf<'tone'>>): JSX.Element {
+  const [note, setNote] = useState(needsNote);
+  if (!note) return <ToneAsk {...p} />;
+  const ok = () => { noted = true; try { localStorage.setItem(NOTED, '1'); } catch { /* private window: once per visit */ } setNote(false); };
+  return <><Body class="lr-center"><div class="lr-card lr-tip" data-note="pinyin"><h2 class="hl-h2">{t('learn.pinyinNoteTitle')}</h2><p class="hl-body">{t('learn.pinyinNote')}</p></div></Body>
+    <Foot><button class="hl-btn is-primary is-wide" data-primary onClick={ok}>{t('learn.tipGot')}</button></Foot></>;
+}
+function ToneAsk({ step, done, onAnswer }: StepProps<StepOf<'tone'>>): JSX.Element {
+  const t0 = useRef(performance.now());
   const g = getGlyph(step.glyph), bare = g.pinyin.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g, '').normalize('NFC');
   return <Body class="lr-center lr-split">
     <div class="lr-ask"><div class="lr-tonehead"><Hanzi char={g.id} size={72} /><Pinyin big tone={done ? g.tone : undefined}>{done || !canHear() ? g.pinyin : bare}</Pinyin></div>
       {canHear() && <Sound it={{ type: 'glyph', id: g.id }} onPeek={() => {}} toneless />}</div>
-    <div class="lr-options is-chars n2" role="group">{step.options.map((o, i) => <button key={o} data-opt={o} data-key={i + 1} aria-disabled={!!done} class={`hl-option lr-toneopt ${done ? (o === g.tone ? 'is-good' : String(o) === done.given ? 'is-bad' : 'is-dim') : ''}`} onClick={() => !done && onAnswer({ correct: o === g.tone, hinted: !canHear(), given: String(o) })}>
+    <div class="lr-options is-chars n2" role="group">{step.options.map((o, i) => <button key={o} data-opt={o} data-key={i + 1} aria-disabled={!!done} class={`hl-option lr-toneopt ${done ? (o === g.tone ? 'is-good' : String(o) === done.given ? 'is-bad' : 'is-dim') : ''}`} onClick={() => !done && onAnswer({ correct: o === g.tone, hinted: !canHear(), given: String(o), ms: Math.round(performance.now() - t0.current) })}>
       <Contour tone={o} w={104} /><b>{toneName(o)}</b><span>{t(`learn.tone${o}`)}</span></button>)}</div>
   </Body>;
 }

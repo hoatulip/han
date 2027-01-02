@@ -19,7 +19,7 @@ export const puzzle: Record<string, L10n> = {
   hiddenPart: { en: 'hidden part', vi: 'phần chưa biết' },
   recipeLabel: { en: 'Recipe for {c}', vi: 'Cách ghép {c}' },
 
-  guideFuse: { en: 'Slide {a} onto {b}. What do {am} and {bm} make?', vi: 'Vuốt {a} sang {b}. {am} với {bm} ghép thành chữ gì nhỉ?' },
+  guideFuse: { en: 'Slide {a} onto {b}. What do {am} and {bm} make?', vi: 'Vuốt {a} sang {b}. Ghép {am} với {bm} thì thành chữ gì nhỉ?' },
   guideMatch: { en: 'Now line up three {a}.', vi: 'Giờ xếp ba {a} thẳng hàng nhé.' },
   guideFree: { en: 'You have it. Fusing clears the most!', vi: 'Bạn nắm được rồi. Ghép chữ xóa được nhiều ô nhất!' },
   callFull: { en: 'Find {a} next to {b}, and swap them.', vi: 'Tìm {a} nằm cạnh {b} rồi đổi chỗ.' },

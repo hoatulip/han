@@ -3,8 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Level, ReviewEvent, StoryBeat, World } from '@/contract/types';
 import { shell } from '@/i18n/strings/shell';
-import { storyBeats, worlds } from '@/content';
-import { between, canDo, layoutMap, pathThrough } from '@/shell/levels';
+import { glyphs, storyBeats, worlds } from '@/content';
+import { between, canDo, gloss, layoutMap, pathThrough } from '@/shell/levels';
 import { dueAfter, dueArrival, replayable } from '@/shell/story';
 import { giftOf, nameOf } from '@/shell/screens/Story';
 import { lanterns, months } from '@/shell/growth';
@@ -90,6 +90,13 @@ describe('story', () => {
     for (const b of storyBeats) for (const l of b.lines) expect(nameOf(l.who, b.world), `${b.id} ${l.who}`).not.toMatch(/^(guardian|mo|dot|jing|bai|weaver)/);
   });
   it('five guardians give a tool', () => expect(worlds.map((w) => giftOf(w.id)?.id)).toEqual(['inkstone', 'inkstick', 'ladle', 'whisker', 'paper', undefined]));
+});
+
+describe('short meanings', () => {
+  it('never cut a bracket in half', () => {
+    expect(['sun, day', 'rice (uncooked)', '(số nhiều, chỉ người)', 'hai (khi đếm đồ vật, người)', 'của; (trợ từ)'].map(gloss)).toEqual(['sun', 'rice', '(số nhiều, chỉ người)', 'hai', 'của']);
+    for (const g of glyphs) for (const l of ['en', 'vi'] as const) expect(gloss(g.meaning[l]), g.id).toMatch(/^[^()]+$|^\(.+\)$/);
+  });
 });
 
 describe('routes', () => {

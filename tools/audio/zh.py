@@ -96,5 +96,6 @@ def heard(text):
     for i, c in enumerate(han):
         common = {untone(pinyin(c, style=Style.TONE)[0][0])}
         if len(ctx) == len(han): common.add(untone(ctx[i][0]))
+        if c == '喂': common.add(('wei', 2))  # the telephone greeting is said wéi
         out.append((common, readings(c), c))
     return out
