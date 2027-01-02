@@ -12,8 +12,8 @@ import dsp, engine as e, zh
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')); OUT = f'{REPO}/src/audio/voice'; QA = f'{REPO}/docs/audio/voice-qa.json'
 WORK = os.environ.get('HANLING_VOICE_WORK', f'{e.ROOT}/work'); STAGE = f'{WORK}/clips'; SR = e.SR; LOUD = -19.0
-F, M = (10, 4, 20, 8), (98, 62, 101, 60)  # first is the main voice, the rest step in when it cannot pass
-RECIPE = 1  # raise to remake everything
+F, M = (10, 4, 20, 8), (98, 62, 101, 60, 58, 94)  # first is the main voice, the rest step in when it cannot pass
+RECIPE = 2  # raise to remake everything
 
 
 def items():
@@ -66,11 +66,11 @@ def compare(heard, it):
 def measure(y, it, sid):
     text, toks = e.listen(y); syl, tone = compare(zh.heard(text), it); r = dict(heard=text, syllables=syl, recognised=tone); rf = ref(sid)
     en = dsp.env_db(y, SR); on = np.flatnonzero(en > en.max() - 40); r['dur'] = round(len(y) / SR, 2); r['lead'] = round(on[0] * 0.005, 3); r['trail'] = round((len(en) - 1 - on[-1]) * 0.005, 3)
-    r['lufs'] = round(dsp.lufs(y, SR), 1); r['peak'] = round(float(20 * np.log10(np.abs(y).max() + 1e-9)), 1); r['clipped'] = int((np.abs(y) > 0.999).sum())
+    X = np.abs(np.fft.rfft(y)) ** 2; r['rumble'] = round(float(X[:int(60 * len(y) / SR) + 1].sum() / X.sum()), 4); r['lufs'] = round(dsp.lufs(y, SR), 1); r['peak'] = round(float(20 * np.log10(np.abs(y).max() + 1e-9)), 1); r['clipped'] = int((np.abs(y) > 0.999).sum())
     if it['kind'] == 'syllable':
         t = it['syls'][0][2]; c = dsp.contour(y, SR); ok, m = dsp.tone_check(c[0], t, rf) if c else (False, {})
         r['shape'] = ok; r['contour'] = [round(float(v), 1) for v in c[0]] if c else []
-        fits = 0.18 <= r['dur'] <= (0.55 if t == 0 else 0.95)
+        fits = r['rumble'] < 0.03 and 0.18 <= r['dur'] <= (0.55 if t == 0 else 0.95)
         r['pass'] = bool(syl and ok and (tone or t in (0, 1, 4)) and fits)  # a second or third tone must also be recognised as such
         r['score'] = 4 * syl + 3 * ok + 2 * tone + fits
     else:
@@ -80,7 +80,7 @@ def measure(y, it, sid):
             for (_, _, t), a, b in zip(it['syls'], ed, ed[1:]):
                 c = dsp.contour(y[a:b], SR) if b - a > SR * 0.06 else None; good.append(None if c is None else bool(dsp.tone_in_context(c[0], t, rf)))
         n = len(it['syls']); bad = good.count(False); r['contradict'] = bad; r['checked'] = len([g for g in good if g is not None])
-        fits = 0.13 * n < r['dur'] < 0.75 * n + 0.8
+        fits = r['rumble'] < 0.03 and 0.13 * n < r['dur'] < 0.75 * n + 0.8
         r['pass'] = bool(syl and tone and fits and bad <= (0 if it['kind'] == 'word' else n // 4)); r['score'] = 4 * syl + 2 * tone + fits - bad
     return r
 
@@ -92,7 +92,7 @@ def valley(en, a, b):
 
 def finish(y):
     """Trim, set loudness, tame peaks, encode as mp3 and decode again, so that what is measured is what is shipped."""
-    y = dsp.trim(y, SR); y = y * 10 ** ((LOUD - dsp.lufs(y, SR)) / 20); pk = np.abs(y).max()
+    y = dsp.trim(dsp.rumble_off(y, SR), SR); y = y * 10 ** ((LOUD - dsp.lufs(y, SR)) / 20); pk = np.abs(y).max()
     if pk > 0.84: y = np.where(np.abs(y) > 0.6, np.sign(y) * (0.6 + 0.24 * np.tanh((np.abs(y) - 0.6) / 0.24)), y)
     with tempfile.TemporaryDirectory() as d:
         sf.write(f'{d}/a.wav', y, SR, subtype='PCM_16')
@@ -106,7 +106,7 @@ def attempts(it, role):
     k = it['kind']; V = F if role == 'f' else M
     if k == 'syllable':
         t = it['syls'][0][2]; cars = {0: ['after', 'listen', 'mid'], 3: ['listen', 'mid', 'again']}.get(t, ['mid', 'xie', 'listen'])
-        yield from ((V[0], c, s) for c in cars for s in (0.85, 0.75)); yield from ((v, c, 0.85) for v in V[1:] for c in cars)
+        yield from ((V[0], c, s) for c in cars for s in (0.85, 0.75)); yield from ((v, c, 0.85) for v in V[1:] for c in cars); yield from ((v, c, 0.65) for v in V[:2] for c in cars[:2])
     elif k == 'word': yield from ((V[0], w, s) for w, s in (('alone', 0.9), ('alone', 0.8), ('mid', 0.85), ('xie', 0.85), ('mid', 0.75))); yield from ((v, w, 0.85) for v in V[1:] for w in ('alone', 'mid'))
     else: yield from ((v, 'alone', s) for v in V for s in (0.95, 0.88)); yield from ((v, c, 0.9) for v in V[:2] for c in ('listen', 'read', 'again'))  # an opening word can start too high when nothing comes before it
 
@@ -128,7 +128,8 @@ def make(shard, only, force):
             h = code(it, role); old = done.get(f'{key}-{role}')
             if old and old['code'] == h and not force and (not old['pass'] or any(os.path.exists(f'{d}/{key}-{role}.mp3') for d in (STAGE, OUT))): continue
             best = None; tried = []
-            for sid, how, speed in attempts(it, role):
+            won = (old['voice'], old['how'], old['speed']) if old and old['pass'] and old['expect'] == ' '.join(f'{b}{t}' for _, b, t in it['syls']) else None
+            for sid, how, speed in ([won] if won else []) + [a for a in attempts(it, role) if a != won]:  # a remake starts from what worked
                 y = speak(it, sid, how, speed)
                 if y is None or len(y) < SR * 0.12: tried.append(f'{sid}/{how}/{speed}: no cut'); continue
                 mp3, z = finish(y); r = measure(z, it, sid); r.update(voice=sid, how=how, speed=speed, bytes=len(mp3)); tried.append(f"{sid}/{how}/{speed}: {r['heard']}")
@@ -136,7 +137,7 @@ def make(shard, only, force):
                 if r['pass']: break
             r, mp3 = best or (dict(**{'pass': False}), b''); path = f'{STAGE}/{key}-{role}.mp3'
             if r['pass']: open(path, 'wb').write(mp3)  # the repo is only touched by assemble, so a commit during a run stays consistent
-            row = dict(clip=f'{key}-{role}', code=h, kind=it['kind'], ids=it['ids'], expect=' '.join(f'{b}{t}' for _, b, t in it['syls']), tries=len(tried), **r)
+            row = dict(clip=f'{key}-{role}', code=h, kind=it['kind'], ids=it['ids'], expect=' '.join(f'{b}{t}' for _, b, t in it['syls']), tries=old['tries'] if won and len(tried) == 1 else len(tried), **r)
             if not r['pass']: row['tried'] = tried
             log.write(json.dumps(row, ensure_ascii=False, default=lambda x: x.item()) + '\n'); log.flush(); print(('ok  ' if r['pass'] else 'FAIL'), row['clip'], it['ids'][0], len(tried), r.get('heard'), flush=True)
 

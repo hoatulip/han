@@ -23,17 +23,15 @@ def segments(x, sr, rel=-38, gap=0.09):
     return [(a * h, min(len(x), (b + 1) * h)) for a, b in out if (b - a) * 0.005 > 0.05]
 
 
+def rumble_off(x, sr, cut=65):
+    """Kokoro leaves a slow swing under each syllable, about a third of the energy, below any voice. Zero-phase high-pass."""
+    n = len(x) + sr // 2; f = np.fft.rfftfreq(n, 1 / sr); return np.fft.irfft(np.fft.rfft(x, n) / np.sqrt(1 + (cut / np.maximum(f, 1e-3)) ** 8), n)[:len(x)].astype(np.float32)
+
+
 def trim(x, sr, head=0.02, tail=0.045, rel=-40):
     e = env_db(x, sr); on = np.flatnonzero(e > e.max() + rel); h = int(0.005 * sr)
     a = max(0, on[0] * h - int(head * sr)); b = min(len(x), (on[-1] + 1) * h + int(tail * sr)); y = x[a:b].copy()
     f = int(0.006 * sr); y[:f] *= np.linspace(0, 1, f); f = int(0.03 * sr); y[-f:] *= np.cos(np.linspace(0, np.pi / 2, f)) ** 2
-    return y
-
-
-def biquad(b, a, x):
-    y = np.empty(len(x)); x1 = x2 = y1 = y2 = 0.0; b0, b1, b2 = b; a1, a2 = a
-    for i, v in enumerate(x.tolist()):
-        o = b0 * v + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2, x1, y2, y1 = x1, v, y1, o; y[i] = o
     return y
 
 
