@@ -96,6 +96,7 @@ export interface ScreenProps<L extends Level = Level> {
   onExit: (soFar?: ReviewEvent[]) => void;
   onLost?: () => void;        // boards only: once per loss, also when the learner tries again without leaving. Two losses open the road
   party?: string[];           // boards only: the charms the learner chose for this board, as glyph ids
+  written?: string[];         // lessons only: glyph ids already written by hand in the opening, so the lesson can recall them briefly
 }
 
 export type SfxName =

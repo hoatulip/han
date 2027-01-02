@@ -675,11 +675,19 @@
    "postScore": 96
   },
   "glyph:子:origin": {
-   "en": "Oracle bones show a baby with a big head, arms out and legs wrapped.",
+   "en": "Old forms show a small child: a big head, and in some characters a baby with arms out.",
    "first": "Chữ giáp cốt vẽ em bé đầu to, hai tay dang ra, chân được quấn lại. Âm Hán Việt \"tử\" có trong \"phụ tử\" (cha con).",
    "firstScore": 93,
-   "post": "Chữ giáp cốt vẽ em bé đầu to, hai tay dang ra, chân được quấn lại. Âm Hán Việt \"tử\" có trong \"phụ tử\" (cha con).",
-   "postScore": 93
+   "post": "Chữ cổ vẽ một đứa bé đầu to. Khi nằm trong một số chữ khác thì là em bé dang hai tay. Âm Hán Việt \"tử\" có trong \"phụ tử\" (cha con).",
+   "postScore": 91,
+   "revisions": [
+    {
+     "en": "Oracle bones show a baby with a big head, arms out and legs wrapped.",
+     "text": "Chữ giáp cốt vẽ em bé đầu to, hai tay dang ra, chân được quấn lại. Âm Hán Việt \"tử\" có trong \"phụ tử\" (cha con).",
+     "score": 93
+    }
+   ],
+   "why": "keeps the two old forms apart"
   },
   "glyph:子:story": {
    "en": "A small child holds out both arms to be lifted, feet tucked together in a curl of blanket.",
@@ -1176,11 +1184,18 @@
    "postScore": 96
   },
   "glyph:羊:origin": {
-   "en": "Oracle bones show the head of a sheep or goat from the front, with curling horns. The one character covers both animals.",
+   "en": "Oracle bones show the head of a sheep or goat from the front, with curved horns. The one character covers both animals.",
    "first": "Chữ giáp cốt vẽ đầu con cừu hoặc dê nhìn thẳng, có cặp sừng cong. Một chữ chỉ chung cả hai loài. Âm Hán Việt \"dương\" có trong \"sơn dương\".",
    "firstScore": 93,
    "post": "Chữ giáp cốt vẽ đầu con cừu hoặc dê nhìn thẳng, có cặp sừng cong. Một chữ chỉ chung cả hai loài. Âm Hán Việt \"dương\" có trong \"sơn dương\".",
-   "postScore": 93
+   "postScore": 93,
+   "revisions": [
+    {
+     "en": "Oracle bones show the head of a sheep or goat from the front, with curling horns. The one character covers both animals.",
+     "text": "Chữ giáp cốt vẽ đầu con cừu hoặc dê nhìn thẳng, có cặp sừng cong. Một chữ chỉ chung cả hai loài. Âm Hán Việt \"dương\" có trong \"sơn dương\".",
+     "score": 93
+    }
+   ]
   },
   "glyph:羊:story": {
    "en": "A ram faces you on the ridge: two horns, three bands of heavy wool, and one straight line down to the rock.",
@@ -1583,11 +1598,18 @@
    "postScore": 96
   },
   "glyph:中:origin": {
-   "en": "Oracle bones show a flagpole, often with streamers. What the middle part is, perhaps a drum or a frame, is debated.",
+   "en": "Oracle bones show a flagpole, sometimes with streamers. What the middle part is, perhaps a drum or a frame, is debated.",
    "first": "Chữ giáp cốt vẽ cột cờ, thường có dải cờ bay. Phần ở giữa là cái trống hay cái khung thì còn tranh luận. Âm Hán Việt là \"trung\", như trong \"trung tâm\".",
    "firstScore": 93,
-   "post": "Chữ giáp cốt vẽ cột cờ, thường có dải cờ bay. Phần ở giữa là cái trống hay cái khung thì còn tranh luận. Âm Hán Việt là \"trung\", như trong \"trung tâm\".",
-   "postScore": 93
+   "post": "Chữ giáp cốt vẽ cột cờ, có khi kèm dải cờ bay. Phần ở giữa là cái trống hay cái khung thì còn tranh luận. Âm Hán Việt là \"trung\", như trong \"trung tâm\".",
+   "postScore": 92,
+   "revisions": [
+    {
+     "en": "Oracle bones show a flagpole, often with streamers. What the middle part is, perhaps a drum or a frame, is debated.",
+     "text": "Chữ giáp cốt vẽ cột cờ, thường có dải cờ bay. Phần ở giữa là cái trống hay cái khung thì còn tranh luận. Âm Hán Việt là \"trung\", như trong \"trung tâm\".",
+     "score": 93
+    }
+   ]
   },
   "glyph:中:story": {
    "en": "One arrow flies straight through the centre of the frame. Dead middle.",
@@ -1628,11 +1650,18 @@
    "postScore": 96
   },
   "glyph:学:origin": {
-   "en": "Oracle bones show two hands and crossed lines, which gave the sound, at a building. The child 子 was added later. Short form of 學.",
+   "en": "Oracle bones show crossed lines, which gave the sound, above a building, often with two hands. The child 子 was added later. Short form of 學.",
    "first": "Chữ giáp cốt vẽ hai bàn tay và các nét chéo (chỉ âm) bên một ngôi nhà. Đứa trẻ 子 được thêm sau. Phồn thể là 學. Âm Hán Việt chính là \"học\".",
    "firstScore": 93,
-   "post": "Chữ giáp cốt vẽ hai bàn tay và các nét chéo (chỉ âm) bên một ngôi nhà. Đứa trẻ 子 được thêm sau. Phồn thể là 學. Âm Hán Việt chính là \"học\".",
-   "postScore": 93
+   "post": "Chữ giáp cốt vẽ các nét chéo (chỉ âm) trên một ngôi nhà, nhiều khi có thêm hai bàn tay. Đứa trẻ 子 được thêm sau. Phồn thể là 學. Âm Hán Việt chính là \"học\".",
+   "postScore": 91,
+   "revisions": [
+    {
+     "en": "Oracle bones show two hands and crossed lines, which gave the sound, at a building. The child 子 was added later. Short form of 學.",
+     "text": "Chữ giáp cốt vẽ hai bàn tay và các nét chéo (chỉ âm) bên một ngôi nhà. Đứa trẻ 子 được thêm sau. Phồn thể là 學. Âm Hán Việt chính là \"học\".",
+     "score": 93
+    }
+   ]
   },
   "glyph:学:story": {
    "en": "Three sparks rise from the lamp on the roof, and under it a child 子 is still writing, long after dark.",
@@ -1649,11 +1678,18 @@
    "postScore": 96
   },
   "glyph:文:origin": {
-   "en": "Oracle bones show a person with a marked or painted chest. First it meant \"pattern\", then \"writing\".",
+   "en": "Oracle bones show a person with a broad chest, sometimes with a mark on it. First it meant \"pattern\", then \"writing\".",
    "first": "Chữ giáp cốt vẽ một người có hoa văn trên ngực. Nghĩa đầu tiên là \"hoa văn\", sau thành \"chữ viết\". Âm Hán Việt \"văn\" có trong \"văn học\".",
    "firstScore": 93,
-   "post": "Chữ giáp cốt vẽ một người có hoa văn trên ngực. Nghĩa đầu tiên là \"hoa văn\", sau thành \"chữ viết\". Âm Hán Việt \"văn\" có trong \"văn học\".",
-   "postScore": 93
+   "post": "Chữ giáp cốt vẽ một người ngực rộng, có khi kèm hoa văn trên ngực. Nghĩa đầu tiên là \"hoa văn\", sau thành \"chữ viết\". Âm Hán Việt \"văn\" có trong \"văn học\".",
+   "postScore": 91,
+   "revisions": [
+    {
+     "en": "Oracle bones show a person with a marked or painted chest. First it meant \"pattern\", then \"writing\".",
+     "text": "Chữ giáp cốt vẽ một người có hoa văn trên ngực. Nghĩa đầu tiên là \"hoa văn\", sau thành \"chữ viết\". Âm Hán Việt \"văn\" có trong \"văn học\".",
+     "score": 93
+    }
+   ]
   },
   "glyph:文:story": {
    "en": "A scholar in a flat hat bends over the page. Two brushstrokes cross, and the line has a meaning.",
@@ -1884,11 +1920,19 @@
    "postScore": 96
   },
   "glyph:会:origin": {
-   "en": "The full form 會 is about things meeting, and its middle part is disputed. 会 comes from fast handwriting, so 人 and 云 are only its shape.",
+   "en": "The full form 會 was a stack of three parts, usually read as a box with a lid, but that is disputed. 会 comes from fast handwriting, so 人 and 云 are only its shape.",
    "first": "Phồn thể là 會, nghĩa gốc là \"gặp, hợp lại\". 会 bắt nguồn từ lối viết nhanh, nên 人 và 云 chỉ là hình dạng ngày nay. Âm Hán Việt \"hội\" có trong \"hội họp\".",
    "firstScore": 90,
-   "post": "Phồn thể là 會, nghĩa gốc là \"gặp, hợp lại\". 会 bắt nguồn từ lối viết nhanh, nên 人 và 云 chỉ là hình dạng ngày nay. Âm Hán Việt \"hội\" có trong \"hội họp\".",
-   "postScore": 90
+   "post": "Phồn thể 會 gồm ba phần chồng lên nhau, thường được hiểu là cái hộp có nắp, nhưng còn tranh luận. 会 bắt nguồn từ lối viết nhanh, nên 人 và 云 chỉ là hình dạng nay. Âm Hán Việt \"hội\" có trong \"hội họp\".",
+   "postScore": 89,
+   "revisions": [
+    {
+     "en": "The full form 會 is about things meeting, and its middle part is disputed. 会 comes from fast handwriting, so 人 and 云 are only its shape.",
+     "text": "Phồn thể là 會, nghĩa gốc là \"gặp, hợp lại\". 会 bắt nguồn từ lối viết nhanh, nên 人 và 云 chỉ là hình dạng ngày nay. Âm Hán Việt \"hội\" có trong \"hội họp\".",
+     "score": 90
+    }
+   ],
+   "why": "three facts in one note"
   },
   "glyph:会:story": {
    "en": "A traveller 人 stands above a sea of cloud 云 and reads the sky. Tomorrow it will be clear.",
