@@ -1,11 +1,20 @@
 // World 1, Valley of First Light: dawn gold and fresh green. 1080 x 1920. `back` is opaque, `front` floats above it for parallax.
-import { at, ink, path, rib, ridge, shape } from './kit.mjs';
+import { at, ink, path, rib, ridge, rng, shape } from './kit.mjs';
+import { space } from './space.mjs';
 import { bird, cumulus, current, disc, edge, grass, halo, house, hut, leaves, mist, oldPine, paint, peak, petals, pines, range, ripples, sky, streaks, wash, woods } from './land.mjs';
 export const green = ['#2a6a52', '#4f9a55', '#a3cf62'];
 const STONES = [[420, 1500, 26], [470, 1524, 14], [548, 1668, 22], [372, 1690, 30]];
 const cloud = ['#9aa9cc', '#d3c2cd', '#fbe3cb', '#fffaf0'];
-/** A flooded field seen across the valley: four pools and the banks between them, exactly as the character is written. */
-const field = (x, y, w, h) => { const P = (u, v) => `${(x + w * (u + (v - .5) * .24 * (1 - 2 * u) * -1) + v * w * .1).toFixed(1)},${(y + h * v - 8 * Math.sin(u * 3)).toFixed(1)}`, q = (a, b, c, d, f) => shape(`${P(a, b)}! ${P(c, b)}! ${P(c, d)}! ${P(a, d)}!`, f); return q(-.05, -.08, 1.05, 1.12, '#5f9a4c') + q(-.03, -.06, 1.03, 1.02, '#dfe58a') + [[.03, .05], [.54, .05], [.03, .55], [.54, .55]].map(([a, b], i) => q(a, b, a + .43, b + .39, i % 3 ? '#8fcbd0' : '#bfe4dc') + ink(`${P(a + .06, b + .13)} ${P(a + .2, b + .1)} ${P(a + .36, b + .15)}`, '#fff6da', h * .1)).join(''); };
+const S = space({ hz: 1236, H: 20 });
+/** A flooded field on the slope: four pools between banks, as the character is written. The far pair lies one step higher, so the slope shows. x: left edge, z: near edge, w and d: size in metres. */
+const field = (x, z, w, d, seed) => { const r = rng(seed), b = .09, out = [], zm = z + d * .5, q = (x0, x1, z0, z1, y, c, o = '') => S.soft([[x0, y, z0], [x0, y, (z0 + z1) / 2], [x0, y, z1], [(x0 + x1) / 2, y, z1], [x1, y, z1], [x1, y, (z0 + z1) / 2], [x1, y, z0], [(x0 + x1) / 2, y, z0]], c, o);
+  const X = [x, x + w * .5, x + w];
+  out.push(q(x - w * .08, x + w * 1.1, z - d * .1, z + d * 1.06, -.9, '#5f9a4c', 'opacity=".8"'));
+  for (const [z0, z1, y] of [[zm, z + d, 1.2], [z, zm, 0]]) { // far step first
+    out.push(S.quad([[x - w * .03, y - 1.3, z0], [x - w * .03, y + .1, z0], [x + w * 1.03, y + .1, z0], [x + w * 1.03, y - 1.3, z0]], '#5b7a42'), q(x - w * .03, x + w * 1.03, z0, z1, y, '#a9c45e'), S.run([[x - w * .02, y + .1, z0], [x + w * .5, y + .15, z0], [x + w * 1.02, y + .1, z0]], '#e6e58e', 5));
+    for (const k of [0, 1]) { const x0 = X[k] + w * b * .5, x1 = X[k + 1] - w * b * .5, a = z0 + d * .07, e = z1 - d * .05; out.push(q(x0, x1, a, e, y - .1, k ? '#8fcbd0' : '#bfe4dc'), S.run([[x0 + w * .03, y, e - d * .05], [(x0 + x1) / 2, y, e - d * .03], [x1 - w * .04, y, e - d * .06]], '#5f9fa4', 3.4), S.run([[x0 + w * .05, y, a + d * .16], [(x0 + x1) / 2, y, a + d * .18], [x1 - w * .08, y, a + d * .15]], '#fff3cf', 5));
+      for (let row = 0; row < 4; row++) for (let i = 0; i < 7; i++) { const u = x0 + (x1 - x0) * (i + .5 + .3 * (r() - .5)) / 7, v = a + (e - a) * (row + .6) / 4.3, [px, py] = S.V(u, y, v); out.push(ink(`${px.toFixed(1)},${py.toFixed(1)} ${(px + 1).toFixed(1)},${(py - 4).toFixed(1)} ${(px + 2 * (r() - .3)).toFixed(1)},${(py - 8).toFixed(1)}`, i % 3 ? '#4f9a55' : '#7fb85c', 3.4)); } } }
+  return out.join(''); };
 export const back = () => {
   const hillA = x => 1236 - 60 * Math.exp(-(((x - 60) / 260) ** 2)) - 90 * Math.exp(-(((x - 1060) / 300) ** 2)) + 10 * Math.sin(x / 60);
   const hillB = x => 1370 - 70 * Math.exp(-(((x + 20) / 300) ** 2)) - 60 * Math.exp(-(((x - 1100) / 320) ** 2)) + 8 * Math.sin(x / 45);
@@ -25,7 +34,7 @@ export const back = () => {
     + paint(path('M500 1262C574 1270 654 1290 630 1332C596 1382 476 1396 470 1448C470 1508 656 1548 736 1632C812 1716 796 1830 764 1960H240C306 1850 330 1774 276 1700C214 1616 166 1562 192 1474C220 1388 408 1368 456 1326C486 1300 470 1276 462 1262Z', '#a9c068') + path('M506 1262C566 1271 644 1290 620 1329C586 1376 462 1393 457 1449C456 1516 646 1556 724 1637C800 1718 782 1830 752 1960H254C318 1850 342 1772 288 1695C226 1612 176 1560 202 1477C230 1394 414 1372 463 1328C493 1302 475 1276 466 1262Z', '#86ab62') + wash('M508 1262C560 1272 636 1290 612 1326C580 1370 452 1390 448 1450C446 1520 640 1560 716 1640C790 1720 770 1830 740 1960H270C330 1850 356 1770 300 1690C240 1610 190 1560 214 1480C240 1400 420 1376 470 1330C500 1304 480 1276 470 1262Z', '#fff3cb', '#3f97ab', 1262, 1920) + `<clipPath id="bed"><path d="M508 1262C560 1272 636 1290 612 1326C580 1370 452 1390 448 1450C446 1520 640 1560 716 1640C790 1720 770 1830 740 1960H270C330 1850 356 1770 300 1690C240 1610 190 1560 214 1480C240 1400 420 1376 470 1330C500 1304 480 1276 470 1262Z"/></clipPath><g clip-path="url(#bed)">${current(5, '489,1262 540,1310 440,1390 332,1460 360,1560 500,1660 540,1780 505,1960', [16, 64, 76, 112, 150, 190, 200, 200], 30, ['#fffbe4', '#dff4ea', '#7cc6cb', '#2f8297'], STONES)}</g>`)
     + edge(STONES.map(([x, y, r]) => shape(`${x - r},${y + r * .5} ${x - r * .7},${y - r * .4} ${x},${y - r * .7} ${x + r * .8},${y - r * .3} ${x + r},${y + r * .5}`, '#8aa39a') + shape(`${x},${y - r * .6} ${x + r * .8},${y - r * .3} ${x + r},${y + r * .5} ${x + r * .2},${y + r * .4}`, '#5f7f80')).join(''))
     // the first fields: whoever laid them out drew the word for field, and nobody ever asked which came first
-    + field(700, 1432, 210, 74) + field(560, 1400, 104, 30) + field(90, 1462, 150, 52)
+    + field(12, 108, 29, 40, 5) + field(-41, 112, 15.5, 30, 6)
     + bird(430, 560, 1.5, '#3f6a78') + bird(486, 530, 1.1, '#3f6a78') + bird(392, 606, 1, '#3f6a78');
 };
 export const front = () => {
