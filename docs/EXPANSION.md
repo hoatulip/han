@@ -29,6 +29,7 @@ plus one memory line. Only pictographs and the most loved characters get a paint
 | lexicon | `src/library/words/`, `tools/library/words/`, `docs/SYLLABUS.md` | Words, complete themed sets, syllabus |
 | modes | `docs/design/MODES.md` and prototypes in `src/modes/` | New ways to play |
 | adventure | `docs/design/ADVENTURE.md`, `src/adventure/` | Third-person action stages, with the puzzles as mini-games inside (F-39) |
+| idioms | `src/library/sayings/`, `docs/research/IDIOMS.md` | 成语, 谚语, 歇后语 and lines from the classics, by theme (F-40) |
 | saga | `docs/SAGA.md`, `docs/sayings/` | Story beyond world 6, sourced sayings, culture shelf |
 The types in `src/contract/types.ts` stay with the coordinator. The library has its own types in `src/library/types.ts`, owned by hanzi; lexicon proposes changes there.
 
@@ -37,6 +38,16 @@ The types in `src/contract/types.ts` stay with the coordinator. The library has 
 2. English and Vietnamese are written for their own readers. Vietnamese uses Hán Việt where it truly helps. Every Vietnamese text is marked as not yet read by a native speaker.
 3. Licences: every source is named in THIRD_PARTY.md, and share-alike data (CC-CEDICT) stays in separate files, if it is used at all.
 4. The game stays simple: a new player meets one new rule at a time, and a mode that needs a paragraph to explain is cut.
+
+5. **Short or cut (F-42).** Where something comes from is told in one to three short sentences, never more. Limits, checked by machine in both languages:
+| Text in the game | Sentences | English words | Vietnamese syllables |
+|---|---|---|---|
+| Origin of a character, idiom or saying | 3 | 45 | 60 |
+| Memory line | 2 | 30 | 40 |
+| Grammar or usage note | 3 | 45 | 60 |
+| Story line (one tap) | 2 | 22 | 30 |
+| Instruction on a screen | 1 | 12 | 16 |
+References stand beside the text, not in it: work, chapter and, when a stable public page exists, a link. They are for those who want to read on and do not count towards the limit. Longer findings belong in `docs/`, not in the game.
 
 ## Rules for sayings, films, songs and people (D-034)
 | Source | We may | We do not |

@@ -129,6 +129,26 @@
   "step": 1
  },
  {
+  "id": "T-67",
+  "feature": "F-42",
+  "lane": "content",
+  "title": "Length limits per kind of text, checked by machine in both languages",
+  "needs": [],
+  "status": "doing",
+  "step": 1
+ },
+ {
+  "id": "T-68",
+  "feature": "F-42",
+  "lane": "content",
+  "title": "Existing texts over the limit shortened",
+  "needs": [
+   "T-67"
+  ],
+  "status": "todo",
+  "step": 1
+ },
+ {
   "id": "T-11",
   "feature": "F-23",
   "lane": "lexicon",
@@ -226,6 +246,37 @@
   "step": 2
  },
  {
+  "id": "T-62",
+  "feature": "F-40",
+  "lane": "idioms",
+  "title": "Theme list, and all idioms and sayings found in the HSK 1 to 5 words",
+  "needs": [],
+  "status": "doing",
+  "step": 2
+ },
+ {
+  "id": "T-63",
+  "feature": "F-40",
+  "lane": "idioms",
+  "title": "First 60 idioms by theme, with origin note and references",
+  "needs": [
+   "T-62"
+  ],
+  "status": "todo",
+  "step": 2
+ },
+ {
+  "id": "T-64",
+  "feature": "F-40",
+  "lane": "idioms",
+  "title": "First 40 proverbs and 15 two-part sayings by theme",
+  "needs": [
+   "T-62"
+  ],
+  "status": "todo",
+  "step": 2
+ },
+ {
   "id": "T-14",
   "feature": "F-25",
   "lane": "lexicon",
@@ -279,6 +330,19 @@
    "T-14",
    "T-15",
    "T-19"
+  ],
+  "status": "todo",
+  "step": 3
+ },
+ {
+  "id": "T-66",
+  "feature": "F-40",
+  "lane": "lexicon",
+  "title": "Each theme placed in the chapter whose words and story it fits",
+  "needs": [
+   "T-14",
+   "T-63",
+   "T-64"
   ],
   "status": "todo",
   "step": 3
@@ -423,6 +487,17 @@
   "step": 4
  },
  {
+  "id": "T-69",
+  "feature": "F-41",
+  "lane": "shell",
+  "title": "Origin note on a card: short text, a 'Read more' list of references below",
+  "needs": [
+   "T-63"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
   "id": "T-18",
   "feature": "F-29",
   "lane": "saga",
@@ -548,6 +623,19 @@
   "title": "First new chapter planned in that format and played on paper by the panel",
   "needs": [
    "T-55"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-65",
+  "feature": "F-40",
+  "lane": "idioms",
+  "title": "Lines from the classics sorted into the same themes, together with the saga lane",
+  "needs": [
+   "T-31",
+   "T-32",
+   "T-33"
   ],
   "status": "todo",
   "step": 5

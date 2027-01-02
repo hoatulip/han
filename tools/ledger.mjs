@@ -5,7 +5,7 @@ const read = (n) => JSON.parse(readFileSync(`harness/ledger/${n}.json`, 'utf8'))
 const git = (...a) => { try { return execFileSync('git', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
 const data = (n) => JSON.parse(readFileSync(`src/content/data/${n}.json`, 'utf8'));
 const [features, chapters, documents, bugs, panel, gates, tasks] = ['features', 'chapters', 'documents', 'bugs', 'panel', 'gates', 'tasks'].map(read);
-const LANES = ['design', 'research', 'content', 'art', 'cards', 'audio', 'puzzle', 'learn', 'shell', 'hanzi', 'radicals', 'lexicon', 'modes', 'saga', 'adventure'];
+const LANES = ['design', 'research', 'content', 'art', 'cards', 'audio', 'puzzle', 'learn', 'shell', 'hanzi', 'radicals', 'lexicon', 'modes', 'saga', 'adventure', 'idioms'];
 const STEPS = ['HSK 1 to 5 characters and radicals', 'HSK 1 to 5 words and themed sets', 'Syllabus and sentences', 'New ways to play', 'Story, classics and martial arts', 'Modern voices, films and songs'];
 const STATES = { features: ['design', 'building', 'merged', 'verified', 'later', 'cut'], bugs: ['open', 'fixing', 'fixed', 'verified', 'declined'] };
 

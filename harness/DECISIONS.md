@@ -120,3 +120,5 @@ we learn from how gentle action games feel, and take nothing from any of them. T
 
 **D-038 Short famous lines are allowed.** The owner decided that snippets of lyrics and film lines are fine, because we quote famous lines and do not copy works. This changes D-034. The limits: one short line per song, two per film or drama, one per
 modern book, always with title, year and author, exact wording confirmed, and used to teach. The rules for real people stay.
+
+**D-039 Short texts, references beside them.** Origin notes have three sentences at most; the machine check fails a build that goes over. The depth goes into the references and into docs/, so curious players can go on by themselves. Limits in docs/EXPANSION.md.

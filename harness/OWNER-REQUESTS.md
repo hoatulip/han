@@ -33,3 +33,4 @@ Every visible design choice traces to a line here. Intent is paraphrased.
 | O-28 | Every lane keeps its research, plans, decisions and audit trail in the repository with each push, so that no progress is lost. | Standing rule (harness/EXPANSION-BRIEF.md, harness/COORDINATION.md) |
 | O-29 | A special mode for some stages: third-person action in the spirit of the Kirby games, so that it becomes a true action RPG. The puzzles can be the mini-games. | In progress: design and a playable prototype (T-57 to T-61) |
 | O-30 | Short snippets of lyrics and film lines are fine: famous quotes and lines, not whole works. | Done: D-038, docs/EXPANSION.md |
+| O-31 | Idioms, proverbs and sayings from the classics too, grouped by theme. Say where each comes from in two or three sentences at most, with references for those who want to learn more. Keep a conciseness check on all texts in the game. | In progress (F-40 to F-42, T-62 to T-69) |

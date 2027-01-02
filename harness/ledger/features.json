@@ -377,5 +377,32 @@
    "O-29"
   ],
   "status": "design"
+ },
+ {
+  "id": "F-40",
+  "name": "Idioms (成语), proverbs (谚语), two-part sayings (歇后语) and lines from the classics, grouped by theme",
+  "lane": "idioms",
+  "requests": [
+   "O-31"
+  ],
+  "status": "building"
+ },
+ {
+  "id": "F-41",
+  "name": "Origin notes of at most three sentences, with references for those who want to read on",
+  "lane": "idioms",
+  "requests": [
+   "O-31"
+  ],
+  "status": "building"
+ },
+ {
+  "id": "F-42",
+  "name": "Conciseness check on every text shown in the game",
+  "lane": "content",
+  "requests": [
+   "O-31"
+  ],
+  "status": "building"
  }
 ]
