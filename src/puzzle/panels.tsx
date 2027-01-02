@@ -64,7 +64,7 @@ function Clue({ r, id, big }: { r: Recall; id: string; big?: boolean }) {
   if (clue === 'sound') return <span class="hp-clue-sound"><Icon name="sound" size={big ? 22 : 18} /><Pinyin id={id} /></span>;
   return <span class="hp-clue-char"><Ink id={id} size={big ? 38 : 32} />{big && <small>{short(id)}</small>}</span>;
 }
-export function RecipeCard({ s, r, recipe, tight, onPeek }: { s: PuzzleState; r: Recall; recipe: Recipe; tight: boolean; onPeek: () => void }): JSX.Element {
+export function RecipeCard({ s, r, recipe, tight, small, onPeek }: { s: PuzzleState; r: Recall; recipe: Recipe; tight: boolean; /** the button shows its picture only */ small: boolean; onPeek: () => void }): JSX.Element {
   const clue = clueOf(r, recipe.id), calling = s.recipes[s.call]?.id === recipe.id, [a, b] = recipe.parts;
   const name = clue === 'meaning' ? short(recipe.id) : clue === 'sound' ? getGlyph(recipe.id).pinyin : recipe.id;
   return (
@@ -76,7 +76,7 @@ export function RecipeCard({ s, r, recipe, tight, onPeek }: { s: PuzzleState; r:
           ? <button class="hp-clue-btn" aria-label={t('puzzle.listen')} onClick={() => void say(recipe.id)}><Clue r={r} id={recipe.id} big /></button>
           : <Clue r={r} id={recipe.id} big />}
       </div>
-      {clue !== 'full' && <button class="hp-peek" onClick={onPeek} aria-label={t('puzzle.peek')}><Icon name="hint" size={tight ? 22 : 18} />{!tight && t('puzzle.peek')}</button>}
+      {clue !== 'full' && <button class="hp-peek" onClick={onPeek} aria-label={t('puzzle.peek')}><Icon name="hint" size={tight ? 22 : 18} />{!tight && !small && t('puzzle.peek')}</button>}
       <Count s={s} id={recipe.id} />
     </div>);
 }

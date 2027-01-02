@@ -427,7 +427,7 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
           <div class={`hp-moves${few ? ' is-few' : ''}`} role="img" aria-label={t('puzzle.movesLeft', { n: s.movesLeft })}><b key={s.movesLeft}>{s.movesLeft}</b><small>{t('puzzle.moves')}</small></div>
         </header>
         {main && <section class="hp-strip">
-          <RecipeCard s={s} r={r} recipe={main} tight={rest.length > 1 || (rest.length > 0 && innerWidth < 480)} onPeek={() => { sfx('tap'); setRecall(reveal(recall.current, main.id)); }} />
+          <RecipeCard s={s} r={r} recipe={main} tight={rest.length > 1} small={rest.length > 0 && innerWidth < 480} onPeek={() => { sfx('tap'); setRecall(reveal(recall.current, main.id)); }} />
           {rest.length > 0 && <div class="hp-minis">{rest.map((x) => <RecipeMini key={x.id} s={s} r={r} recipe={x} onOpen={() => { sfx('tap'); setFocus(x.id); if (clueOf(r, x.id) === 'sound') void say(x.id); }} />)}</div>}
         </section>}
         {!main && <i />}
