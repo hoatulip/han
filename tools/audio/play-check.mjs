@@ -14,7 +14,7 @@ for (const [name, url] of [['dist', 'http://localhost:8193/'], ['single', 'file:
     const dec = BaseAudioContext.prototype.decodeAudioData; window.__decoded = []; BaseAudioContext.prototype.decodeAudioData = async function (...a) { const n = a[0].byteLength, b = await dec.apply(this, a); window.__decoded.push({ bytes: n, s: +b.duration.toFixed(2) }); return b; };
     window.speechSynthesis && (window.speechSynthesis.speak = (u) => { window.__device = u.text; u.onend?.(); });
   });
-  await page.goto(url + '#/map/w1-l1'); await page.waitForTimeout(1800);
+  await page.goto(url + '?unlock=all#/scroll/日'); await page.waitForTimeout(1800);
   for (let i = 0; i < 8 && !(await page.evaluate(() => window.__decoded.length)); i++) { // press whatever speaks
     const b = page.locator('button[aria-label*="isten"], button[aria-label*="ear"], .meet-one, .is-round.is-sun').first(); if (await b.count()) await b.click({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(700);
   }
