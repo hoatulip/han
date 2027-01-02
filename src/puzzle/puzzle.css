@@ -16,7 +16,7 @@ button.hp-goal { cursor: pointer; border-image: var(--paint-slip) 20 fill / 18px
 .hp-goal-n.is-text { font-size: 17px; }
 .hp-goal.is-done { border-image-source: var(--paint-paper-good); color: var(--good, #3c6e2e); }
 .hp-moves { display: grid; place-content: center; text-align: center; height: 54px; border-radius: 42% 58% 52% 48% / 52% 46% 54% 48%; background: var(--paint-wash) 0 0 / 100% 100% no-repeat #2f4455; color: #fff8e8; box-shadow: 2px 3px 0 #14232b66; }
-.hp-moves b { font: 800 27px/.95 var(--font-display, system-ui); animation: hp-bump .28s var(--ease-pop, ease); font-variant-numeric: lining-nums; }
+.hp-moves b { font: 800 27px/.95 var(--font-display, system-ui); animation: hp-bump .28s var(--ease-pop, ease); }
 .hp-moves small { font: 800 12px/1 var(--font-body, system-ui); }
 .hp-moves.is-few { background-color: var(--cinnabar-d, #b0341f); }
 
@@ -36,7 +36,7 @@ button.hp-goal { cursor: pointer; border-image: var(--paint-slip) 20 fill / 18px
 .hp-clue-sound { display: inline-flex; align-items: center; gap: 3px; }
 .hp-clue-btn { min-height: 44px; min-width: 44px; border: 0; padding: 0 8px; border-radius: 5px 8px 6px 9px; background: var(--accent-soft, #e6ebcb); cursor: pointer; color: inherit; }
 .hp-peek { display: inline-flex; align-items: center; gap: 3px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 5px 8px 6px 9px; background: var(--hint-bg, #f9ebc0); color: var(--hint, #80590a); font: 800 13px/1.05 var(--font-body, system-ui); cursor: pointer; }
-.hp-count { position: absolute; top: -6px; right: 6px; display: grid; place-items: center; min-width: 25px; height: 25px; padding: 0 5px; box-sizing: border-box; border-radius: 5px 7px 4px 6px; background: var(--cinnabar-d, #b0341f); color: #fff8e8; font: 800 16px/1 var(--font-display, system-ui); font-variant-numeric: lining-nums; transform: rotate(3deg); animation: hp-bump .32s var(--ease-pop, ease); }
+.hp-count { position: absolute; top: -6px; right: 6px; display: grid; place-items: center; min-width: 25px; height: 25px; padding: 0 5px; box-sizing: border-box; border-radius: 5px 7px 4px 6px; background: var(--cinnabar-d, #b0341f); color: #fff8e8; font: 800 16px/1 var(--font-display, system-ui); transform: rotate(3deg); animation: hp-bump .32s var(--ease-pop, ease); }
 .hp-count.is-done { background: var(--good, #3c6e2e); }
 .hp-minis { display: flex; gap: 6px; }
 .hp-mini { position: relative; display: grid; place-items: center; min-width: 46px; max-width: 84px; padding: 4px 6px 6px; border: 0 solid transparent; border-image: var(--paint-paper) 24 fill / 14px / 3px 3px 5px stretch; background: none; color: inherit; cursor: pointer; }
@@ -48,10 +48,10 @@ button.hp-goal { cursor: pointer; border-image: var(--paint-slip) 20 fill / 18px
 .hp-frame { position: relative; padding: 12px; border: 0 solid transparent; border-image: var(--tray) 24 / 20px / 5px 6px 6px stretch; }
 .hp-frame::before { content: ''; position: absolute; inset: 6px; background: #14232b; opacity: .22; transform: translate(4px, 8px); }   /* its shadow on the grass */
 .hp { --edge: #4a5b3a; --tray: var(--paint-tray-w1); --bed: #c8d2bf; --bed-2: #bdc8b4; --tuft: var(--paint-tuft-moss); }   /* driftwood, moss */
-.hp[data-world='w2'] { --edge: #5d1f14; --tray: var(--paint-tray-w2); --bed: #cfc8b6; --bed-2: #c5bda9; }   /* red lacquer */
-.hp[data-world='w3'] { --edge: #3a2856; --tray: var(--paint-tray-w3); --bed: #cbc5cb; --bed-2: #c0b9c2; }   /* stall plum */
+.hp[data-world='w2'] { --edge: #5d1f14; --tray: var(--paint-tray-w2); --tuft: none; --bed: #cfc8b6; --bed-2: #c5bda9; }   /* red lacquer */
+.hp[data-world='w3'] { --edge: #3a2856; --tray: var(--paint-tray-w3); --tuft: none; --bed: #cbc5cb; --bed-2: #c0b9c2; }   /* stall plum */
 .hp[data-world='w4'] { --edge: #2f2a1c; --tray: var(--paint-tray-w4); --bed: #c3ccba; --bed-2: #b8c2af; --tuft: var(--paint-tuft-moss); }   /* old bark */
-.hp[data-world='w5'] { --edge: #6d3a22; --tray: var(--paint-tray-w5); --bed: #cccbb9; --bed-2: #c1c0ad; }   /* rust timber */
+.hp[data-world='w5'] { --edge: #6d3a22; --tray: var(--paint-tray-w5); --tuft: none; --bed: #cccbb9; --bed-2: #c1c0ad; }   /* rust timber */
 .hp[data-world='w6'] { --edge: #1e2649; --tray: var(--paint-tray-w6); --bed: #c0c8d0; --bed-2: #b5bec8; --tuft: var(--paint-tuft-silver); }   /* indigo, silver grass */
 .hp-knot { position: absolute; z-index: 3; top: -9px; left: 26px; width: 62px; height: 22px; background: var(--tuft, none) 0 0 / 100% 100% no-repeat; }
 .hp-knot.is-r { left: auto; right: 40px; top: -6px; width: 44px; height: 16px; transform: scaleX(-1); }
@@ -89,8 +89,9 @@ button.hp-goal { cursor: pointer; border-image: var(--paint-slip) 20 fill / 18px
 .hp-veil.is-2::after { inset: 9%; opacity: .62; transform: rotate(5deg); }
 
 /* charms: paper tags on a red cord, filling with ink */
-.hp-foot.has-charms { position: relative; grid-template-columns: auto minmax(0, 1fr) auto; }
-.has-charms .hp-say { position: absolute; z-index: 4; left: 52px; right: 4px; bottom: calc(100% + 4px); animation: hp-rise .2s both; pointer-events: none; }
+.hp-foot.has-charms { grid-template-columns: auto minmax(0, 1fr) auto; }
+/* With charms at the foot, a hint is a slip laid over the goals for a moment. It never lies on the board, the charms or the moves. */
+.has-charms .hp-say { position: absolute; z-index: 4; top: calc(6px + env(safe-area-inset-top)); left: 64px; right: 76px; min-height: 56px; padding: 5px 12px 7px 20px; border-image-source: var(--paint-paper-hint); font-size: 14px; animation: hp-rise .2s both; pointer-events: none; }
 .hp-charms { display: flex; align-items: center; justify-content: center; gap: 9px; }
 .hp-drops { display: grid; gap: 2px; } .hp-drops .is-full { animation: hp-bump .35s var(--ease-pop, ease); }
 .hp-charm { position: relative; width: 54px; height: 62px; padding: 0; border: 0; background: none; color: var(--ink, #24343a); cursor: pointer; touch-action: manipulation; }
@@ -183,15 +184,17 @@ button.hp-goal { cursor: pointer; border-image: var(--paint-slip) 20 fill / 18px
   .hp-col { gap: 14px; padding-left: 20px; padding-right: 20px; }
   .hp-goal { min-height: 54px; font-size: 18px; } .hp-goal-n { font-size: 25px; } .hp-say { font-size: 18px; }
   .hp-recipe { min-height: 84px; } .hp-sum, .hp-mini > :first-child, .hp-goal .tile-art { zoom: 1.35; } .hp-tag { font-size: 14px; } .hp-peek { font-size: 16px; } .hp-mini { min-width: 64px; max-width: 110px; }
-  .hp-made-in { zoom: 1.35; } .hp-foot { min-height: 76px; }
+  .has-charms .hp-say { left: 80px; right: 92px; font-size: 17px; } .hp-made-in { zoom: 1.35; } .hp-foot { min-height: 76px; }
 }
 /* phone on its side: everything beside the board */
 @media (max-height: 560px) and (min-aspect-ratio: 5/4) {
   .hp-col { max-width: 900px; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; column-gap: 14px; }
   .hp-box { grid-column: 2; grid-row: 1 / 4; width: min(54vw, 100vh); }
   .hp-strip { flex-wrap: wrap; align-content: start; } .hp-foot { align-self: end; }
+  .hp-foot.has-charms { position: relative; } .has-charms .hp-say { top: auto; left: 52px; right: 4px; bottom: calc(100% + 4px); }
 }
 html[data-text='large'] .hp-say { font-size: 17px; } html[data-text='largest'] .hp-say { font-size: 19px; }
+html:is([data-text='large'], [data-text='largest']) .has-charms .hp-say { right: 10px; font-size: 16px; }
 
 /* calm */
 @keyframes hp-still { 0%, 100% { transform: translate(-50%, -50%); opacity: 0; } 20%, 80% { transform: translate(-50%, -50%); opacity: 1; } }
