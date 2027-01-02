@@ -1,0 +1,11 @@
+[
+{"id":"默","hsk":{"new":4,"old":4},"write":null,"readings":[{"pinyin":"mò","tone":4,"main":true,"words":["幽默","沉默"]}],"meaning":{"en":"silent, quiet","vi":""},"hanViet":"mặc","radical":"黑","strokes":16,"parts":[],"memory":{"en":"","vi":""},"status":"machine"},
+{"id":"懒","hsk":{"new":4,"old":4},"write":null,"readings":[{"pinyin":"lǎn","tone":3,"main":true,"words":["懒"]}],"meaning":{"en":"lazy, languid","vi":""},"hanViet":"lãn","radical":"心","strokes":16,"parts":[],"memory":{"en":"","vi":""},"status":"machine"},
+{"id":"邀","hsk":{"new":4,"old":4},"write":null,"readings":[{"pinyin":"yāo","tone":1,"main":true,"words":["邀请"]}],"meaning":{"en":"invite, welcome","vi":""},"hanViet":"yêu","radical":"辵","strokes":16,"parts":[],"memory":{"en":"","vi":""},"status":"machine"},
+{"id":"赢","hsk":{"new":4,"old":4},"write":null,"readings":[{"pinyin":"yíng","tone":2,"main":true,"words":["赢","赢得"]}],"meaning":{"en":"win, surplus","vi":""},"hanViet":"doanh","radical":"貝","strokes":17,"parts":[],"memory":{"en":"","vi":""},"status":"machine"},
+{"id":"戴","hsk":{"new":4,"old":4},"write":null,"readings":[{"pinyin":"dài","tone":4,"main":true,"words":["戴"]}],"meaning":{"en":"wear on top, support","vi":""},"hanViet":"đội","radical":"戈","strokes":17,"parts":[],"memory":{"en":"","vi":""},"status":"machine"},
+{"id":"擦","hsk":{"new":4,"old":4},"write":null,"readings":[{"pinyin":"cā","tone":1,"main":true,"words":["擦"]}],"meaning":{"en":"wipe, scrub","vi":""},"hanViet":"sát","radical":"手","strokes":17,"parts":[],"memory":{"en":"","vi":""},"status":"machine"},
+{"id":"翻","hsk":{"new":4,"old":4},"write":null,"readings":[{"pinyin":"fān","tone":1,"main":true,"words":["翻译","翻"]}],"meaning":{"en":"flip over, upset","vi":""},"hanViet":"phiên","radical":"羽","strokes":18,"parts":[],"memory":{"en":"","vi":""},"status":"machine"},
+{"id":"警","hsk":{"new":4,"old":4},"write":null,"readings":[{"pinyin":"jǐng","tone":3,"main":true,"words":["交警","警察","报警"]}],"meaning":{"en":"guard, watch","vi":""},"hanViet":"cảnh","radical":"言","strokes":19,"parts":[],"memory":{"en":"","vi":""},"status":"machine"},
+{"id":"籍","hsk":{"new":4,"old":5},"write":null,"readings":[{"pinyin":"jí","tone":2,"main":true,"words":["国籍"]}],"meaning":{"en":"record, register","vi":""},"hanViet":"tịch","radical":"竹","strokes":20,"parts":[],"memory":{"en":"","vi":""},"status":"machine"}
+]
