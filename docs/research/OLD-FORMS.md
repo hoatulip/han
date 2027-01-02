@@ -24,10 +24,29 @@ For the cards lane: oracle bone and small seal stages. All twelve have both, and
 | 火 | A rounded base like a bowl, its two ends rising to points; a taller middle point whose sides run down inside; each outer point has a short line running down to the middle one. | Flames on a round base. Old mountain is nearly the same, but its base is flat. | One upright that splits into two long legs; one short curved line on each side near the top, touching nothing. | The flame is now four lines, as it still is today. |
 | 木 | One upright; a V of two branches meeting it in the upper half; an upside-down V of two roots leaving it in the lower half. | A tree: branches above, roots below. | One upright; a U of branches crossing it above; an upside-down U of roots leaving it below. | Branches and roots turn into two smooth curves. |
 | 林 | The old tree twice, side by side, same size, not touching. | Two trees. | The seal tree twice, side by side, narrower, not touching. | Still two trees. |
-| 明 | A small square sun with a short level mark inside, and the old crescent with one short upright mark inside. Sun left or right: both exist. | Sun and moon together. Another old form shows a window and the moon. | The seal sun, small, on the left; on the right a moon of three lines: an outer line across the top, down the right side and into a tail; an upright from the top to the tail; one short upright inside. | Sun and moon in seal style. The standard dictionary form of the time was 朙, with the window. |
+| 明 | A small square sun with a short level mark inside, and the old crescent with one short upright mark inside. Sun left or right: both exist. | Sun and moon together. Another old form shows a window and the moon. | The seal sun, small, on the left; on the right a moon of three lines: an outer line across the top, down the right side and into a tail; an upright from the top to the tail; one short upright inside. | Sun and moon in seal style. The old dictionary Shuowen, about 100 AD, gives 朙, with the window, as the main form. |
+
+## Captions in Vietnamese
+
+Written by the research lane, not yet read by a native speaker. The content lane owns the final wording.
+
+| | Giáp cốt | Tiểu triện |
+|---|---|---|
+| 日 | Mặt trời có một vạch bên trong. Khắc bằng dao trên xương nên vòng tròn hơi vuông. | Mặt trời cao lên, vạch giữa chạm cả hai bên. |
+| 月 | Vầng trăng khuyết. Có dạng cổ thêm một vạch ngắn bên trong, có dạng không. | Trăng khuyết nghiêng đi và mọc thêm cái đuôi dài. |
+| 山 | Ba đỉnh núi đứng cạnh nhau. | Các đỉnh núi thành nét. Đỉnh cao nhất vẫn đứng giữa. |
+| 水 | Một dòng suối uốn lượn, hai bên đều có nước. | Vẫn dòng suối ấy, các giọt nước kéo dài thành nét cong. |
+| 人 | Một người nhìn từ bên cạnh: một nét là thân, một nét là tay. | Thân và tay kéo dài, gần bằng nhau. |
+| 口 | Cái miệng đang mở. | Vẫn cái miệng ấy, sâu hơn và tròn hơn. |
+| 大 | Một người lớn nhìn từ phía trước. | Vẫn người ấy, nét mềm và đều. |
+| 小 | Ba hạt li ti. Có dạng cổ xếp ba vạch cạnh nhau. | Ba hạt dài ra thành ba nét. |
+| 火 | Ngọn lửa, đáy tròn. Chữ 山 (núi) thời ấy gần giống hệt, nhưng đáy phẳng. | Ngọn lửa giờ có bốn nét, đến nay vẫn vậy. |
+| 木 | Cái cây: trên là cành, dưới là rễ. | Cành và rễ thành hai nét cong mềm. |
+| 林 | Hai cái cây. | Vẫn là hai cái cây. |
+| 明 | Mặt trời và mặt trăng bên nhau. Có dạng cổ khác vẽ cửa sổ và mặt trăng. | Mặt trời và mặt trăng theo lối tiểu triện. Từ điển cổ Thuyết văn (khoảng năm 100) lấy 朙, có cửa sổ, làm dạng chính. |
 
 ## Rules for showing them
-- Order: oracle bone, small seal, today. Label the stages "Oracle bone, over 3,000 years ago" and "Small seal, over 2,000 years ago".
-- Morph line by line only where a line really continues. Good: 日 月 山 水 口 大 木 林. With a fade instead: 火 (the closed outline opens into four lines), 人 (the joint moves), 小 (marks become long lines), 明 (sides may swap).
+- Order: oracle bone, small seal, today. Label the stages "Oracle bone, over 3,000 years ago" and "Small seal, over 2,000 years ago". In Vietnamese: "Giáp cốt, hơn 3.000 năm trước", "Tiểu triện, hơn 2.000 năm trước".
+- Morph line by line only where a line really continues. Good: 日 水 口 大 木 林. With a fade instead: 月 and 山 (the number of lines changes), 火 (the closed outline opens into four lines), 人 (the joint moves), 小 (marks become long lines), 明 (sides may swap).
 - 人 and 小 have true old forms, but their *cards* are memory pictures. Keep the two apart: the old form leads to today's character, not to the walking traveller or the child with leaves.
 - 山 and 火 look alike in oracle bone. Show the flat base and the round base clearly.

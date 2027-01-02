@@ -7,7 +7,10 @@
     "M20 30 Q20 22 30 22 L70 22 Q80 22 80 30 L80 70 Q80 78 70 78 L30 78 Q20 78 20 70 Z",
     "M38 50 L62 50"
    ],
-   "caption": "The sun with a mark inside. Cutting bone with a knife made the circle a little square.",
+   "caption": {
+    "en": "The sun with a mark inside. Cutting bone with a knife made the circle a little square.",
+    "vi": "Mặt trời có một vạch bên trong. Khắc bằng dao trên xương nên vòng tròn hơi vuông."
+   },
    "checkedAgainst": [
     "jgw-1203 entry 495",
     "Oracular font"
@@ -19,7 +22,10 @@
     "M50 10 Q76 10 76 34 L76 66 Q76 90 50 90 Q24 90 24 66 L24 34 Q24 10 50 10 Z",
     "M24 48 L76 48"
    ],
-   "caption": "The sun grows tall, and the mark reaches both sides.",
+   "caption": {
+    "en": "The sun grows tall, and the mark reaches both sides.",
+    "vi": "Mặt trời cao lên, vạch giữa chạm cả hai bên."
+   },
    "checkedAgainst": [
     "Chong Xi Small Seal",
     "LXGW seal font"
@@ -34,7 +40,10 @@
     "M34 8 Q78 30 74 52 Q70 74 34 94",
     "M45 14 L45 87"
    ],
-   "caption": "A crescent moon. Some old forms have a short line inside, some have none.",
+   "caption": {
+    "en": "A crescent moon. Some old forms have a short line inside, some have none.",
+    "vi": "Vầng trăng khuyết. Có dạng cổ thêm một vạch ngắn bên trong, có dạng không."
+   },
    "checkedAgainst": [
     "jgw-1203 entry 515",
     "Oracular font"
@@ -47,7 +56,10 @@
     "M22 38 Q42 38 50 56",
     "M48 22 Q60 28 60 42"
    ],
-   "caption": "The crescent leans over and grows a long tail.",
+   "caption": {
+    "en": "The crescent leans over and grows a long tail.",
+    "vi": "Trăng khuyết nghiêng đi và mọc thêm cái đuôi dài."
+   },
    "checkedAgainst": [
     "Chong Xi Small Seal",
     "LXGW seal font"
@@ -64,7 +76,10 @@
     "M12 80 L26 34 L39 56",
     "M88 80 L74 34 L61 56"
    ],
-   "caption": "Three mountain peaks side by side.",
+   "caption": {
+    "en": "Three mountain peaks side by side.",
+    "vi": "Ba đỉnh núi đứng cạnh nhau."
+   },
    "checkedAgainst": [
     "jgw-1203 entry 678",
     "Oracular font"
@@ -77,7 +92,10 @@
     "M20 42 L20 70 Q20 90 50 90 Q80 90 80 70 L80 42",
     "M22 76 L50 60 L78 76"
    ],
-   "caption": "The peaks become lines. The tallest still stands in the middle.",
+   "caption": {
+    "en": "The peaks become lines. The tallest still stands in the middle.",
+    "vi": "Các đỉnh núi thành nét. Đỉnh cao nhất vẫn đứng giữa."
+   },
    "checkedAgainst": [
     "Chong Xi Small Seal"
    ]
@@ -94,7 +112,10 @@
     "M29 66 L23 80",
     "M76 66 L70 80"
    ],
-   "caption": "A winding stream with water on both sides.",
+   "caption": {
+    "en": "A winding stream with water on both sides.",
+    "vi": "Một dòng suối uốn lượn, hai bên đều có nước."
+   },
    "checkedAgainst": [
     "jgw-1203 entry 772",
     "Oracular font"
@@ -105,11 +126,14 @@
    "paths": [
     "M42 8 Q58 24 54 50 Q50 76 62 94",
     "M24 22 Q40 36 26 52",
-    "M32 60 Q22 76 32 90",
     "M68 14 Q82 32 68 48",
+    "M32 60 Q22 76 32 90",
     "M72 56 Q70 74 82 82"
    ],
-   "caption": "The same stream, its drops drawn out into long curves.",
+   "caption": {
+    "en": "The same stream, its drops drawn out into long curves.",
+    "vi": "Vẫn dòng suối ấy, các giọt nước kéo dài thành nét cong."
+   },
    "checkedAgainst": [
     "Chong Xi Small Seal",
     "LXGW seal font"
@@ -124,7 +148,10 @@
     "M34 8 L50 28 Q62 44 54 58 Q46 72 50 94",
     "M46 23 L28 52"
    ],
-   "caption": "A person seen from the side: one line for the body, one for the arm.",
+   "caption": {
+    "en": "A person seen from the side: one line for the body, one for the arm.",
+    "vi": "Một người nhìn từ bên cạnh: một nét là thân, một nét là tay."
+   },
    "checkedAgainst": [
     "jgw-1203 entry 585",
     "Oracular font"
@@ -136,7 +163,10 @@
     "M30 8 L30 14 Q30 20 38 20 L60 20 Q76 20 70 36 Q58 62 76 94",
     "M42 20 L32 94"
    ],
-   "caption": "Body and arm stretch until they are almost the same length.",
+   "caption": {
+    "en": "Body and arm stretch until they are almost the same length.",
+    "vi": "Thân và tay kéo dài, gần bằng nhau."
+   },
    "checkedAgainst": [
     "Chong Xi Small Seal",
     "LXGW seal font"
@@ -151,7 +181,10 @@
     "M22 18 L23 70 Q24 80 36 80 L66 80 Q77 80 77 70 L78 18",
     "M22 42 L78 42"
    ],
-   "caption": "An open mouth.",
+   "caption": {
+    "en": "An open mouth.",
+    "vi": "Cái miệng đang mở."
+   },
    "checkedAgainst": [
     "jgw-1203 entry 75",
     "Oracular font"
@@ -163,7 +196,10 @@
     "M24 14 L24 58 Q24 86 50 86 Q76 86 76 58 L76 14",
     "M24 38 L76 38"
    ],
-   "caption": "The same mouth, deeper and rounder.",
+   "caption": {
+    "en": "The same mouth, deeper and rounder.",
+    "vi": "Vẫn cái miệng ấy, sâu hơn và tròn hơn."
+   },
    "checkedAgainst": [
     "Chong Xi Small Seal"
    ]
@@ -178,7 +214,10 @@
     "M24 46 L50 24 L76 46",
     "M34 94 Q36 68 50 56 Q64 68 66 94"
    ],
-   "caption": "A grown person seen from the front.",
+   "caption": {
+    "en": "A grown person seen from the front.",
+    "vi": "Một người lớn nhìn từ phía trước."
+   },
    "checkedAgainst": [
     "jgw-1203 entry 747",
     "Oracular font"
@@ -191,7 +230,10 @@
     "M18 36 Q38 32 50 22 Q62 32 82 36",
     "M24 92 Q46 72 50 46 Q54 72 76 92"
    ],
-   "caption": "The same person in smooth, even lines.",
+   "caption": {
+    "en": "The same person in smooth, even lines.",
+    "vi": "Vẫn người ấy, nét mềm và đều."
+   },
    "checkedAgainst": [
     "Chong Xi Small Seal",
     "LXGW seal font"
@@ -207,7 +249,10 @@
     "M26 56 L25 78",
     "M74 56 L75 78"
    ],
-   "caption": "Three tiny grains. Other old forms set the three marks side by side.",
+   "caption": {
+    "en": "Three tiny grains. Other old forms set the three marks side by side.",
+    "vi": "Ba hạt li ti. Có dạng cổ xếp ba vạch cạnh nhau."
+   },
    "checkedAgainst": [
     "jgw-1203 entry 55",
     "Oracular font"
@@ -220,7 +265,10 @@
     "M32 26 Q36 56 22 82",
     "M68 26 Q64 56 78 82"
    ],
-   "caption": "The three grains grow into three long lines.",
+   "caption": {
+    "en": "The three grains grow into three long lines.",
+    "vi": "Ba hạt dài ra thành ba nét."
+   },
    "checkedAgainst": [
     "Chong Xi Small Seal",
     "LXGW seal font"
@@ -237,7 +285,10 @@
     "M76 24 L59 48",
     "M38 60 L50 14 L62 60"
    ],
-   "caption": "Flames on a round base. Old mountain is nearly the same, but its base is flat.",
+   "caption": {
+    "en": "Flames on a round base. Old mountain is nearly the same, but its base is flat.",
+    "vi": "Ngọn lửa, đáy tròn. Chữ 山 (núi) thời ấy gần giống hệt, nhưng đáy phẳng."
+   },
    "checkedAgainst": [
     "jgw-1203 entry 732",
     "Oracular font"
@@ -251,7 +302,10 @@
     "M34 20 Q38 44 26 62",
     "M66 20 Q62 44 74 62"
    ],
-   "caption": "The flame is now four lines, as it still is today.",
+   "caption": {
+    "en": "The flame is now four lines, as it still is today.",
+    "vi": "Ngọn lửa giờ có bốn nét, đến nay vẫn vậy."
+   },
    "checkedAgainst": [
     "Chong Xi Small Seal"
    ]
@@ -266,7 +320,10 @@
     "M28 18 L50 40 L72 18",
     "M32 84 L50 62 L68 84"
    ],
-   "caption": "A tree: branches above, roots below.",
+   "caption": {
+    "en": "A tree: branches above, roots below.",
+    "vi": "Cái cây: trên là cành, dưới là rễ."
+   },
    "checkedAgainst": [
     "jgw-1203 entry 428",
     "Oracular font"
@@ -279,7 +336,10 @@
     "M26 18 Q26 42 50 42 Q74 42 74 18",
     "M24 86 Q24 54 50 50 Q76 54 76 86"
    ],
-   "caption": "Branches and roots turn into two smooth curves.",
+   "caption": {
+    "en": "Branches and roots turn into two smooth curves.",
+    "vi": "Cành và rễ thành hai nét cong mềm."
+   },
    "checkedAgainst": [
     "Chong Xi Small Seal"
    ]
@@ -297,7 +357,10 @@
     "M56 20 L72 40 L88 20",
     "M59 82 L72 62 L85 82"
    ],
-   "caption": "Two trees.",
+   "caption": {
+    "en": "Two trees.",
+    "vi": "Hai cái cây."
+   },
    "checkedAgainst": [
     "jgw-1203 entry 458",
     "Oracular font"
@@ -313,7 +376,10 @@
     "M55 20 Q55 42 72 42 Q89 42 89 20",
     "M54 84 Q54 54 72 50 Q90 54 90 84"
    ],
-   "caption": "Still two trees.",
+   "caption": {
+    "en": "Still two trees.",
+    "vi": "Vẫn là hai cái cây."
+   },
    "checkedAgainst": [
     "Chong Xi Small Seal"
    ]
@@ -330,7 +396,10 @@
     "M61 14 L61 87",
     "M72 42 L72 60"
    ],
-   "caption": "Sun and moon together. Another old form shows a window and the moon.",
+   "caption": {
+    "en": "Sun and moon together. Another old form shows a window and the moon.",
+    "vi": "Mặt trời và mặt trăng bên nhau. Có dạng cổ khác vẽ cửa sổ và mặt trăng."
+   },
    "checkedAgainst": [
     "jgw-1203 entry 518",
     "Oracular font"
@@ -345,7 +414,10 @@
     "M67 10 L67 73",
     "M79 24 L79 54"
    ],
-   "caption": "Sun and moon in seal style. The standard dictionary form of the time was 朙, with the window.",
+   "caption": {
+    "en": "Sun and moon in seal style. The old dictionary Shuowen, about 100 AD, gives 朙, with the window, as the main form.",
+    "vi": "Mặt trời và mặt trăng theo lối tiểu triện. Từ điển cổ Thuyết văn (khoảng năm 100) lấy 朙, có cửa sổ, làm dạng chính."
+   },
    "checkedAgainst": [
     "Chong Xi Small Seal",
     "LXGW seal font"
