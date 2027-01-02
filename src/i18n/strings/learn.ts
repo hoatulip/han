@@ -98,6 +98,7 @@ export const learn: Record<string, L10n> = {
   keys: s('Arrow keys: press the way the stroke starts', 'Phím mũi tên: bấm theo hướng nét bắt đầu'),
   wTap: s('Press, then pull the brush along.', 'Nhấn xuống rồi kéo bút đi.'),
   wShort: s('Keep going to the end of the stroke.', 'Viết đến hết nét nhé.'),
+  wCrossed: s('That went out through the side. Stop at the side.', 'Nét này xuyên qua cạnh khung rồi. Chạm cạnh thì dừng nhé.'),
   wLong: s('Lift the brush after each stroke.', 'Nhấc bút sau mỗi nét nhé.'),
   wDirection: s('Other way round. This stroke goes {d}.', 'Ngược rồi. Nét này đi {d}.'),
   wOrder: s('That is stroke {m}. Stroke {n} comes first: {d}.', 'Đó là nét {m}. Nét {n} viết trước: {d}.'),

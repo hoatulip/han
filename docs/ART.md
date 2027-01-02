@@ -81,8 +81,11 @@ look broken. The device font has all of them.
 | `.hl-pop .hl-rise .hl-wiggle` | entrance and "not quite" motion; switched off by reduced motion |
 
 ## Pieces and surfaces
-- Eight pigments only (`pigments` in `tiles.ts`). Two brush tones, an uneven edge, no gradient, no rim, no mark beside the character.
+- Eight pigments only (`pigments` in `tiles.ts`). `node tools/art/pieces.mjs [characters]` paints each piece with the scenes' own brush (`paint/brushwork.mjs`) into `src/art/pieces`, pulls the mean back to its pigment and calms the strokes until the character reads at 4.5:1 everywhere. Run it after changing `looks`, `shapes` or `pigments`; a test tells you when you forgot. `tileSvg` is the flat stand-in.
+- Nothing is drawn beside the character, and there is no gloss.
 - Within a board every two pieces differ in hue, value and outline. `tests/unit/art/pieces.test.ts` checks the real boards at 48 px in normal, red-blind and green-blind sight. A new id needs a line in `looks`; a new board may need another pigment.
+- Play screens stand in the painted place. A sheet is only as large as its work, low in the picture, and the board lets the land through its bed. Never cover the scene with a desk or a full card.
+- Text on a picture needs the ink wash. `node tools/art/wash-check.mjs` measures it in every world, both languages and two sizes (after a build).
 - Paper, slips, wood, rock, ink wash and brush-cut outlines are drawn by `tools/art/surfaces.mjs` into `src/art/generated/surfaces.css`. Change the script, run it, never edit the result.
 - They are used with `border-image: var(--paint-paper) 24 fill / 26px`. A filled border image covers the background of its own element, so put lines and marks in `::before`.
 - A hint is a slip of yellow paper with a red margin line, never a speech bubble, and never lies on the board.

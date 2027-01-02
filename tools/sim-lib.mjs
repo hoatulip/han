@@ -80,7 +80,7 @@ export function playGame(level, recipes, p, seed, { endless = 0 } = {}) {
   return { ...out, won: s.status === 'won', used: s.movesUsed, left: s.movesLeft, stars: starsFor(s), goals: s.goals };
 }
 export function trial(level, recipes, p, games, opts = {}) {
-  const runs = Array.from({ length: games }, (_, i) => playGame(level, recipes, p, level.seed + 1 + i * 101, opts));
+  const runs = Array.from({ length: games }, (_, i) => playGame(level, recipes, p, level.seed + 1 + ((opts.from ?? 0) + i) * 101, opts));
   const mean = (f) => runs.reduce((n, x) => n + f(x), 0) / runs.length, moves = mean((x) => x.used);
   const won = runs.filter((x) => x.won);
   return {

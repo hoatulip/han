@@ -91,3 +91,9 @@ Weaver, striped water, pointed ink tip) are all changed: one reviewer seeing it 
 
 **D-028 Cards round 2: 72 percent (373 of 520).** Fire and mountain pass everything and become the standard. The sun lost its strokes when round and lost the sun when
 exact, so linguist and creative director agree each concept in writing before painting, instead of passing finished cards back and forth. The other 61 cards wait for world 1.
+
+**D-029 Art round 3: 71 percent on the same subjects, 66 with guardians and screens added.** Painted scenes lead (title 92, valley 89); figures are the gap (S2 25). Figures go
+through the same stroke painter before worlds 2 to 6 are painted. The coordinator's "square open sleeve" made Mo worse (96 to 81) and is withdrawn: name the fault, leave the solution to the artist.
+
+**D-030 Panel cycle 1 stops after six players.** All six agree on the same faults (long lessons, hidden progress, pictures that changed without their text). The other six would report
+them again, so they play the repaired build in cycle 2. The gate still needs all twelve on one build. Means: see harness/cycles/cycle-1/summary.json.

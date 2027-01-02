@@ -1,0 +1,128 @@
+{
+ "cycle": 1,
+ "commit": "562607e",
+ "players": {
+  "P1": {
+   "scores": {
+    "first": 4.5,
+    "fun": 3.5,
+    "write": 3,
+    "learn": 3.5,
+    "accurate": 4.5,
+    "look": 4.5,
+    "story": 3.5,
+    "clear": 3.5,
+    "native": 4,
+    "return": 3.5
+   },
+   "tomorrow": true,
+   "major": 5,
+   "blocker": 0,
+   "mean": 3.8
+  },
+  "P2": {
+   "scores": {
+    "first": 4.5,
+    "fun": 4.5,
+    "write": 4.5,
+    "learn": 4,
+    "accurate": 4.5,
+    "look": 4.5,
+    "story": 3.5,
+    "clear": 3.5,
+    "native": 3.5,
+    "return": 3.5
+   },
+   "tomorrow": true,
+   "major": 5,
+   "blocker": 0,
+   "mean": 4.05
+  },
+  "P3": {
+   "scores": {
+    "first": 4.5,
+    "fun": 4,
+    "write": 4.5,
+    "learn": 4,
+    "accurate": 4.5,
+    "look": 4.5,
+    "story": 3.5,
+    "clear": 3.5,
+    "native": 4,
+    "return": 4
+   },
+   "tomorrow": true,
+   "major": 3,
+   "blocker": 0,
+   "mean": 4.1
+  },
+  "P4": {
+   "scores": {
+    "first": 4.5,
+    "fun": 4,
+    "write": 4.5,
+    "learn": 4,
+    "look": 4.5,
+    "story": 3.5,
+    "clear": 4,
+    "native": 4,
+    "return": 4
+   },
+   "tomorrow": true,
+   "major": 2,
+   "blocker": 0,
+   "mean": 4.11
+  },
+  "P6": {
+   "scores": {
+    "first": 4.5,
+    "fun": 4.5,
+    "write": 4.5,
+    "learn": 4,
+    "accurate": 4,
+    "look": 4.5,
+    "story": 4,
+    "clear": 4.5,
+    "native": 4,
+    "return": 4
+   },
+   "tomorrow": true,
+   "major": 1,
+   "blocker": 0,
+   "mean": 4.25
+  },
+  "P12": {
+   "scores": {
+    "first": 4.5,
+    "fun": 4,
+    "write": 4.5,
+    "learn": 4,
+    "look": 4.5,
+    "story": 3,
+    "clear": 3.5,
+    "native": 4.5,
+    "return": 4
+   },
+   "tomorrow": true,
+   "major": 4,
+   "blocker": 0,
+   "mean": 4.06
+  }
+ },
+ "means": {
+  "first": 4.5,
+  "fun": 4.08,
+  "write": 4.25,
+  "learn": 3.92,
+  "accurate": 4.38,
+  "look": 4.5,
+  "story": 3.5,
+  "clear": 3.75,
+  "native": 4.0,
+  "return": 3.83
+ },
+ "wouldReturn": "6 of 6",
+ "blockers": 0,
+ "passed": false,
+ "note": "Six of twelve played. Nobody finished a guardian fight or opened Scroll, Recall or Settings; no later lesson was seen."
+}
