@@ -8,7 +8,7 @@ import type { ReviewEvent } from '@/contract/types';
 import { t } from '@/i18n';
 import { WritePad, type WriteOutcome } from '@/learn';
 import type { Cast, PuzzleState } from './engine';
-import { Ink, Line, Pinyin, short } from './panels';
+import { Ink, Line, Pinyin, short, soundOf } from './panels';
 import { BIG, BRUSHFUL, elementOf, PAINT, powers } from './powers';
 
 const paint = (id: string) => { const [core, edge, spark] = PAINT[elementOf(id)]; return { '--core': core, '--edge': edge, '--spark': spark } as Record<string, string>; };
@@ -21,7 +21,7 @@ export function Charm({ id, s, big, on, onTap, onHold }: { id: string; s: Puzzle
   useEffect(() => stop, []);
   return (
     <button class={`hp-charm${h.awake ? '' : ' is-asleep'}${full ? ' is-ready' : ''}${on ? ' is-on' : ''}${big && !powers[id]?.big && id !== BIG ? ' is-dim' : ''}`} data-charm={id} style={paint(id)}
-      aria-pressed={on} aria-label={`${id}, ${getGlyph(id).pinyin}, ${short(id)}. ${state}. ${t('puzzle.holdCharm')}`} onClick={() => { if (held.current) held.current = false; else onTap(); }}
+      aria-pressed={on} aria-label={`${id}, ${soundOf(id)}, ${short(id)}. ${state}. ${t('puzzle.holdCharm')}`} onClick={() => { if (held.current) held.current = false; else onTap(); }}
       onPointerDown={() => { held.current = false; stop(); hold.current = window.setTimeout(() => { held.current = true; onHold(); }, 420); }} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop}
       onContextMenu={(e) => e.preventDefault()} onKeyDown={(e) => { if (e.key === '?') { e.preventDefault(); onHold(); } }}>
       <span class="hp-paper"><span class="hp-fill" style={{ transform: `scaleY(${h.awake ? Math.min(1, s.ink / need) : 0})` }} />

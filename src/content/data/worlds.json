@@ -732,10 +732,10 @@
      {
       "kind": "collect",
       "id": "三",
-      "count": 44
+      "count": 30
      }
     ],
-    "moves": 19,
+    "moves": 21,
     "size": {
      "cols": 6,
      "rows": 7
@@ -810,10 +810,10 @@
      {
       "kind": "collect",
       "id": "茶",
-      "count": 50
+      "count": 34
      }
     ],
-    "moves": 18,
+    "moves": 20,
     "size": {
      "cols": 6,
      "rows": 8
@@ -1085,10 +1085,10 @@
      {
       "kind": "collect",
       "id": "羊",
-      "count": 44
+      "count": 30
      }
     ],
-    "moves": 18,
+    "moves": 20,
     "size": {
      "cols": 6,
      "rows": 8
@@ -1437,10 +1437,10 @@
      {
       "kind": "collect",
       "id": "车",
-      "count": 60
+      "count": 36
      }
     ],
-    "moves": 23,
+    "moves": 22,
     "size": {
      "cols": 6,
      "rows": 8
@@ -1509,10 +1509,10 @@
      {
       "kind": "collect",
       "id": "来",
-      "count": 36
+      "count": 28
      }
     ],
-    "moves": 20,
+    "moves": 21,
     "size": {
      "cols": 7,
      "rows": 8

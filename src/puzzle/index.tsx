@@ -9,7 +9,7 @@ import { t } from '@/i18n';
 import { addMoves, adjacent, aimed, apply, cast, castProblem, createGame, finale, LANTERN, starsFor, type Applied, type Board, type Cast, type Cell, type Move, type PuzzleState } from './engine';
 import { CastPad, Charm, CharmCard, InkDrops } from './casting';
 import { Fx } from './fx';
-import { GoalChip, LeaveSheet, Line, LostSheet, MadeCard, RecipeCard, RecipeMini, short, soundPart, WonFlourish, type Celebration } from './panels';
+import { GoalChip, LeaveSheet, Line, LostSheet, MadeCard, RecipeCard, RecipeMini, short, soundOf, soundPart, WonFlourish, type Celebration } from './panels';
 import { guideStep, lineFor, stepOf, type Line as Saying } from './guide';
 import { bestCast, bestMove, type Legal } from './players';
 import { BIG, BRUSHFUL, powers, withParty } from './powers';
@@ -431,7 +431,7 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
     if (clue === 'full') return a === b ? { k: 'puzzle.callTwin', zh: { a } } : { k: 'puzzle.callFull', zh: { a, b } };
     if (clue === 'half') return { k: 'puzzle.callHalf', zh: { a, c: main.id } };
     if (clue === 'whole') return { k: 'puzzle.callWhole', zh: { c: main.id } };
-    return clue === 'meaning' ? { k: 'puzzle.callMeaning', vars: { cm: short(main.id) } } : { k: 'puzzle.callSound', vars: { p: getGlyph(main.id).pinyin } };
+    return clue === 'meaning' ? { k: 'puzzle.callMeaning', vars: { cm: short(main.id) } } : { k: 'puzzle.callSound', vars: { p: soundOf(main.id) } };
   };
   const magic = s.helpers.length > 0;
   // While the hand points at a move, the line is about that move and nothing else.
