@@ -36,7 +36,7 @@ under 85 rewrite. Most lines without a remark carry the band of their kind. The 
 ## Vietnamese is not a translation of the English
 - **Grammar cards contrast Chinese with Vietnamese.** English learners hear that there is no "do"; Vietnamese learners hear that 不 is simply "không" but that the question does
   not end in it. Word order of adjective and noun is a whole card in Vietnamese and one line in English.
-- **Sino-Vietnamese (Hán Việt)** is the learner's head start. `hanViet` on a glyph is its reading, on a word only a cognate that is really used. Origins name a familiar word with the sound.
+- **Sino-Vietnamese (Hán Việt)** is the learner's head start. It belongs to Vietnamese play only: interface code draws `hanViet` only when the locale is vi. `hanViet` on a glyph is its reading, on a word only a cognate that is really used. Origins name a familiar word with the sound.
   Left out when it misleads: 大雨 is not given "đại vũ", which is a king's name.
 - **False friends** we handle: 小心 is not "tiểu tâm" (petty), 很 is not "rất" in a plain description, 有 is not the "có" of a yes or no question.
 - **很.** 我家很小 is "Nhà tôi nhỏ", not "rất nhỏ". "Lắm" is allowed where the bare adjective sounds cut off, and the card says so.
@@ -52,6 +52,11 @@ under 85 rewrite. Most lines without a remark carry the band of their kind. The 
 ## Chinese conventions
 - `pinyin` has dictionary tones, syllables separated by spaces. `spoken` is filled by rule (`tools/content/spoken.ts`) only when speech differs: 不 and 一 change, two third tones, 不 neutral in 大不大.
   一 keeps its tone in dates: 二月一日. Audio should speak `spoken ?? pinyin`.
+- **What the reader sees** is never that raw line. `pinyinText(x)` joins it as a dictionary prints it: shānshuǐ, Zhōngguórén, mù'ěr, with number and measure word, verb and object, 不, 吗 and 的 apart (`APART` in
+  `src/content/pinyin.ts`). `syllables(x)` gives the same line one syllable per character, each with `base`, `said`, `lead` (what stands before it) and `rule`, so a syllable can still be marked or spoken alone.
+- **Tone changes are taught, not announced.** `pinyinText(x, 'base')` first, then `syllables(x)` with the ones that have a `rule` marked, then `toneNote(rule).line`. `toneNote(rule).explain` is shown once, at the first
+  such change. Rules: third, bu, yi, light.
+- **Grammar notes** may show a later word only with its sound or meaning behind it in brackets. The validator warns.
 - Neutral second syllables are written in both fields: mā ma, xué sheng. But dà xué shēng.
 - **Tiles** may carry a comma ("大，"). Use `tokenGlyphs(tile)` before looking anything up, `sentenceText(s)` to print. A tile is a word, one character, or a counted chunk such as 两只.
 - **Discovery (D-010):** a character may be fused before its lesson when both parts are already taught and it is taught later in the same world. The lesson then names something the player has made.
@@ -64,6 +69,10 @@ under 85 rewrite. Most lines without a remark carry the band of their kind. The 
 | Validator | `npx tsx tools/content/validate.ts`, in `npm test` | wrong stroke counts, tones and tone marks, characters used before they are taught (also inside story lines and grammar cards), known wrong Chinese (二个, 吃米, 我猫), unfair boards, helpers with nothing to work on, missing beats, finishing characters never practised |
 | Second opinion on pinyin | `tools/content/check_pypinyin.py` (setup inside) | any reading that differs from pypinyin without a written reason |
 | Vietnamese gate | `l10n.ts gate`, in `npm test` | see above |
+
+## Pictures and memory lines
+A `story` describes the painting on its card. `tools/content/pictures.json` keeps the fingerprint of the painting each line was checked against. When a card is baked again, the validator names it. Look at the picture, rewrite the
+line if it no longer fits, then run `npx tsx tools/content/pictures.ts accept 日`. `--strict` fails while any line waits: run it before a release. What may be called history is decided by `docs/research/CARD-BRIEFS.md`.
 
 ## Adding
 - **A sentence or word:** JSON, then `spoken.ts`, `validate.ts`, `l10n.ts sync`, score, compose the lesson, judge, gate.

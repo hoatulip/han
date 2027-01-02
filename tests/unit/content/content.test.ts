@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { glyphs, joinNote, sentences, sentenceText, soundClue, speakerName, storyOf, tokenGlyphs } from '@/content';
+import { getGlyph, getSentence, getWord, glyphs, joinNote, pinyinText, sentences, sentenceText, soundClue, speakerName, storyOf, syllables, toneChanges, toneNote, tokenGlyphs } from '@/content';
 import { verdict } from '../../../tools/content/l10n';
+import { toReview } from '../../../tools/content/pictures';
 import { spokenOf } from '../../../tools/content/spoken';
 import { markIsPlacedRight, readSyllable, validateContent } from '../../../tools/content/validate';
 
@@ -55,5 +56,32 @@ describe('story', () => {
     expect(speakerName('guardian-w3', 'w6').vi).toBe('Thuyền trưởng Muôi');
     expect(speakerName('dot', 'w2').vi).toBe('Chấm');
     expect(storyOf('w2-s10')?.id).toBe('w2-boss-outro');
+  });
+});
+
+describe('printed pinyin', () => {
+  it('joins words, capitalises names and keeps every syllable', () => {
+    expect(pinyinText(getWord('山水'))).toBe('shānshuǐ');
+    expect(pinyinText(getWord('木耳'))).toBe("mù'ěr");
+    expect(pinyinText(getWord('大家好'))).toBe('dàjiā hǎo');
+    expect(pinyinText(getSentence('w5-s16'))).toBe('Nǐ shì Zhōngguórén ma?');
+    expect(pinyinText(getGlyph('山'))).toBe('shān');
+    expect(syllables(getSentence('w5-s16')).map((x) => x.han).join('')).toBe('你是中国人吗');
+  });
+  it('shows what a tone was, what it became and why', () => {
+    const no = getSentence('w2-s13');
+    expect([pinyinText(no, 'base'), pinyinText(no)]).toEqual(['Wǒ bù shì dàren.', 'Wǒ bú shì dàren.']);
+    expect(toneChanges(no)).toMatchObject([{ han: '不', base: 'bù', said: 'bú', rule: 'bu' }]);
+    expect(toneNote('bu').line.en).toContain('bú');
+    expect(toneChanges(getSentence('w4-s10')).map((x) => x.rule)).toEqual(['third', 'yi']);
+    expect(toneChanges(getSentence('w2-s16')).map((x) => x.rule)).toEqual(['light']);
+    expect(toneChanges(getWord('山水'))).toEqual([]);
+  });
+});
+
+describe('pictures and memory lines', () => {
+  it('asks for another look when a painting changes', () => {
+    const painted = (id: string) => ({ 日: 'a', 月: 'b', 山: 'c' })[id] ?? null;
+    expect(toReview(['日', '月', '山', '水'], painted, { 日: { sha: 'a' }, 月: { sha: 'old' } }).map((x) => x.id)).toEqual(['月', '山']);
   });
 });

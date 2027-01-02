@@ -42,7 +42,7 @@ For art (what may be drawn as history), content (`kind`, `origin`, `originConfid
 | 你 | Tang era, regular script | 亻 person + 尔 (sound). A spoken form of older 爾 "you" | phono-semantic | later-form | Any oracle bone picture. 尔 no longer sounds like 你, so do not use it as a sound hint | W, D |
 | 好 | Oracle bone | A woman and a child | compound | attested | Claiming to know *why*: "having a son is good" is one guess among several (mother's love; 子 as "man"). Say "a woman and a child together; why this meant *good* is not certain" | W, D |
 | 女 | Oracle bone | A woman with folded arms, often kneeling | pictograph | attested | Moralising about obedience. Just describe the pose | W |
-| 子 | Oracle bone | A baby with a big head, arms out, legs wrapped | pictograph | attested | None serious | W, D |
+| 子 | Oracle bone | A small child. Alone, the glyph sets show a big head with hair and two legs; the baby with arms out and wrapped legs is the form inside 好 | pictograph | attested | Showing the baby with arms as the only old form | W, D, glyphs |
 | 妈 | Late | 女 woman + 马 (sound mǎ); simplified from 媽; spoken form related to 母 | phono-semantic | later-form | "A woman who works like a horse". Never | W |
 | 爸 | Late | 父 father + 巴 (sound bā), which kept the old b- sound when 父 became fù | phono-semantic | later-form | "Father clings or hopes (巴)" | W |
 | 是 | Bronze (from about 900 BC) | Unclear. D's wiki page: *possibly* a child with difficulty walking, with 止 giving sound; D's dictionary page: origin unclear; W is also tentative. "Is" came from "this" | loan | debated | "The sun (日) is exactly right (正)": that is SW explaining a later shape. Fine as `story`, not as `origin` | W, D |
@@ -97,7 +97,7 @@ For art (what may be drawn as history), content (`kind`, `origin`, `originConfid
 | 去 | Oracle bone | 大 person + 口. Read as a person leaving an opening, or as the first form of "open the mouth" | compound | debated | "Earth (土)": the top was 大 | W |
 | 在 | Oracle bone (written just 才); later 才 + 士 | Two **sound** parts; 士 later turned into 土 | phono-semantic | attested | "A sprout in the soil, so to exist". 土 is a later slip | W |
 | 中 | Oracle bone | Usually a flagpole, with a drum or frame in the middle | pictograph | debated | "An arrow through a target" as the main story | W |
-| 国 | Early Western Zhou bronze (國) | 囗 border + 或 (sound, and itself an old form of 國). 国 swaps in 玉 | phono-semantic | later-form | "Jade treasure inside the walls" as ancient history. It is the modern shape only | W, D |
+| 国 | Oracle bone (written 或); early Western Zhou bronze (國) | 囗 border + 或 (sound, and itself an old form of 國). 国 swaps in 玉 | phono-semantic | later-form | "Jade treasure inside the walls" as ancient history. It is the modern shape only | W, D |
 | 学 | Oracle bone (學) | Two hands with 爻 (sound) at a building; 子 child added in bronze | phono-semantic | attested | The modern three dots as meaningful | W, D |
 | 文 | Oracle bone | A person with a marked, painted or tattooed chest; first "pattern", then "writing" | pictograph | attested | "A hat on crossed legs" as history | W, D |
 | 回 | Early script | A spiral, something turning (water, in D) | pictograph | attested | "A small mouth in a big mouth". It was a spiral | W, D |
@@ -114,7 +114,7 @@ For art (what may be drawn as history), content (`kind`, `origin`, `originConfid
 | 风 | Oracle bone (borrowed 鳳 "phoenix") | A phoenix stood for the same-sounding word "wind"; later 凡 (sound) + 虫, which was once a feather. 风 is simplified | loan | attested | "Wind brings insects (虫)": SW tradition | W, D |
 | 的 | Seal, as 旳 (日 + 勺 sound) "bright" | 白 replaced 日. The particle is a sound loan | loan | later-form | "A white spoon" as history | W, D |
 | 了 | Seal | SW tradition: a child with arms or legs wrapped. Link to "finish" is probably a sound loan | loan | debated | Firm claims | W |
-| 会 | Bronze or earlier (會) | 合 "meet" with a part read as a steamer or as the sound. 会 comes from cursive | phono-semantic | later-form | "People (人) say or meet (云)" as history | W, D |
+| 会 | Oracle bone (會), in both glyph sets; the reading is debated | 合 "meet" with a part read as a steamer or as the sound. 会 comes from cursive | phono-semantic | later-form | "People (人) say or meet (云)" as history | W, D |
 | 想 | Seal | 心 heart + 相 (sound xiāng) | phono-semantic | later-form | "A tree and an eye on a heart" as history | W, D |
 | 和 | Bronze; 龢 (with a flute) may be older | 口 mouth + 禾 (sound hé) | phono-semantic | attested | "Grain in the mouth brings peace": popular, `story` only | W, D |
 
@@ -137,5 +137,6 @@ The board joins modern shapes. That is a fine game, as long as the label tells t
 
 ## Open questions
 - 不, 是, 今, 要, 有, 去, 中, 了: readings differ between references. Keep `debated` and short.
-- Earliest dates for 要, 回 and 会 were not confirmed here. Say "early script", not "oracle bone".
+- Earliest dates for 要 and 回 were not confirmed here. Say "early script", not "oracle bone". (One glyph set lists an oracle form for 要, the other has none.)
+- **glyphs** in the Src column means: compared with real glyph shapes, see `OLD-FORMS.md` for the two sets.
 - 喝 and 吃: the two SW glosses are recalled, not retrieved.

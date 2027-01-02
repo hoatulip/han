@@ -35,6 +35,9 @@ export const getLevel = (id: string) => {
 export const fusionOf = (a: string, b: string) =>
   glyphs.find((x) => x.parts.length === 2 && ((x.parts[0] === a && x.parts[1] === b) || (x.parts[0] === b && x.parts[1] === a)));
 
+export { APART, pinyinText, syllables, toneChanges, toneNote, toneNotes } from './pinyin';
+export type { Syllable, ToneNote, ToneRule } from './pinyin';
+
 const HAN = /\p{Script=Han}/gu;
 /** Only the characters of a tile or text: "大，" gives ["大"]. Use it before looking anything up. */
 export const tokenGlyphs = (token: string): string[] => token.match(HAN) ?? [];
