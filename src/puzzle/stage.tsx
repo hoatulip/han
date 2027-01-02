@@ -1,5 +1,6 @@
 // Draws the board and plays engine events on it. It decides nothing: the state is already final when a move starts to play.
 import { render } from 'preact';
+import { PowerFx } from '@/art';
 import { sfx } from '@/audio';
 import type { Cell, PuzzleEvent, PuzzleState, Tile } from './engine';
 import type { Fx } from './fx';
@@ -27,7 +28,7 @@ export class Stage {
   private sprites = new Map<number, Sprite>();
   private veils = new Map<Cell, HTMLElement>();
   private dead = false;
-  constructor(private host: HTMLElement, private cols: number, private rows: number, private fx: Fx, private calm: () => boolean, private on: StageHooks) {}
+  constructor(private host: HTMLElement, private layer: HTMLElement, private cols: number, private rows: number, private fx: Fx, private calm: () => boolean, private on: StageHooks) {}
 
   // ---------- geometry ----------
   private xy = (c: Cell): [number, number] => [(c % this.cols) * this.cell, Math.floor(c / this.cols) * this.cell];
@@ -84,7 +85,7 @@ export class Stage {
     el.className = `hp-veil is-${left}`; el.style.cssText = `width:${this.cell}px;height:${this.cell}px;left:${x}px;top:${y}px`;
   }
   resize(cell: number) { if (cell === this.cell) return; this.cell = cell; for (const s of this.sprites.values()) this.paint(s); for (const [c, el] of this.veils) this.veil(c, el.classList.contains('is-2') ? 2 : 1); }
-  destroy() { this.dead = true; for (const k of [...this.sprites.keys()]) this.remove(k); }
+  destroy() { this.dead = true; for (const box of [...this.layer.children]) { render(null, box); box.remove(); } for (const k of [...this.sprites.keys()]) this.remove(k); }
 
   private anim(el: HTMLElement, frames: Keyframe[], ms: number, easing = 'ease', delay = 0) {
     const rate = this.hurry ? 1.7 : 1;
@@ -253,27 +254,17 @@ export class Stage {
     this.fx.burst(from[0], from[1], [core, edge, spark], e.strong ? 22 : 12, 1.1);
     await this.wait(more ? 120 : 190);
   }
-  /** A cast character at work: its colour washes over each tile it reaches, in the order its meaning would. */
+  /** A cast character at work: one painted sweep in the shape of its cells. The tiles go while the paint is at its fullest. */
   private async magic(e: Ev<'cast'>) {
-    const [core, edge, spark] = this.dye(e.id), at = e.at ?? Math.floor(this.rows / 2) * this.cols + Math.floor(this.cols / 2), [ax, ay] = this.xy(at);
-    const flows = e.id === '水', falls = e.id === '雨' || e.id === '雪', rises = e.id === '山';
-    let last = 0;
-    for (const c of e.cells) {
-      const [x, y] = this.xy(c), d = Math.hypot(x - ax, y - ay) / this.cell;
-      const delay = flows || falls ? (y / this.cell) * 42 + (falls ? (x / this.cell % 3) * 40 : 0) : rises ? (this.rows - y / this.cell) * 45 : d * 42;
-      last = Math.max(last, delay);
-      const w = document.createElement('i');
-      w.className = `hp-wash is-${elementOf(e.id)}`; w.style.cssText = `width:${this.cell}px;height:${this.cell}px;left:${x}px;top:${y}px`;
-      this.host.append(w);
-      const from = flows || falls ? `translateY(${-this.cell * (falls ? 2.5 : 1)}px) scale(.8,1.5)` : rises ? `translateY(${this.cell}px) scale(1,.3)` : 'scale(.2)';
-      this.anim(w, this.calm() ? [{ opacity: 0 }, { opacity: 0.9 }, { opacity: 0 }] : [{ transform: from, opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.45 }, { transform: 'scale(1)', opacity: 0.75, offset: 0.75 }, { transform: 'scale(.7)', opacity: 0 }], 430, 'ease-out', this.calm() ? 0 : delay);
-      setTimeout(() => w.remove(), 440 + delay);
-      if (e.at === null && !falls) this.fx.beam(this.center(at), this.center(c), spark);
-    }
-    const mid = this.center(at);
-    this.fx.burst(mid[0], mid[1], [core, edge, spark], e.big ? 34 : 20, 1.3);
+    const paint = this.dye(e.id), box = document.createElement('div'), mid = this.center(e.at ?? Math.floor(this.rows / 2) * this.cols + Math.floor(this.cols / 2));
+    // Beside the board, not in it: the board clips and the paint spills over its frame.
+    box.style.cssText = `position:absolute;left:${this.host.offsetLeft}px;top:${this.host.offsetTop}px;width:${this.cols * this.cell}px;height:${this.rows * this.cell}px`;
+    this.layer.append(box);
+    const end = () => { render(null, box); box.remove(); };
+    render(<PowerFx id={e.id} big={e.big} cells={e.cells.map((c): [number, number] => [c % this.cols, Math.floor(c / this.cols)])} cell={this.cell} onEnd={end} />, box);
+    this.fx.burst(mid[0], mid[1], paint, e.big ? 18 : 10, 1.2);
     if (!this.calm()) this.anim(this.host, [{ translate: '0 0' }, { translate: '4px -5px' }, { translate: '-5px 4px' }, { translate: '3px 2px' }, { translate: '0 0' }], e.big ? 420 : 280);
-    await this.wait((this.calm() ? 0 : last) + 190);
+    await this.wait(this.calm() ? 190 : 310);
   }
   /** Darkens the board while a character stands in front of it. */
   hush(on: boolean) { this.host.classList.toggle('is-hush', on); }

@@ -16,14 +16,14 @@ import { Waiting } from './Play';
 
 /** The first character anyone writes. Its meaning is what the world does next. */
 const FIRST = '日';
-const languages: { id: Locale; name: string; note?: string }[] = [{ id: 'en', name: 'English' }, { id: 'vi', name: 'Tiếng Việt', note: 'Preview' }];
+const languages: { id: Locale; name: string; note?: string }[] = [{ id: 'en', name: 'English' }, { id: 'vi', name: 'Tiếng Việt', note: 'shell.preview' }];
 
 export function LanguagePicker({ onPick }: { onPick: (l: Locale) => void }) {
   return (
     <div class="langs" role="group" aria-label={t('shell.iSpeak')}>
       {languages.map((l) => (
         <button key={l.id} lang={l.id} class="lang" aria-pressed={locale.value === l.id} onClick={() => onPick(l.id)}>
-          {locale.value === l.id && <Icon name="check" size={18} />}{l.name}{l.note && <small>{l.note}</small>}
+          {locale.value === l.id && <Icon name="check" size={18} />}{l.name}{l.note && <small>{t(l.note)}</small>}
         </button>
       ))}
     </div>

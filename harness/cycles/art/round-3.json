@@ -1,0 +1,770 @@
+{
+ "round": 3,
+ "commit": "d3a0979",
+ "judges": "four fresh AI reviewers",
+ "passed": false,
+ "share": 66,
+ "judged": 329,
+ "sameSubjectsAsRound2": 71,
+ "bySubject": {
+  "title": 92,
+  "home": 60,
+  "valley": 89,
+  "Mo": 81,
+  "Dot": 75,
+  "Bai": 69,
+  "Jing": 42,
+  "Moon Weaver": 50,
+  "powers": 64,
+  "guardians": 47,
+  "screens": 41
+ },
+ "byCheck": {
+  "F1": 81,
+  "F2": 75,
+  "F3": 50,
+  "F4": 75,
+  "F5": 65,
+  "F6": 86,
+  "F7": 93,
+  "S2": 25,
+  "S3": 30,
+  "S5": 93
+ },
+ "means": {
+  "beauty": 3.5,
+  "one_hand": 2.875,
+  "hero": 3.625,
+  "world": 3.5,
+  "original": 3.625
+ },
+ "reviews": {
+  "P1": {
+   "reviewer": "P1 Mia",
+   "checks": {
+    "1": {
+     "F1": true,
+     "F2": true,
+     "F3": true,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": true,
+     "S5": true
+    },
+    "2": {
+     "F1": true,
+     "F2": true,
+     "F3": false,
+     "F4": false,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "3": {
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "4": {
+     "F3": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "5": {
+     "F3": true,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "6": {
+     "F3": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "7a": {
+     "F3": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "7b": {
+     "F3": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "8": {
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": false
+    },
+    "9": {
+     "F3": false,
+     "F4": true,
+     "F5": true,
+     "F6": false,
+     "F7": false,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "10": {
+     "F1": false,
+     "F2": false,
+     "F3": true,
+     "F4": false,
+     "F6": false,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    }
+   },
+   "scores": {
+    "beauty": 3.5,
+    "one_hand": 2.5,
+    "hero": 3.5,
+    "world": 3.5,
+    "original": 3
+   },
+   "s5_names": [
+    "8: Demon Slayer (Kimetsu no Yaiba), the streaked, outlined water and fire ribbons"
+   ],
+   "findings": [
+    {
+     "subject": "1, 2, 4-7, 9",
+     "severity": "high",
+     "problem": "Two different hands. Backgrounds are streaky and brushed; figures are flat vector fills with smooth gradients, hard edges and a uniform cream outline glow. On the title and home they look like stickers on a painting.",
+     "fix": "Paint the figures with the same dry brush: broken shadow edges, colour picked up from sky and grass, and light only on the side facing the source, varying in width."
+    },
+    {
+     "subject": "9",
+     "severity": "high",
+     "problem": "The six guardians look like six different picture books. Crane in a conductor cap and cat in a patchwork cape are mascots; the lantern lady is a human torso stuck on a pumpkin shape; the mountain is realistic leaf texture with a flat face. None has any awe.",
+     "fix": "Redesign as spirits of their place: fewer props, bigger simpler silhouettes, one shared leaf/cloth/fur treatment, and a troubled state shown by ink loss and posture rather than eyebrows."
+    },
+    {
+     "subject": "7a, 7b",
+     "severity": "high",
+     "problem": "Three expressions per character are nearly the same head with swapped brows and mouth. Jing's hair is a hard helmet with parallel stripes and her collar spikes are unreadable slabs; the Weaver's hair hangs like stiff tubes and the loom on her head looks like a chair.",
+     "fix": "Redraw each expression with a new head tilt, shoulders and eye shape. Break hair into moving locks, and make the loom readable as threads catching moonlight."
+    },
+    {
+     "subject": "2",
+     "severity": "high",
+     "problem": "The sleeping otter is a smooth brown lump like a loaf or boulder, with the face squashed into one corner, smooth-shaded against a brushed field. It is almost as wide as the house door wall, and it is the focal point of the home screen.",
+     "fix": "Show a clear curl: visible spine arc, tail wrapping over the nose, paw and ear breaking the outline. Shrink it slightly and paint it like the ground."
+    },
+    {
+     "subject": "6",
+     "severity": "medium",
+     "problem": "Bai's face does not carry the story. A tiny mouth, big lashed eyes and smooth skin read as a young woman in a white wig, and the face is pasted on a hunched sack of robe with the neck unclear. He reads as worried, not frightening or tragic.",
+     "fix": "Age the face with heavy lids, hollow cheeks and a longer jaw, connect neck to shoulders, and let sleeves and robe drag and fray where writing has been scraped off."
+    },
+    {
+     "subject": "4",
+     "severity": "medium",
+     "problem": "Mo's ink cape is a stiff plank with a square cut end in nearly every pose, and the face changes style: soft and round in the lunge, sharp in profile, squashed in the flinch. The heavy jaw in the lunge, the title pose, is not flattering.",
+     "fix": "Let the cape end split into wet and dry brush tails that taper, and lock one face construction across all poses, with a smaller jaw in the upturned view."
+    },
+    {
+     "subject": "10",
+     "severity": "medium",
+     "problem": "The painting disappears once you play. The map is grey-green fog with flat lollipop trees, lessons are a big empty cream card on a strip of sky, and the board tiles are clean icon stickers. In the map the star counter and gear sit on top of the gate and stop number.",
+     "fix": "Keep painted scenery visible behind lessons, give the map real light and depth even when drained of colour, paint the tiles with the power brush, and keep stops clear of the top bar."
+    },
+    {
+     "subject": "1",
+     "severity": "medium",
+     "problem": "The light stroke ends in a fat blunt end right against Bai's staff, so it looks like he is being hit or is holding the flame too. Bai himself is a small lilac shape fading into the sky. The otter is a stiff upright tube.",
+     "fix": "Move the peak away from the stroke so there is dark sky between them, give Bai a clear pale or dark silhouette, and bend the otter's back toward Mo."
+    },
+    {
+     "subject": "8",
+     "severity": "medium",
+     "problem": "Streaked outlined water and fire ribbons are the best idea but feel borrowed from a famous sword anime. Early frames are chopped off square like cut noodles, the smoke is a row of identical grey blurred ovals, and the rain is hard blue spikes.",
+     "fix": "Start strokes with a wet loaded tip and ragged front, paint the smoke as brush wisps, soften the rain into ink streaks, and let the shape of the character drive the motion so it is clearly this game's."
+    },
+    {
+     "subject": "3, 2",
+     "severity": "low",
+     "problem": "Pretty but stock: round white sun, cone mountains in a row, puffy pink cloud, bendy river, same bands of cloud in both. The river has a dark even outline like a road and the houses are toy blocks.",
+     "fix": "Add one strange thing only this world would have, such as ink running in the river or cliffs formed from strokes, vary the sky, and soften the river bank."
+    }
+   ],
+   "voice": "The title picture would get me to tap, because that gold stroke across the night is actually gorgeous and I'd screenshot it. Then I'd hit the foggy map, the blank cream cards and the crane in a little hat, and I'd feel like I'd been sold a film and handed another learning app, so I'd probably be gone in a week."
+  },
+  "P2": {
+   "reviewer": "P2 Leo (8) with parent Sam",
+   "checks": {
+    "1": {
+     "F1": true,
+     "F2": true,
+     "F3": true,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "2": {
+     "F1": true,
+     "F2": true,
+     "F3": false,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": true,
+     "S5": true
+    },
+    "3": {
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "4": {
+     "F3": true,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "5": {
+     "F3": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "6": {
+     "F3": false,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "7a": {
+     "F3": false,
+     "F6": false,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "7b": {
+     "F3": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "8": {
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "9": {
+     "F3": true,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": true,
+     "S5": true
+    },
+    "10": {
+     "F1": false,
+     "F2": false,
+     "F3": true,
+     "F4": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    }
+   },
+   "scores": {
+    "beauty": 3.5,
+    "one_hand": 3,
+    "hero": 4,
+    "world": 3.5,
+    "original": 4
+   },
+   "s5_names": [],
+   "findings": [
+    {
+     "subject": "7a",
+     "severity": "high",
+     "problem": "Jing's hair is one hard dark shell with a straight cut edge, like a helmet, and the pink spike by her shoulder reads as nothing (Leo: 'is that a knife? a pepper?'). The collar is shiny like plastic.",
+     "fix": "Break the hairline into tapered locks with a few loose strands over the face; redraw the spike so it clearly is a scarf end or brush; take out the glossy streaks."
+    },
+    {
+     "subject": "2",
+     "severity": "high",
+     "problem": "Sleeping Dot is a smooth brown ball with soft airbrush shading and a clean outline, placed on a brushy painted lawn. Leo: 'it's a potato... oh, it's an otter!' Ears, paws and back legs are lost, and the body is nearly as large as the house front.",
+     "fix": "Show the spine curve, one hind leg, a tucked paw and the tail wrapping over the nose; use flat two-tone shading with brushy edges and warm firelight on the side facing the fire; make him smaller."
+    },
+    {
+     "subject": "6",
+     "severity": "high",
+     "problem": "Bai's face falls apart: a tiny mouth on a long pointed chin with white strands hanging right beside it, so it is unclear if he has a beard. In the first pose the hands sit on the pole with only a stub of arm and do not join the sleeves. In the third pose the far forearm dangles from the sleeve like a separate piece.",
+     "fix": "Decide beard or no beard and draw it as one shape; enlarge the face slightly; run each wrist into a visible sleeve opening with an overlap shadow."
+    },
+    {
+     "subject": "7b",
+     "severity": "medium",
+     "problem": "The Moon Weaver has a whole loom standing behind her head that reads as a chair back or a comb stuck in her hair, and her hair is two stiff slabs like towels. Her three expressions barely differ apart from the eyes.",
+     "fix": "Make the loom smaller and attach it clearly to the hair, with threads flowing into it; let the hair taper and drift; move brows, cheeks and head tilt more."
+    },
+    {
+     "subject": "10",
+     "severity": "medium",
+     "problem": "On the phone the painting disappears. The map is pale grey-green with flat trees and tiny figures, the board pieces are small flat sun, drop and mountain stickers, and the lesson screens are mostly empty cream paper. It looks like a tidy app, not the title picture.",
+     "fix": "Keep one strong lit painted area on every screen, even when faded; paint the tiles with the same brush edges and light; give the map a clear light direction and mist depth."
+    },
+    {
+     "subject": "3",
+     "severity": "medium",
+     "problem": "The river is thin white squiggles on flat blue inside a dark outline. Around the rocks the white strands look like squid legs or ghosts (Leo: 'there are jellyfish in there'), and the cranes seem to stand on top of the water.",
+     "fix": "Use fewer, broader strokes that follow the current and thicken at bends; wrap the foam around the upstream side of each rock; put the cranes' legs into shallows with a reflection."
+    },
+    {
+     "subject": "8",
+     "severity": "medium",
+     "problem": "Strokes begin and end with chopped-off flat ends, the small fire is a horizontal tube with a hook (Leo: 'a hot dog on fire'), and the rain is rows of stiff blue spikes with a second row standing up from the floor like grass.",
+     "fix": "Taper every stroke tip with dry bristles; let flames lift upward off the stroke; draw rain as thinner broken strokes of varied length and replace the lower row with splashes."
+    },
+    {
+     "subject": "1",
+     "severity": "medium",
+     "problem": "The light ribbon ends exactly at Bai's scraper, and Bai is pale violet against violet sky. It looks as if the light comes from him, or his foot is burning, rather than from Mo's brush. The end of Mo's cloak is a stiff open box.",
+     "fix": "Shift Bai or the ribbon so there is clear sky between them and let the ribbon leave the brush tip visibly; end the cloak in a split, tapering ink edge."
+    },
+    {
+     "subject": "9",
+     "severity": "low",
+     "problem": "The set is uneven: the mountain is covered in detailed leafy texture while the lantern woman, carp and crane are flat cutouts. The cat's face is awkward, with both eyes at odd angles on a side-on head, and the spectacles hang loose; Leo finds its stare and fangs a little scary.",
+     "fix": "Use one level of brush detail on all six; redraw the cat's head in a proper three-quarter view and soften the fangs."
+    },
+    {
+     "subject": "5",
+     "severity": "low",
+     "problem": "Dot's sitting front pose has heavy dark brows and a fixed stare, so the friend looks cross in a resting pose, and open-mouth poses show a row of sharp zigzag teeth. The ears look like a bear's.",
+     "fix": "Lift the brows and add an eye highlight in the neutral pose; show tongue with at most two small teeth; make the ears smaller and lower."
+    }
+   ],
+   "voice": "Leo: Yes, I'd press Begin because Mo draws fire in the sky and the soup fish is the best, but the sleeping otter looks like a potato and the cat is a bit scary. Sam: The title and valley would make me open it and nothing here worries me for an eight-year-old, but the plainer screens inside and the stiff faces of Jing and the Moon Weaver are a step down from what that first picture promises."
+  },
+  "P8": {
+   "reviewer": "P8 Iris",
+   "checks": {
+    "1": {
+     "F1": true,
+     "F2": true,
+     "F3": true,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": true,
+     "S5": true
+    },
+    "2": {
+     "F1": true,
+     "F2": true,
+     "F3": false,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "3": {
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": true
+    },
+    "4": {
+     "F3": true,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "5": {
+     "F3": true,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": true,
+     "S5": true
+    },
+    "6": {
+     "F3": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "7a": {
+     "F3": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "7b": {
+     "F3": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "8": {
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": true,
+     "S5": false
+    },
+    "9": {
+     "F3": false,
+     "F4": true,
+     "F6": false,
+     "F7": false,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "10": {
+     "F1": false,
+     "F2": false,
+     "F4": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    }
+   },
+   "scores": {
+    "beauty": 3.5,
+    "one_hand": 3,
+    "hero": 3.5,
+    "world": 3.5,
+    "original": 3.5
+   },
+   "s5_names": [
+    "Demon Slayer (subject 8, the striated water sweeps)"
+   ],
+   "findings": [
+    {
+     "subject": "1, 2, 4-7, 9",
+     "severity": "high",
+     "problem": "Two hands at work. Backgrounds have dragged bristle texture and soft lost edges; figures are flat vector fills with hard contours and a mechanically chewed edge. In the title and home pictures the figures get a smooth airbrushed gradient and an even cream rim on top, so Mo and Dot read as stickers laid on a painting.",
+     "fix": "Paint figures with the background's brush: break the fills with two or three visible strokes, lose some contour into shadow, shape the rim by form and light distance, and drop the smooth gradients and the automatic edge roughening."
+    },
+    {
+     "subject": "9 guardians",
+     "severity": "high",
+     "problem": "Six guardians from about four design languages: a realistic leaf-textured cliff with human eyes, a rounded cartoon woman fused to a pumpkin-like lantern, a carp in an apron, a crane in a station cap with clock and lamp. The costumed animals slide into mascot. The cat's head is a front-view mask stuck on a side-view body, and its legs are tubes.",
+     "fix": "Set one shape rule and one level of detail for all six. Simplify the cliff foliage into masses, cut props to one per guardian, and redraw the cat with the head turning in perspective and real shoulders."
+    },
+    {
+     "subject": "7a Jing, 7b Moon Weaver",
+     "severity": "high",
+     "problem": "The portraits are one stiff head each with swapped brows and mouth. Jing's hair is a helmet with grey stripes and her collar and shoulder piece are unreadable magenta slabs. The Weaver's loom headdress floats like a pasted sign, her hair hangs as rigid tubes, and her age is a few drawn creases.",
+     "fix": "Redraw each expression from neck and shoulders up: tilt, jaw, eyelids and hair all change. Give Jing loose strands and a collar that wraps; seat the loom in the Weaver's hair with weight and contact shadow."
+    },
+    {
+     "subject": "2 home",
+     "severity": "high",
+     "problem": "Dot is a smooth brown loaf: no spine, haunch or paws to read, an ear line stranded on the back, head pasted into the middle. It is as big as a room of the house and shinier than anything around it. The campfire is a crisp clip-art flame that throws almost no light on Dot, grass or stones.",
+     "fix": "Redraw the curl with a clear spine arc, shoulder, hip and tail over nose, at a smaller scale. Paint the fire in the scene's brush and let it warm the near side of Dot, the grass and the path."
+    },
+    {
+     "subject": "8 powers",
+     "severity": "medium",
+     "problem": "Big water, with its dark-edged teal bands split into parallel white striations along a martial sweep, lands close to the water techniques in Demon Slayer. Growth frames also end in a blunt saw-cut edge, the smoke is a row of identical grey airbrush ovals, and the rain is straight vector slivers with a gap mid-board.",
+     "fix": "Move water towards wet ink: pooling, bleeding edges, dry-brush breakup, fewer parallel lines. Taper or fray the leading edge, paint the smoke as curling strokes, and vary rain by weight and distance."
+    },
+    {
+     "subject": "6 Bai",
+     "severity": "medium",
+     "problem": "Great silhouette, sloppy build. The body is a cream tent with no legs or weight under it, the hands are lumpy and detached from the sleeves, and the face is a smooth young man's under an old man's stoop. Ghost arcs and glyph scraps stick out past the edge of the paper ribbon above his hat and off the pole tip, and look like errors.",
+     "fix": "Put knees and a planted foot in the robe, redraw the grips, age the eyes and cheeks. Clip the writing to the ribbon and let scraped characters flake off as legible ink dust."
+    },
+    {
+     "subject": "4 Mo",
+     "severity": "medium",
+     "problem": "Strong poses and a clear idea, but the ink cape ends as a sawn-off tube with a visible opening, so it reads as a thick pipe or rolled mat, not cloth or a brush tip. The costume is teal on teal with little value change, and the face is a stock plucky hero.",
+     "fix": "End the cape in a wet, tapering brush point that splits and drips. Separate cape from tunic by value, and give the face one asymmetry that belongs only to Mo."
+    },
+    {
+     "subject": "1 title",
+     "severity": "medium",
+     "problem": "The hottest part of the light stroke runs straight into Bai's scraper and pole tip. The tangent muddles who is making the light and flattens a far peak onto the same plane as Mo's brush. Bai is also big and sharp for someone far away.",
+     "fix": "Open clear sky between stroke and Bai, shrink him, and push him back with haze so he is a cold silhouette watching."
+    },
+    {
+     "subject": "10 screens",
+     "severity": "medium",
+     "problem": "The painting vanishes once play begins. The map is washed-out grey-green shapes, the place card covers the middle of its picture with a saw-toothed navy slab, and the board is flat sun, drop and peak icons on a checkerboard like any matching game. The home and quiz screens are cream panels.",
+     "fix": "Keep a living strip of painted world on every play screen, paint the tiles as ink on paper or stone, shrink the place card to the sky area, and hold more value contrast on the uncoloured map."
+    },
+    {
+     "subject": "3 valley",
+     "severity": "low",
+     "problem": "Pretty but generic: sugarloaf peaks in a row, one S-bend river, one pine, one hut. The river is a uniform ribbon with white worm lines looping round the rocks, and the foreground grass is a row of identical dark spikes.",
+     "fix": "Add one place-defining landmark tied to writing, group the current into fast and still water, and vary grass by clump, height and lean."
+    }
+   ],
+   "voice": "The title picture would make me open it: a kid lunging off a cliff to write a burning stroke at the night, with a sour old eraser watching, is a real image with a real idea. The guardians and the flat board would make me suspect the good painter left after the cover, so I would play on with my arms folded."
+  },
+  "P10": {
+   "reviewer": "P10",
+   "checks": {
+    "1": {
+     "F1": true,
+     "F2": true,
+     "F3": true,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": true,
+     "S5": true
+    },
+    "2": {
+     "F1": true,
+     "F2": true,
+     "F3": false,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "3": {
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "4": {
+     "F3": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "5": {
+     "F3": true,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "6": {
+     "F3": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": true,
+     "S5": true
+    },
+    "7a": {
+     "F3": false,
+     "F6": false,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "7b": {
+     "F3": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "8": {
+     "F5": true,
+     "F6": true,
+     "F7": true,
+     "S2": true,
+     "S3": false,
+     "S5": false
+    },
+    "9": {
+     "F3": false,
+     "F5": true,
+     "F6": false,
+     "F7": false,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    },
+    "10": {
+     "F1": true,
+     "F2": false,
+     "F4": false,
+     "F6": true,
+     "F7": true,
+     "S2": false,
+     "S3": false,
+     "S5": true
+    }
+   },
+   "scores": {
+    "beauty": 3.5,
+    "one_hand": 3,
+    "hero": 3.5,
+    "world": 3.5,
+    "original": 4
+   },
+   "s5_names": [
+    "8: Demon Slayer (Kimetsu no Yaiba), the water sword ribbons, mainly in the big water row"
+   ],
+   "findings": [
+    {
+     "subject": "7a",
+     "severity": "high",
+     "problem": "Jing does not look like she is from the same film. Her hair is a hard helmet with a few parallel grey stripes and a blunt lower edge, the magenta collar is a shiny blade shape sticking up beside her, and her outline is thin and sharp with tiny jagged bits at the cheek. The three moods are almost the same drawing with the eyebrows and mouth swapped.",
+     "fix": "Redraw the head three times with a different tilt and shoulder line for each mood. Break the hair into a few big locks with loose strands at the face and nape, make the collar a soft fold that wraps the neck, and use Mo's line weight and flat two-tone shading."
+    },
+    {
+     "subject": "6",
+     "severity": "high",
+     "problem": "Bai's hands are broken in the sheet's first pose. Both forearms are short stumps: the lower one ends in a rounded stub lying on top of the sleeve instead of coming out of the opening, and both fists are nearly the same shape. In the second pose the upper hand is also stuck on the front of the sleeve. This is the best design in the set, so it hurts.",
+     "fix": "Draw each sleeve opening as a dark oval with the wrist coming out of it, line the forearms up with the elbows under the cloth, and give the top hand and the bottom hand different grips."
+    },
+    {
+     "subject": "4",
+     "severity": "high",
+     "problem": "Mo's cape is a tube. In every pose the end is a cut pipe with a thick dark rim, the same width all along, and in the cheering pose it stands straight up like a chimney. It hides the nice ink-dipped idea and reads as a sock or a rolled mat.",
+     "fix": "Make it an open sheet: narrow at the shoulder, wide at the hem, with one edge folding over so we see the inside, and let the ink end split into dry-brush tatters. Give each pose its own S-curve that follows the movement."
+    },
+    {
+     "subject": "9",
+     "severity": "high",
+     "problem": "The six guardians look like six picture books. The mountain has detailed leafy texture, the lantern woman is smooth and soft, the carp cook and the crane in a cap with a pocket watch look like shop mascots, and Bai is a tall drama villain. The lantern woman's torso also just sits on a big round ball with no join.",
+     "fix": "Choose one leaf, skin and shadow treatment and repaint all six with it. Take away some props (the cap or the watch, not both), use more natural animal proportions, and show the lantern ribs growing out of her skirt folds."
+    },
+    {
+     "subject": "1",
+     "severity": "medium",
+     "problem": "The figures are a different finish from the painting behind them. Mo and Dot have clean vector edges and an even cream glow line right round the back, even on the side away from the brush, so they look like stickers on a painted sky.",
+     "fix": "Put rim light only on the edges that face the brush and the stroke, make it thicker and thinner, let shadow edges go soft and brushy, and add cool purple bounce from the clouds on the shadow side."
+    },
+    {
+     "subject": "1",
+     "severity": "medium",
+     "problem": "The fat end of the light stroke touches Bai's pole and robe, so for a second it looks like he is firing it or sweeping it up. He is also low contrast grey-purple on grey-purple, so the villain is easy to miss.",
+     "fix": "Move Bai further up and right, or bend the stroke away, so there is clear sky between them. Put a pale cloud or a moonlit edge behind his hat and back to get a clean silhouette."
+    },
+    {
+     "subject": "2",
+     "severity": "medium",
+     "problem": "Dot asleep is a smooth brown egg with a soft airbrushed gradient and a glow edge. The face is tiny and squashed into the lower corner, so at first I saw a rock or a loaf. It is also as wide as half the house.",
+     "fix": "Show the curl: a clear spine curve, the tail wrapping over the nose, one ear breaking the outline, and flat two-tone fur like the sheet. Make Dot smaller, or bring Dot forward so the scale makes sense."
+    },
+    {
+     "subject": "8",
+     "severity": "medium",
+     "problem": "The water strokes, mostly the big one, remind me of the water sword moves in Demon Slayer: a thick curved blue ribbon with dark outer lines and white streaks, with a spray at the tip. It is softer and has no foam curls, but anime fans will say it.",
+     "fix": "Push it toward real ink: wet bleeding edges, pooled dark ends, gaps of bare paper, fewer parallel lines and no dark contour round the ribbon."
+    },
+    {
+     "subject": "8",
+     "severity": "medium",
+     "problem": "The rain row breaks the nice ink flow. The drops are stiff hard-edged spikes, and when they land in frames 3 to 5 the bottom row looks like blue grass growing up. The cloud is a flat braided rope.",
+     "fix": "Use fewer, longer strokes that thin out at the end, vary angle and weight in gusts, end them in ripples and not spikes, and let the cloud bleed down in wet washes."
+    },
+    {
+     "subject": "10",
+     "severity": "medium",
+     "problem": "On the phone the painted world mostly disappears. The journey map is pale grey-green with washed-out blobs for trees and a blank stripe for a path, the board tiles are flat icon suns and drops, and several screens are cream cards over a blur. It feels like a neat study app with the title art on the front.",
+     "fix": "Keep at least a third of each screen painted, give the map strong darks in front and one patch of warm light where Mo stands, and paint the tiles with the same brush strokes as the powers."
+    }
+   ],
+   "voice": "Yes, I'd open it for the title picture, because Mo's lunge with that gold stroke is something I'd actually want to redraw, and Bai with the long hat wings is a proper drama villain. But I'd get fussy fast about the pipe cape, Jing's helmet hair and the pale map, and if the inside stays that plain I'd probably screenshot the title and not stay long."
+  }
+ }
+}

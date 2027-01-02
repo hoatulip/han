@@ -151,7 +151,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
       return;
     }
     if (was === id) return;                                 // a second tap puts it back
-    const large = big && !!p?.big, c: Cast = { id, at: null, big: large, written: 'skipped' }, what = { k: `puzzle.power${id}`, zh: { c: id } };
+    const large = big && !!p?.big, c: Cast = { id, at: null, big: large, written: 'skipped' }, what = { k: `puzzle.${large ? 'big' : 'power'}${id}`, zh: { c: large ? BIG + id : id } };
     if (s.ink < BRUSHFUL) { flash(what); return; }
     if (p?.aim === 'none') { if (castProblem(s, c)) flash(what); else setPad({ id, at: null, big: large }); return; }
     const best = bestCast(s, (x) => x.id === id && x.big === large)?.cast.at;
@@ -187,7 +187,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
     await settled(done);
     void pump();
   };
-  const inkSeen = useRef(0);
+  const inkSeen = useRef(0), painted = useRef<HTMLDivElement>(null);
   const wanted = useRef<string | null>(null);
   const pump = async () => {
     if (busy.current) return;
@@ -267,7 +267,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
       setTimeout(() => { if (alive.current) st.hush(false); go(); }, long);
       setTimeout(() => setParty((p) => (p?.done === mine ? null : p)), 700);
     };
-    const s: Stage = (stage.current = new Stage(host.current!, level.size.cols, level.size.rows, f, calm, {
+    const s: Stage = (stage.current = new Stage(host.current!, painted.current!, level.size.cols, level.size.rows, f, calm, {
       fuse: async (e) => {
         const id = e.id, discovery = isDiscovery(allLevels, level.id, id) && !recall.current.tally[id], first = !firstMade.current.has(id), voice = soundPart(id);
         firstMade.current.add(id);
@@ -432,6 +432,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
             <i class="hp-knot" aria-hidden="true" /><i class="hp-knot is-r" aria-hidden="true" />
             <div class="hp-board" ref={host} role="application" tabIndex={0} aria-label={t('puzzle.boardLabel', { r: level.size.rows, c: level.size.cols })}
               onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={letGo} onKeyDown={key} onFocus={() => { if (host.current?.matches(':focus-visible')) setCursor((c) => c ?? 0); }} onBlur={() => setCursor(null)} />
+            <div class="hp-paint" ref={painted} aria-hidden="true" />
             {cursor !== null && <i class="hp-cursor" aria-hidden="true" style={{ left: `calc(12px + ${cursor % level.size.cols} * var(--cell))`, top: `calc(12px + ${Math.floor(cursor / level.size.cols)} * var(--cell))` }} />}
             {callout && <div class="hp-callout" key={callout.n} aria-hidden="true"><b lang="zh-Hans">{callout.zh}</b><span>{t(`puzzle.${callout.k}`)}</span></div>}
           </div>

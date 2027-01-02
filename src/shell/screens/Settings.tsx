@@ -68,7 +68,7 @@ export function SettingsSheet() {
         <section><h3 class="hl-h3">{t('shell.parents')}</h3><p class="hl-body">{t('shell.parentsNote')}</p></section>
         <section><h3 class="hl-h3">{t('shell.about')}</h3><p class="hl-body">{t('shell.aboutNote')}</p>
           <details><summary>{t('shell.licences')}</summary><ul class="licences">
-            <li>Make Me a Hanzi, hanzi-writer-data: Arphic Public License</li><li>hanzi-writer: MIT</li><li>Baloo 2, Nunito: SIL Open Font License 1.1</li><li>Preact, ts-fsrs: MIT</li></ul></details></section>
+            <li>Make Me a Hanzi, hanzi-writer-data: Arphic Public License</li><li>hanzi-writer: MIT</li><li>Alegreya, Nunito: SIL Open Font License 1.1</li><li>Preact, ts-fsrs: MIT</li></ul></details></section>
       </div>
     </Sheet>
   );

@@ -7,11 +7,12 @@ Everything in `src/art` is original and drawn in code. Importing anything from `
 - Light always comes from the top left. Shade is one clean shape at the lower right. No gloss, no bevels, no sticker outlines.
 - Faces only on people, animals and the mountain who is asleep. Never on tiles or objects.
 - Healed land is saturated. Blank land is the same picture as pale paper.
-- One texture on everything, figures and world alike: a dry-brush edge where light turns to shade. Flat colour elsewhere. No grain.
+- Backgrounds are painted stroke by stroke (`tools/art/paint/brushwork.mjs`): the drawing is a sketch, a wide brush lays it in, smaller ones return only where there is more to say. Edges are hard at the `focus` of a scene, soft on turning forms and lost in mist. Figures stay flat and crisp in front.
+- On figures, a shadow edge is a long clean fold that breaks into dry brush only here and there. No grain.
 - Whatever glows lights the picture. `lit()` gives a figure the cast and rim of its place. Shadows start under the soles, grass overlaps them.
 - Fire, water, light and ink are one thing: `stroke()` in `kit.mjs`. It lands heavy, lifts, splits into bristles and flicks off drops. `fire`, `falls` and `current` in `land.mjs` are built on it, and `src/art/power.ts` is the same stroke moving.
 - Each pose is its own drawing with its own head. Never one head on many bodies.
-- Silhouettes that belong to one person: Mo has one sleeve far too long, soaked in ink, hanging to a point like a wet brush, and one ink streak on the near cheekbone. Bai has the long hat wings and a scraper that is Mo's brush with a blade for bristles. Dot has ink-wet paws that leave dots.
+- Silhouettes that belong to one person: Mo has one water sleeve far too long, cut square and soaked in ink, and one ink streak on the near cheekbone. The sleeve is cloth, never a tail or a pointed tip. Bai has the long hat wings and a scraper that is Mo's brush with an old plasterer's knife for bristles; the strips he peels carry fading words. Dot has ink-wet paws and the dot stroke on the brow. Jing has one plum accent: a collar that stands up like a blade on one side, and a brush through the topknot. The Moon Weaver's own white hair is the warp on a small loom with a crescent beam.
 
 ## Pictures
 | Component | Use |
@@ -25,7 +26,7 @@ Everything in `src/art` is original and drawn in code. Importing anything from `
 | `Scene({world, dim, faded})` | Fills its parent. `dim` darkens a little, so text on it stays cream |
 | `PowerFx({id, big, cells, cell, onEnd})` | A cast painted over the board, 620 or 700 ms. Put it beside the board in a box of the same size with visible overflow: paint spills up to 2 cells. `onEnd` is called once. Reduced motion shows one still for 420 ms |
 | `MapArt({world})`, `Landmark({kind, state, world})` | The land with its road, 800 x 1320 units as in `src/shell/levels.ts`; places beside it |
-| `TileArt({id, size})`, `tileColor(id)` | Matte charms |
+| `TileArt({id, size})`, `tileColor(id)` | A flat painted stone, seal, leaf or paper cut with the character on it. Outline and pigment per id in `looks` (`src/art/tiles.ts`) |
 | `Icon({name, size})` | One ink, takes the text colour |
 | `Spirit`, `Evolution` | Thin wrappers over `Card` from the cards lane |
 Pictures are decorative (`alt=""`): whoever places one supplies the words. Size 0 fills the parent.
@@ -50,13 +51,13 @@ Put `class="hl"` on the app root, and `data-world="w1"` (to `w6`) on a screen to
 | Feedback | `--good --good-bg --bad --bad-bg --hint --hint-bg` |
 | World tint | `--accent`, `--accent-d` (carries cream text), `--accent-soft` |
 | Tones | `--tone-1` to `--tone-4`, `--tone-0`; always with the tone mark or a contour as well |
-| Radii | `--r-sm 10`, `--r-md 16`, `--r-lg 24`, `--r-xl 32`, `--r-pill` |
+| Radii | `--r-sm`, `--r-md`, `--r-lg`, `--r-xl`: 4 to 11 px and uneven, like cut paper. No pills |
 | Spacing | `--sp-1 4`, `2 8`, `3 12`, `4 16`, `5 24`, `6 32` |
 | Shadow | `--sh-1`, `--sh-2`, `--sh-3` |
 | Motion | `--ease-pop`, `--ease-soft`, `--t-fast`, `--t-mid`, `--t-slow` |
-| Type | `--font-display` (Baloo 2), `--font-body` (Nunito), `--font-pinyin`, `--font-hanzi`; `--fs-xs` to `--fs-3xl` |
+| Type | `--font-display` (Alegreya), `--font-body` (Nunito), `--font-pinyin`, `--font-hanzi`; `--fs-xs` to `--fs-3xl` |
 
-**Pinyin must use `--font-pinyin` or `.hl-pinyin`.** Nunito has no ǐ or ǒ and Baloo 2 misplaces the macron in ā and ī, so both
+**Pinyin must use `--font-pinyin` or `.hl-pinyin`.** Nunito has no ǐ or ǒ and the display face is not made for tone marks, so both
 look broken. The device font has all of them.
 
 ## Classes
@@ -65,14 +66,23 @@ look broken. The device font has all of them.
 | `.hl-title .hl-h1 .hl-h2 .hl-h3 .hl-body .hl-small .hl-label` | type scale |
 | `.hl-hanzi`, `.hl-pinyin[data-tone]` | characters, pinyin |
 | `.hl-onscene` | add to display text that sits directly on a painting |
-| `.hl-btn` + `is-primary is-sun is-accent is-good is-bad is-quiet is-wide is-small is-round` | buttons (48 px and up; small is 44) |
+| `.hl-btn` + `is-primary is-sun is-accent is-good is-bad is-quiet is-wide is-small is-round` | flat brush-cut shapes (48 px and up; small is 44). Pressed is darker and shifted; no lip, no shadow under it |
 | `.hl-option` + `is-picked is-good is-bad is-used` | answers and word tiles; add an icon or text as well as the colour |
 | `.hl-card` + `is-flat is-good is-bad is-hint`, `.hl-sheet`, `.hl-veil` | paper card, bottom sheet, translucent panel over a scene |
 | `.hl-chip` + `is-accent is-night` | counters and labels |
-| `.hl-progress > i` (+ `is-sun`) | progress; set the width of `i` |
+| `.hl-progress > i` (+ `is-sun`) | ink rising in an inkstone; set the width of `i` |
+| `.hl-desk` | the flat rock that paper lies on |
+| `.hl-inkwash` | dark wash of ink under light text on a painting |
 | `.hl-node` + `is-now is-locked is-boss` | map stepping stones |
 | `.hl-stars[data-n]` | three star icons, n of them lit |
 | `.hl-pop .hl-rise .hl-wiggle` | entrance and "not quite" motion; switched off by reduced motion |
+
+## Pieces and surfaces
+- Eight pigments only (`pigments` in `tiles.ts`). Two brush tones, an uneven edge, no gradient, no rim, no mark beside the character.
+- Within a board every two pieces differ in hue, value and outline. `tests/unit/art/pieces.test.ts` checks the real boards at 48 px in normal, red-blind and green-blind sight. A new id needs a line in `looks`; a new board may need another pigment.
+- Paper, slips, wood, rock, ink wash and brush-cut outlines are drawn by `tools/art/surfaces.mjs` into `src/art/generated/surfaces.css`. Change the script, run it, never edit the result.
+- They are used with `border-image: var(--paint-paper) 24 fill / 26px`. A filled border image covers the background of its own element, so put lines and marks in `::before`.
+- A hint is a slip of yellow paper with a red margin line, never a speech bubble, and never lies on the board.
 
 ## Seeing the work
 `node tools/art/shoot.mjs out.png "sheet=ui"` photographs a contact sheet from `tools/art/gallery.tsx`.

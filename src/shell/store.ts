@@ -189,6 +189,11 @@ export function recordResult(r: LevelResult, kind: 'level' | 'practice' | 'recal
   return { newSpirits, bestStars: r.stars > (old?.stars ?? 0), firstPass: r.passed && !old?.passed };
 }
 
+/** A level was left halfway. What was answered still counts for recall. The level is not played, nothing is met, the day is not marked. */
+export function recordLeft(soFar: ReviewEvent[] | undefined, now = Date.now()): void {
+  if (Array.isArray(soFar) && soFar.length) update((s) => ({ cards: applyAll(s, soFar, now).cards }));
+}
+
 /** A board was lost and the player may try again on the spot. Counted at once, so closing the page cannot undo it. */
 export const recordLoss = (id: string) => update((s) => {
   const old = s.levels[id] ?? { stars: 0 as const, passed: false, best: 0, plays: 0 };

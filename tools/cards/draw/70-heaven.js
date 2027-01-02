@@ -5,10 +5,12 @@
   const map = (ps, f) => ps.map((p) => p.map(f));
   /** light that breaks on water: short level strokes, never a pillar */
   const glitter = (K, x, y0, y1, w0, w1, cols, n, seed, a = 0.8) => { const r = rng(seed); for (let k = 0; k < n; k++) { const t = r() ** 0.8, y = y0 + (y1 - y0) * t, w = w0 + (w1 - w0) * t, X = x + (r() + r() - 1) * w, l = (12 + 34 * r()) * (0.4 + t), h = 1.4 + 3.2 * t; K.fill(`M${X - l},${y} Q${X - l * 0.2},${y - h * 1.5} ${X + l * 0.3},${y - h * 0.6} Q${X + l * 0.7},${y - h * 0.3} ${X + l},${y} Q${X},${y + h * 1.7} ${X - l},${y}Z`, cols[Math.floor(r() * cols.length)], { a, r: 0 }); } };
-  const RIM = squircle(506, 514, 272, 372, 3.15), FACE = squircle(508, 489, 157, 248, 2.7);
+  // a sun that still has its strokes: the head of 1 and the start of 2 meet at a notch, 2 turns a shoulder, and both feet stand below 4
+  const RIM = [window.Brush.catmull([[238, 236], [256, 196], [296, 184], [334, 204], [356, 218], [440, 200], [540, 172], [634, 146], [704, 166], [764, 216], [760, 290], [774, 420], [778, 560], [772, 700], [764, 800], [738, 872], [694, 896], [654, 874], [620, 826], [560, 806], [460, 814], [374, 822], [344, 840], [306, 868], [264, 838], [238, 760], [226, 640], [222, 500], [228, 360], [238, 236]], 6)];
+  const FACE = [window.Brush.catmull([[368, 320], [392, 282], [480, 262], [580, 240], [634, 252], [654, 312], [660, 460], [656, 620], [638, 700], [590, 720], [480, 742], [400, 752], [368, 716], [360, 620], [359, 460], [368, 320]], 6)];
   const BAND = 'M322,498 C338,480 352,486 366,474 C384,462 400,472 418,462 C440,446 466,458 486,446 C510,432 536,440 552,446 C574,444 600,456 614,466 C604,482 584,488 566,490 C540,500 516,496 492,504 C462,514 440,508 414,518 C386,526 350,524 332,516 C322,512 318,504 322,498 Z';
 
-  const sun = (K, f = ID, k = 1, reach = () => 1, HOLE = FACE, lift = 0) => {
+  const sun = (K, f = ID, k = 1, reach = () => 1, HOLE = FACE, lift = 0, bar = 1) => {
     const C = f([507, 516]);
     // the burning face, deep enough that the rim stays the brightest thing
     K.on(K.fl, () => {
@@ -27,7 +29,7 @@
     const glow = ramp([0, '#ffd362'], [0.3, '#ffda6e'], [0.55, '#ffe180'], [0.8, '#ffeaa4'], [1, '#fff8d4']);
     K.on(K.fig, () => {
       K.form(() => K.stamp(m), (c) => { c.fillStyle = css('#ffdf80'); c.fillRect(-100, -100, 1300, 1300); K.dabs({ box: [...f([220, 130]), ...f([800, 920])], n: Math.round(3400 * k), len: 90 * k, w: 9 * k + 1, dir: (x, y) => { const q = [(x - C[0]) / 260, (y - C[1]) / 372]; return Math.atan2(q[1], q[0]) + 1.57 + 0.3 * fbm(x / 60, y / 60, 3); }, col: (x, y) => { const q = R(x, y); return q.d ? glow(clamp(0.14 + 0.5 * clamp(q.d / (46 * k)) + 0.75 * fbm(x / (60 * k), y / (60 * k), 5))) : null; }, a: 0.5, dry: 0.2, seed: 4 }); });
-      K.form(() => K.fill(fit(BAND, ([x, y]) => f([x, y - lift])), '#000', { r: 2 }), (p) => { p.fillStyle = css('#ffedb4'); p.fillRect(-100, -100, 1300, 1300); K.dabs({ box: [...f([310, 420]), ...f([620, 540])], n: Math.round(260 * k), len: 70 * k, w: 6 * k, dir: () => -0.14, col: (x, y) => { const v = (y - f([0, 500 - ((x - C[0]) / k) * 0.12 - lift])[1]) / (30 * k); return v > 0.3 ? '#ffd27c' : '#fffbe8'; }, a: 0.6, seed: 8 }); });
+      K.form(() => K.fill(fit(BAND, ([x, y]) => f([330 + (x - 330) * bar, y - lift])), '#000', { r: 2 }), (p) => { p.fillStyle = css('#ffedb4'); p.fillRect(-100, -100, 1300, 1300); K.dabs({ box: [...f([310, 420]), ...f([620, 540])], n: Math.round(260 * k), len: 70 * k, w: 6 * k, dir: () => -0.14, col: (x, y) => { const v = (y - f([0, 500 - ((x - C[0]) / k) * 0.12 - lift])[1]) / (30 * k); return v > 0.3 ? '#ffd27c' : '#fffbe8'; }, a: 0.6, seed: 8 }); });
     });
   };
 
@@ -79,7 +81,7 @@
     K.on(K.bg, () => { const c = K.c, g = c.createLinearGradient(-60, 0, 620, 160); [['#7a3a50', 0.95, 0], ['#6d3c5c', 0.8, 0.35], ['#46406f', 0.35, 0.7], ['#2c3f78', 0, 1]].forEach(([q, a, o]) => g.addColorStop(o, css(q, a))); c.fillStyle = g; c.fillRect(-100, -100, 1300, 1300); stars(K, 9, 46, 480, 1090, 700); K.glow(290, 440, 420, '#c9583a', 0.5); K.glow(820, 480, 460, '#5b70ba', 0.45); });
     await K.svg(K.bg, L.paint(L.cumulus(70, 965, 460, 190, 12, ['#57406f', '#8e4f76', '#cf7670', '#f9bd8c'], { n: 30, size: 1.1 }) + L.cumulus(1010, 965, 420, 180, 31, ['#2f3f7c', '#4a5b9a', '#7c8cc4', '#c6d2f0'], { n: 30, size: 1.1 }) + L.cumulus(520, 968, 300, 50, 17, ['#4a4580', '#6f5f94', '#b98aa4', '#f3cfae'], { n: 18, size: 1.5 })) + `<linearGradient id="sea" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7d4560"/><stop offset=".42" stop-color="#4f4674"/><stop offset="1" stop-color="#1f2f68"/></linearGradient><rect x="-80" y="956" width="1240" height="160" fill="url(#sea)"/>`);
     K.on(K.bg, () => { glitter(K, 360, 966, 1088, 130, 300, ['#ffd48a', '#f6a25e', '#ffe9b8'], 90, 5, 0.85); glitter(K, 720, 966, 1088, 120, 260, ['#dfe6f8', '#aebde8', '#fbf1cc'], 90, 9, 0.8); K.glow(545, 1010, 190, '#ffeccb', 0.45); });
-    sun(K, fs, 0.63, (a) => (Math.cos(a) > 0.15 ? 0.3 : 0.9), squircle(500, 484, 150, 222, 2.9), -16); moon(K, [4, 5, 6, 7], fm, 0.9);
+    sun(K, fs, 0.63, (a) => (Math.cos(a) > 0.15 ? 0.3 : 0.9), FACE.map((p) => p.map(([x, y]) => [360 + (x - 360) * 0.88, 252 + (y - 252) * 0.93])), -12, 0.88); moon(K, [4, 5, 6, 7], fm, 0.9);
     // the two lights meet on one small boat
     await K.svg(K.bg, A.form('492,1030 520,1040 570,1040 604,1026 590,1052 510,1054', '#5a3029', { dark: '#341c2a', sh: [-3, -6], ln: 0 }) + A.line('548,1034 550,972', '#3a2030', 4) + A.form('554,972 596,1018 554,1022', '#fff3d4', { dark: '#c8cdea', sh: [-8, 0], ln: 0 }) + A.form('546,980 516,1020 546,1022', '#ffd9a0', { dark: '#f0a86a', sh: [-4, 0], ln: 0 }) + A.shape('520,1026 522,1010 532,1010 536,1028', '#c23f2e') + A.shape('522,1008 522,998 532,998 533,1008', '#2b2a3a'));
   };

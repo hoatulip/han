@@ -1,7 +1,7 @@
 // npx tsx src/learn/tools/grade-report.ts : false reject and false accept rates of the stroke grader over every character.
 import raw from '../strokes/data.json';
-import { gradeStroke, pathLength, resample, type Pt } from '../strokes/grader';
-import { draw, FINGER, junk, reversed, rng, withoutHook, WOBBLY } from './synth';
+import { frameOf, gradeStroke, pathLength, resample, type Pt } from '../strokes/grader';
+import { draw, FINGER, junk, reversed, rng, sideToSide, withoutHook, WOBBLY } from './synth';
 const data = raw as unknown as Record<string, { m: Pt[][] }>;
 const verbose = process.argv.includes('-v');
 export function report(repeats = 20, seed = 1) {
@@ -25,6 +25,15 @@ export function report(repeats = 20, seed = 1) {
       const nh = withoutHook(m); if (nh) { x = g(draw(nh, FINGER, r)); count('good: hook left out', !x.ok, x.reason + (x.missedHook ? '+hook' : ''), c + (i + 1)); }
       for (const l of [1, 1.3]) { x = g(draw(reversed(m), FINGER, r), l); count('bad: reversed' + (l > 1 ? ', memory' : ''), x.ok, x.reason, c + (i + 1)); }
       for (const [name, f] of Object.entries(junk)) { x = g(f(m, r), 1.3); count('bad: ' + name, x.ok, x.reason, c + (i + 1)); }
+    }
+    // Inner horizontals of a box, written from side to side, and clearly through the side.
+    const f = frameOf(d.m, i);
+    if (f) for (let k = 0; k < repeats; k++) for (const [l, hand] of [[1, 'guided'], [1.3, 'memory']] as const) {
+      const say = (name: string, line: Pt[], bad: boolean, h = FINGER) => { const x = g(draw(line, h, r), l); count(`${name}, ${hand}`, x.ok === bad, x.reason, c + (i + 1)); };
+      say('box good: side to side', sideToSide(m, f), false); say('box good: to far side', sideToSide(m, f, 0, 1), false); say('box good: wobbly side to side', sideToSide(m, f), false, WOBBLY);
+      say('box bad: through, by 180', sideToSide(m, f, 180), true); say('box bad: through, by 250', sideToSide(m, f, 250), true);
+      const x = g(draw(reversed(sideToSide(m, f)), FINGER, r), l); count(`box bad: reversed, ${hand}`, x.ok, x.reason, c + (i + 1));
+      for (let j = 0; j < d.m.length; j++) { const q = frameOf(d.m, j); if (j !== i && q) { const y = g(draw(sideToSide(d.m[j], q), FINGER, r), l); count(`box bad: another inner stroke, ${hand}`, y.ok, y.reason, `${c}${i + 1}<${j + 1}`); } }
     }
     // Every other stroke of the same character, drawn where the expected one belongs in the order.
     for (const l of [1, 1.3]) d.m.forEach((other, j) => { if (j !== i) for (let k = 0; k < 3; k++) {
