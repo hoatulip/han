@@ -119,11 +119,18 @@
     }
     /** paint an SVG string from the art lane's kit (glyph coordinates) onto a layer */
     async svg(layer, body, { a = 1 } = {}) { const im = new Image(), [x, y, s] = VIEW; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${this.px}" height="${this.px}" viewBox="${x} ${y} ${s} ${s}">${window.Art.defs}${body}</svg>`); await im.decode(); layer.save(); layer.setTransform(1, 0, 0, 1, 0, 0); layer.globalAlpha = a; layer.drawImage(im, 0, 0, this.px, this.px); layer.restore(); }
+    /** The art lane's brush pass: the SVG is only the sketch, it is laid in stroke by stroke. fig: a figure on nothing, its edge is kept. focus: [[x, y, r, a]] in glyph units. */
+    async brush(layer, body, { fig = 0, focus = [], a = 1, soft = 0, ...o } = {}) {
+      const t = this.canvas(), A = window.Art, u = this.px / 1000; await this.svg(t, body); const im = new Image();
+      im.src = await A.brushwork(t.canvas.toDataURL(), { w: this.px, h: this.px, ...(fig ? A.figure(u * fig, { tint: null }) : { sizes: [30, 15, 8, 4.5, 2.6].map((v) => v * u) }), ...o, focus: focus.map(([x, y, r, q]) => [(x - VIEW[0]) * this.k, (y - VIEW[1]) * this.k, r * this.k, q]) });
+      await im.decode(); layer.save(); layer.setTransform(1, 0, 0, 1, 0, 0); layer.globalAlpha = a; if (soft) layer.filter = `blur(${soft * this.k}px)`; layer.drawImage(im, 0, 0); layer.restore();
+    }
     /** full-card sky: [offset, colour] stops from top to bottom */
     sky(stops) { const c = this.bg, [x, y, s] = VIEW; this.on(c, () => { c.fillStyle = this.grad(0, y, 0, y + s, ...stops); c.fillRect(x - 5, y - 5, s + 10, s + 10); }); }
     /** paper tooth and pigment settling over the finished card */
     finish(c, a = 1) { const im = c.getImageData(0, 0, this.px, this.px), d = im.data, k = this.px / 384; for (let y = 0; y < this.px; y++) for (let x = 0; x < this.px; x++) { const o = (y * this.px + x) * 4; if (!d[o + 3]) continue; const v = (noise(x / (1.5 * k), y / (1.5 * k), 5) * 3.2 + noise(x / (7 * k), y / (5 * k), 9) * 2.6 + noise(x / (46 * k), y / (34 * k), 11) * 3) * a; d[o] += v; d[o + 1] += v; d[o + 2] += v * 0.9; } c.putImageData(im, 0, 0); }
   }
   window.Brush = { Kit, VIEW, rng, noise, fbm, lerp, clamp, mix, ramp, css, lab, poly, line, rough, resample, catmull };
-  window.Draw = {};
+  window.Draw = {}; window.Views = {}; // a card may be seen from further away or closer: [x, y, size]
+  const V0 = [...VIEW]; window.setView = (c) => { (window.Views[c] || V0).forEach((v, i) => { VIEW[i] = v; }); };
 })();
