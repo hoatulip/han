@@ -2,12 +2,18 @@
 // then goes back with smaller ones where there is something to say. Large forms stay loose and their pigment varies,
 // edges turn soft or get lost where values are close, and only the places named in `focus` are finished with a fine brush.
 // Runs inside the page (canvas), so the function must not use anything from outside.
+/** o.cut: the image is a figure on nothing. Its colours are bled outward first, so that strokes at the edge are clean, and the original edge is cut again at the end.
+ *  o.tint: [from the sky, from the ground, how much] soft colour caught from its place. A fourth number in `focus` is how much of the fine drawing is kept there. */
 /** image: data URL. o: { w, h, seed, sizes, focus: [[x, y, r], ...], keep, vary, flat: angle of strokes where nothing else decides } */
 export async function brushwork(image, o) {
   const { w, h } = o, im = new Image(); im.src = image; await im.decode();
   let a = (o.seed ?? 1) >>> 0; const r = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const cv = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; }, [out, O] = cv(); O.drawImage(im, 0, 0, w, h);
-  const blurred = s => { const [, c] = cv(); c.filter = `blur(${s}px)`; c.drawImage(im, -2 * s, -2 * s, w + 4 * s, h + 4 * s); return c.getImageData(0, 0, w, h).data; };
+  const cv = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; }, [out, O] = cv(), [src, Q] = cv();
+  if (o.cut) { const [t1, A] = cv(); for (const b of [2, 5, 11, 24, 50]) { A.clearRect(0, 0, w, h); A.filter = `blur(${b}px)`; A.drawImage(im, 0, 0, w, h); A.filter = 'none'; for (let i = 0; i < 5; i++) A.drawImage(t1, 0, 0); Q.globalCompositeOperation = 'destination-over'; Q.drawImage(t1, 0, 0); } Q.fillStyle = '#6f7f86'; Q.fillRect(0, 0, w, h); Q.globalCompositeOperation = 'source-over'; }
+  Q.drawImage(im, 0, 0, w, h);
+  if (o.tint) { const [a0, b0, k] = o.tint, q = Q.createLinearGradient(w * .2, 0, w * .5, h); q.addColorStop(0, a0); q.addColorStop(.45, '#808080'); q.addColorStop(1, b0); Q.globalCompositeOperation = 'soft-light'; Q.globalAlpha = k; Q.fillStyle = q; Q.fillRect(0, 0, w, h); Q.globalAlpha = 1; Q.globalCompositeOperation = 'source-over'; }
+  O.drawImage(src, 0, 0);
+  const blurred = s => { const [, c] = cv(); c.filter = `blur(${s}px)`; c.drawImage(src, -2 * s, -2 * s, w + 4 * s, h + 4 * s); return c.getImageData(0, 0, w, h).data; };
   // which way the forms run: smoothed structure tensor on a coarse grid
   const G = 6, gw = Math.ceil(w / G), gh = Math.ceil(h / G), B = blurred(4), lum = (D, x, y) => { const i = (Math.min(h - 1, Math.max(0, y)) * w + Math.min(w - 1, Math.max(0, x))) * 4; return .3 * D[i] + .59 * D[i + 1] + .11 * D[i + 2]; };
   let T = [0, 1, 2].map(() => new Float32Array(gw * gh)); for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { const x = i * G, y = j * G, gx = lum(B, x + 4, y) - lum(B, x - 4, y), gy = lum(B, x, y + 4) - lum(B, x, y - 4), k = j * gw + i; T[0][k] = gx * gx; T[1][k] = gy * gy; T[2][k] = gx * gy; }
@@ -35,13 +41,24 @@ export async function brushwork(image, o) {
     }
   }
   // the finest drawing comes back only at the focus, a breath of it elsewhere
-  const [kc, K] = cv(); K.drawImage(im, 0, 0, w, h); K.globalCompositeOperation = 'destination-in'; const [mc, M] = cv(); M.fillStyle = `rgba(0,0,0,${o.keep ?? .16})`; M.fillRect(0, 0, w, h); for (const [x, y, q] of o.focus ?? []) { const g = M.createRadialGradient(x, y, 0, x, y, q); g.addColorStop(0, 'rgba(0,0,0,.62)'); g.addColorStop(.5, 'rgba(0,0,0,.4)'); g.addColorStop(1, 'rgba(0,0,0,0)'); M.fillStyle = g; M.fillRect(0, 0, w, h); } K.drawImage(mc, 0, 0); O.drawImage(kc, 0, 0);
+  const [kc, K] = cv(); K.drawImage(src, 0, 0); K.globalCompositeOperation = 'destination-in'; const [mc, M] = cv(); M.fillStyle = `rgba(0,0,0,${o.keep ?? .16})`; M.fillRect(0, 0, w, h); for (const [x, y, q, a = .62] of o.focus ?? []) { const g = M.createRadialGradient(x, y, 0, x, y, q); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.6, `rgba(0,0,0,${a * .75})`); g.addColorStop(1, 'rgba(0,0,0,0)'); M.fillStyle = g; M.fillRect(0, 0, w, h); } K.drawImage(mc, 0, 0); O.drawImage(kc, 0, 0);
+  if (o.cut) { O.globalCompositeOperation = 'destination-in'; O.drawImage(im, 0, 0, w, h); }
   return out.toDataURL('image/png');
+}
+/** How figures are painted: two or three strokes to a fill, faces kept fine. k: pixels per page unit. Anything marked data-face in the drawing is a place to finish. */
+export const figure = (k = 1, o = {}) => ({ cut: 1, sizes: [15, 8, 4.4, 2.4].map(v => v * k), vary: 1.7, keep: .2, flat: 62, seed: 5, tint: ['#a9c4e0', '#7f9a52', .5], ...o });
+const faces = p => p.evaluate(() => [...document.querySelectorAll('[data-face]')].map(e => { const b = e.getBoundingClientRect(), g = +e.dataset.face || 1; return [b.x + b.width / 2, b.y + b.height / 2, Math.min(b.width, b.height) * .62 * g, .86]; }));
+/** One figure on a transparent ground: html is what the page shows. */
+export async function paintFigure(p, html, w, h, o) {
+  await p.setViewportSize({ width: w, height: h }); await p.setContent(html); const focus = await faces(p), png = 'data:image/png;base64,' + (await p.screenshot({ omitBackground: true })).toString('base64');
+  return p.evaluate(`(${brushwork})(${JSON.stringify(png)}, ${JSON.stringify({ w, h, ...o, focus: [...focus, ...(o.focus ?? [])] })})`);
 }
 /** Renders layers on an open browser page and returns one PNG data URL. layers: [{ svg, paint?: options }], drawn in order. */
 export async function paintLayers(p, layers, W, H) {
   await p.setViewportSize({ width: W, height: H }); let under = '';
   const snap = async (body, clear) => { await p.setContent(`<body style="margin:0;background:transparent;overflow:hidden">${body}</body>`); await p.evaluate(() => Promise.all([...document.images].map(i => i.decode()))); return 'data:image/png;base64,' + (await p.screenshot({ omitBackground: clear })).toString('base64'); };
-  for (const l of layers) { const img = under ? `<img src="${under}" style="position:absolute;left:0;top:0;width:${W}px;height:${H}px">` : '', s = `<div style="position:absolute;left:0;top:0">${l.svg.replace('<svg ', '<svg style="display:block" ')}</div>`; under = await snap(img + s, false); if (l.paint) under = await p.evaluate(`(${brushwork})(${JSON.stringify(under)}, ${JSON.stringify({ w: W, h: H, ...l.paint })})`); }
+  for (const l of layers) {
+    if (l.paint?.cut) { const cut = await paintFigure(p, `<body style="margin:0;background:transparent;overflow:hidden">${l.svg.replace('<svg ', '<svg style="display:block" ')}</body>`, W, H, l.paint); under = await snap(`<img src="${under}" style="position:absolute;left:0;top:0"><img src="${cut}" style="position:absolute;left:0;top:0">`, false); continue; }
+    const img = under ? `<img src="${under}" style="position:absolute;left:0;top:0;width:${W}px;height:${H}px">` : '', s = `<div style="position:absolute;left:0;top:0">${l.svg.replace('<svg ', '<svg style="display:block" ')}</div>`; under = await snap(img + s, false); if (l.paint) under = await p.evaluate(`(${brushwork})(${JSON.stringify(under)}, ${JSON.stringify({ w: W, h: H, ...l.paint })})`); }
   return under;
 }
