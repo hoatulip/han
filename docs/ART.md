@@ -7,11 +7,12 @@ Everything in `src/art` is original and drawn in code. Importing anything from `
 - Light always comes from the top left. Shade is one clean shape at the lower right. No gloss, no bevels, no sticker outlines.
 - Faces only on people, animals and the mountain who is asleep. Never on tiles or objects.
 - Healed land is saturated. Blank land is the same picture as pale paper.
-- One texture on everything, figures and world alike: a dry-brush edge where light turns to shade. Flat colour elsewhere. No grain.
+- Backgrounds are painted stroke by stroke (`tools/art/paint/brushwork.mjs`): the drawing is a sketch, a wide brush lays it in, smaller ones return only where there is more to say. Edges are hard at the `focus` of a scene, soft on turning forms and lost in mist. Figures stay flat and crisp in front.
+- On figures, a shadow edge is a long clean fold that breaks into dry brush only here and there. No grain.
 - Whatever glows lights the picture. `lit()` gives a figure the cast and rim of its place. Shadows start under the soles, grass overlaps them.
 - Fire, water, light and ink are one thing: `stroke()` in `kit.mjs`. It lands heavy, lifts, splits into bristles and flicks off drops. `fire`, `falls` and `current` in `land.mjs` are built on it, and `src/art/power.ts` is the same stroke moving.
 - Each pose is its own drawing with its own head. Never one head on many bodies.
-- Silhouettes that belong to one person: Mo has one sleeve far too long, soaked in ink, hanging to a point like a wet brush, and one ink streak on the near cheekbone. Bai has the long hat wings and a scraper that is Mo's brush with a blade for bristles. Dot has ink-wet paws that leave dots.
+- Silhouettes that belong to one person: Mo has one water sleeve far too long, cut square and soaked in ink, and one ink streak on the near cheekbone. The sleeve is cloth, never a tail or a pointed tip. Bai has the long hat wings and a scraper that is Mo's brush with an old plasterer's knife for bristles; the strips he peels carry fading words. Dot has ink-wet paws and the dot stroke on the brow. Jing has one plum accent: a collar that stands up like a blade on one side, and a brush through the topknot. The Moon Weaver's own white hair is the warp on a small loom with a crescent beam.
 
 ## Pictures
 | Component | Use |
