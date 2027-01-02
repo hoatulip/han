@@ -7,11 +7,11 @@
   build.py recheck                                       measure the shipped files again, without the text to speech model
 
 Content is read from src/content/data. A clip ships only when it passes. See tools/audio/README.md."""
-import glob, hashlib, json, os, re, subprocess, sys, tempfile, numpy as np, soundfile as sf
+import glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile, numpy as np, soundfile as sf
 import dsp, engine as e, zh
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')); OUT = f'{REPO}/src/audio/voice'; QA = f'{REPO}/docs/audio/voice-qa.json'
-WORK = os.environ.get('HANLING_VOICE_WORK', f'{e.ROOT}/work'); SR = e.SR; LOUD = -19.0
+WORK = os.environ.get('HANLING_VOICE_WORK', f'{e.ROOT}/work'); STAGE = f'{WORK}/clips'; SR = e.SR; LOUD = -19.0
 F, M = (10, 4, 20, 8), (98, 62, 101, 60)  # first is the main voice, the rest step in when it cannot pass
 RECIPE = 1  # raise to remake everything
 
@@ -108,7 +108,7 @@ def attempts(it, role):
         t = it['syls'][0][2]; cars = {0: ['after', 'listen', 'mid'], 3: ['listen', 'mid', 'again']}.get(t, ['mid', 'xie', 'listen'])
         yield from ((V[0], c, s) for c in cars for s in (0.85, 0.75)); yield from ((v, c, 0.85) for v in V[1:] for c in cars)
     elif k == 'word': yield from ((V[0], w, s) for w, s in (('alone', 0.9), ('alone', 0.8), ('mid', 0.85), ('xie', 0.85), ('mid', 0.75))); yield from ((v, w, 0.85) for v in V[1:] for w in ('alone', 'mid'))
-    else: yield from ((v, 'alone', s) for v in V for s in (0.95, 0.88))
+    else: yield from ((v, 'alone', s) for v in V for s in (0.95, 0.88)); yield from ((v, c, 0.9) for v in V[:2] for c in ('listen', 'read', 'again'))  # an opening word can start too high when nothing comes before it
 
 
 def speak(it, sid, how, speed):
@@ -121,12 +121,12 @@ def code(it, role): return hashlib.sha1(json.dumps([RECIPE, role, it['kind'], it
 
 
 def make(shard, only, force):
-    i0, n = shard; os.makedirs(WORK, exist_ok=True); done = load(); log = open(f'{WORK}/part-{i0}.jsonl', 'a')
+    i0, n = shard; os.makedirs(STAGE, exist_ok=True); done = load(); log = open(f'{WORK}/part-{i0}.jsonl', 'a')
     for i, (key, it) in enumerate(items().items()):
         if i % n != i0 or (only and not set(only) & set(it['ids'])): continue
         for role in 'fm':
             h = code(it, role); old = done.get(f'{key}-{role}')
-            if old and old['code'] == h and not force and (not old['pass'] or os.path.exists(f'{OUT}/{key}-{role}.mp3')): continue
+            if old and old['code'] == h and not force and (not old['pass'] or any(os.path.exists(f'{d}/{key}-{role}.mp3') for d in (STAGE, OUT))): continue
             best = None; tried = []
             for sid, how, speed in attempts(it, role):
                 y = speak(it, sid, how, speed)
@@ -134,9 +134,8 @@ def make(shard, only, force):
                 mp3, z = finish(y); r = measure(z, it, sid); r.update(voice=sid, how=how, speed=speed, bytes=len(mp3)); tried.append(f"{sid}/{how}/{speed}: {r['heard']}")
                 if best is None or r['score'] > best[0]['score'] or r['pass']: best = (r, mp3)
                 if r['pass']: break
-            r, mp3 = best or (dict(**{'pass': False}), b''); path = f'{OUT}/{key}-{role}.mp3'
-            if r['pass']: open(path, 'wb').write(mp3)
-            elif os.path.exists(path): os.remove(path)
+            r, mp3 = best or (dict(**{'pass': False}), b''); path = f'{STAGE}/{key}-{role}.mp3'
+            if r['pass']: open(path, 'wb').write(mp3)  # the repo is only touched by assemble, so a commit during a run stays consistent
             row = dict(clip=f'{key}-{role}', code=h, kind=it['kind'], ids=it['ids'], expect=' '.join(f'{b}{t}' for _, b, t in it['syls']), tries=len(tried), **r)
             if not r['pass']: row['tried'] = tried
             log.write(json.dumps(row, ensure_ascii=False, default=lambda x: x.item()) + '\n'); log.flush(); print(('ok  ' if r['pass'] else 'FAIL'), row['clip'], it['ids'][0], len(tried), r.get('heard'), flush=True)
@@ -150,15 +149,18 @@ def load():
 
 
 def assemble():
-    rows = load(); man = {}; keep = []
+    """The only step that changes the repo: moves finished clips in, writes the manifest and the results, removes what is unused."""
+    rows = load(); man = {}; keep = []; have = lambda c: any(os.path.exists(f'{d}/{c}.mp3') for d in (STAGE, OUT))
     for key, it in items().items():
         for role in 'fm':
             r = rows.get(f'{key}-{role}')
-            if not r or r['code'] != code(it, role): continue
+            if not r or r['code'] != code(it, role) or (r['pass'] and not have(r['clip'])): continue
             r['ids'] = it['ids']; keep.append(r)
             if r['pass']:
                 for id in it['ids']: man.setdefault(id, {})[role] = r['clip']
     used = {c for m in man.values() for c in m.values()}
+    for c in used:
+        if os.path.exists(f'{STAGE}/{c}.mp3'): shutil.move(f'{STAGE}/{c}.mp3', f'{OUT}/{c}.mp3')
     for p in glob.glob(f'{OUT}/*.mp3'):
         if os.path.basename(p)[:-4] not in used: os.remove(p)
     json.dump(dict(clips=man), open(f'{OUT}/manifest.json', 'w'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
