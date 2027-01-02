@@ -106,11 +106,7 @@ button.hp-goal { cursor: pointer; border-image: var(--paint-slip) 20 fill / 18px
 .hp-doze { position: absolute; top: 3px; right: 6px; font: 800 13px/1 var(--font-display, system-ui); font-style: normal; color: #6d6a5c; }
 .hp-board.is-aiming .hp-tile { opacity: .9; } .hp-board.is-aiming { cursor: crosshair; }
 .hp-aim { position: absolute; z-index: 3; pointer-events: none; box-sizing: border-box; border-radius: 24%; border: 4px solid var(--edge); background: color-mix(in srgb, var(--spark) 16%, transparent); box-shadow: inset 0 0 0 2px #fffaf0; } .hp-aim.is-at { border-width: 6px; }
-.hp-wash { position: absolute; z-index: 4; pointer-events: none; background: radial-gradient(circle, var(--core) 30%, var(--spark) 58%, var(--edge) 100%); border-radius: 46% 54% 50% 50%; } /* each element has its own matte shape */
-.hp-wash.is-fire { border-radius: 0; background: linear-gradient(0deg, var(--core) 24%, var(--spark) 52%, var(--edge) 88%); clip-path: polygon(0 100%, 4% 52%, 14% 64%, 24% 20%, 38% 46%, 52% -14%, 64% 40%, 78% 12%, 88% 58%, 97% 42%, 100% 100%); }
-.hp-wash.is-earth { border-radius: 0; background: linear-gradient(115deg, var(--spark) 0 48%, var(--edge) 50%); clip-path: polygon(0 100%, 12% 62%, 26% 52%, 50% 0, 72% 44%, 86% 58%, 100% 100%); }
-.hp-wash.is-water { border-radius: 34% 34% 42% 42% / 20% 20% 46% 46%; background: linear-gradient(90deg, var(--edge), var(--spark) 22% 40%, var(--core) 44% 58%, var(--spark) 62% 80%, var(--edge)); }
-.hp-wash.is-light { border-radius: 50%; background: radial-gradient(circle, var(--core) 42%, var(--spark) 44% 66%, color-mix(in srgb, var(--edge) 70%, transparent) 68%); }
+.hp-paint { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .hp-pad { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; background: #121d28cc; color: #fffaf0; animation: hp-fade .18s both; }
 .hp-pad-in { display: grid; gap: 10px; justify-items: center; width: min(100%, 420px); padding: 12px; box-sizing: border-box; }
 .hp .hp-pad-title { margin: 0; font: 800 24px/1.2 var(--font-display, system-ui); color: #fffaf0; } .hp-pad-title .hl-pinyin { margin-left: 6px; font-size: 22px; color: #ffe7ae; }
