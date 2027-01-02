@@ -2,10 +2,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { JSX } from 'preact';
 import type { LevelResult, PuzzleLevel, ReviewEvent, ScreenProps } from '@/contract/types';
-import { Companion, Icon, Scene, type Mood } from '@/art';
+import { Companion, Icon, type Mood } from '@/art';
 import { say, sfx, unlockAudio } from '@/audio';
 import { allLevels, getGlyph, words } from '@/content';
 import { t } from '@/i18n';
+import { Scene } from '@/shell/parts';
 import { addMoves, adjacent, aimed, apply, cast, castProblem, createGame, finale, LANTERN, starsFor, type Applied, type Board, type Cast, type Cell, type Move, type PuzzleState } from './engine';
 import { CastPad, Charm, CharmCard, InkDrops } from './casting';
 import { Fx } from './fx';

@@ -2,7 +2,7 @@
    Flat paint only. The board is a tray of wood on a rock, the goals are slips of paper, the recipe a small handscroll, the moves a river stone. */
 .hp { position: fixed; inset: 0; overflow: hidden; color: var(--ink, #24343a); font-family: var(--font-body, system-ui, sans-serif); user-select: none; -webkit-user-select: none; }
 .hp-col { position: relative; z-index: 1; height: 100%; max-width: 660px; margin: 0 auto; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 8px; padding: calc(8px + env(safe-area-inset-top)) 10px calc(6px + env(safe-area-inset-bottom)); box-sizing: border-box; }
-.hp > .hl-scene .hl-scene-dim { opacity: .3; }
+.hp .hl-scene .hl-scene-dim { opacity: .3; }
 .hp-zh { font-family: var(--font-hanzi, serif); font-size: 1.3em; font-weight: 600; line-height: 1; }
 
 /* goals and moves */

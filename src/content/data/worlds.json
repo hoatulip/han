@@ -1509,10 +1509,10 @@
      {
       "kind": "collect",
       "id": "来",
-      "count": 28
+      "count": 32
      }
     ],
-    "moves": 21,
+    "moves": 23,
     "size": {
      "cols": 7,
      "rows": 8

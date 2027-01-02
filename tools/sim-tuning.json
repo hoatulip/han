@@ -1,16 +1,16 @@
 {
  "w1-p1": {
-  "moves": 18,
+  "moves": 12,
   "goals": [
    {
     "kind": "fuse",
     "id": "明",
-    "count": 6
+    "count": 4
    },
    {
     "kind": "collect",
     "id": "山",
-    "count": 80
+    "count": 40
    }
   ]
  },
@@ -220,7 +220,7 @@
   ]
  },
  "w3-p1": {
-  "moves": 19,
+  "moves": 21,
   "goals": [
    {
     "kind": "fuse",
@@ -228,24 +228,34 @@
     "count": 3
    },
    {
+    "kind": "fuse",
+    "id": "妈",
+    "count": 3
+   },
+   {
     "kind": "collect",
     "id": "三",
-    "count": 44
+    "count": 30
    }
   ]
  },
  "w3-p2": {
-  "moves": 18,
+  "moves": 20,
   "goals": [
    {
     "kind": "fuse",
     "id": "吃",
-    "count": 5
+    "count": 3
+   },
+   {
+    "kind": "fuse",
+    "id": "好",
+    "count": 3
    },
    {
     "kind": "collect",
     "id": "茶",
-    "count": 50
+    "count": 34
    }
   ]
  },
@@ -332,7 +342,7 @@
   ]
  },
  "w4-p1": {
-  "moves": 18,
+  "moves": 20,
   "goals": [
    {
     "kind": "fuse",
@@ -340,9 +350,14 @@
     "count": 3
    },
    {
+    "kind": "fuse",
+    "id": "妈",
+    "count": 3
+   },
+   {
     "kind": "collect",
     "id": "羊",
-    "count": 44
+    "count": 30
    }
   ]
  },
@@ -444,22 +459,27 @@
   ]
  },
  "w5-p1": {
-  "moves": 23,
+  "moves": 22,
   "goals": [
    {
     "kind": "fuse",
     "id": "们",
-    "count": 6
+    "count": 3
+   },
+   {
+    "kind": "fuse",
+    "id": "你",
+    "count": 3
    },
    {
     "kind": "collect",
     "id": "车",
-    "count": 60
+    "count": 36
    }
   ]
  },
  "w5-p2": {
-  "moves": 20,
+  "moves": 23,
   "goals": [
    {
     "kind": "fuse",
@@ -467,9 +487,14 @@
     "count": 3
    },
    {
+    "kind": "fuse",
+    "id": "林",
+    "count": 3
+   },
+   {
     "kind": "collect",
     "id": "来",
-    "count": 36
+    "count": 32
    }
   ]
  },
