@@ -35,7 +35,7 @@ export function Scene({ world, dim, faded, from }: SceneProps): JSX.Element {
   const around = useContext(LandLight), to = Math.min(1, Math.max(0, faded || around)), [now, setNow] = useState(from ?? to);
   useEffect(() => { const id = setTimeout(() => setNow(to), from === undefined ? 0 : 450); return () => clearTimeout(id); }, [to]);
   if (from === undefined && (to === 0 || to === 1)) return <Painted world={world} dim={dim} faded={to} />;
-  return <><Painted world={world} dim={dim} faded={1} /><div class="lit" aria-hidden="true" style={{ '--lit': reach(now) } as never}><Painted world={world} dim={dim} faded={0} /></div></>;
+  return <><Painted world={world} dim={dim} faded={1} /><div class="sunlit" aria-hidden="true" style={{ '--lit': reach(now) } as never}><Painted world={world} dim={dim} faded={0} /></div></>;
 }
 export const Hero: NonNullable<FromArt['Hero']> = extra.Hero ?? HeroPlaceholder;
 export const Portrait: NonNullable<FromArt['Portrait']> = extra.Portrait ?? PortraitPlaceholder;

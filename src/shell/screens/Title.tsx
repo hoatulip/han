@@ -72,7 +72,7 @@ function FirstCast() {
   return (
     <main class="screen first" data-phase={phase} data-world={world}>
       <Scene world={world} faded={1} />
-      <div class="lit" aria-hidden="true" style={{ '--lit': phase === 'write' ? '0%' : phase === 'bright' ? reach(0.5) : '62%' } as never}><Scene world={world} faded={0} /></div>
+      <div class="sunlit" aria-hidden="true" style={{ '--lit': phase === 'write' ? '0%' : phase === 'bright' ? reach(0.5) : '62%' } as never}><Scene world={world} faded={0} /></div>
       {phase === 'write' && <>
         <p class="first-ask plate" aria-live="polite"><b>{t('shell.firstBlank')}</b><span>{t('shell.firstAsk')}</span></p>
         <div class="first-write" style={{ width: `${size}px`, height: `${size}px` }}>{mod ? <Write char={FIRST} help="trace" look="paper" size={size} skipLabel={t('shell.firstSkip')} onDone={(o) => sunUp(o.how)} /> : <Waiting failed={failed} retry={retry} />}</div>

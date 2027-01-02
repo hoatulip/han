@@ -45,7 +45,7 @@ small { font-size: var(--fs-xs); }
 .first { background: #f4ecd9; }
 @property --lit { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 /* Light on the land: full colour near the place where the sun was written, a soft edge, pale paper beyond. */
-.lit { position: absolute; inset: 0; mask-image: radial-gradient(circle farthest-corner at 50% 38%, #000 calc(var(--lit) - 22%), #0000 var(--lit)); transition: --lit 1.8s cubic-bezier(.3, 0, .3, 1); }
+.sunlit { position: absolute; inset: 0; mask-image: radial-gradient(circle farthest-corner at 50% 38%, #000 calc(var(--lit) - 22%), #0000 var(--lit)); transition: --lit 1.8s cubic-bezier(.3, 0, .3, 1); }
 .first-ask { position: absolute; z-index: 1; left: 50%; translate: -50% 0; width: max-content; max-width: calc(100% - 24px); top: calc(var(--safe-t) + 14px); text-align: center; display: grid; gap: 2px; padding: 8px 20px 11px; } .first-ask b { font: 800 var(--fs-xl)/1.2 var(--font-display); } .first-ask span { font: 700 var(--fs-lg)/1.35 var(--font-body); color: var(--ink-2); }
 .first-write { position: absolute; left: 50%; top: 53%; translate: -50% -50%; }
 .join-row { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; display: flex; justify-content: center; align-items: center; gap: 6%; }
@@ -261,7 +261,7 @@ input[type='range']:disabled { opacity: .5; }
 .toast { display: flex; align-items: center; gap: 10px; max-width: 420px; padding: 8px 18px 8px 10px; border-radius: 4px 8px 5px 9px; background: #15263af2; color: #fff6df; font: 700 var(--fs-md)/1.35 var(--font-body); box-shadow: var(--sh-3); animation: hl-rise .26s var(--ease-pop) both; }
 
 html[data-motion='less'] :is(.bob, .logo, .join-sun, .join-way i, .first-sun, .first-card, .story, .buddy-say, .host, .arrival, .arrival-card, .arrival-who, .talk-box, .talk-face, .talk-next, .place.is-now .place-art::before, .result-hero, .big-star.on, .lantern.on, .sheet-body, .sheet::backdrop, .toast) { animation: none !important; }
-html[data-motion='less'] :is(.lit, .land-art) { transition: none; }
+html[data-motion='less'] :is(.sunlit, .land-art) { transition: none; }
 
 /* Short, wide windows: a phone on its side */
 @media (max-height: 480px) { .title-mid { min-height: 90px; } .title-mid > * { max-height: 110px; } .logo-latin { font-size: 46px; } .title-line { margin-top: 6px; } }
