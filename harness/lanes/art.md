@@ -46,6 +46,7 @@
 - Shell: the cloud between two lands covers the head of the sleeping guardian at the last landmark. Put `.gate-cloud` behind `.place`, or lower it.
 - Shell: the arrival card has cream text on pale Blank paper, which is hard to read. Use ink there, as the first screen already does.
 - Shell: each scene is pale until its characters are kept, so passing all eight levels still shows a partly faded valley. Is that intended?
+- Shell: the home scene has Dot asleep by the fire. Recall also shows a large awake Dot in front of it, so there are two. Use another scene there, or leave `Companion` out.
 - Puzzle: `PowerFx` is ready. `.hp-board` clips its overflow, so place it outside the clip, in the same coordinates.
 - Shell: on the map Mo may use `pose="walk"` while moving. `Companion` has `sly` and `cross` for moments when Dot should not simply be glad.
 - Everyone: use `.hl-pinyin` for pinyin, and strings with `px` in `style`.

@@ -1,7 +1,5 @@
 // World 1, Valley of First Light: dawn gold and fresh green. 1080 x 1920. `back` is opaque, `front` floats above it for parallax.
-import { at, ink, lit, path, ridge, shape } from './kit.mjs';
-import { mo } from './mo.mjs';
-import { otter } from './otter.mjs';
+import { at, ink, path, rib, ridge, shape } from './kit.mjs';
 import { bird, cumulus, current, disc, edge, grass, halo, house, hut, leaves, mist, oldPine, paint, peak, petals, pines, range, ripples, sky, streaks, wash, woods } from './land.mjs';
 export const green = ['#2a6a52', '#4f9a55', '#a3cf62'];
 const STONES = [[430, 1500, 22], [470, 1530, 15], [576, 1596, 24], [380, 1660, 26], [430, 1700, 17]];
@@ -37,7 +35,8 @@ export const front = () => {
 };
 void at; void ridge;
 
-const dawn = { cast: '#dfe6e0', by: .5, rim: '#fff2b8', dx: 5, dy: 5, wash: .3 };
-// Mo and Dot on the near bank, seen whole, on their way
-const walkers = `<g fill="#3f7f4e" opacity=".55"><ellipse cx="862" cy="1690" rx="74" ry="9"/><ellipse cx="766" cy="1716" rx="50" ry="7"/></g>` + at(lit(mo('walk'), { ...dawn, dx: 12, dy: 9 }), 964, 1494, .235, 0, -1) + at(lit(otter('run'), { ...dawn, dx: 14, dy: 10 }), 808, 1634, .15, 0, -1);
-export const layers = () => [[back() + front(), { seed: 3, focus: [[470, 1480, 420], [570, 720, 200], [180, 1350, 190], [900, 1350, 160]] }], [walkers + grass(91, 26, 780, 930, 1690, 1704, 24, ['#2f7356', '#6aa457', '#9cc659']) + grass(92, 18, 700, 812, 1714, 1724, 20, ['#2f7356', '#6aa457', '#9cc659'])]];
+/** A white egret, foot at 0,0, facing right. Mo and Dot are not painted here: the game puts them in front of this picture. */
+const egret = (x, y, k, f = 1, low = 0) => at(ink('-4,-34 -6,-16 -5,0', '#3f5f5c', 4) + ink('6,-34 8,-18 7,-1', '#3f5f5c', 4) + shape('-44,-36 -26,-54 0,-64 20,-58 24,-46 10,-34 -12,-30! -30,-28', '#fffaf0') + shape('-44,-36 -24,-44 0,-44 22,-50 10,-34 -12,-30 -30,-28', '#b9cdd6')
+  + (low ? shape(rib('14,-54 34,-62 46,-44 50,-22', [16, 9, 7, 9], .5), '#fffaf0') + shape('47,-24! 54,-2! 54,-22!', '#d99a3c') : shape(rib('14,-54 30,-70 18,-92 30,-108', [17, 9, 8, 11], .5), '#fffaf0') + shape('32,-112! 60,-104! 33,-104!', '#d99a3c') + ink('24,-110 10,-106 2,-98', '#fffaf0', 4)), x, y, k, 0, f);
+const birds = [[650, 1706, 48], [742, 1652, 36]].map(([x, y, l]) => ink(`${x - l},${y} ${x},${y + 4} ${x + l},${y}`, '#e9fbf6', 6, 'opacity=".8"')).join('') + egret(650, 1706, 1, -1) + egret(742, 1652, .78, -1, 1);
+export const layers = () => [[back() + front(), { seed: 3, focus: [[470, 1480, 420], [570, 720, 200], [180, 1350, 190], [900, 1350, 160]] }], [birds]];
