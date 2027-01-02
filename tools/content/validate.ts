@@ -2,14 +2,15 @@
 // Every rule here exists because a wrong value would teach something wrong or break a level. K- and R- numbers: docs/research/DESIGN-RULES.md.
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { bossSpec, cast, glyphs, grammar, joinNote, sentenceText, sentences, soundClue, storyBeats, tokenGlyphs, words, worlds } from '../../src/content/index';
+import { bossSpec, cast, glyphs, grammar, joinNote, sentenceText, sentences, soundClue, storyBeats, syllables, toneChanges, toneNotes, tokenGlyphs, words, worlds, APART, pinyinText } from '../../src/content/index';
 import type { L10n, Locale, StoryLine } from '../../src/contract/types';
+import { picturesToReview } from './pictures';
 import { spokenOf } from './spoken';
 
 export interface Report { errors: string[]; warnings: string[]; counts: Record<string, number> }
 
 const LOCALES: Locale[] = ['en', 'vi'];
-const LIMIT = { meaning: 50, story: 130, origin: 210, title: 32, explain: 240, sentence: 60, name: 26, blurb: 95, guardian: 24, line: 90, effect: 50 };
+const LIMIT = { meaning: 50, story: 130, origin: 210, title: 32, explain: 240, toneLine: 75, sentence: 60, name: 26, blurb: 95, guardian: 24, line: 90, effect: 50 };
 const LEVEL_ORDER = ['l1', 'p1', 'l2', 'p2', 'l3', 'b1', 'p3', 'boss'];
 /** Characters an explanation may mention before their lesson, always with their meaning next to them. */
 const PREVIEW: Record<string, string> = { 'you-have': '没', 'verb-verb': '爱', 'shi': '您' };
@@ -108,6 +109,11 @@ export function validateContent(): Report {
       else if (r.tone !== want.tone && r.tone !== 0) err(where, `${g.id} has tone ${r.tone}, its card says ${want.tone}`);
     });
     const said = spokenOf(printed, x.pinyin);
+    // What the reader sees: the same letters with words joined, and a reason for every tone that changed.
+    const plain = (t: string) => t.toLowerCase().replace(/[' ]/g, '');
+    if (plain(pinyinText(x, 'base')) !== plain(x.pinyin) || plain(pinyinText(x)) !== plain(said)) err(where, 'the joined pinyin lost or changed a letter');
+    if (syllables(x).map((y) => y.han).join('') !== han.join('')) err(where, 'the joined pinyin does not follow its characters');
+    for (const y of toneChanges(x)) if (!toneNotes.some((n) => n.id === y.rule)) err(where, `no note explains the tone of ${y.han}`);
     if (said === x.pinyin ? x.spoken !== undefined : x.spoken !== said) err(where, `spoken is "${x.spoken ?? ''}", the rules give "${said}"`);
   };
   const known = (where: string, chars: string[], at: number) => {
@@ -242,11 +248,29 @@ export function validateContent(): Report {
     text(`${at} explain`, g.explain, LIMIT.explain);
     for (const l of LOCALES) if (/[。？][,.)]|。 (là|is|becomes) /.test(g.explain[l].replace(/？\)/g, ''))) err(at, `${l} has two marks in a row`);
     if (!mine.some((s) => s.world === g.world)) { err(at, 'has no sentence in its own world'); continue; }
+    // Words from a later lesson are welcome when their sound or meaning stands right behind them in brackets.
+    const firstUse = Math.min(...mine.map((x) => lessonNo(x.world, x.lesson)));
+    for (const l of LOCALES) for (const m of g.explain[l].matchAll(/[\p{Script=Han}，]+(?![\p{Script=Han}，]| ?\()/gu))
+      for (const c of tokenGlyphs(m[0])) if ((taughtAt.get(c) ?? 999) > firstUse) warn(at, `${l} shows ${c} before its lesson with no reading beside it: ${m[0]}`);
     const until = lessonNo(g.world, 3);
     for (const c of tokenGlyphs(g.pattern + LOCALES.map((l) => g.title[l] + g.explain[l]).join(''))) {
       if (!PREVIEW[g.id]?.includes(c) && (taughtAt.get(c) ?? 999) > until) err(at, `mentions ${c}, which is not taught by the end of ${g.world}`);
     }
   }
+
+  // ---------- tone notes ----------
+  unique(toneNotes, 'tone notes');
+  for (const n of toneNotes) {
+    const at = `tone note ${n.id}`;
+    text(`${at} title`, n.title, LIMIT.title); text(`${at} line`, n.line, LIMIT.toneLine); text(`${at} explain`, n.explain, LIMIT.explain);
+    // The note is shown the first time such a change is met, so it may only use characters known by then.
+    const first = Math.min(...[...words, ...sentences].filter((x) => toneChanges(x).some((y) => y.rule === n.id)).map((x) => lessonNo(x.world, x.lesson)));
+    known(at, tokenGlyphs(LOCALES.map((l) => n.title[l] + n.line[l] + n.explain[l]).join('')), first);
+  }
+  for (const id of APART) if (!wordIds.has(id) && !COUNTED.test(id)) err('pinyin', `${id} is kept apart but is not in the course`);
+
+  // ---------- Vietnamese readings stay out of the English game ----------
+  for (const g of glyphs) for (const t of [g.meaning.en, g.origin.en, g.story.en]) if (/Vietnam/.test(t)) err(`glyph ${g.id}`, 'the English speaks of Vietnamese');
 
   // ---------- worlds and levels ----------
   if (worlds.length !== 6) err('worlds', `expected 6, found ${worlds.length}`);
@@ -370,6 +394,8 @@ export function validateContent(): Report {
     if (b.gift) { text(`${at} gift`, b.gift.name, LIMIT.name); text(`${at} effect`, b.gift.effect, LIMIT.effect); }
     else if (w.id !== 'w6') err(at, 'gives no gift');
   }
+  const pics = picturesToReview();
+  if (pics.length) warn('pictures', `read the memory line beside its picture again: ${pics.map((p) => p.id).join(' ')} (npx tsx tools/content/pictures.ts)`);
   const counts = {
     characters: glyphs.filter((g) => g.world).length, components: glyphs.filter((g) => !g.world).length, words: words.length,
     sentences: sentences.length, 'grammar points': grammar.length, levels: worlds.flatMap((w) => w.levels).length, 'story beats': storyBeats.length,

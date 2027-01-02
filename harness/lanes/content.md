@@ -2,7 +2,7 @@
 
 ## Done
 - 73 characters and 21 components with origins (confidence marked) and scene stories, 144 words, 100 sentences, 21 grammar points, 6 worlds with 48 levels.
-- CR-01: story in `src/content/data/story.json` (36 beats, 6 guardians), English and Vietnamese polished, `speakerName(who, world)` and `cast` added. World blurbs pale on arrival, guardian names short, Master Bai guards world 6.
+- CR-01: story in `src/content/data/story.json` (37 beats, 6 guardians), English and Vietnamese polished, `speakerName(who, world)` and `cast` added. World blurbs pale on arrival, guardian names short, Master Bai guards world 6.
 - CR-05: `helpers` on all 18 boards, 大火 大水 大雨 大雪 added, w3-p3 has 茶 instead of 女. Goals and moves tuned with the puzzle lane's casting simulator.
 - Validator, spoken tones by rule, pypinyin check, Vietnamese audit trail with a gate, `docs/LOCALIZATION.md`.
 - Cold re-read of every string in both languages. It found a wrong tree in the 林 story, one gloss used for both 回来 and 回去, grammar cards that used characters from later lessons, and mixed pronouns in the story.
@@ -12,6 +12,15 @@
 - pypinyin: 338 readings, 36 differ, all with a written reason in `tools/content/check_pypinyin.py`.
 - Vietnamese: independent review 1 gave natural 4, accurate 4, voice 4, Hán Việt and tones 3, before the fixes below. Our own average was too generous and is no longer quoted. **Needs a native reader.**
 - Boards, 200 games each, engine of lane/puzzle at 396e7aa: novice within 7 points of the wave everywhere.
+
+## First playtest (Chen P6, Linh P3)
+- Tone notes for 不, 一, third before third, and light 不, both languages. `src/content/pinyin.ts` joins pinyin and names the changed syllable.
+- World 1 memory lines rewritten beside the round 3 paintings: 日 月 水 口 大 小 火. 山 人 木 林 明 already fitted. A repainted card now flags its line (`tools/content/pictures.ts`). All twelve wait for `accept`, because round 3 is not baked yet.
+- Bai speaks four times before the first guardian instead of once. He says that he washed the valley and why, what he leaves behind is named the Blank, and Dot says what stops him. The opening's sun stays, so Dot says what is still white.
+- Linh's lines: all taken. `askSoundCharQuiet`, `askSoundMeaningQuiet`, `wTwoStrokes` are new and wait for learn. "明 (sáng)" in a goal needs shell to pass both.
+- Chen's smaller points: 只 says it is also zhǐ, "only"; 耳朵 on the 耳 card; the promises of 没, 您 and more measure words are gone, 没有 is given with its reading; notes use known words or give the reading; 大 and 小 about people mean age.
+- Not done: a word for 目 (none is useful with our characters); 谢谢 and 再见 (need four new characters, pictures and sound: first candidates after the beta); 人口 林木 山林 子女 stay, now in plainer words, since a bonus mark needs a field
+  in the contract.
 
 ## Independent Vietnamese review 1 (47 findings)
 - Fixed: 3 blockers, 8 majors, and the minors not listed here. The same fault was corrected in English too: when against how long, greetings with their own pattern, 尔 and 你 both labelled "you" on w2-p1.
@@ -35,6 +44,11 @@
 - Sentences dropped as unnatural or wrong: 人小，口大; 你会中文吗; 只 with fish and horses; 吃米.
 
 ## Requests
+- **learn, shell, puzzle:** print `pinyinText(x)` instead of `x.spoken ?? x.pinyin`. Audio keeps the raw fields.
+- **learn:** after a right answer with `toneChanges(x).length`, draw `pinyinText(x, 'base')`, then `syllables(x)` with every syllable that has a `rule` marked, then `toneNote(rule).line`; `title` and `explain` once per rule, as a tip before the first
+  such item. Ask with the two `...Quiet` strings ({p}) when nothing is heard. `learn.wTwoStrokes` ({n}) for two strokes in one pull. Show `hanViet` only in Vietnamese (`steps.tsx`, origin fold).
+- **shell:** goals read "Ghép 6 chữ 明 (sáng)": pass x as character plus gloss in `LevelSheet.tsx`.
+- **cards:** after baking, look at each picture beside its line and run `npx tsx tools/content/pictures.ts accept`, or tell content what changed.
 - **audio:** record `spoken ?? pinyin`. New: 大火 大水 大雨 大雪 我不会 我想回家. Gone: 木马 中心 想要 鱼很好吃 你想不想吃鱼. Dates keep yī.
 - **learn, puzzle:** use `joinNote(id)` when parts join, `soundClue(id)` before playing a part's sound. w2-l3, w3-l3 and w6-l3 carry five or six patterns: show a grammar card only for the points new in that world.
 - **puzzle:** goals are 3 to 9 fusions of one kind. If that feels long by hand, lower count and moves together.

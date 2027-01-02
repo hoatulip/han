@@ -9,7 +9,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { cast, getGlyph, getSentence, getWord, glyphs, grammar, joinNote, sentenceText, sentences, storyBeats, bossSpec, words, worlds } from '../../src/content/index';
+import { cast, getGlyph, getSentence, getWord, glyphs, grammar, joinNote, sentenceText, sentences, storyBeats, toneNotes, bossSpec, words, worlds } from '../../src/content/index';
 import type { L10n } from '../../src/contract/types';
 
 export interface Line {
@@ -36,6 +36,7 @@ export function strings(): Map<string, L10n> {
   for (const w of words) put(`word:${w.id}`, w.meaning);
   for (const s of sentences) put(`sentence:${sentenceText(s)}`, s.meaning);
   for (const g of grammar) for (const f of ['title', 'explain'] as const) put(`grammar:${g.id}:${f}`, g[f]);
+  for (const n of toneNotes) for (const f of ['title', 'line', 'explain'] as const) put(`tone:${n.id}:${f}`, n[f]);
   for (const c of cast) put(`cast:${c.id}`, c.name);
   for (const b of storyBeats) b.lines.forEach((l, i) => put(`story:${b.id}:${i + 1}`, l.text));
   for (const w of worlds) {
@@ -52,6 +53,7 @@ export function screens(): Map<string, { keys: string[]; text: string }> {
   const m = new Map<string, { keys: string[]; text: string }>(), all = strings();
   const build = (id: string, keys: string[], zh: (k: string) => string) =>
     m.set(id, { keys, text: keys.map((k) => `${zh(k)}\n    en ${all.get(k)!.en}\n    vi ${all.get(k)!.vi}`).join('\n') });
+  build('tones', toneNotes.flatMap((n) => (['title', 'line', 'explain'] as const).map((f) => `tone:${n.id}:${f}`)), (k) => k);
   for (const w of worlds) {
     build(w.id, (['name', 'domain', 'blurb', 'guardian'] as const).map((f) => `world:${w.id}:${f}`), (k) => k);
     // The whole chapter in playing order, with who speaks: the only way to hear whether the voices and the pronouns hold.
