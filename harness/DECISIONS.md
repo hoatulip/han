@@ -97,3 +97,6 @@ through the same stroke painter before worlds 2 to 6 are painted. The coordinato
 
 **D-030 Panel cycle 1 stops after six players.** All six agree on the same faults (long lessons, hidden progress, pictures that changed without their text). The other six would report
 them again, so they play the repaired build in cycle 2. The gate still needs all twelve on one build. Means: see harness/cycles/cycle-1/summary.json.
+
+**D-031 Art round 4: 77 percent (303 of 394).** Title and Mo pass every check from every reviewer; painted light and backgrounds pass everywhere. Powers fall to 33: they will be built from the
+strokes of the character the player has just written, an idea from the panel (Jade) that belongs to this game alone.

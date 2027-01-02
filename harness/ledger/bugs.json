@@ -379,5 +379,41 @@
   "foundBy": "P4",
   "cycle": 1,
   "status": "fixing"
+ },
+ {
+  "id": "B-041",
+  "severity": "major",
+  "lane": "art",
+  "title": "Water and rain powers look like flat vector shapes beside the painted scenes",
+  "foundBy": "art round 4",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-042",
+  "severity": "major",
+  "lane": "art",
+  "title": "Dot looking up: an eye sits on the snout, also on the title",
+  "foundBy": "art round 4",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-043",
+  "severity": "minor",
+  "lane": "shell",
+  "title": "Star and settings counters cover a landmark on the map; the title's Begin button covers Mo's feet",
+  "foundBy": "art round 4",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-044",
+  "severity": "minor",
+  "lane": "shell",
+  "title": "Guardian and its shadow float in the sky on the entry cards of worlds 4 and 5",
+  "foundBy": "art round 4",
+  "cycle": 1,
+  "status": "fixing"
  }
 ]
