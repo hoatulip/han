@@ -20,6 +20,7 @@ Status: 73 of 73 characters.
 4. A part keeps its picture everywhere: 日 is always the golden sun, 月 the crescent, 女 the woman with level sleeves, 子 the baby, 口 the open mouth, 木 the tree with roots, 马 the galloping horse, 目 the upright eye, 心 the beating heart, 门 the open gate, 亻 a person in side view, 犭 an animal reared up in side view.
    Exceptions, because the shape there is *not* that thing: 月 in 有 is meat; the box in 中 国 回 只 is not a mouth.
 5. Faces only on people and animals.
+6. Scenery must not write a stroke: water under 日 makes 旦, a bright sash on 大 makes 天. Check every rough with `CARD-SCENERY-RULE.md`.
 
 ## World 1
 
