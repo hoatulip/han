@@ -104,3 +104,13 @@ strokes of the character the player has just written, an idea from the panel (Ja
 **D-032 Cards round 3: 76 percent (396 of 522). People in the cards become Mo.** Nature cards score 84 to 98, cards with people 38 to 75, while Mo passes every check in the art rounds. One hero, one drawing method.
 Also: asking a reviewer "which character is this?" is weak evidence, because the model behind every reviewer reads Chinese whatever role it plays. The first-sight answers (what object do you see?) count for more,
 and real people who read no Chinese must confirm the cards in the beta.
+
+**D-033 Roughs before paint.** Every new card idea is drawn as a flat rough first, checked against the strokes by the linguist, and named by fresh viewers who are told nothing about Chinese. Only ideas that are named at a glance
+and recall no known work are painted. In the first two goes this dropped seven ideas in minutes that would have cost painting rounds.
+
+**D-034 Sayings, films, songs and people.** The repository and the site are public. Classics are quoted freely with their chapter. Modern works are named and described, with at most one short, sourced line from a film; song lyrics are never copied;
+living or recent people are quoted only from the record, never drawn, voiced or made into characters. Everything modern waits for the owner's decision before it ships. Table in docs/EXPANSION.md.
+
+**D-035 HSK 1 to 5 means both lists.** The exam changed on 13 December 2026. We cover the new syllabus and HSK 2.0 together: 1,759 characters and 3,999 words. The new list leads the order.
+
+**D-036 One picture per part.** Frequent parts are painted once and reused in every character that contains them. Full paintings stay for pictographs and a few favourites.

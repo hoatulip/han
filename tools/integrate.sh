@@ -6,6 +6,7 @@ set -u; out=$1; shift; cd "$(dirname "$0")/.."; mkdir -p "$out"
 git fetch -q; start=$(git rev-parse HEAD)
 for l in "$@"; do
   n=$(git log --oneline --no-merges HEAD..origin/lane/$l | wc -l); [ "$n" = 0 ] && continue
+  git diff --quiet "HEAD...origin/lane/$l" -- "harness/lanes/$l.md" && echo "WARNING: $l brings work but no entry in harness/lanes/$l.md"
   if git merge -q --no-edit "origin/lane/$l" -m "Merge lane/$l" >"$out/merge.log" 2>&1; then echo "$l +$n"; else echo "$l CONFLICT $(git diff --name-only --diff-filter=U | tr '\n' ' ')"; git merge --abort; fi
 done
 rm -rf "$out/dist"; npx vite build --outDir "$out/dist" >"$out/build.log" 2>&1; b=$?
