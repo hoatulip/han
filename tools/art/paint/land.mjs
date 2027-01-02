@@ -109,7 +109,7 @@ export const pavilion = (x, y, k = 1, red = '#b8402c') => at(shape('-34,0! -34,-
 
 /** Fire as brush strokes: each tongue is pressed down at the root, swells, leans with the wind and flicks off its tip. (x,y) is the root, h the height. */
 export function fire(x, y, h, seed = 1, wind = .22) {
-  const r = rng(seed), K = [['#7c2430', '#cf432b', '#f08a3c'], ['#cf5a28', '#f59a38', '#ffd070'], ['#f0a63c', '#ffdf7e', '#fffbe0']], out = [];
+  const r = rng(seed), K = [['#b8442c', '#dc6232', '#f08a3c'], ['#cf5a28', '#f59a38', '#ffd070'], ['#f0a63c', '#ffdf7e', '#fffbe0']], out = [];
   const tongue = (dx, k, fat, c, s, sw) => { const H = h * k, q = (a, b) => `${n1(x + dx * h + a * h + wind * b * b * H * .9)},${n1(y - b * H)}`; return stroke(`${q(-dx * .45, 0)} ${q(.05 * sw, .26)} ${q(-.045 * sw, .52)} ${q(.05 * sw, .78)} ${q(-.04 * sw, 1)}`, [h * fat * .7, h * fat * 1.45, h * fat * 1.1, h * fat * .5, 1], c, { seed: s, wet: .72, hairs: 9, rag: .6, drops: 2, drop: .7, fling: .8, n: 44, press: 0 }); };
   for (const [dx, k, fat, sw] of [[-.3, .58, .2, -1], [.3, .64, .2, 1], [-.14, .86, .24, 1], [.15, 1, .25, -1]]) out.push(tongue(dx, k * (.94 + r() * .12), fat, K[0], seed + out.length, sw));
   for (const [dx, k, fat, sw] of [[-.19, .5, .17, 1], [.19, .56, .17, -1], [0, .76, .22, 1]]) out.push(tongue(dx, k, fat, K[1], seed + 9 + out.length, sw));

@@ -19,7 +19,8 @@ const INK = {
   fire: ['#8f2f22', '#d2502b', '#f0933a', '#ffdf8c'], blaze: ['#c9482a', '#ee8636', '#ffc65e', '#fff3c4'],
   peak: ['#22414a', '#3f6a68', '#7d9f88', '#e4dfb4'], far: ['#55798a', '#7b9da6', '#a6bfbd', '#e9e6cb'], earth: ['#3a3a3c', '#6a6252', '#9a8d6c', '#dccfa0'],
   cloud: ['#37406a', '#56618c', '#8690b0', '#cfd3dc'], drop: ['#2b4f7c', '#3f7397', '#84b4c4', '#e2eeea'], snow: ['#9fb4cf', '#cddbe8', '#eef3f5', '#ffffff'],
-  light: ['#c9822a', '#edb04a', '#ffdc86', '#fffae0'], ink: ['#2b2634', '#4b3f52', '#7d6c78', '#d8c8b8'],
+  moon: ['#8a86ae', '#bdb7cc', '#e6dcd0', '#fffaf0'], shaft: ['#eeb450', '#fbd070', '#ffe9a4', '#fffbe6'], broth: ['#b8542c', '#dd8a3c', '#f4bd66', '#ffe9b4'], clay: ['#7c2f2c', '#b3422f', '#d4694a', '#f0c8a0'], wind: ['#6f8fa0', '#a3bdbf', '#d3e0d6', '#f6f7ec'],
+  light: ['#c9822a', '#edb04a', '#ffdc86', '#fffae0'],
 } satisfies Record<string, Ink>;
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -55,7 +56,7 @@ function brush(g: G, s: Way, c: Ink, o: Lay = {}): void {
   const mid = sample(s.p, n), r = rng(seed), hairs = o.hairs ?? Math.round(clamp(12 + wide * 16, 12, 34));
   const nor = mid.map((_, i): P2 => { const a = mid[Math.max(0, i - 1)]!, b = mid[Math.min(n - 1, i + 1)]!, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
   const strand = (u: number, t0: number, t1: number, fat: number, col: string) => {
-    const a = Math.max(t0, tail > 0 ? tail + .38 * r() * (1 - tail) : 0, o.rag ? o.rag * r() : 0), b = Math.min(t1, head < 1 ? head - .1 * u * u - .08 * r() : 1), i0 = Math.round(Math.max(0, a) * (n - 1)), i1 = Math.round(b * (n - 1)), ph = r() * 9, wob = .03 + .04 * r();
+    const a = Math.max(t0, tail > 0 ? tail + .24 * r() * (1 - tail) : 0, o.rag ? o.rag * r() : 0), b = Math.min(t1, head < 1 ? head - .1 * u * u - .08 * r() : 1), i0 = Math.round(Math.max(0, a) * (n - 1)), i1 = Math.round(b * (n - 1)), ph = r() * 9, wob = .03 + .04 * r();
     if (i1 - i0 < 2) return;
     const L: P2[] = [], R: P2[] = [];
     for (let i = i0; i <= i1; i++) {
@@ -124,7 +125,7 @@ export function boxOf(cells: P2[]): [x0: number, y0: number, x1: number, y1: num
   return [Math.min(...X), Math.min(...Y), Math.max(...X) + 1, Math.max(...Y) + 1];
 }
 /** Length in milliseconds. A big cast has more to say. The board clears its tiles at 310. */
-export const lasts = (b: Blast): number => b.big ? 700 : 660;
+export const lasts = (b: Blast): number => b.big ? 700 : 680;
 
 type Act = (g: G, b: Blast, box: [number, number, number, number], t: number) => void;
 /** Middle of the column with the most cells. */
@@ -134,14 +135,15 @@ const spine = (cells: P2[]): number => { const n = new Map<number, number>(); fo
 const water: Act = (g, b, [x0, y0, x1, y1], t) => {
   const big = b.big ? 1 : 0, cx = spine(b.cells), s = big ? 5.2 : 4.2, top = y0 - .7, foot = y1 - .25, z = big ? 1.75 : 1, k = part(t, .12, .46), go = part(t, .3, .6), a = glyph('水', [cx, Math.max(y0 + s * .42, Math.min((y0 + y1) / 2, y0 + s * .5))], s);
   const L = x0 - .7, R = x1 + .7, H = foot - top, gone = .8 * part(t, .62, 1), tail = part(t, .5, .88);
-  const fall = way([[cx + .22, top], [cx + .2, top + H * .3], [cx - .08, top + H * .62], [cx + .02, foot - .5], [cx - .35, foot], [cx - 1.15 * z, foot - .25], [cx - 1.6 * z, foot - 1.1 * z], [cx - 1.05 * z, foot - 1.75 * z], [cx - .7 * z, foot - 1.35 * z]], [.3, .42, .46, .5, .62, .56, .4, .2, .02].map((v) => v * z));
+  // It pours over a lip at the top, so that it starts as a curl and not as a point.
+  const fall = way([[cx + .95 * z, top + .5 * z], [cx + .62 * z, top + .08 * z], [cx + .12, top + .2 * z], [cx - .02, top + H * .42], [cx + .04, foot - .6], [cx - .3, foot], [cx - 1.15 * z, foot - .25], [cx - 1.6 * z, foot - 1.1 * z], [cx - 1.05 * z, foot - 1.75 * z], [cx - .7 * z, foot - 1.35 * z]], [.06, .26, .44, .46, .52, .62, .56, .4, .2, .02].map((v) => v * z));
   const left = way([[cx - .1, foot - .9 * z], [cx - .8, foot - .1], [(cx + L) / 2, foot + .16], [L + .7, foot + .06], [L - .1, foot - .12], [L + .05, foot - .5]], [.1, .34, .36, .26, .14, .01].map((v) => v * (.7 + .3 * z)));
   const crest = way([[cx + .1, foot - .4 * z], [cx + .55 * z, foot - .35], [cx + 1 * z, foot - .6 * z], [cx + 1.1 * z, foot - 1.05 * z], [cx + .75 * z, foot - 1.15 * z]], [.1, .34, .28, .15, .02].map((v) => v * z));
   const right = way([[cx, foot - .8 * z], [cx + .7, foot - .05], [(cx + R) / 2 + .1, foot + .1], [R - .7, foot - .12], [R + .05, foot - .7 * z], [R - .2 * z, foot - 1.3 * z], [R - .7 * z, foot - 1.1 * z]], [.1, .38, .46, .42, .3, .14, .01].map((v) => v * (.7 + .3 * z)));
   if (!a.length) return;
   brush(g, turn(a[1]!, left, k, .15), INK.deep, { seed: 21, tail: gone, pale: .12, side: 1 }); brush(g, turn(a[3]!, right, k, -.6), INK.deep, { seed: 24, tail: gone, pale: .12 });
   brush(g, turn(a[2]!, crest, k, .5), INK.water, { seed: 23, tail: gone * 1.05, side: -1, pale: .3 });
-  brush(g, turn(a[0]!, fall, k, .7), INK.water, { seed: 20, tail: tail * 1.02, wet: .74, pale: .26, rag: .2 * k });
+  brush(g, turn(a[0]!, fall, k, .7), INK.water, { seed: 20, tail: tail * 1.02, wet: .74, pale: .26, rag: .12 * k });
   // Foam where the fall lands: pale dry paint, thrown both ways.
   const f = part(t, .36, .56);
   if (f > 0) { for (const d of [-1, 1]) brush(g, way([[cx - d * .3, foot + .1], [cx + d * .7 * z, foot + .2], [cx + d * 1.5 * z, foot + .08], [cx + d * (1.9 + .2 * d) * z, foot - .2 * z]], [.08, .16, .12, .02].map((v) => v * z)), INK.foam, { seed: 30 + d, head: out(f), tail: part(t, .56, .8), wet: .2, hairs: 9, side: d }); }
@@ -195,19 +197,24 @@ const mountain: Act = (g, b, [x0, y0, x1, y1], t) => {
   for (const [i, d] of [-.3, .05, .36].entries()) breath(g, cx + W * d, foot - .12 - .1 * i, W * .24, .3, '246,242,226', .7 * part(t, .4, .6) * (1 - part(t, .72, 1)));
 };
 
-/** 明 and the light powers: every stroke leaves the character as a ray and lands on a cell. */
+/** Part of a circle as a stroke, from angle a to e. */
+const arc = ([x, y]: P2, R: number, a: number, e: number, w: number[], flat = 1): Way => way(Array.from({ length: 7 }, (_, i): P2 => { const o = a + (e - a) * i / 6; return [x + Math.cos(o) * R, y + Math.sin(o) * R * flat]; }), w);
+/** 明: 日 winds itself into a sun and 月 into a moon, side by side as in the character, and a broad shaft of light goes out to every cell. */
 const light: Act = (g, b, [x0, y0, x1, y1], t) => {
-  const s = b.big ? 4.4 : 3.6, c: P2 = [(x0 + x1) / 2, (y0 + y1) / 2], id = castStrokes[b.id] ? b.id : '明', a = glyph(id, c, s), gone = part(t, .5, .92);
-  breath(g, c[0], c[1], s * .8, s * .8, '255,214,120', .5 * (1 - part(t, .2, .5)));
+  const z = b.big ? 1.25 : 1, s = 4 * z, c: P2 = [(x0 + x1) / 2, (y0 + y1) / 2], a = glyph(castStrokes[b.id] ? b.id : '明', c, s), k = part(t, .1, .36), gone = .85 * part(t, .6, .96), half = Math.floor(a.length / 2), on = part(t, .3, .46) * (1 - part(t, .62, .95)), sun: P2 = [c[0] - 1.02 * z, c[1] - .1], moon: P2 = [c[0] + 1.12 * z, c[1]];
+  breath(g, c[0], c[1], s * (.7 + .7 * on), s * (.6 + .6 * on), '255,224,140', .25 + .5 * on);
   b.cells.forEach((cell, i) => {
-    const to: P2 = [cell[0] + .5, cell[1] + .5], k = part(t, .1 + .1 * (i / b.cells.length), .4 + .1 * (i / b.cells.length)), q = a[i % a.length]!, d = mixP(c, to, .22), m = mixP(d, to, .6), dx = to[0] - c[0], dy = to[1] - c[1], l = Math.hypot(dx, dy) || 1, bow = (i % 2 ? .16 : -.16) * l;
-    const e: P2 = [to[0] + dx / l * .5, to[1] + dy / l * .5], ray = way([d, [m[0] - dy / l * bow, m[1] + dx / l * bow], to, e], [.03, .2, .36, .02]);
-    breath(g, to[0], to[1], .95, .95, '255,222,130', .75 * part(k, .6, 1) * (1 - gone));
-    brush(g, turn(q, ray, k, .7), INK.light, { seed: 100 + i, tail: gone * .95, side: i % 2 ? 1 : -1, pale: .4, hairs: 15 });
-    flick(g, to, Math.atan2(dy, dx), 2.4, 5, .9, INK.light, part(t, .4, .85), 120 + i, .1);
+    const to: P2 = [cell[0] + .5, cell[1] + .5], from = Math.hypot(to[0] - sun[0], to[1] - sun[1]) < Math.hypot(to[0] - moon[0], to[1] - moon[1]) ? sun : moon, dx = to[0] - from[0], dy = to[1] - from[1], l = Math.hypot(dx, dy) || 1, at = .3 + .06 * (i % 3), e: P2 = [to[0] + dx / l * .55, to[1] + dy / l * .55];
+    brush(g, way([mixP(from, to, Math.min(.5, .6 * z / l)), mixP(from, to, .6), to, e], [.1, .24, .46, .3]), INK.shaft, { seed: 100 + i, head: out(part(t, at, at + .16)), tail: part(t, .58, .92), side: i % 2 ? 1 : -1, pale: .5, wet: .5, hairs: 18 });
+    const h = part(t, at + .1, at + .2) * (1 - part(t, .66, .96)); breath(g, to[0], to[1], 1.05, 1.05, '255,236,160', .85 * h);
+    flick(g, to, -1.57, 6.3, 6, .95, INK.light, part(t, at + .1, .9), 120 + i, -.1);
   });
-  // Strokes with no cell to go to stay behind and fade where they were written.
-  a.slice(b.cells.length).forEach((q, i) => brush(g, q, INK.light, { seed: 140 + i, tail: part(t, .1, .42), pale: .3 }));
+  a.forEach((q, i) => {
+    const sunny = i < half, n = sunny ? i : i - half, m = sunny ? half : a.length - half, v = n / Math.max(1, m - 1);
+    // The sun is wound from the outside in; the moon is three strokes that share their two tips.
+    const to = sunny ? arc(sun, (.74 - .56 * v) * z, 2.2 + n * 1.3, 2.2 + n * 1.3 + 5.4, [.1, .2, .22, .2, .06].map((w) => w * z)) : arc([moon[0] - .05 * n * z, moon[1]], (.86 - .1 * n) * z, -1.95 + .16 * n, 1.95 - .16 * n, [.01, .12, .24 - .02 * n, .12, .01].map((w) => w * z));
+    brush(g, turn(q, to, k, .3), sunny ? INK.light : INK.moon, { seed: 140 + i, tail: gone, side: sunny ? -1 : 1, pale: .34 });
+  });
 };
 
 /** A drop on its way down: one short flick of the brush, thin above and full below. */
@@ -245,22 +252,43 @@ const snow: Act = (g, b, [x0, y0, x1, y1], t) => {
   for (let i = 0; i < 26; i++) { const x = x0 - .4 + (W + .8) * r(), y = y0 - 1.5 + (y1 - y0 + 1.4) * ((r() + t * .9) % 1), z = .05 + .07 * r(); g.save(); g.globalAlpha = part(t, .1, .3) * (1 - part(t, .7, .95)); g.fillStyle = INK.snow[3]; g.translate(x + .2 * Math.sin(t * 7 + i), y); g.rotate(i); g.beginPath(); g.moveTo(-z, 0); g.lineTo(-z * .2, -z * .8); g.lineTo(z * .9, -z * .3); g.lineTo(z * .5, z * .8); g.closePath(); g.fill(); g.restore(); }
 };
 
-/** Words that act on other tiles (吃 喝 去): each stroke of the word flies to a tile and sweeps over it. */
-const dab: Act = (g, b, [x0, y0, x1, y1], t) => {
-  const c: P2 = [(x0 + x1) / 2, (y0 + y1) / 2], a = glyph(castStrokes[b.id] ? b.id : '去', c, 3.6), ink: Ink = b.id === '喝' ? INK.water : b.id === '吃' ? INK.fire : INK.ink, gone = part(t, .56, .95), n = Math.max(a.length, b.cells.length);
+/** 喝 and 吃: the mouth 口 in the character rounds into a bowl, and the other strokes are streams that run from every tile into it. */
+const drink: Act = (g, b, [x0, y0, x1, y1], t) => {
+  const tea = b.id !== '吃', c: P2 = [(x0 + x1) / 2, (y0 + y1) / 2 + .3], a = glyph(tea ? '喝' : '吃', [c[0], c[1] - .3], 4.2), k = part(t, .1, .34), gone = .85 * part(t, .68, 1), rest = a.slice(3), n = Math.max(rest.length, b.cells.length * 2), r = rng(7), lip: P2 = [c[0], c[1] - .12];
+  const full = part(t, .36, .66);
+  breath(g, lip[0], lip[1] - .4, 1.7, 1.2, tea ? '190,226,226' : '255,214,150', .5 * full * (1 - part(t, .74, 1)));
   for (let i = 0; i < n; i++) {
-    const cell = b.cells[i % b.cells.length]!, [x, y] = [cell[0] + .5, cell[1] + .5], lap = Math.floor(i / b.cells.length), o = (lap % 3 - 1) * .24, d = i % 2 ? 1 : -1, k = part(t, .1 + .012 * i, .36 + .012 * i);
-    if (lap > 2 && k >= 1) continue;
-    brush(g, turn(a[i % a.length]!, way([[x - .62 * d, y + .3 + o], [x - .15 * d, y + .02 + o], [x + .3 * d, y - .06 + o], [x + .7 * d, y - .34 + o]], [.06, .22, .2, .01]), k, -.4), ink, { seed: 340 + i, tail: gone, side: d, pale: .22, hairs: 14 });
+    const cell = b.cells[i % b.cells.length]!, lap = Math.floor(i / b.cells.length), from: P2 = [cell[0] + .5, cell[1] + .5], dx = lip[0] - from[0];
+    if (lap > 1) continue;
+    // It gathers at the tile, leaps in an arc and goes down into the bowl. What is left behind dries first.
+    const d = Math.sign(dx || 1), to = way([[from[0] + .2 * d, from[1] + .3], [from[0] - .42 * d, from[1] + .34], [from[0] - .5 * d, from[1] - .18 - .1 * lap], [from[0] + dx * .2, Math.min(from[1], lip[1] - .3) - .42 - .2 * lap], [lip[0] - dx * .2, Math.min(from[1] * .5 + lip[1] * .5, lip[1]) - .75 - .2 * lap], [lip[0] - .2 * d * lap, lip[1] - .25], [lip[0], lip[1] + .12]], [.01, .2, .3, .26, .2, .17, .15].map((v) => v * (lap ? .6 : 1)));
+    const q = rest[i]; brush(g, q ? turn(q, to, k, -.3) : to, tea ? INK.water : INK.broth, { seed: 340 + i, head: q ? 1 : part(t, .24, .4), tail: part(t, .46 + .08 * r(), .74), side: dx > 0 ? -1 : 1, pale: .28, hairs: 16 });
   }
-  b.cells.forEach((q, i) => flick(g, [q[0] + .5, q[1] + .4], -1.2, 2, 4, .9, ink, part(t, .36, .8), 380 + i, .6));
+  const bowl = [arc([lip[0], lip[1] + .02], .98, Math.PI + .1, .1 + Math.PI * 2, [.03, .09, .1, .09, .03], .16), way([[lip[0] - 1, lip[1]], [lip[0] - .86, lip[1] + .5], [lip[0] - .3, lip[1] + .84], [lip[0] + .3, lip[1] + .84], [lip[0] + .86, lip[1] + .5], [lip[0] + 1, lip[1]]], [.05, .2, .3, .3, .22, .05]), way([[lip[0] - .9, lip[1] + .2], [lip[0], lip[1] + .42], [lip[0] + .9, lip[1] + .2]], [.08, .34, .08])];
+  // The drink rises inside, then the near side of the bowl is laid over it.
+  if (full > 0) brush(g, way([[lip[0] - .84, lip[1] + .1], [lip[0], lip[1] + .18 - .16 * full], [lip[0] + .84, lip[1] + .08]], [.03, .17 * full, .03]), tea ? INK.water : INK.broth, { seed: 330, tail: gone, pale: .4 });
+  [0, 2, 1].forEach((i) => brush(g, turn(a[i]!, bowl[i]!, k, 0), INK.clay, { seed: 320 + i, tail: gone, side: -1, pale: .2, wet: .85 }));
+  flick(g, lip, -1.57, 1.5, 9, 1.3, tea ? INK.water : INK.broth, part(t, .42, .86), 380, 1);
+};
+/** 去: off they go. The strokes lie down into a wind that takes every tile with it, out to the right. */
+const leave: Act = (g, b, [x0, y0, x1, y1], t) => {
+  const c: P2 = [(x0 + x1) / 2, (y0 + y1) / 2], a = glyph(castStrokes[b.id] ? b.id : '去', c, 4), n = Math.max(a.length, b.cells.length * 2), k = part(t, .1, .4);
+  for (let i = 0; i < n; i++) {
+    const cell = b.cells[i % b.cells.length]!, lap = Math.floor(i / b.cells.length), x = cell[0] + .5, y = cell[1] + .5 + (lap % 3 - .5) * .36, l = 3.3 + .6 * (i % 3); if (lap > 2) continue;
+    const to = way([[x - .8, y + .2], [x, y + .08], [x + l * .45, y - .1], [x + l * .8, y - .42], [x + l, y - .95], [x + l - .4, y - 1.2], [x + l - .62, y - .85]], [.02, .16, .2, .15, .1, .05, .01]), q = a[i];
+    brush(g, q ? turn(q, to, k, .4) : to, i % 2 ? INK.wind : INK.far, { seed: 350 + i, head: q ? 1 : out(part(t, .2, .44)), tail: part(t, .48 + .02 * (i % 4), .92), side: -1, pale: .4, hairs: 17, wet: .34, rag: .16 });
+  }
+  b.cells.forEach((q, i) => flick(g, [q[0] + .5, q[1] + .5], -.3, .8, 5, 2.4, INK.wind, part(t, .32, .9), 380 + i, -.3));
 };
 
-const acts: Record<string, [Act, angle: number]> = { 水: [water, .08], 火: [fire, .1], 山: [mountain, .1], 雨: [rain, 1.45], 雪: [snow, 1.5], 明: [light, .8], 吃: [dab, 1.2], 喝: [dab, 1.2], 去: [dab, 1.2] };
-const other: [Act, number] = [light, .8];
+/** The character stands long enough to be read, then breaks quickly: the clock of every cast is bent the same way. */
+const clock = (t: number) => t < .27 ? t / .27 * .1 : t < .5 ? .1 + (t - .27) / .23 * .34 : .44 + (t - .5) / .5 * .56;
+/** Act, the way the grain runs, how dry the paint is at its best. */
+const acts: Record<string, [Act, number, number?]> = { 水: [water, .08], 火: [fire, .1], 山: [mountain, .1], 雨: [rain, 1.45], 雪: [snow, 1.5], 明: [light, .8, .04], 吃: [drink, .1], 喝: [drink, .1], 去: [leave, 1.5] };
+const other: [Act, number, number] = [light, .8, .04];
 
 export function paintPower(g: G, b: Blast, t: number): void {
   if (!b.cells.length || t >= 1) return;
-  const box = boxOf(b.cells), [act, angle] = acts[b.id] ?? other;
-  act(g, b, box, t); grain(g, box, .2 + .8 * part(t, .6, 1) ** 1.4, angle);
+  const box = boxOf(b.cells), [act, angle, bare = .2] = acts[b.id] ?? other, c = clock(t);
+  act(g, b, box, c); grain(g, box, bare + (1 - bare) * part(c, .6, 1) ** 1.4, angle);
 }
