@@ -68,3 +68,5 @@
 - **Captions in English and Vietnamese:** the content agent checked all 24 Vietnamese captions and 12 were changed (日 seal had the wrong sense). Not yet read by a native speaker; `viStatus` in `old-forms.json` says so.
 - **Corrected:** our 明 seal caption called 朙 the dictionary form "of the time". The dictionary, Shuowen, is about 100 AD, later than small seal. Reworded.
 - **Process slip:** commit 11f6bcf went out without its log lines, because the script stopped on an error after writing the files and the push was a separate step. The report said nothing of it. Script fixed; lines added here.
+- **Round 4 roughs, stroke check (notes, not passes):** take 日 over the sea, 口 as Mo's yawn, 大 and 人 as Mo, each with small moves. 小 wide view: stroke 1 must become one dark unbroken strip. Learned: scenery and clothes can write a wrong character. Water right under 日 makes 旦, a bright sash under the arms of 大 makes 天, scarf tail plus fist pushes 人 towards 大.
+- **Old forms:** the 大 oracle stage is repaired, 24 of 24 pass.
