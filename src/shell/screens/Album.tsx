@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Glyph } from '@/contract/types';
 import { Evolution, Icon } from '@/art';
 import { stagesOf } from '@/cards';
-import { music, say, sfx } from '@/audio';
+import { say, sfx } from '@/audio';
 import { glyphs, pinyinText, words, worlds } from '@/content';
 import { locale, t, tl } from '@/i18n';
 import { cardFade, glyphGrowth, madeWith, playerLevel, skillGrowth, skills } from '../growth';
@@ -15,6 +15,7 @@ import { isPassed, save } from '../store';
 import { Pinyin, SayButton, toast, ToneLine, Zh } from '../ui/bits';
 import { Gear, GrowthMark } from '../ui/Plant';
 import { giftOf } from './Story';
+import { playHere } from '../tune';
 import { Sheet } from '../ui/Sheet';
 
 export function AlbumScreen() {
@@ -25,7 +26,7 @@ export function AlbumScreen() {
   // The guardians' gifts stand at the top of the page. There is nothing to manage.
   const tools = worlds.filter((w) => w.levels.some((l) => l.kind === 'boss' && isPassed(s, l.id))).flatMap((w) => giftOf(w.id) ?? []);
   const one = r.at === 'scroll' && r.glyph ? glyphs.find((g) => g.id === r.glyph) : undefined;
-  useEffect(() => { music.play('home'); }, []);
+  useEffect(() => { playHere('home'); }, []);
   return (
     <main class="screen album">
       <Scene world="home" />

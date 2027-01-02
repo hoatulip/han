@@ -1,5 +1,5 @@
 // Plays story beats over the world they happen in. Always skippable, always replayable from the world's sign on the map.
-import { useRef } from 'preact/hooks';
+import { useEffect, useRef } from 'preact/hooks';
 import type { StoryBeat, WorldId } from '@/contract/types';
 import { Companion, Icon } from '@/art';
 import { stopVoice } from '@/audio';
@@ -11,6 +11,7 @@ import { back, go } from '../router';
 import { gloss } from '../levels';
 import { replayable } from '../story';
 import { isPassed, save, update } from '../store';
+import { beatTune, playScene } from '../tune';
 import { Sheet } from '../ui/Sheet';
 
 /** The name on the talking box. A guardian is named by its world, a character speaks under its own sign. */
@@ -32,13 +33,15 @@ export function StoryPlayer({ beat: first, faded = 0, onDone }: { beat: StoryBea
     update((s) => ({ story: [...new Set([...s.story, first.id])] }));
     onDone();
   };
+  const line = (at: number) => playScene(beatTune(first, at, first === storyBeats.at(-1)));
+  useEffect(() => () => playScene(null), [first]);
   const lines = first.lines.map((l) => ({ who: nameOf(l.who, first.world), text: tl(l.text), zh: l.zh, portrait: <Portrait who={l.who === 'guardian' ? `guardian-${first.world}` : l.who} mood={l.mood} size={104} /> }));
   return (
     <div class="story" data-world={first.world}>
       <Scene world={first.world} faded={faded} />
       <div class="story-stage" aria-hidden="true"><Hero pose="stand" size={170} /><Companion size={84} /></div>
       <button class="story-skip hl-btn is-small" onClick={end}>{t('shell.skip')}</button>
-      <Dialogue lines={lines} onDone={end} />
+      <Dialogue lines={lines} onLine={line} onDone={end} />
     </div>
   );
 }

@@ -3,7 +3,7 @@ import type { Locale } from '@/contract/types';
 import { unlockAudio } from '@/audio';
 import { allLevels } from '@/content';
 import { warmUp } from './lazy';
-import { startPrefs } from './prefs';
+import { startPrefs, touched } from './prefs';
 import { startOffline } from './pwa';
 import { fromHash, go, route, start } from './router';
 import { recordResult, save, unlockEverything, update } from './store';
@@ -23,7 +23,7 @@ export function boot(): void {
   else if (linked && linked.at !== 'map' && linked.at !== 'settings' && linked.at !== 'story') { start({ at: 'map' }); go(linked); }
   else start(linked?.at === 'map' ? linked : { at: 'map' });
 
-  const wake = () => { unlockAudio(); };
+  const wake = () => { touched.value = true; unlockAudio(); };
   for (const e of ['pointerdown', 'keydown', 'touchend'] as const) addEventListener(e, wake, { capture: true, passive: true });
 
   // For the browser checks only. Players never need it.
