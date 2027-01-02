@@ -239,16 +239,16 @@
       "depicts": "Three small dots or grains, perhaps sand.",
       "confidence": "attested"
     },
-    "picture": "A thin trickle of sand falling, one loose grain on each side; an ant shows how tiny they are.",
+    "picture": "A thumb-high child in an acorn cap hopping among giant grass stems, next to a ladybird as big as the child's head.",
     "strokeMap": [
-      "the thin falling trickle of sand, its hook the small spill curling where it lands",
-      "one loose grain on the left",
-      "one loose grain on the right"
+      "the child: head, narrow robe and both legs together, the hook is the feet flicked left at the very bottom",
+      "the left sleeve and hand, hanging out to the side",
+      "the right sleeve and hand, hanging out to the side"
     ],
-    "flourish": "Fine dust drifting off the trickle and round its foot, never bigger than a tenth of a grain. False stroke risk: any extra grain near the size of 2 or 3, or dust joining the three parts.",
-    "type": "historical",
+    "flourish": "A pale petal cape behind the shoulders, filling the gaps between body and sleeves; blurred giant grass at the sides. False stroke risk: a cape dark enough to join the three parts, a standing leg below the hook, the ladybird near 2 or 3 as a fourth mark.",
+    "type": "memory",
     "oracle": "Three short separate marks close together, often one above and two below, like three grains.",
-    "avoid": "Not something being split in two: that comes from a later form. Not water drops, sparks or a seedling. The three parts must not touch.",
+    "avoid": "Caption it as a picture to remember: the old form was three grains, not a child. Not something being split in two either. The three strokes must not touch.",
     "blind": {
       "mode": "choose",
       "answer": "small",
@@ -263,8 +263,7 @@
       "水",
       "火",
       "了"
-    ],
-    "backup": "A very small child standing with arms held close to the sides, next to one tall grass stem: 1 is head, body and tucked foot, 2 and 3 are the small arms. This would be a memory picture."
+    ]
   },
   {
     "id": "火",

@@ -116,19 +116,18 @@ Status: 73 of 73 characters.
 - **Blind:** small · sky · **big** · person
 - **Look-alikes:** 天 人 文
 
-### 小 (3 strokes, historical)
+### 小 (3 strokes, memory)
 - **Oldest form:** Oracle bone. Three small dots or grains, perhaps sand. *(attested)*
-- **Picture:** A thin trickle of sand falling, one loose grain on each side; an ant shows how tiny they are.
+- **Picture:** A thumb-high child in an acorn cap hopping among giant grass stems, next to a ladybird as big as the child's head.
 - **Strokes:**
-  1. the thin falling trickle of sand, its hook the small spill curling where it lands
-  2. one loose grain on the left
-  3. one loose grain on the right
-- **Flourish:** Fine dust drifting off the trickle and round its foot, never bigger than a tenth of a grain. False stroke risk: any extra grain near the size of 2 or 3, or dust joining the three parts.
+  1. the child: head, narrow robe and both legs together, the hook is the feet flicked left at the very bottom
+  2. the left sleeve and hand, hanging out to the side
+  3. the right sleeve and hand, hanging out to the side
+- **Flourish:** A pale petal cape behind the shoulders, filling the gaps between body and sleeves; blurred giant grass at the sides. False stroke risk: a cape dark enough to join the three parts, a standing leg below the hook, the ladybird near 2 or 3 as a fourth mark.
 - **Oracle form:** Three short separate marks close together, often one above and two below, like three grains.
-- **Avoid:** Not something being split in two: that comes from a later form. Not water drops, sparks or a seedling. The three parts must not touch.
+- **Avoid:** Caption it as a picture to remember: the old form was three grains, not a child. Not something being split in two either. The three strokes must not touch.
 - **Blind:** big · water · fire · **small**
 - **Look-alikes:** 水 火 了
-- **Backup:** A very small child standing with arms held close to the sides, next to one tall grass stem: 1 is head, body and tucked foot, 2 and 3 are the small arms. This would be a memory picture.
 
 ### 火 (4 strokes, historical)
 - **Oldest form:** Oracle bone. Fire, rising flames. *(attested)*
