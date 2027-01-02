@@ -4,14 +4,20 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 const read = (n) => JSON.parse(readFileSync(`harness/ledger/${n}.json`, 'utf8'));
 const git = (...a) => { try { return execFileSync('git', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
 const data = (n) => JSON.parse(readFileSync(`src/content/data/${n}.json`, 'utf8'));
-const [features, chapters, documents, bugs, panel, gates] = ['features', 'chapters', 'documents', 'bugs', 'panel', 'gates'].map(read);
-const LANES = ['design', 'research', 'content', 'art', 'cards', 'audio', 'puzzle', 'learn', 'shell'];
+const [features, chapters, documents, bugs, panel, gates, tasks] = ['features', 'chapters', 'documents', 'bugs', 'panel', 'gates', 'tasks'].map(read);
+const LANES = ['design', 'research', 'content', 'art', 'cards', 'audio', 'puzzle', 'learn', 'shell', 'hanzi', 'radicals', 'lexicon', 'modes', 'saga'];
 const STATES = { features: ['design', 'building', 'merged', 'verified', 'later', 'cut'], bugs: ['open', 'fixing', 'fixed', 'verified', 'declined'] };
 
 // Validation: a status must carry its proof.
 const errors = [];
 const dup = (list, key) => list.map((x) => x[key]).filter((v, i, a) => a.indexOf(v) !== i).forEach((v) => errors.push(`duplicate ${v}`));
-dup(features, 'id'); dup(bugs, 'id');
+dup(features, 'id'); dup(bugs, 'id'); dup(tasks, 'id');
+for (const t of tasks) {
+  if (!['todo', 'doing', 'done', 'cut'].includes(t.status)) errors.push(`${t.id}: unknown status ${t.status}`);
+  if (!features.some((f) => f.id === t.feature)) errors.push(`${t.id}: unknown feature ${t.feature}`);
+  for (const n of t.needs) if (!tasks.some((x) => x.id === n)) errors.push(`${t.id}: needs unknown ${n}`);
+  if (['done', 'cut'].includes(t.status) && !t.proof) errors.push(`${t.id}: ${t.status} needs proof`);
+}
 for (const f of features) {
   if (!STATES.features.includes(f.status)) errors.push(`${f.id}: unknown status ${f.status}`);
   if (['verified', 'cut', 'later'].includes(f.status) && !f.evidence) errors.push(`${f.id}: ${f.status} needs evidence`);
@@ -52,6 +58,10 @@ ${table(['Lane', 'Commits', 'Waiting to merge', 'Last push', 'Log'], lanes)}
 
 ## Features
 ${table(['Id', 'Feature', 'Lane', 'Asked in', 'Status', 'Evidence'], features.map((f) => [f.id, f.name, f.lane, f.requests.join(' '), f.status, f.evidence || '']))}
+
+## Expansion tasks
+Plan: \`docs/EXPANSION.md\`. ${line(count(tasks, 'status'))}.
+${table(['Id', 'Feature', 'Lane', 'Task', 'Needs', 'Status', 'Proof'], tasks.map((t) => [t.id, t.feature, t.lane, t.title, t.needs.join(' '), t.status, t.proof || '']))}
 
 ## Chapters
 Counted from the content on \`main\`.

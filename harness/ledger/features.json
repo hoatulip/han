@@ -205,5 +205,104 @@
   ],
   "status": "later",
   "evidence": "Plan only for the beta"
+ },
+ {
+  "id": "F-21",
+  "name": "Library of parts, radicals and the 1,759 characters of HSK 1 to 5",
+  "lane": "hanzi",
+  "requests": [
+   "O-24"
+  ],
+  "status": "building"
+ },
+ {
+  "id": "F-22",
+  "name": "Pictures of the parts: one picture serves every character that uses it",
+  "lane": "radicals",
+  "requests": [
+   "O-24"
+  ],
+  "status": "building"
+ },
+ {
+  "id": "F-23",
+  "name": "Word library for HSK 1 to 5 (3,999 words, new and old syllabus)",
+  "lane": "lexicon",
+  "requests": [
+   "O-24"
+  ],
+  "status": "building"
+ },
+ {
+  "id": "F-24",
+  "name": "Complete themed sets: numbers, colours, fruit, drinks, travel phrases and more",
+  "lane": "lexicon",
+  "requests": [
+   "O-25"
+  ],
+  "status": "building"
+ },
+ {
+  "id": "F-25",
+  "name": "Syllabus that places every character, word and set in a chapter",
+  "lane": "lexicon",
+  "requests": [
+   "O-25"
+  ],
+  "status": "design"
+ },
+ {
+  "id": "F-26",
+  "name": "New ways to play: fill the gap, word order, and ideas from casual games",
+  "lane": "modes",
+  "requests": [
+   "O-26"
+  ],
+  "status": "design"
+ },
+ {
+  "id": "F-27",
+  "name": "Look-alike characters and common miswritings (错别字) as a game",
+  "lane": "modes",
+  "requests": [
+   "O-26"
+  ],
+  "status": "design"
+ },
+ {
+  "id": "F-28",
+  "name": "Story beyond world 6, with guests from the four great novels",
+  "lane": "saga",
+  "requests": [
+   "O-27"
+  ],
+  "status": "design"
+ },
+ {
+  "id": "F-29",
+  "name": "Register of sayings with sources: classics, film lines, people on record",
+  "lane": "saga",
+  "requests": [
+   "O-27"
+  ],
+  "status": "building"
+ },
+ {
+  "id": "F-30",
+  "name": "Culture shelf: films, dramas and songs of the 1990s to 2020s, without lyrics",
+  "lane": "saga",
+  "requests": [
+   "O-27"
+  ],
+  "status": "design"
+ },
+ {
+  "id": "F-31",
+  "name": "Course data loads chapter by chapter, so 1,759 characters do not slow the start",
+  "lane": "shell",
+  "requests": [
+   "O-24"
+  ],
+  "status": "design"
  }
 ]

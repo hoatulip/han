@@ -26,3 +26,7 @@ Every visible design choice traces to a line here. Intent is paraphrased.
 | O-21 | The anime and painted-film style must itself pass. | In progress (checks F1 to F7, harness/panel/ART-LOOP.md) |
 | O-22 | Imagery may spill over the background, with the character grounded in the foreground. Linguist and creative director design it together as a squad. | In progress (three layers, card squad, harness/panel/ART-LOOP.md) |
 | O-23 | Work on its own up to the usage limits, save before they hit, and continue when they reset. | Done: snapshots, hourly check, harness/RESUME.md |
+| O-24 | Radicals and characters first, enough to cover the words of HSK 1 to 5. Keep the current work going and run the expansion beside it, in the ledger, split into tasks. | In progress (docs/EXPANSION.md, T-01 to T-12) |
+| O-25 | Complete themed sets: numbers from 1 to 20, the tens to 100, hundreds to 10,000 and beyond, colours, fruit, drinks, travel phrases. A syllabus that covers all of it. | In progress (T-13, T-14) |
+| O-26 | Match-three is a start, not the model. Study other language exercises (fill the gap, word order, look-alike characters) and casual games such as cooking games, and bring in what fits without making the game complicated. | In progress (T-15 to T-17) |
+| O-27 | Stories that weave in sayings of the classics, modern figures, film lines, the four great novels, martial arts fiction, and pop songs in Mandarin, Cantonese and Hokkien. New characters where needed, one coherent story. | In progress within the rights rules of D-034 (T-18 to T-20) |

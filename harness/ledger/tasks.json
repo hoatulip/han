@@ -1,0 +1,214 @@
+[
+ {
+  "id": "T-01",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "Sources, licences, library types, importer and validator",
+  "needs": [],
+  "status": "doing"
+ },
+ {
+  "id": "T-02",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "The 250 most used parts: names, meanings, jobs, variants",
+  "needs": [
+   "T-01"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-03",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "Characters of level 1 (246) and level 2 (125)",
+  "needs": [
+   "T-02"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-04",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "Characters of level 3 (284)",
+  "needs": [
+   "T-03"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-05",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "Characters of level 4 (441)",
+  "needs": [
+   "T-03"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-06",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "Characters of level 5 (431) and those only in the old lists (232)",
+  "needs": [
+   "T-03"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-07",
+  "feature": "F-21",
+  "lane": "research",
+  "title": "Linguist reviews roles and origins, batch by batch",
+  "needs": [
+   "T-02"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-08",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "Look-alikes and common miswritings for every character",
+  "needs": [
+   "T-03"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-09",
+  "feature": "F-22",
+  "lane": "radicals",
+  "title": "Roughs for the 40 most useful parts, named blind by fresh viewers",
+  "needs": [],
+  "status": "doing"
+ },
+ {
+  "id": "T-10",
+  "feature": "F-22",
+  "lane": "radicals",
+  "title": "Paint the parts that pass; cards composed from parts",
+  "needs": [
+   "T-09"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-11",
+  "feature": "F-23",
+  "lane": "lexicon",
+  "title": "Words of levels 1 to 3 with English and Vietnamese",
+  "needs": [
+   "T-01"
+  ],
+  "status": "doing"
+ },
+ {
+  "id": "T-12",
+  "feature": "F-23",
+  "lane": "lexicon",
+  "title": "Words of levels 4 and 5, and those only in the old lists",
+  "needs": [
+   "T-11"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-13",
+  "feature": "F-24",
+  "lane": "lexicon",
+  "title": "Themed sets: 0 to 20, tens to 100, hundreds to 10,000 and beyond, colours, fruit, drinks, travel",
+  "needs": [],
+  "status": "doing"
+ },
+ {
+  "id": "T-14",
+  "feature": "F-25",
+  "lane": "lexicon",
+  "title": "Syllabus: books, chapters, order, grammar, coverage report",
+  "needs": [
+   "T-13",
+   "T-03"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-15",
+  "feature": "F-26",
+  "lane": "modes",
+  "title": "Study of language quizzes and casual games; shortlist that fits our pillars",
+  "needs": [],
+  "status": "doing"
+ },
+ {
+  "id": "T-16",
+  "feature": "F-26",
+  "lane": "modes",
+  "title": "Two prototypes, played by the panel",
+  "needs": [
+   "T-15"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-17",
+  "feature": "F-27",
+  "lane": "modes",
+  "title": "Look-alike game design, using the list from T-08",
+  "needs": [
+   "T-15"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-18",
+  "feature": "F-29",
+  "lane": "saga",
+  "title": "Register of sayings, each with a source and a rights mark",
+  "needs": [],
+  "status": "doing"
+ },
+ {
+  "id": "T-19",
+  "feature": "F-28",
+  "lane": "saga",
+  "title": "Arc of the next books and new guests, fitted to the syllabus",
+  "needs": [
+   "T-18"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-20",
+  "feature": "F-30",
+  "lane": "saga",
+  "title": "Culture shelf: list of films, dramas and songs with what each teaches",
+  "needs": [
+   "T-18"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-21",
+  "feature": "F-31",
+  "lane": "shell",
+  "title": "Load course data by chapter; keep the first start fast",
+  "needs": [
+   "T-01"
+  ],
+  "status": "todo"
+ },
+ {
+  "id": "T-22",
+  "feature": "F-21",
+  "lane": "audio",
+  "title": "Voices for new characters and words, level by level",
+  "needs": [
+   "T-03",
+   "T-11"
+  ],
+  "status": "todo"
+ }
+]
