@@ -98,7 +98,7 @@ export function PlayScreen({ levelId }: { levelId: string }) {
 }
 
 /** A board may be lost and replayed without leaving it. It tells us through `onLost`, once per loss, so the road can open after two. */
-type Board = (p: ScreenProps<PuzzleLevel> & { onLost?: () => void }) => JSX.Element;
+type Board = (p: ScreenProps<PuzzleLevel>) => JSX.Element;
 function OneLevel({ level, mod, onDone, onExit, onLost }: { level: Level; mod: object; onDone: (r: LevelResult) => void; onExit: (soFar?: ReviewEvent[]) => void; onLost: () => void }) {
   const m = mod as typeof import('@/learn') & typeof import('@/puzzle');
   switch (level.kind) {
