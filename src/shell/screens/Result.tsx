@@ -9,7 +9,7 @@ import { canDo } from '../levels';
 import { CharCard, Hero, Scene } from '../parts';
 import { calm } from '../prefs';
 import { swap } from '../router';
-import { fadedness, save, type recordResult } from '../store';
+import { fadedness, isPassed, save, type recordResult } from '../store';
 import { Pinyin, Zh } from '../ui/bits';
 import { Gear } from '../ui/Plant';
 import { giftOf } from './Story';
@@ -49,6 +49,7 @@ export function CanDo({ result }: { result: Pick<LevelResult, 'reviews'> }) {
 export function ResultScreen({ level, result: r, news, onRetry }: { level: Level; result: LevelResult; news: ReturnType<typeof recordResult>; onRetry: () => void }) {
   const next = allLevels[allLevels.indexOf(level) + 1];
   const worldDone = r.passed && level.kind === 'boss';
+  const land = getWorld(level.world).levels, back = land.filter((l) => isPassed(save.value, l.id)).length;
   const gift = giftOf(level.world);
   const main = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -63,7 +64,7 @@ export function ResultScreen({ level, result: r, news, onRetry }: { level: Level
 
   return (
     <main class="screen result" data-world={level.world}>
-      <Scene world={level.world} dim faded={fadedness(save.value, getWorld(level.world).levels)} />
+      <Scene world={level.world} faded={fadedness(save.value, land)} from={news.firstPass ? fadedness(save.value, land, level.id) : undefined} />
       {r.passed && <Petals />}
       <div class="result-scroll">
         <div class="result-in">
@@ -76,6 +77,7 @@ export function ResultScreen({ level, result: r, news, onRetry }: { level: Level
             </div>
             <h1 class="hl-h1">{worldDone ? t('shell.worldDone', { world: tl(getWorld(level.world).name) }) : t(r.passed ? `shell.won${r.stars || 1}` : 'shell.lost')}</h1>
             {!r.passed && <p class="hl-body">{t(`shell.lostTip.${level.kind}`)}</p>}
+            {news.firstPass && !worldDone && <div class="land-back"><span>{t('shell.landBack', { land: tl(getWorld(level.world).name), n: back, all: land.length })}</span><span class="hl-progress" aria-hidden="true"><i style={{ width: `${(back / land.length) * 100}%` }} /></span></div>}
             {worldDone && gift && <section class="gift"><Gear id={gift.id} size={76} /><div><h2 class="hl-label">{t('shell.gift')}</h2><b>{tl(gift.name)}</b><p>{tl(gift.effect)}.</p></div></section>}
             {news.newSpirits.length > 0 && (
               <section class="friends"><h2 class="hl-label">{t('shell.newFriends')}</h2>

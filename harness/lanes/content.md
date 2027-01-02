@@ -19,6 +19,8 @@
 - Bai speaks four times before the first guardian instead of once. He says that he washed the valley and why, what he leaves behind is named the Blank, and Dot says what stops him. The opening's sun stays, so Dot says what is still white.
 - Linh's lines: all taken. `askSoundCharQuiet`, `askSoundMeaningQuiet`, `wTwoStrokes` are new and wait for learn. "明 (sáng)" in a goal needs shell to pass both.
 - Chen's smaller points: 只 says it is also zhǐ, "only"; 耳朵 on the 耳 card; the promises of 没, 您 and more measure words are gone, 没有 is given with its reading; notes use known words or give the reading; 大 and 小 about people mean age.
+- Origins of worlds 2 to 6 compared with the linguist's briefs (lane/research 05273c1, checked against glyph shapes): 子 corrected (arms out only inside other characters), 会 学 中 文 羊 made as careful as the briefs. The others agree, and every confidence mark matches.
+- Vietnamese captions of the 24 old forms (`docs/research/old-forms.json`, the one source, owned by research) read at 11f6bcf: 12 corrections sent to the linguist, 12 unchanged. **Not yet read by a native speaker.**
 - Not done: a word for 目 (none is useful with our characters); 谢谢 and 再见 (need four new characters, pictures and sound: first candidates after the beta); 人口 林木 山林 子女 stay, now in plainer words, since a bonus mark needs a field
   in the contract.
 
