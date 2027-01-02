@@ -69,15 +69,27 @@ export function swap(r: Route): void {
   route.value = r;
   write('replaceState', r);
 }
-/** The same as the phone's back button. `home` is where to go when there is nothing behind us. */
+/** A level in progress may hold the phone's back button: it is then asked to leave in its own way, with its question and its answers. */
+let guard: (() => void) | null = null;
+let ours = false;                      // the next step back was asked for by the app itself
+let returning = false;                 // we are stepping forward again to where the learner was
+export function holdBack(ask: () => void): () => void {
+  guard = ask;
+  return () => { if (guard === ask) guard = null; };
+}
+/** Steps back at once. The phone's back button does the same, except that a level may ask first. `home` is where to go when there is nothing behind us. */
 export function back(home: Route = { at: 'map' }): void {
-  if (native && depth > 0) { history.back(); return; }
+  if (native && depth > 0) { ours = true; history.back(); return; }
   if (!native && stack.length) { route.value = stack.pop()!; return; }
   swap(home);
 }
 if (typeof window !== 'undefined') {
   addEventListener('popstate', (e) => {
-    depth = typeof e.state?.han === 'number' ? e.state.han : 0;
+    const to = typeof e.state?.han === 'number' ? e.state.han as number : null;
+    if (returning) { returning = false; guard?.(); return; }
+    if (guard && !ours && to !== null && to < depth) { returning = true; history.go(depth - to); return; }
+    ours = false;
+    depth = to ?? 0;
     stack.length = Math.min(stack.length, depth);
     const r = fromHash(location.hash);
     if (r) route.value = r;

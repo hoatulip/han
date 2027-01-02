@@ -8,7 +8,7 @@ import { allLevels, getGlyph, storyBeats } from '@/content';
 import { t } from '@/i18n';
 import { report } from '../errors';
 import { useModule } from '../lazy';
-import { back, swap } from '../router';
+import { back, holdBack, swap } from '../router';
 import { beatsAt } from '../story';
 import { dueNow, isPassed, isWalkedRound, recordLeft, recordLoss, recordResult, save } from '../store';
 import { toast } from '../ui/bits';
@@ -33,6 +33,17 @@ function useExit(go: () => void, turn = 0): (soFar?: ReviewEvent[]) => void {
     if (kept.current !== turn) { kept.current = turn; recordLeft(soFar); }
     go();
   };
+}
+
+/** The phone's own back button inside a level does what the level's way out does. Screens mark that button with `data-exit`, and the one
+ *  that confirms with `data-leave`. So the first press asks, if the level asks, and a second press leaves: nobody is ever held here. */
+function useBackButton(active: boolean, exit: () => void) {
+  const now = useRef(exit);
+  now.current = exit;
+  useEffect(() => active ? holdBack(() => {
+    const button = ['[data-leave]', '[data-exit]', 'button'].map((q) => document.querySelector<HTMLElement>(`.host ${q}`)).find(Boolean);
+    if (button) button.click(); else now.current();
+  }) : undefined, [active]);
 }
 
 export function Waiting({ failed, retry }: { failed: boolean; retry: () => void }) {
@@ -61,8 +72,9 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   // The page was closed while a woken guardian spoke: the map picks the story up there.
   const cut = useRef(!!level && isPassed(save.value, level.id) && !!unseen('boss-outro')).current && !done;
   useEffect(() => { if (cut) swap({ at: 'map' }); }, [cut]);
-  if (!level || cut) return null;
   const intro = done ? undefined : unseen('boss-intro'), outro = done?.r.passed ? unseen('boss-outro') : undefined;
+  useBackButton(!!level && !!mod && !done && !intro && !cut, exit);
+  if (!level || cut) return null;
   if (intro) return <StoryPlayer key={intro.id} beat={intro} faded={0.5} onDone={() => undefined} />;
   if (outro) return <StoryPlayer key={outro.id} beat={outro} onDone={() => undefined} />;
   const finish = (r: LevelResult) => {
@@ -107,6 +119,7 @@ export function WriteScreen({ glyph }: { glyph: string }) {
   useEffect(() => stopVoice, []);
   const leave = () => back({ at: 'scroll', glyph });
   const exit = useExit(leave);
+  useBackButton(!!level && !!mod, exit);
   if (!level) return null;
   return (
     <div class="screen host" data-world={level.world}>
@@ -135,6 +148,7 @@ export function RecallGo({ onDone }: { onDone: (r: LevelResult) => void }) {
   useEffect(() => stopVoice, []);
   const leave = () => back({ at: 'recall' });
   const exit = useExit(leave);
+  useBackButton(!!items.length && !!mod, exit);
   if (!items.length) return null;
   return (
     <div class="screen host" data-world="w1">
