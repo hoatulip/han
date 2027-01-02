@@ -6,13 +6,15 @@ import { scholar } from './scholar.mjs';
 import { guardians } from './guardians.mjs';
 import { guard, who } from './people.mjs';
 import { landmark } from './landmarks.mjs';
-import { maps } from './map.mjs';
+import { mapLayers, maps } from './map.mjs';
 import * as title from './scene-title.mjs';
 import * as home from './scene-home.mjs';
 import * as w1 from './scene-w1.mjs';
 const scenes = { title, home, w1 };
 /** A scene as layers from back to front. Those with `paint` go under the brush (brushwork.mjs); figures stay crisp. */
 export const sceneLayers = n => { const m = scenes[n]; return m.layers().map(([s, paint], i) => ({ svg: svg(1080, 1920, s + (i ? '' : finish(1080, 1920))), paint })); };
+/** A map, drawn on 800 x 1320 and painted at the size it is kept. */
+export const mapSvg = w => mapLayers(w).map(([s, paint]) => ({ svg: svg(800, 1320, s + finish(800, 1320)).replace('width="800" height="1320"', 'width="1040" height="1716"'), paint }));
 const KB = 1024, moods = ['idle', 'happy', 'wow', 'sad', 'sleepy'], otterMoods = [...moods, 'sly', 'cross'];
 export function jobs() {
   const J = {}, add = (n, page, out, max, draw, o = {}) => { J[n] = { page, out, max: max * KB, draw, ...o }; };
@@ -27,6 +29,6 @@ export function jobs() {
   for (const w of Object.keys(guardians)) for (const m of ['troubled', 'calm']) add(`guardian-${w}-${m}`, [1000, 900], 640, 46, () => guardians[w](m), { box: [-20, -40, 1040, 960] });
   add('guardian-w1-asleep', [1000, 900], 640, 46, () => guardians.w1('asleep'), { box: [-20, -40, 1040, 960] });
   for (const n of Object.keys(scenes)) add(`scene-${n}`, [1080, 1920], 864, 200, () => '', { solid: true, layers: () => sceneLayers(n) });
-  for (const [w, f] of Object.entries(maps)) { add(`map-${w}`, [800, 1320], 1040, 170, f, { solid: true }); for (const k of ['lesson', 'puzzle', 'brush']) for (const s of ['open', 'done']) add(`place-${w}-${k}-${s}`, [240, 240], 300, 15, () => landmark(k, s, w)); }
+  for (const w of Object.keys(maps)) { add(`map-${w}`, [1040, 1716], 1040, 230, () => '', { solid: true, layers: () => mapSvg(w) }); for (const k of ['lesson', 'puzzle', 'brush']) for (const s of ['open', 'done']) add(`place-${w}-${k}-${s}`, [240, 240], 300, 15, () => landmark(k, s, w)); }
   return J;
 }

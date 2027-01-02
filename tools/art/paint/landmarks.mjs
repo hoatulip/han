@@ -4,7 +4,7 @@ import { disc, edge, grass, halo, lantern, leaves } from './land.mjs';
 const stone = '#a7b5a8', wood = '#7a4a36';
 export const look = { w1: { leaf: ['#2a6a52', '#4f9a55', '#a3cf62'], roof: '#b8402c', cloth: '#cf4630', fl: ['#f6b0a8', '#ffe08a'] } };
 const flower = (x, y, c, k = 1) => at([0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-8" rx="5" ry="8" fill="${c}" transform="rotate(${a})"/>`).join('') + disc(0, 0, 4, '#e8953a'), x, y, k);
-const base = L => `<ellipse cx="134" cy="222" rx="92" ry="13" fill="#173f42" opacity=".34"/>`;
+const base = L => shape('26,222 110,206 196,206 250,214 250,236 150,234 60,232', L.sh ?? '#173f42', 'opacity=".4"');
 const foot = (L, done, seed) => leaves(38, 216, 34, 18, L.leaf, seed, { n: 10 }) + leaves(206, 218, 30, 16, L.leaf, seed + 1, { n: 10 }) + grass(seed, 30, 20, 226, 220, 232, 20, L.leaf) + (done ? [[30, 204, 0], [52, 216, 1], [196, 210, 0], [218, 218, 1], [180, 224, 0]].map(([x, y, i]) => flower(x, y, L.fl[i], 1.05)).join('') : '');
 /** A reading pavilion: an open roof, a scroll on a stand. */
 const lesson = (L, done) => form('24,226! 32,198! 208,198! 216,226!', stone, { dark: lo(stone, .32), sh: [-20, -10] }) + [44, 196].map(x => form(rib(`${x},200 ${x},104`, [15, 14], 0), wood, { dark: lo(wood, .4), sh: [-5, 0] })).join('') + [80, 160].map(x => form(rib(`${x},198 ${x},108`, [10, 10], 0), lo(wood, .25), { ln: 0, dark: lo(wood, .5), sh: [-3, 0] })).join('')
