@@ -6,7 +6,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '@/art';
 import { say, sfx, stopVoice } from '@/audio';
-import { getSentence, sentenceText } from '@/content';
+import { getSentence, pinyinText, sentenceText } from '@/content';
 import { t } from '@/i18n';
 import { wholeLines } from './prefs';
 import { settle } from './settle';
@@ -49,7 +49,7 @@ export function Dialogue({ lines, onDone }: { lines: Line[]; onDone: () => void 
         <span class="talk-who">{line.who}</span>
         {/* Screen readers get the whole line at once; the letters appearing are only for the eye. */}
         <div class="talk-text"><span class="sr" aria-live="polite">{line.who}: {line.text}</span>
-          {zh && <div class="talk-zh"><div><span class="hl-hanzi" lang="zh-Hans">{sentenceText(zh)}</span><span class="hl-pinyin" lang="zh-Latn-pinyin">{zh.spoken ?? zh.pinyin}</span></div>
+          {zh && <div class="talk-zh"><div><span class="hl-hanzi" lang="zh-Hans">{sentenceText(zh)}</span><span class="hl-pinyin" lang="zh-Latn-pinyin">{pinyinText(zh)}</span></div>
             <button class="hl-btn is-round is-sun" aria-label={t('shell.hear', { x: sentenceText(zh) })} onClick={() => void say(zh.id)}><Icon name="sound" /></button></div>}
           <span aria-hidden="true">{letters.slice(0, shown).join('')}<span class="talk-rest">{whole ? '' : letters.slice(shown).join('')}</span></span></div>
         <span class="talk-next" aria-hidden="true" data-on={whole} />

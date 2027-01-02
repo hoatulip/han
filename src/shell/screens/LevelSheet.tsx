@@ -13,16 +13,19 @@ import { isWalkedRound, save } from '../store';
 import { Pinyin, Stars, Zh } from '../ui/bits';
 import { Sheet } from '../ui/Sheet';
 
+/** 明 (bright) */
+const named = (id: string) => `${id} (${gloss(tl(getGlyph(id).meaning))})`;
+
 function Goal({ g }: { g: PuzzleGoal }) {
   const made = g.kind === 'fuse' && g.id ? getGlyph(g.id) : undefined;
   return (
     <li class="goal">
       {g.kind === 'score' && <><span class="goal-pic lit"><Icon name="star" size={34} /></span><span>{t('shell.goalScore', { n: g.count })}</span></>}
-      {g.kind === 'collect' && g.id && <><span class="goal-pic"><TileArt id={g.id} size={44} /></span><span>{t('shell.goalCollect', { n: g.count, x: gloss(tl(getGlyph(g.id).meaning)) })}</span></>}
+      {g.kind === 'collect' && g.id && <><span class="goal-pic"><TileArt id={g.id} size={44} /></span><span>{t('shell.goalCollect', { n: g.count, x: named(g.id) })}</span></>}
       {g.kind === 'mist' && <><span class="goal-pic"><svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><path d="M6 24C4 15 15 11 19 17 23 8 37 13 34 22 43 24 40 36 31 34H13C3 36 1 26 6 24Z" fill="#fffaf0" stroke="#9aa8ad" stroke-width="2.5" /><path d="M14 26c4-3 8 2 13-1" stroke="#9aa8ad" stroke-width="2.5" stroke-linecap="round" fill="none" /></svg></span><span>{t('shell.goalMist', { n: g.count })}</span></>}
       {made && <>
         <span class="goal-pic goal-sum">{made.parts.map((p, i) => <span key={i}>{i > 0 && <b>+</b>}<TileArt id={p} size={36} /></span>)}<b>=</b><Zh class="goal-made">{made.id}</Zh></span>
-        <span>{t('shell.goalFuse', { n: g.count, x: gloss(tl(made.meaning)) })}</span></>}
+        <span>{t('shell.goalFuse', { n: g.count, x: named(made.id) })}</span></>}
     </li>
   );
 }

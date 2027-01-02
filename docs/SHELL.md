@@ -36,6 +36,20 @@ the valley. Then the title card (2.6 s or a tap), the arrival beat, and level on
 A level opens when the one before is passed, or is a board with two losses (`plays >= 2`). The hero walks on past such a board and its sheet offers
 "Go on, come back later". `PuzzleScreen` gets an optional `onLost`, called once per loss; the shell saves it at once. Land colour follows levels passed only.
 
+## Colour of the land
+
+`fadedness(save, levels)` runs from 1, all pale, to 0. Only passed levels lower it, and nothing raises it. World 1 starts at 0.5, the light of the opening.
+`Scene` from `src/shell/parts` lays the coloured painting over the pale one and lets light spread from the middle; `from` makes it grow. The map lights the road
+up to the next place. Lessons take the value of their land from `LandLight`.
+
+## Taps between screens
+
+Call `settle()` when a tap replaces what is under the finger. See `src/shell/settle.ts`.
+
+## Charms
+
+`src/shell/party.ts` keeps trades until the page closes. What can be traded in comes from `powersFor` and must pass `withParty`, both in `src/puzzle/powers.ts`.
+
 ## Map geometry
 The map is one painting for each world, stacked from the bottom up. Units: 400 wide, 1320 tall with eight levels. x is measured from the centre
 line, y up from the bottom edge. `spotsFor(8)` gives the eight stones where the hero stands. Even worlds (w2, w4, w6) are mirrored in x.
