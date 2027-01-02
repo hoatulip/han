@@ -5,6 +5,7 @@ import './art.css';
 import type { Speaker, WorldId } from '@/contract/types';
 import type { JSX } from 'preact';
 import { Card } from '@/cards';
+import * as cards from '@/cards';
 import { glyphOnPage } from './kit';
 import { Painted, urlOf } from './painted';
 import { tileUri } from './tiles';
@@ -26,12 +27,16 @@ export type Stage = 0 | 1 | 2 | 3;
 export function Spirit(p: { id: string; size?: number; mood?: Mood; title?: string }): JSX.Element {
   return <Card id={p.id} size={p.size} title={p.title} />;
 }
-/** Picture to modern character, a cross-fade until the cards lane exports its own. `progress` runs 0 to 3. */
+type EvolveProps = { id: string; progress: number; size?: number; modern: JSX.Element };
+/** The drawn steps belong to the cards lane too. Looked up by name so that either lane can be merged first. */
+const Evolve = (cards as { Evolve?: (p: EvolveProps) => JSX.Element }).Evolve;
+/** Picture to modern character by way of its old forms. `progress` runs 0 to 3. */
 export function Evolution(p: { id: string; progress: number; size?: number }): JSX.Element {
   const n = p.size ?? 160, k = Math.min(1, Math.max(0, p.progress - 1)), at = { gridArea: '1 / 1' };
+  const modern = <svg aria-hidden="true" viewBox="0 0 200 200" width={n} height={n} dangerouslySetInnerHTML={{ __html: glyphOnPage(p.id, '#25324a') }} />;
+  if (Evolve) return <Evolve id={p.id} progress={p.progress} size={n} modern={modern} />;
   return <span data-progress={p.progress} style={{ display: 'inline-grid', placeItems: 'center', width: `${n}px`, height: `${n}px` }}>
-    <span aria-hidden={k > .5} style={{ ...at, opacity: 1 - k }}><Card id={p.id} size={n} /></span>
-    <svg aria-hidden="true" viewBox="0 0 200 200" width={n} height={n} style={{ ...at, opacity: k }} dangerouslySetInnerHTML={{ __html: glyphOnPage(p.id, '#25324a') }} /></span>;
+    <span aria-hidden={k > .5} style={{ ...at, opacity: 1 - k }}><Card id={p.id} size={n} /></span><span style={{ ...at, opacity: k }}>{modern}</span></span>;
 }
 /** Small flat version of a glyph for puzzle tiles: readable at 40 px, distinct in silhouette and colour. */
 export function TileArt(p: { id: string; size?: number }): JSX.Element {

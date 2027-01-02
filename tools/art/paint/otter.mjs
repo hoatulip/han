@@ -1,46 +1,53 @@
 // Dot, a river otter. Thick neck running into the body, short heavy forelegs, broad plain tail.
 // Dot's paws are always wet with ink and leave dots wherever she goes. Page 600 x 600, ground y = 556, facing right.
-import { at, dryShape, face, form, hi, ink, line, lo, mix, rib, shape } from './kit.mjs';
+import { at, curve, dryShape, face, form, hi, id, ink, line, lo, mix, rib, shape } from './kit.mjs';
 export const F = { fur: '#8a573b', furD: '#593528', furL: '#a8754a', back: '#6d432f', cream: '#ecd6ae', creamD: '#c9a67c', ink: '#1c2236', inkL: '#4b5b82', nose: '#2f2029' };
 const o = (sh = [-10, -16], x = {}) => ({ dark: F.furD, line: '#351f20', ln: 2.4, sh, ...x });
 
-/** One eye: small, deep set, with a lid that does the acting. */
-function eye(x, y, k, m) {
-  const shut = (p, w = 4.6) => at(ink(p, F.nose, w), x, y, k), dx = m === 'sly' ? 4 : m === 'sad' ? 2 : 1.5, dy = m === 'sad' ? -3 : m === 'wow' ? -2 : 0, r = m === 'wow' ? 13 : 11.4;
-  if (m === 'happy') return shut('-12,5 -2,-6 11,3', 5.4); if (m === 'sleepy') return shut('-12,-2 0,5 12,-1', 5);
-  const lid = { idle: '-20,-20 20,-20 15,-11 1,-15 -14,-10', wow: '', sad: '-20,-20 20,-20 16,-10 0,-8 -17,3', sly: '-20,-20 20,-20 16,-1 0,-3 -16,-1', cross: '-20,-20 20,-20 15,2 2,-3 -14,-10' }[m];
-  return at(shape(`${-r - 4},3 ${-r * .4},${-r * .9 - 2} ${r * .7},${-r * .8 - 2} ${r + 4},1 ${r * .5},${r * .9 + 1} ${-r * .6},${r * .9}`, mix(F.fur, F.furD, .7)) + `<ellipse rx="${r}" ry="${r}" fill="#241620"/><ellipse cx="${dx * .6}" cy="${r * .35}" rx="${r * .62}" ry="${r * .5}" fill="#7a4428"/><circle cx="${dx - 3}" cy="${dy - 3.4}" r="${m === 'wow' ? 4.2 : 3.7}" fill="#fffaf0"/><circle cx="${dx + 4}" cy="${dy + 5}" r="1.6" fill="#fffaf0" opacity=".7"/>` + (lid ? shape(lid, F.fur) + line(lid.split(' ').slice(2).join(' '), F.nose, 3.6) : ''), x, y, k);
+// The head is one skull in space, built from egg shapes and turned for every view, so that Dot is the same animal from all sides.
+// Head space: x to her left, y down, z out of the face. Flat broad crown, low ears, wide whisker pads, eyes small and high, close to the nose.
+const EGG = { skull: [[0, 0, 0], [64, 45, 56]], jaw: [[0, 20, 12], [57, 32, 50]], pad: [[0, 16, 46], [37, 24, 36]] };
+const rot = (yaw, nod) => { const a = yaw / 57.3, b = nod / 57.3, [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)]; return ([x, y, z]) => { const X = x * ca + z * sa, Z = -x * sa + z * ca; return [X, y * cb - Z * sb, y * sb + Z * cb]; }; };
+const f0 = v => +v.toFixed(1), list = ps => ps.map(([x, y]) => `${f0(x)},${f0(y)}`).join(' ');
+/** How far the outline of a turned egg lies from (ox, oy) in direction (c, s). */
+function reach([C, R], t, ox, oy, c, s) {
+  const [cx, cy] = t(C), ax = [t([R[0], 0, 0]), t([0, R[1], 0]), t([0, 0, R[2]])], q = (i, j) => ax.reduce((n, a) => n + a[i] * a[j], 0), A = q(0, 0), B = q(0, 1), D = q(1, 1), k = A * D - B * B, f = (x, y) => (D * x * x - 2 * B * x * y + A * y * y) / k;
+  const dx = ox - cx, dy = oy - cy, a = f(c, s), b = (f(dx + c, dy + s) - f(dx, dy) - a) / 2, e = f(dx, dy) - 1, h = b * b - a * e; return h < 0 ? 0 : Math.max(0, (-b + Math.sqrt(h)) / a);
+}
+/** An eye as it lies on the skull: dark and round, a warm glint, and a lid of fur that does the acting. w: how much of it turns towards us. */
+function eye(x, y, w, m, f = 1) {
+  const r = m === 'wow' ? 11.5 : 10;
+  if (m === 'happy') return at(ink('-12,5 -2,-5 11,3', F.nose, 5), x, y, 1, 0, w * f); if (m === 'sleepy') return at(ink('-12,-2 0,5 12,0', F.nose, 4.6), x, y, 1, 0, w * f);
+  const lid = { sad: '-16,-16 16,-16 14,2 1,-4 -13,-8', sly: '-16,-16 16,-16 13,-1 0,-3 -13,-2', cross: '-16,-16 16,-16 13,-6 0,-3 -13,2' }[m], look = m === 'sly' ? 3 : m === 'cross' ? 1 : 0;
+  return at(shape(`${-r - 5},2 ${-r * .5},${-r - 3} ${r * .7},${-r - 2} ${r + 5},1 ${r * .5},${r + 2} ${-r * .7},${r + 1}`, mix(F.fur, F.furD, .55)) + `<ellipse rx="${r}" ry="${r}" fill="#21141c"/><ellipse cx="${look}" cy="${r * .45}" rx="${r * .6}" ry="${r * .36}" fill="#6b3b26"/>` + (lid ? shape(lid, mix(F.fur, F.furD, .2)) + line(lid.split(' ').slice(2).join(' '), F.nose, 2.5) : '') + `<circle cx="${-3 + look}" cy="${lid ? 1 : -4}" r="${lid ? 2.6 : 3.6}" fill="#fffaf0"/>`, x, y, 1, 0, w * f);
 }
 /** The blot on Dot's brow: the dot stroke itself, first thing anyone learns to write. Ink never washes out of otter fur. */
-const mark = (x, y, k = 1, r = 0) => at(shape('-13,-9 -3,-11 9,-3 14,8 5,11 -6,4', F.ink), x, y, k, r);
-/** Head from the side and a little in front: flat skull, small low ears, broad whiskered muzzle. Neck joins at (-40,40). */
-function otterHead0(m = 'idle') {
-  const brows = { idle: ['6,-41 20,-47 34,-42'], wow: ['6,-42 21,-48 36,-42'], sad: ['6,-30 20,-37 34,-40'], sly: ['4,-32 20,-36 38,-27'], cross: ['4,-36 20,-31 37,-22'], happy: ['6,-34 21,-39 36,-34'], sleepy: [] }[m];
-  const mouth = { idle: ink('86,14 84,24 70,29 50,24', F.nose, 3.6), sly: ink('86,14 82,25 64,27 44,16 38,8', F.nose, 4), sad: ink('85,14 80,22 64,25 52,32', F.nose, 3.4), cross: ink('86,13 80,20 66,20 54,28', F.nose, 4), sleepy: ink('84,15 74,23 56,21', F.nose, 3.2), wow: shape('66,22 78,20 82,30 74,38 64,33', '#6e2a2c'), happy: shape('40,14 62,21 84,15 82,32 68,44 50,38', '#6e2a2c') + shape('50,34 64,29 76,35 68,44 54,42', '#d8796e') + shape('72,18 77,17 75,24!', '#fff6e0') }[m];
-  return form('2,-38 2,-54 16,-60 27,-50 22,-36', F.back, { ...o([-3, -4]), flat: 1 })
-    + form('-60,34 -66,0 -52,-32 -18,-50 18,-50 46,-38 62,-20 86,-14 98,2 95,22 78,38 46,50 6,58 -34,56', F.fur, { ...o([-6, -16]), in: shape('-70,60 -50,30 -20,22 10,26 34,10 58,-4 90,2 110,10 100,50 40,70', F.cream) + dryShape('-60,70 -30,46 10,46 50,40 80,32 110,14 100,70', F.creamD) + mark(-6, -35, 1, -14) })
-    + form('-46,-22 -58,-34 -52,-48 -36,-50 -26,-38 -32,-24', F.fur, { ...o([-3, -4]), flat: 1, in: shape('-46,-28 -50,-38 -42,-43 -34,-36', F.furD) })
-    + eye(59, -19, .54, m) + shape('40,-42 50,-34 56,-26 57,-12 70,-4 56,4 38,0', F.fur) + ink('48,-34 55,-26 57,-15 66,-8', hi(F.fur, .2), 4) + eye(21, -14, 1, m) + brows.map(p => ink(p, F.furD, 5)).join('') + mouth
-    + form('70,-11 84,-19 100,-14 104,-3 94,8 82,7 72,0', F.nose, { dark: '#1a1018', line: '#1a1018', sh: [-3, -5], flat: 1, in: ink('80,-10 90,-13 97,-9', '#8a7480', 3.4) })
-    + [[52, 8], [60, 13], [50, 17]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.9" fill="${F.furD}"/>`).join('') + ['54,8 30,4 8,12', '56,14 30,18 10,28', '54,19 36,30 22,42', '82,11 100,16 116,14'].map(p => line(p, '#fff6e0', 1.8)).join('');
+const mark = (x, y, k = 1, r = 0, fx = 1) => at(shape('-13,-9 -3,-11 9,-3 14,8 5,11 -6,4', F.ink), x, y, k, r, fx);
+/** Feeling sits in the ears (forward, or laid back), the whiskers (up or down), the lids and the mouth. Otters have no eyebrows. */
+const MOOD = { idle: { ear: 0, w: 0 }, happy: { ear: 4, w: -8, open: 1 }, wow: { ear: 8, w: -14, open: .62, o: 1 }, sad: { ear: -16, w: 16, c: 15 }, sleepy: { ear: -4, w: 8, c: -1 }, sly: { ear: 2, w: -4, c: -5, one: 1 }, cross: { ear: -20, w: -10, c: 12 } };
+function skull(m, yaw, nod = 0) {
+  const t = rot(yaw, nod), M = MOOD[m], P2 = p => t(p).slice(0, 2), drop = (M.open ?? 0) * 17, eggs = [EGG.skull, EGG.jaw, EGG.pad, [[0, 29 + drop, 38], [27, 13, 33]]], [ox, oy] = t([0, 8, 18]);
+  // Outline: the eggs melted together, with tufts where the cheek fur ends.
+  const N = 60, ring = (k = 1, tuft = 1) => Array.from({ length: N }, (_, i) => { const a = i / N * 6.2832, c = Math.cos(a), s = Math.sin(a), d = eggs.map(e => reach(e, t, ox, oy, c, s)).reduce((n, v) => n + v ** 14, 0) ** (1 / 14), low = Math.max(0, s + .1) * (i % 3 === 0 ? 1 : i % 3 === 1 ? -.3 : 0), r = (d * k + tuft * low * 3.4); return [ox + c * r, oy + s * r, a]; });
+  const edge = list(ring()), down = t([0, 1, 0]), side = [[-64, 30, -14], [-60, 22, 8], [-54, 12, 26], [-42, 8, 46], [-28, 1, 64], [0, 6, 84], [28, 1, 64], [42, 8, 46], [54, 12, 26], [60, 22, 8], [64, 30, -14]].map(t).filter(p => p[2] > -16);
+  const a = side[0], z = side.at(-1), far = (p, dx) => [p[0] + dx + down[0] * 150, p[1] + down[1] * 150 + (down[1] < .5 ? 90 : 0)], bib = list([[a[0] - 30, a[1] + 6], ...side, ...(nod > 20 ? [[ox + 84, oy - 30], [ox + 110, oy + 90]] : [[z[0] + 30, z[1] + 6]]), far(z, 60), far(a, -60)]);
+  // Hair: short strokes that follow the skull back from the nose, in the colours of the body.
+  const hairs = [[-30, -34, 22], [-12, -42, 12], [16, -42, 8], [36, -32, 18], [-48, -20, 10], [50, -18, 8], [-20, -28, 42], [24, -30, 38], [0, -24, 50], [-58, -2, 4], [58, 0, 2], [-44, 2, 34], [44, 2, 34]].map(([x, y, q], i) => { const p = t([x, y, q]), e = t([x * 1.22, y * 1.02 - 3, q - 26]); return p[2] > 4 ? ink(list([p, [(p[0] + e[0]) / 2 + 2, (p[1] + e[1]) / 2 - 2], e]), i % 3 ? F.furL : F.furD, i % 3 ? 5 : 4, 'opacity=".55"') : ''; }).join('');
+  const ear = d => { const p = t([57 * d, -25, -8 + M.ear * .5]), turnOf = Math.max(.42, Math.abs(Math.cos((yaw + d * 24) / 57.3))); return [p[2], at(form('-12,13 -16,0 -9,-12 5,-12 13,-1 10,12', F.fur, { dark: F.furD, ln: 0, sh: [-3, -5], flat: 1, in: shape('-7,9 -9,-2 -2,-8 6,-3 5,8', mix(F.furD, F.nose, .25)) }), p[0] + M.ear * -.2 * d, p[1] - M.ear * .25, 1, d * (12 - M.ear), turnOf * d)]; }, ears = [ear(-1), ear(1)];
+  const look = d => { const p = t([26.5 * d, -11, 49]), n = t([.34 * d, -.2, .92])[2]; return n > .16 ? eye(p[0], p[1], Math.min(1, .1 + n), m === 'sly' && d < 0 && Math.abs(yaw) < 30 ? 'idle' : m, d) : ''; };
+  const near = yaw > 0 ? -1 : 1, pad = d => shape(list([[0, 8, 82], [13 * d, 3, 78], [29 * d, 5, 65], [37 * d, 14, 52], [33 * d, 26, 52], [18 * d, 31, 70], [3 * d, 25, 80]].map(t)), d === near ? '#f4e4c2' : '#e8d2a8');
+  const nose = t([0, 1, 80]), nk = .62 + .38 * Math.cos(yaw / 57.3), tilt = P2([0, 30, 80]), stem = [P2([0, 11, 84]), P2([0, 21, 82])], c = M.c ?? 0;
+  const lip = d => [[0, 21, 82], [8 * d, 27, 79], [20 * d, 27 + c * .3, 69], [31 * d, 20 + c + (M.one && d !== near ? 3 : 0), 54]], shown = d => d === near || Math.abs(yaw) < 32;
+  const gape = drop ? shape(list([...(M.o ? [[-14, 24, 74], [0, 22, 81], [14, 24, 74], [13, 24 + drop, 68], [0, 29 + drop, 74], [-13, 24 + drop, 68]] : [[-31, 19, 54], [-18, 25, 70], [0, 21, 81], [18, 25, 70], [31, 19, 54], [23, 22 + drop, 58], [0, 31 + drop, 72], [-23, 22 + drop, 58]])].map(t)), '#5f2229') + (M.o ? '' : shape(list([[-16, 26 + drop * .7, 62], [0, 23 + drop * .7, 73], [16, 26 + drop * .7, 62], [0, 30 + drop * .94, 72]].map(t)), '#c9706a') + [-1, 1].map(d => shape(list([[6 * d, 24, 78], [11 * d, 25, 76], [8.5 * d, 31, 76]].map(t)).replace(/ ([^ ]+)$/, ' $1!'), '#fff6e0')).join('')) : '';
+  const whisk = [[14, 60], [20, 62], [26, 58]].flatMap(([y, q], i) => [-1, 1].map(d => { const p = t([31 * d, y, q]), e = t([(86 - i * 5) * d, y + (i - .6) * 11 + M.w * .8, q - 16]); return p[2] > 6 ? line(list([p, [(p[0] + e[0]) / 2, (p[1] + e[1]) / 2 - 3 - M.w * .15], e]), '#fff3d8', 1.7) + `<circle cx="${f0(p[0] - 3 * d)}" cy="${f0(p[1])}" r="1.7" fill="${F.creamD}"/>` : ''; })).join('');
+  const back = ears.filter(e => e[0] < 0).map(e => e[1]).join(''), fore = ears.filter(e => e[0] >= 0).map(e => e[1]).join(''), br = t([5, -37, 33]);
+  const k = id('sk'), held = q => `<clipPath id="${k}${q.length}"><path d="${curve(list(ring(1, 0)))}"/></clipPath><g clip-path="url(#${k}${q.length})">${q}</g>`, fine = held(look(1) + look(-1)), muzzle = [pad(-near), pad(near)].join('');
+  return back + form(edge, F.fur, { dark: F.furD, ln: 0, sh: [-7, -13], in: hairs + shape(bib, F.cream, 'filter="url(#drybrush)"') + dryShape(list([[a[0] - 30, a[1] + 30], ...[[-52, 34, 4], [-30, 42 + drop, 40], [0, 46 + drop, 52], [30, 42 + drop, 40], [52, 34, 4]].map(t), [z[0] + 30, z[1] + 30], far(z, 60), far(a, -60)]), F.creamD) + (br[2] > 0 ? mark(br[0], br[1], 1.05, -14 + yaw * .2, .55 + .45 * Math.cos(yaw / 57.3)) : '') }) + fore
+    + face(fine, .9) + face(held(gape + muzzle) + [-1, 1].filter(shown).map(d => ink(list(lip(d).map(t)), F.nose, M.o ? 2.4 : 3.2)).join('') + line(list(stem), F.nose, 2.6)
+      + at(form('-18,-2 -8,-9 8,-9 18,-2 14,8 3,14 -3,14 -14,8', F.nose, { dark: '#1a1018', line: '#1a1018', sh: [-3, -5], ln: 0, in: ink('-9,-4 0,-7 9,-4', '#8a7480', 3.2) + shape('-11,5 -6,3 -5,8', '#120a10') + shape('11,5 6,3 5,8', '#120a10') }), f0(nose[0]), f0(nose[1]), .92, f0(Math.atan2(tilt[0] - nose[0], tilt[1] - nose[1]) * -57.3 * .5), nk), .8) + whisk;
 }
-/** Head straight on: wide and flat, small ears low at the sides, a broad soft muzzle. */
-function otterFront0(m = 'idle') {
-  const mouth = { wow: shape('-9,30 6,28 14,36 6,46 -7,44', '#6e2a2c'), happy: shape('-30,25 -14,31 3,24 20,31 36,25 30,42 4,52 -22,42', '#6e2a2c') + shape('-16,42 4,36 24,42 4,52', '#d8796e') + shape('-5,26 1,27 -2,35!', '#fff6e0') + shape('6,27 12,28 9,35!', '#fff6e0') }[m] ?? ink(m === 'sad' ? '-22,36 -8,30 3,25 14,30 28,36' : '-26,27 -10,34 3,25 16,34 32,27', F.nose, 4);
-  const ear = (x, f) => at(form('-14,12 -17,-3 -8,-12 6,-10 11,4 4,13', F.fur, { ...o([-3, -4]), flat: 1, in: shape('-8,6 -10,-4 0,-8 5,4', F.furD) }), x, -24, .92, 0, f);
-  return ear(-54, 1) + ear(56, -1) + form('-66,38 -64,4 -52,-28 -28,-46 2,-50 34,-46 58,-28 68,4 68,38 46,58 2,66 -44,58', F.fur, { ...o([-9, -13]), in: shape('-62,40 -44,12 -20,6 3,10 26,6 48,12 66,40 50,80 -48,80', F.cream) + dryShape('-60,60 -30,54 4,60 44,52 72,30 70,90 -60,90', F.creamD) + mark(4, -32, 1.05, 6) })
-    + eye(-27, -8, 1, m) + eye(33, -8, .97, m) + (m === 'sleepy' ? '' : ink(m === 'wow' ? '-42,-36 -28,-42 -16,-37' : m === 'sad' ? '-44,-22 -30,-31 -18,-33' : '-44,-36 -30,-44 -17,-39', F.furD, 5) + ink(m === 'wow' ? '22,-37 34,-42 47,-36' : m === 'sad' ? '24,-33 36,-31 49,-22' : '23,-39 35,-44 49,-36', F.furD, 5)) + line('3,18 3,26', F.nose, 3) + mouth
-    + form('-17,0 -6,-7 12,-7 23,0 19,12 3,20 -13,12', F.nose, { dark: '#1a1018', line: '#1a1018', sh: [-3, -5], flat: 1, in: ink('-8,0 2,-4 12,0', '#8a7480', 3.4) })
-    + [[-30, 22], [-38, 27], [-28, 31], [36, 22], [44, 27], [34, 31]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.9" fill="${F.furD}"/>`).join('') + ['-34,22 -60,18 -84,24', '-36,30 -60,34 -80,46', '40,22 66,18 90,24', '42,30 66,34 86,46'].map(p => line(p, '#fff6e0', 1.8)).join('');
-}
-/** Head thrown back, seen from below: all throat and chin, nose to the sky. */
-function otterUp0(m = 'wow') {
-  return form('-6,-50 -12,-66 2,-76 18,-68 18,-52', F.back, { ...o([-3, -4]), flat: 1 }) + form('-58,48 -66,12 -58,-20 -34,-44 -4,-54 20,-60 44,-78 66,-90 84,-82 90,-62 78,-38 64,-14 56,16 48,50 -8,66', F.fur, { ...o([-6, -12]), in: shape('96,-66 74,-52 56,-36 34,-18 14,4 -2,30 -16,76 70,70 90,0', F.cream) + dryShape('90,-44 74,-10 62,30 30,80 80,80 100,-20', F.creamD) + mark(-16, -43, 1, -30) })
-    + eye(44, -56, .55, m) + shape('20,-64 36,-62 44,-52 56,-52 46,-36 26,-40', F.fur) + eye(10, -28, 1, m) + ink('-10,-46 4,-55 20,-56', F.furD, 5) + (m === 'wow' ? shape('56,-34 68,-44 76,-38 70,-24 59,-22', '#6e2a2c') : ink('84,-58 74,-44 54,-32 42,-34', F.nose, 4))
-    + form('60,-82 72,-94 88,-90 93,-76 84,-66 68,-70', F.nose, { dark: '#1a1018', line: '#1a1018', sh: [-3, -5], flat: 1, in: ink('70,-86 79,-90 86,-85', '#8a7480', 3.4) })
-    + form('-46,-14 -60,-24 -56,-40 -40,-44 -28,-32 -32,-16', F.fur, { ...o([-3, -4]), flat: 1, in: shape('-48,-20 -52,-31 -42,-36 -35,-28', F.furD) }) + [[46, -28], [54, -22], [44, -18]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.9" fill="${F.furD}"/>`).join('') + ['48,-30 22,-20 4,-2', '52,-22 30,-6 18,16', '74,-50 94,-44 108,-48'].map(p => line(p, '#fff6e0', 1.8)).join('');
-}
-export const otterHead = m => face(otterHead0(m), .75), otterFront = m => face(otterFront0(m), .75), otterUp = m => face(otterUp0(m), .8);
+/** Three ways Dot holds the skull. Same head, other angle. */
+export const otterHead = (m = 'idle') => skull(m, 39, { sad: 6, sly: -4, cross: -6, sleepy: -8 }[m] ?? 0), otterFront = (m = 'idle') => skull(m, 16, -2), otterUp = (m = 'wow') => skull(m, 33, 27);
 const foot = (x, y, r = 0, k = 1, f = 1) => at(form('-22,-14 0,-19 20,-12 42,-4 50,5 38,8 42,15 26,16 8,13 2,18 -16,14', F.ink, { dark: '#0e1222', line: '#0e1222', sh: [-3, -7], flat: 1, in: ink('-12,-9 4,-13 20,-7', F.inkL, 5) + line('18,-2 36,4', F.inkL, 2) + line('10,3 28,11', F.inkL, 2) }), x, y, k, r, f);
 /** A short strong leg that turns to ink at the wrist. wet: where on the limb the ink begins, as a shape. */
 const limb = (p, w, wet, far) => form(rib(p, w, .5), far ? F.back : F.fur, { ...o([-9, -8]), dark: far ? lo(F.back, .3) : F.furD, flat: 1, in: dryShape(wet, F.ink) });
@@ -65,13 +72,11 @@ const poses = {
   // flat as a puddle, looking up from under the lids
   sad: () => tail('130,508 70,544 0,548 -36,536', [90, 60, 36, 3]) + limb('420,520 480,540 520,544', [60, 50, 40], '486,500 560,500 560,590 486,590', true) + foot(526, 548, 0, .9) + body('120,508 200,486 290,494 370,500 420,486', [104, 150, 136, 120, 104], '', 0, '130,456 200,424 290,432')
     + form('96,540 104,484 150,458 200,472 222,520 200,556 130,558', F.fur, o([-10, -18])) + foot(200, 549, 0, 1.05) + limb('340,510 390,542 440,546', [74, 58, 44], '400,500 470,500 470,590 400,590') + foot(448, 549, 0, 1.05) + at(otterHead('sad'), 438, 478, 1.14, 9),
-  // curled nose to tail: the spine is one C, the haunch lies on the ground, the tail comes round over the nose
-  // curled on the side: the long back is a low arc, dipping between shoulder and hip; the hip stands highest
-  sleepy: () => { const L = { dark: F.furD, line: '#351f20', ln: 2.4 }; return form('84,500 78,452 104,410 156,384 210,384 258,402 300,414 346,400 396,392 448,404 492,440 500,490 470,540 380,556 200,558 120,548', F.fur, { ...L, sh: [14, -30], in: dryShape('262,396 300,414 342,402 372,440 350,520 290,560 420,560 420,420 380,360', F.furD) + ink('120,420 166,398 212,398 254,416', F.furL, 9) + ink('350,414 396,406 440,416', F.furL, 8) })
-    + form('112,520 92,462 118,410 178,386 240,404 282,452 282,510 250,546 160,552', mix(F.fur, F.furL, .22), { ...L, sh: [26, -28] }) + form(rib('196,514 262,540 318,538', [66, 48, 36], .5), mix(F.fur, F.furL, .22), { ...L, sh: [6, -14], flat: 1, in: dryShape('282,500 350,500 350,590 282,590', F.ink) }) + foot(328, 544, 0, .96)
-    + form(rib('480,500 440,548 392,552', [66, 54, 40], .5), F.fur, { ...L, sh: [6, -12], flat: 1, in: dryShape('436,500 436,600 350,600 350,500', F.ink) }) + foot(384, 548, 180, .86, 1)
-    + at(otterHead('sleepy'), 470, 462, 1.2, -9, -1) + form('490,420 480,386 494,360 518,360 530,386 518,418', F.fur, { ...L, sh: [3, -4], flat: 1, in: shape('498,412 492,386 504,372 517,384 512,408', F.furD) })
-    + form(rib('90,462 66,512 104,556 196,566 300,556 356,508', [50, 60, 60, 52, 42, 8], .3), F.fur, { ...L, sh: [10, -20], in: ink('84,500 110,536 200,546 300,534', F.furL, 7) }); },
+  // curled like a snail shell: neck on the right, the long back over the top, the hip on the left, the tail round the front, and the chin laid down on it
+  sleepy: () => { const L = { dark: F.furD, ln: 0 }, pale = mix(F.fur, F.furL, .25); return form('96,486 100,432 132,388 190,362 262,356 340,364 410,384 470,416 506,458 512,500 488,536 420,556 300,562 180,556 116,530', F.fur, { ...L, sh: [10, -34], in: ink('150,402 220,376 310,374 400,398', F.furL, 9) + ink('180,420 250,398 330,400', F.furL, 7) + ink('420,412 462,440 484,476', F.furL, 8) + dryShape('250,560 262,470 312,432 380,424 440,450 470,500 480,580', F.furD) })
+    + form('110,528 92,478 112,424 166,398 224,410 262,452 266,506 238,548 160,556', pale, { ...L, sh: [20, -26], in: ink('130,452 164,424 208,424', F.furL, 8) })
+    + form(rib('114,462 92,496 112,526 180,542 280,544 370,538 436,522 476,500', [40, 66, 70, 66, 58, 46, 30, 4], .3), pale, { ...L, sh: [6, -18], in: ink('114,512 170,526 270,530 350,526', F.furL, 7) + ink('140,530 230,542 320,540', F.furD, 5) })
+    + shape('296,470 290,420 320,388 372,376 428,392 460,436 462,496 420,520 330,516', F.furD, 'filter="url(#drybrush)"') + foot(300, 512, -6, .92) + foot(420, 508, 186, .8, -1) + at(skull('sleepy', -24, -14), 372, 452, 1.16, 8); },
   // one long arch, all four feet gathered to spring
   run: () => dots([[20, 566, 1, 0], [-18, 560, .6, 10], [92, 570, .8, 0], [172, 566, .9, 4]]) + tail('176,372 104,346 40,370 -24,346', [104, 74, 46, 3]) + limb('210,390 200,460 150,500', [86, 62, 42], '90,466 176,452 190,540 90,540', true) + foot(146, 512, 40, .95) + limb('430,370 490,410 540,400', [70, 54, 38], '506,360 580,360 580,450 500,450', true) + foot(552, 394, -18, .92)
     + body('180,410 236,344 316,320 392,350 450,352', [128, 168, 158, 138, 112], '260,420 330,402 400,424 460,410', [44, 52, 62, 62], '180,342 246,272 330,256') + form('150,430 158,370 204,340 254,356 276,406 250,458 196,466', F.fur, o([-12, -20])) + limb('224,420 262,478 236,520', [92, 66, 46], '170,496 300,482 300,580 170,580') + foot(246, 530, 24, 1.08)
