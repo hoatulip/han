@@ -1,5 +1,5 @@
 // Synthetic handwriting for tests and for the browser harness. Seeded, so every run draws the same strokes.
-import { hookStart, pathLength, resample, type Pt } from '../strokes/grader';
+import { hookStart, pathLength, resample, type Frame, type Pt } from '../strokes/grader';
 
 export type Rng = () => number;
 export const rng = (seed: number): Rng => () => {
@@ -35,6 +35,12 @@ export function draw(median: readonly Pt[], h: Hand, r: Rng): Pt[] {
 
 export const withoutHook = (m: readonly Pt[]): readonly Pt[] | undefined => { const h = hookStart(m); return h > 0 ? m.slice(0, h + 1) : undefined; };
 export const reversed = (m: readonly Pt[]): Pt[] => [...m].reverse();
+
+/** An inner horizontal of a box, written from side to side. `over` is how far it runs past the far side, `from` where it starts: 0 at the near side, 1 where the model does. */
+export const sideToSide = (m: readonly Pt[], f: Frame, over = 0, from = 0): Pt[] => {
+  const a = m[0][0], b = m[m.length - 1][0], s = f.left + (a - f.left) * from, e = f.right + over;
+  return m.map((p) => [s + ((p[0] - a) * (e - s)) / (b - a), p[1]] as const);
+};
 
 /** Things that must never pass. */
 export const junk: Record<string, (m: readonly Pt[], r: Rng) => Pt[]> = {

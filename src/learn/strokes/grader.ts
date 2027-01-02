@@ -22,6 +22,8 @@ export interface StrokeGrade {
   matched?: number;
   /** Accepted, but the small hook at the end was left out. */
   missedHook?: boolean;
+  /** For 'long': it ran out through the side of its box. */
+  crossed?: boolean;
 }
 export interface GradeOpts {
   /** Every median of the character, in order, so a stroke out of order can be named. */
@@ -131,6 +133,47 @@ export function hookStart(m: readonly Pt[]): number {
   return ang > 118 || ang < -150 || (Math.abs(ang) < 30 && tip > 65 && tip < 121) ? -1 : at;
 }
 
+/** The sides around an inner horizontal, as x at the height of that stroke. */
+export interface Frame { left: number; right: number }
+/** Where a stroke passes a given height on its way down, and how tall that side is. A side that stops just short still counts. */
+function sideAt(m: readonly Pt[], y: number): { x: number; tall: number } | undefined {
+  for (let i = 1; i < m.length; i++) {
+    const from = i; while (i < m.length && m[i][1] - m[i - 1][1] > Math.abs(m[i][0] - m[i - 1][0])) i++;
+    if (i === from) continue;
+    const run = m.slice(from - 1, i), end = run[run.length - 1], tall = end[1] - run[0][1];
+    if (y < run[0][1] || y > end[1] + 60) continue;
+    const k = run.findIndex((p) => p[1] >= y); if (k < 1) return { x: (k ? end : run[0])[0], tall };
+    return { x: run[k - 1][0] + ((run[k][0] - run[k - 1][0]) * (y - run[k - 1][1])) / (run[k][1] - run[k - 1][1]), tall };
+  }
+  return undefined;
+}
+/** A level stroke inside a box or frame (日 目 月 国 雪): one earlier stroke makes the top and the right side, another often the left.
+ *  How far such a stroke reaches is a matter of style, in print and by hand, as long as it stays inside. */
+export function frameOf(all: readonly (readonly Pt[])[], index: number): Frame | undefined {
+  const m = all[index]; if (!m || m.length < 2) return undefined;
+  const a = m[0], b = m[m.length - 1], w = b[0] - a[0], mid = (a[1] + b[1]) / 2;
+  if (w < 60 || Math.abs(b[1] - a[1]) > w * 0.3 || m.some((p) => p[0] < a[0] - 20 || p[0] > b[0] + 20 || Math.abs(p[1] - mid) > w * 0.35)) return undefined;
+  let best: Frame | undefined;
+  for (const roof of all.slice(0, index)) {
+    const side = sideAt(roof, b[1]);
+    if (!side || side.x < (a[0] + b[0]) / 2 || roof[0][1] >= a[1] || roof[0][0] > a[0] + 70 || side.tall < (side.x - roof[0][0]) * 0.45) continue;
+    let left = a[0];
+    for (const post of all.slice(0, index)) { const p = post !== roof && dist(post[0], roof[0]) < 150 ? sideAt(post, a[1]) : undefined; if (p && p.x < left) left = p.x; }
+    // The nearest side counts: for the small box in 回 that is its own.
+    if (!best || side.x < best.right) best = { left, right: side.x };
+  }
+  return best && best.right > b[0] ? best : undefined;
+}
+
+/** The stroke as long as this hand made it, but never shorter than the model and never beyond the sides. */
+function reach(m: readonly Pt[], f: Frame, user: readonly Pt[]): readonly Pt[] {
+  const a = m[0][0], b = m[m.length - 1][0], clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+  const s = clamp(user[0][0], f.left, a), e = clamp(user[user.length - 1][0], b, f.right);
+  return s === a && e === b ? m : m.map((p) => [s + ((p[0] - a) * (e - s)) / (b - a), p[1]] as const);
+}
+/** Touching a side, or running a little over it, is fine. This much beyond its middle is clearly through it. */
+const THROUGH = 85;
+
 interface Fit { pos: number; shape: number; cos: number; start: number; end: number; err: number }
 
 const FAR: Fit = { pos: Infinity, shape: Infinity, cos: Infinity, start: Infinity, end: Infinity, err: Infinity };
@@ -175,7 +218,18 @@ export function gradeStroke(points: readonly Pt[], median: readonly Pt[], opts: 
   // Length in steps of 30 units or more, so tremor does not count but scrubbing along the line does.
   const steps = clean.reduce<Pt[]>((o, p) => (!o.length || dist(o[o.length - 1], p) >= 30 ? [...o, p] : o), []);
   const rough = roughness(clean, user) > 24 + len * 0.02 || pathLength(steps) > len * 1.5 + 90;
-  const mine = bestFit(user, median, leniency);
+  const fits = (m: readonly Pt[], f: Fit) => { const w = pathLength(m), r = len / w; return !rough && f.err <= 1 && r >= (w < 200 ? 0.35 : 0.5) && r <= (w < 200 ? 2 : 1.5); };
+  let mine = bestFit(user, median, leniency), passes = fits(median, mine);
+  // Inside a box the stroke may run on to the far side, but not out through it.
+  const frame = rough ? undefined : frameOf(all, index);
+  if (frame) {
+    const longer = passes ? median : reach(median, frame, user), f = longer === median ? mine : bestFit(user, longer, leniency);
+    if (passes || fits(longer, f)) {
+      const xs = user.map((p) => p[0]), over = Math.max(Math.max(...xs) - frame.right, frame.left - Math.min(...xs));
+      mine = f; passes = true;
+      if (over > THROUGH) return { ...no('long'), crossed: true };
+    }
+  }
   const score = Math.max(0, Math.min(1, 1.15 - mine.err * 0.65));
   const ratio = len / want;
 
@@ -183,12 +237,11 @@ export function gradeStroke(points: readonly Pt[], median: readonly Pt[], opts: 
   let other = -1, otherErr = Infinity;
   all.forEach((m, j) => {
     if (j === index) return;
-    const r = len / pathLength(m);
+    const box = frameOf(all, j), line = box ? reach(m, box, user) : m, r = len / pathLength(line);
     if (r < 0.55 || r > 1.6) return;
-    const f = bestFit(user, m, 1, 0.8).err;
+    const f = bestFit(user, line, 1, 0.8).err;
     if (f < otherErr) { otherErr = f; other = j; }
   });
-  const passes = !rough && mine.err <= 1 && ratio >= (want < 200 ? 0.35 : 0.5) && ratio <= (want < 200 ? 2 : 1.5);
   if (rough) return no('shape', 0);
   const clearlyOther = otherErr <= 0.8 && (passes ? otherErr < mine.err * 0.55 && mine.err > 0.55 : true);
   if (clearlyOther) return no(other > index ? 'order' : 'repeat', score, other);
