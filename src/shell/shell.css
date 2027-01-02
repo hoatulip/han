@@ -125,7 +125,7 @@ small { font-size: var(--fs-xs); }
 .talk-go:focus-visible { outline: 2px dashed #8d7846 !important; outline-offset: -11px !important; }
 .talk-go { position: absolute; inset: 0; width: 100%; border: 0; border-radius: inherit; background: none; cursor: pointer; }
 .talk-box { position: relative; width: 100%; max-width: 560px; min-height: 124px; padding: 26px 20px 24px; border: 0 solid transparent; border-image: var(--paint-paper) 24 fill / 26px / 6px 6px 9px stretch; color: var(--ink); text-align: left; cursor: pointer; animation: hl-rise .28s var(--ease-pop) both; }
-.talk-box:has(.talk-face) { padding-left: 126px; } .talk-box:has(.talk-face) .talk-zh { margin-left: -100px; } .talk-face, .talk-text > :not(.talk-zh), .talk-zh > div { pointer-events: none; }
+.talk-box:has(.talk-face) { padding-left: 126px; } .talk-box:has(.talk-face) .talk-zh { margin: 0 0 12px -100px; } .talk-face, .talk-text > :not(.talk-zh), .talk-zh > div { pointer-events: none; }
 .talk-face { position: absolute; left: 12px; bottom: 14px; width: 98px; display: grid; place-items: end center; animation: hl-pop .3s var(--ease-pop) both; }
 .talk-who { position: absolute; left: 20px; top: -17px; padding: 4px 16px 6px; background: var(--cinnabar-d); color: #fff8e6; font: 700 var(--fs-md)/1.2 var(--font-display); clip-path: polygon(2% 7%, 24% 2%, 61% 5%, 98% 1%, 97% 38%, 100% 70%, 97% 97%, 64% 95%, 30% 99%, 1% 95%, 3% 55%); }
 .talk-box:has(.talk-face) .talk-who { left: 112px; }
@@ -135,7 +135,7 @@ small { font-size: var(--fs-xs); }
 
 /* ---------- bottom tabs ---------- */
 .nav { position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; height: calc(var(--nav-h) + 6px); padding: 6px max(8px, calc(50% - 230px)) var(--safe-b); display: grid; grid-template-columns: repeat(3, 1fr); background: var(--paint-plank) 0 0 / 100% 100% no-repeat; }
-.nav-tab { border: 0; background: none; padding: 5px 0 6px; display: grid; justify-items: center; align-content: center; gap: 1px; font: 700 var(--fs-xs)/1.2 var(--font-body); color: #fbeed2; cursor: pointer; }
+.nav-tab { border: 0; background: none; padding: 5px 0 6px; display: grid; justify-items: center; align-content: center; gap: 3px; font: 700 var(--fs-xs)/1.2 var(--font-body); color: #fbeed2; cursor: pointer; }
 .nav-icon { position: relative; display: grid; place-items: center; width: 54px; height: 30px; border-radius: 4px 7px 5px 8px; rotate: -1deg; transition: background var(--t-fast); }
 .nav-tab[aria-current] { color: #fffaf0; font-weight: 800; } .nav-tab[aria-current] .nav-icon { background: #fbf4e4; color: #1f5f54; box-shadow: 1.5px 2px 0 #14232b59; }
 .badge { position: absolute; right: 2px; top: -3px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 4px 6px 5px 7px; background: var(--cinnabar-d); color: #fffdf4; font: 800 12px/20px var(--font-body); text-align: center; }
