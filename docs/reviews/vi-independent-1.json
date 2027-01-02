@@ -1,0 +1,398 @@
+{
+ "read": 1146,
+ "scores": {
+  "natural": 4,
+  "accurate": 4,
+  "voice": 4,
+  "hanviet_tones": 3
+ },
+ "findings": [
+  {
+   "file": "grammar.json",
+   "id_or_key": "time-first (explain.vi)",
+   "severity": "blocker",
+   "now": "Tiếng Trung chỉ đặt thời gian trước động từ: 明天我去 hoặc 我明天去.",
+   "problem": "Rule is false as stated. Only the point in time (when) goes before the verb; length of time (how long) goes after it. The same world teaches 我学了一年中文 (w6-s22, and the le-new card), which breaks this rule. \"Thời gian\" covers both meanings in Vietnamese. The English card (\"Time words... never at the end\") has the same hole.",
+   "suggested": "Title: \"Khi nào? Nói trước\". Text: Tiếng Việt nói được cả \"Mai tôi đi\" lẫn \"Tôi đi ngày mai\". Tiếng Trung luôn đặt từ chỉ lúc nào trước động từ: 明天我去 hoặc 我明天去. Còn từ chỉ bao lâu thì đứng sau: 我学了一年中文."
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "妈 (origin.vi)",
+   "severity": "blocker",
+   "now": "Nghe rất gần với \"má\" trong tiếng Việt.",
+   "problem": "Only the consonant and vowel match. mā is high and level, \"má\" rises. A Vietnamese learner who copies \"má\" says má, tone 2 (麻, hemp). For Vietnamese speakers the tone is part of the sound, so \"rất gần\" teaches the wrong tone.",
+   "suggested": "Gần với \"má\" trong tiếng Việt, nhưng giọng giữ cao và ngang, không đi lên."
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "爸 (origin.vi)",
+   "severity": "blocker",
+   "now": "Nghe rất gần với \"ba\" trong tiếng Việt.",
+   "problem": "bà is tone 4, falling fast from the top. \"Ba\" is level (thanh ngang), so copying it gives roughly bā (八, eight). The pinyin \"bà\" also looks like the Vietnamese word \"bà\", which invites a third mistake.",
+   "suggested": "Gần với \"ba\" trong tiếng Việt, nhưng giọng rơi nhanh từ cao xuống. Pinyin viết \"bà\" mà không đọc như \"bà\" trong \"bà ngoại\"."
+  },
+  {
+   "file": "sentences.json + src/learn/ui/Session.tsx:128",
+   "id_or_key": "w2-s01 你好, w2-s07 妈妈好, w2-s10 大家好 (grammar: topic-adj)",
+   "severity": "major",
+   "now": "After a wrong answer the player reads: \"Núi thì to, người thì nhỏ: Danh từ + Tính từ, Danh từ + Tính từ\"",
+   "problem": "Greetings are filed under the comparison pattern, so a missed 你好 is explained as \"mountain big, person small\". 好 in a greeting is a wish, not a contrast. Wrong in both languages.",
+   "suggested": "Give the three greetings their own pattern: title \"Lời chào\", pattern \"Người + 好\", text: Muốn chào ai, gọi người đó rồi thêm 好: 你好, 妈妈好, 大家好. Or show no pattern line for them."
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "国 (meaning.vi), used by short() in the puzzle",
+   "severity": "major",
+   "now": "nước, quốc gia",
+   "problem": "The board shows only the first gloss, so 国 appears as \"nước\", exactly the same label as 水. Players read \"囗 + 玉 = 国, nước\" and \"Hai phần nào ghép thành chữ \"nước\"?\". Most will think of water.",
+   "suggested": "đất nước, quốc gia"
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "只 (meaning.vi), used by short() in the puzzle",
+   "severity": "major",
+   "now": "con (lượng từ)",
+   "problem": "The board cuts it to \"con\", the same label as 子 (con, đứa trẻ): \"口 + 八 = 只, con\" and \"Hai phần nào ghép thành chữ \"con\"?\". A player will read \"child\".",
+   "suggested": "(lượng từ đếm con vật). short() then shows \"lượng từ đếm con vật\". Or: \"con (chó, mèo...)\" with a fixed short label \"một con...\""
+  },
+  {
+   "file": "grammar.json",
+   "id_or_key": "shi (explain.vi)",
+   "severity": "major",
+   "now": "Nhưng tiếng Trung dùng 我 và 你 với mọi người",
+   "problem": "Not true: 您 is used to elders, teachers and strangers one respects. Vietnamese learners care about address and will apply \"với mọi người\" to a teacher.",
+   "suggested": "Nhưng tiếng Trung không đổi cách xưng hô như \"mẹ, con, anh, em\": trong nhà chỉ cần 我 và 你, nên mẹ nói với con: 我是你妈妈。 (Với người lớn cần tỏ lòng kính trọng có chữ 您, bạn sẽ gặp sau.)"
+  },
+  {
+   "file": "grammar.json",
+   "id_or_key": "zai-place (explain.vi)",
+   "severity": "major",
+   "now": "Đừng để 在家 ở cuối câu.",
+   "problem": "Contradicts the first example in the same card, 妈妈在家, where 在家 does end the sentence correctly.",
+   "suggested": "Đừng để 在家 sau động từ: không nói 我学中文在家."
+  },
+  {
+   "file": "learn.ts",
+   "id_or_key": "toneWhy4, and every place pinyin is first shown",
+   "severity": "major",
+   "now": "Bắt đầu rất cao rồi rơi nhanh xuống. Không phải thanh huyền.",
+   "problem": "The warning is right but is seen only after a tone question, and it does not name the real trap: the pinyin marks look like Vietnamese marks. à, á and ǎ will be read as huyền, sắc and a kind of ă or hỏi (\"bà\", \"mà\", \"lái\", \"mǎ\"). Nothing tells a beginner that the marks belong to another system.",
+   "suggested": "Thêm vào lần đầu gặp pinyin: \"Dấu trong pinyin trông giống dấu tiếng Việt nhưng đọc khác. Dấu ` là rơi nhanh từ cao xuống, không phải huyền.\" toneWhy4: \"Bắt đầu rất cao rồi rơi nhanh, dứt khoát. Viết bằng dấu ` nhưng không phải thanh huyền.\""
+  },
+  {
+   "file": "learn.ts",
+   "id_or_key": "meetPale",
+   "severity": "major",
+   "now": "Khoảng Trắng đã xóa màu của chữ này. Hãy tô lại nhé.",
+   "problem": "The Blank is \"Màn Trắng\" in the story, the worlds, the puzzle and the shell. This line, seen on every new character, gives the villain a second name.",
+   "suggested": "Màn Trắng đã xóa màu của chữ này. Hãy tô lại nhé."
+  },
+  {
+   "file": "story.json",
+   "id_or_key": "Jing about Master Bai: w3-arrive, w5-arrive, w5-boss-outro, w6-arrive (2 lines), w6-boss-intro",
+   "severity": "major",
+   "now": "\"Ông ấy... gọn gàng.\" / \"Ông ấy lấy hết giấy.\" / \"Ông ấy ở đó.\" / \"Ông ấy xóa từng nét một.\"",
+   "problem": "A Vietnamese pupil does not call her own teacher \"ông ấy\"; it sounds cold or rude. She says \"thưa thầy\" and \"con\" to his face in w5-after-b1. In w3 she is still his loyal pupil, so distance cannot be the reason.",
+   "suggested": "Dùng \"thầy\": \"Thầy... gọn gàng.\" / \"Thầy lấy hết giấy rồi.\" / \"Thầy ở đó.\" / \"Thầy xóa từng nét một. Viết bù lại đi, Mặc!\" Dot và Mặc vẫn nói \"ông ấy\"."
+  },
+  {
+   "file": "story.json",
+   "id_or_key": "w6-arrive, jing, line 4",
+   "severity": "minor",
+   "now": "Chỉ có ông ấy không tha thứ cho mình.",
+   "problem": "\"Mình\" can be read as Jing herself (\"did not forgive me\"), since \"mình\" is a first-person word elsewhere in the story.",
+   "suggested": "Chỉ có thầy là không tha thứ được cho chính mình."
+  },
+  {
+   "file": "story.json",
+   "id_or_key": "w1-boss-outro, guardian line 2",
+   "severity": "minor",
+   "now": "Cầm lấy nghiên mực của ta. Đủ mực cho một chữ thật to đấy.",
+   "problem": "Says the inkstone already has enough ink; Mo then answers that there is no ink. The English says what it can hold.",
+   "suggested": "Cầm lấy nghiên mực của ta. Nghiên này chứa đủ mực để viết một chữ thật to đấy."
+  },
+  {
+   "file": "story.json",
+   "id_or_key": "w1-after-b1 and w6-boss-outro, mo to Bai",
+   "severity": "minor",
+   "now": "Đừng! Chữ này cháu tự nhớ mà viết đấy. / Nhưng là chữ của ông.",
+   "problem": "A child speaking to an old teacher without \"ạ\" sounds curt. Mo uses \"ạ\" to him in w3.",
+   "suggested": "Đừng ạ! Chữ này cháu tự nhớ mà viết đấy ạ. / Nhưng là chữ của ông mà."
+  },
+  {
+   "file": "story.json, worlds.json",
+   "id_or_key": "w1-boss-intro dot; w6-arrive weaver; w6.blurb",
+   "severity": "minor",
+   "now": "chữ 山 của ông bị rửa mất rồi / rửa mất mặt trăng trên trời / mặt trăng thì bị ai đó rửa mất rồi",
+   "problem": "Literal \"washed away\". \"Rửa\" is for hands and dishes; ink and colour are \"tẩy\" or \"xóa\".",
+   "suggested": "bị tẩy mất rồi / tẩy mất mặt trăng trên trời / mặt trăng thì bị ai đó tẩy mất rồi"
+  },
+  {
+   "file": "story.json",
+   "id_or_key": "w6-after-l2, dot (zh w6-s08)",
+   "severity": "minor",
+   "now": "Hôm nay gió to quá. Giữ đuôi mình với!",
+   "problem": "The Chinese shown is 今天风很大, translated \"gió to lắm\" in the lesson. \"Quá\" is what the 很 card assigns to 好, not 很.",
+   "suggested": "Hôm nay gió to lắm. Giữ đuôi mình với!"
+  },
+  {
+   "file": "sentences.json",
+   "id_or_key": "w5-s14, w6-s08, w6-s10, w4-s09, w4-s16, w2-s17",
+   "severity": "minor",
+   "now": "rộng lắm / to lắm / ngon lắm / tốt bụng lắm / đẹp lắm / tốt tính lắm",
+   "problem": "The 很 card says 很 is very light and weaker than \"rất\", yet six translations render it \"lắm\" and others nothing (茶很好喝 \"Trà ngon.\", 妈妈的茶很好喝 \"Trà của mẹ ngon lắm.\"). The learner cannot tell which to believe.",
+   "suggested": "Bỏ \"lắm\" ở w5-s14 \"Trung Quốc rộng lớn.\", w6-s08 \"Hôm nay gió to.\", w6-s10 \"Trà của mẹ ngon.\"; hoặc thêm vào thẻ 很: \"Tùy câu, có khi dịch là lắm.\""
+  },
+  {
+   "file": "sentences.json",
+   "id_or_key": "w5-s16, w6-s05",
+   "severity": "minor",
+   "now": "Bạn là người Trung Quốc à? / Bạn là sinh viên à?",
+   "problem": "\"À?\" means the speaker already supposes the answer. The ma-question card says 吗 is neutral, unlike \"à?\", so these two contradict it.",
+   "suggested": "Bạn có phải là người Trung Quốc không? / Bạn có phải là sinh viên không?"
+  },
+  {
+   "file": "sentences.json",
+   "id_or_key": "w4-s12",
+   "severity": "minor",
+   "now": "Tôi yêu bạn.",
+   "problem": "Nobody says this in Vietnamese; it is the classic textbook translation. The 是 card already teaches that 我 and 你 become family words.",
+   "suggested": "Mẹ yêu con. (or \"Con yêu mẹ.\")"
+  },
+  {
+   "file": "sentences.json, glyphs.json",
+   "id_or_key": "想 against 要: w6-s17, w6-s18; glyph 想",
+   "severity": "minor",
+   "now": "想: muốn; nghĩ. 我想去中国 \"Tôi muốn đi Trung Quốc.\" beside 我要去中国... \"Tôi muốn đi Trung Quốc...\"",
+   "problem": "The two verbs get the same first gloss and the same sentence, and the board shows both as \"muốn\". The card says they differ.",
+   "suggested": "Glyph 想: \"nghĩ; muốn, mong\". w6-s17: \"Tôi đang muốn đi Trung Quốc.\" hoặc \"Tôi mong được đi Trung Quốc.\""
+  },
+  {
+   "file": "words.json",
+   "id_or_key": "大雪 (hanViet)",
+   "severity": "minor",
+   "now": "đại tuyết",
+   "problem": "In Vietnamese \"Đại tuyết\" is the name of a solar term, not a word for heavy snow. 大雨 rightly has no reading for the same kind of reason.",
+   "suggested": "Bỏ hanViet của từ này."
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "喝, 吃, 你 (hanViet shown as a plain label)",
+   "severity": "minor",
+   "now": "Hán Việt: hát / ngật / nhĩ",
+   "problem": "The readings exist but no Vietnamese word a learner knows uses them in this sense, and \"hát\" will be read as \"to sing\". 很 has a note saying its reading is not used; these three do not.",
+   "suggested": "Ẩn nhãn cho ba chữ này, hoặc thêm câu như ở 很: Tiếng Việt không dùng âm \"hát\" với nghĩa \"uống\"."
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "国 (origin.vi)",
+   "severity": "minor",
+   "now": "vòng vây 囗 bao quanh 或",
+   "problem": "\"Vòng vây\" is a siege ring. The part is glossed \"khung vây\" elsewhere.",
+   "suggested": "khung 囗 bao quanh 或"
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "的 (origin.vi)",
+   "severity": "minor",
+   "now": "Ban đầu nghĩa là \"sáng\": 日, về sau là 白 (trắng), đi với 勺 chỉ âm. Trợ từ này mượn chữ, nên âm không còn khớp.",
+   "problem": "Note form copied from the English; hard to follow aloud.",
+   "suggested": "Ban đầu chữ này nghĩa là \"sáng\": một bên là 日, về sau đổi thành 白 (trắng), bên kia là 勺 chỉ âm. Sau này chữ được mượn để ghi trợ từ nên âm không còn khớp."
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "人 (origin.vi)",
+   "severity": "minor",
+   "now": "vẽ một người đứng nhìn từ bên cạnh",
+   "problem": "Reads first as \"a person who stands and watches from the side\".",
+   "suggested": "vẽ dáng một người đứng nghiêng, thấy một tay và một chân"
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "豕 (origin.vi)",
+   "severity": "minor",
+   "now": "vẽ con lợn nhìn ngang",
+   "problem": "Reads as a pig that is looking sideways.",
+   "suggested": "vẽ con lợn theo chiều nghiêng"
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "小 (origin.vi)",
+   "severity": "minor",
+   "now": "để gợi ý nhỏ bé",
+   "problem": "\"Gợi ý\" is a fixed word, \"a hint\", so the phrase stumbles.",
+   "suggested": "để gợi sự nhỏ bé"
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "耳 (story.vi)",
+   "severity": "minor",
+   "now": "lắng nghe bên vách rừng",
+   "problem": "Literal \"forest wall\"; \"vách rừng\" is not Vietnamese.",
+   "suggested": "lắng nghe bên bìa rừng"
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "风 (story.vi)",
+   "severity": "minor",
+   "now": "Gió lùa căng khung cổng cao, hai dải lụa bắt chéo, bay phần phật ở giữa.",
+   "problem": "A gate frame cannot be \"căng\", and \"lùa căng\" does not combine.",
+   "suggested": "Gió lùa đầy khung cổng cao, hai dải lụa bắt chéo nhau bay phần phật ở giữa."
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "很 (story.vi)",
+   "severity": "minor",
+   "now": "Những bước ngắn 彳 trên bậc thang rất dài.",
+   "problem": "\"Bậc thang\" is one step; a long flight is meant.",
+   "suggested": "Những bước ngắn 彳 trên dãy bậc thang rất dài."
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "爸 (story.vi)",
+   "severity": "minor",
+   "now": "con diều rắn 巴",
+   "problem": "\"Diều\" is also a hawk and \"con diều rắn\" is not a known thing.",
+   "suggested": "con diều hình rắn 巴"
+  },
+  {
+   "file": "glyphs.json",
+   "id_or_key": "origins, first use in 日",
+   "severity": "minor",
+   "now": "Chữ giáp cốt vẽ...",
+   "problem": "Used in most origins and never explained to an eight-year-old or an adult beginner.",
+   "suggested": "Ở chữ 日, lần đầu: \"Chữ giáp cốt (chữ khắc trên mai rùa, xương thú hơn 3.000 năm trước) vẽ...\""
+  },
+  {
+   "file": "learn.ts",
+   "id_or_key": "askPair",
+   "severity": "minor",
+   "now": "Hai chữ loé lên.",
+   "problem": "New-style tone placement; everywhere else uses the older one (lóe, hóa, hòa).",
+   "suggested": "Hai chữ lóe lên. Chọn lại đúng thứ tự."
+  },
+  {
+   "file": "learn.ts",
+   "id_or_key": "toneWhy3",
+   "severity": "minor",
+   "now": "Giọng xuống thấp. Chỉ vòng lên khi đọc chậm hoặc ở cuối câu.",
+   "problem": "Correct, but tones 1, 2 and 4 get a Vietnamese comparison and this one does not, though the best one exists.",
+   "suggested": "Giọng xuống thấp, gần giống thanh hỏi giọng Hà Nội. Chỉ vòng lên khi đọc chậm hoặc ở cuối câu."
+  },
+  {
+   "file": "learn.ts",
+   "id_or_key": "skipped",
+   "severity": "minor",
+   "now": "Bạn có thể viết chữ này sau ở màn Bút lông.",
+   "problem": "No level has that name: the map calls it \"Luyện viết\".",
+   "suggested": "Không sao. Bạn có thể viết chữ này sau, ở màn Luyện viết."
+  },
+  {
+   "file": "learn.ts",
+   "id_or_key": "askOracle",
+   "severity": "minor",
+   "now": "Hình chữ cổ. Nó đã thành chữ nào?",
+   "problem": "Follows the English word for word; \"nó đã thành\" is heavy.",
+   "suggested": "Đây là một hình chữ cổ. Ngày nay là chữ nào?"
+  },
+  {
+   "file": "learn.ts",
+   "id_or_key": "askTone",
+   "severity": "minor",
+   "now": "Giọng đi như thế nào?",
+   "problem": "Literal \"How does the voice move?\"; a Vietnamese reader thinks of a person's voice or accent.",
+   "suggested": "Thanh điệu này đi thế nào?"
+  },
+  {
+   "file": "learn.ts",
+   "id_or_key": "meetDrag",
+   "severity": "minor",
+   "now": "Kéo để đi qua thời gian",
+   "problem": "Literal \"slide through time\".",
+   "suggested": "Kéo để xem chữ đổi qua các thời"
+  },
+  {
+   "file": "learn.ts, shell.ts",
+   "id_or_key": "stage0 to stage2 against stage.0 to stage.2",
+   "severity": "minor",
+   "now": "Sự vật, Hình cổ nhất, Chữ cổ / Hình vẽ, Giáp cốt, Triện",
+   "problem": "The same four stages have two sets of names in lesson and scroll. \"Sự vật\" is also a classroom abstraction.",
+   "suggested": "Dùng một bộ: Hình vẽ, Giáp cốt, Chữ triện, Ngày nay"
+  },
+  {
+   "file": "puzzle.ts",
+   "id_or_key": "tipBloom",
+   "severity": "minor",
+   "now": "Xếp hình góc vuông sẽ có bông hoa, xóa mọi ô xung quanh.",
+   "problem": "Dangling second half: it is unclear who clears the tiles.",
+   "suggested": "Xếp thành góc vuông sẽ nở một bông hoa. Hoa xóa mọi ô xung quanh."
+  },
+  {
+   "file": "shell.ts",
+   "id_or_key": "kind.boss, intro.boss, lostTip.boss, gift",
+   "severity": "minor",
+   "now": "thần giữ cửa",
+   "problem": "Means a door god (môn thần). These are a mountain, a lamp maker, a soup captain and a cat, each looking after a land.",
+   "suggested": "thần hộ vệ: \"Gặp thần hộ vệ\", \"Quà của thần hộ vệ\""
+  },
+  {
+   "file": "shell.ts",
+   "id_or_key": "wake",
+   "severity": "minor",
+   "now": "Đối mặt {name}",
+   "problem": "Needs \"với\", and sounds hostile before names such as Ông Rêu or Dì Đốm Lửa, whom the player comes to free.",
+   "suggested": "Gặp {name}"
+  },
+  {
+   "file": "shell.ts",
+   "id_or_key": "tagline",
+   "severity": "minor",
+   "now": "Viết một chữ, thế giới trả lời.",
+   "problem": "The first line anyone reads is a word for word copy. \"Trả lời\" is for a question.",
+   "suggested": "Viết một chữ, cả thế giới đáp lời."
+  },
+  {
+   "file": "shell.ts, Title.tsx",
+   "id_or_key": "iSpeak; language note",
+   "severity": "minor",
+   "now": "Tôi nói tiếng [English] [Tiếng Việt Preview]",
+   "problem": "Reads \"Tôi nói tiếng Tiếng Việt\" as a settings heading, and \"Preview\" stays in English on the Vietnamese choice.",
+   "suggested": "Ngôn ngữ / Bản thử"
+  },
+  {
+   "file": "shell.ts",
+   "id_or_key": "gateClosed",
+   "severity": "minor",
+   "now": "Mở khi vùng đất bên dưới lành lại.",
+   "problem": "Literal \"whole\"; \"lành\" is for a wound or a cracked bowl.",
+   "suggested": "Mở khi vùng đất bên dưới có lại màu sắc."
+  },
+  {
+   "file": "shell.ts",
+   "id_or_key": "levelNote",
+   "severity": "minor",
+   "now": "chữ bạn vẫn nhớ vào một ngày khác",
+   "problem": "Word for word \"on another day\"; the meaning is hard to get.",
+   "suggested": "chữ bạn vẫn nhớ khi gặp lại hôm khác"
+  },
+  {
+   "file": "shell.ts",
+   "id_or_key": "due, dueOne",
+   "severity": "minor",
+   "now": "Có {n} điều sẵn sàng để ôn",
+   "problem": "\"Điều\" for \"things\", and \"sẵn sàng\" for \"ready\", are English shapes. The badge already says \"mục\".",
+   "suggested": "Có {n} mục cần ôn / Có 1 mục cần ôn"
+  }
+ ],
+ "strengths": [
+  "The story dialogue is alive and truly Vietnamese: \"Tên với chả tuổi, bừa bộn quá\", \"Thế thì mình nhớ cho nó biết tay!\", \"Thì tay áo sinh ra để thế mà\", \"Mà ta là con gì ấy nhỉ?\".",
+  "Grammar cards are written from Vietnamese, not from English: reversed adjective order, the missing \"phải\" in 不是, \"có\" that is not 有, 的 as a reversed \"của\".",
+  "Hán Việt readings are almost all correct and tied to words people know (nhật in sinh nhật, khẩu in khẩu trang, cẩu in hải cẩu). False friends such as 小心, 大人, 家人, 大家 are rightly left without one.",
+  "Strong natural sentences: 大鱼吃小鱼 \"Cá lớn nuốt cá bé\", 我个子很小 \"Tôi nhỏ người\", 妈妈好 \"Con chào mẹ\", 我是你妈妈 \"Mẹ là mẹ của con\".",
+  "Family address fits: dì, bác, ông, bà, thầy and con, tớ and cậu; Granny Tabby moves from \"ta\" to \"bà\" when her heart returns.",
+  "Both regions are served in family and food words: bố/ba, mẹ/má, trà/chè, lợn/heo.",
+  "Chinese sentences, pinyin and tone changes (不, 一, two third tones, dates) hold up: no wrong character or wrong pinyin found.",
+  "Tone 1 is correctly said to be higher than thanh ngang, and tone 4 is correctly kept apart from huyền."
+ ],
+ "verdict": "Good, often lively Vietnamese, well above a translated game, but not ready to be called checked. The story and most sentences could pass as a Vietnamese writer's work; the interface is where English still shows through. Fix the 3 blockers and 8 major faults first: two origin notes that point to the wrong tone, one false grammar rule, board labels that confuse 国 with water and 只 with child, greetings explained as comparisons, and Jing calling her teacher \"ông ấy\". The lane's own average of 94 is too generous: it missed faults that contradict its own cards. This review was made by a language model, so it does not replace the native reader the game still promises. Button fit was judged from text length only, not seen on a screen; no label looked too long."
+}

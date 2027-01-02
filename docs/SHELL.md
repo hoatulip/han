@@ -29,8 +29,12 @@ On the map, title cards and story beats cover the screen the first time. To skip
 `__han.patch({ welcomed: true, arrived: ['w1','w2','w3','w4','w5','w6'], story: [...ids] })`.
 
 ## First minute
-Language (one tap, guessed from the device), then the learner writes 日 on a blank world and the colour spreads from it, then the title card, a short
-story beat, and level one. No account, no form, no menu. "Just show me" skips the writing.
+Language (one tap, guessed from the device). Write 日 on a blank world: colour spreads from it. Bring 日 to 月 (drag, tap or Enter): 明, and the light crosses
+the valley. Then the title card (2.6 s or a tap), the arrival beat, and level one. No account, no form, no menu. "Just show me" skips the writing.
+
+## The open road
+A level opens when the one before is passed, or is a board with two losses (`plays >= 2`). The hero walks on past such a board and its sheet offers
+"Go on, come back later". `PuzzleScreen` gets an optional `onLost`, called once per loss; the shell saves it at once. Land colour follows levels passed only.
 
 ## Map geometry
 The map is one painting for each world, stacked from the bottom up. Units: 400 wide, 1320 tall with eight levels. x is measured from the centre
@@ -55,16 +59,22 @@ open tab both merge: nothing earned is ever lost. To change the shape, raise `VE
 A level opens when the one before it is passed with any stars. A passed level never closes.
 
 ## Story beats
-`beat.when` is `arrive`, `boss-intro`, `boss-outro` or `after:<levelId>`. Arrival beats follow the title card. `after:` beats play when the map opens after that
-level, and only for the level just passed, so skipping ahead never brings a queue. All are skippable, and replayable from the world's sign.
-Names come from the `cast` export of the story data, else from `shell.who.<id>`.
+Data: `storyBeats` in `@/content`. `beat.when` is `arrive`, `boss-intro`, `boss-outro` or `after:<levelId>`. Order over the map: the beat after the level just
+passed, the walk, the title card of a new world, its arrival beat. The walk always lies between two beats. Only the level just passed counts, so skipping ahead
+never brings a queue. A beat is saved as seen when it ends or is skipped, so a reload in the middle starts that beat again. Replay: the sign of each world.
+Names: `castNames` in `src/shell/parts`; guardians are named by their world.
 
 ## Dialogue
 ```tsx
 import { Dialogue } from '@/shell/Dialogue';
-<Dialogue lines={[{ who: 'Otter', portrait: <Portrait who="otter" size={96} />, text: '...', zh: '你好！' }]} onDone={next} />
+<Dialogue lines={[{ who: 'Dot', portrait: <Portrait who="dot" size={96} />, text: '...', zh: 'w2-s01' }]} onDone={next} />
 ```
-It sits at the bottom of the nearest positioned parent. First tap completes the line, the next one moves on. Two short sentences at most.
+`zh` is a sentence id: it is shown large with its pinyin and a play button, and spoken once. The box sits at the bottom of the nearest positioned parent. First tap
+completes the line, the next one moves on. Two short sentences at most.
+
+## Publishing
+`npm run build` uses relative addresses, so it runs under `/han/` or any other folder. The worker and the manifest stay inside that folder.
+`.github/workflows/pages.yml` runs by hand, and on a push to main only while the repository variable `PAGES_LIVE` is `true`.
 
 ## Comfort settings on the page
 `html[data-motion]` is always `less` or `full` (already resolved from the device and the setting). `html[data-text]` is `normal`, `large` or `largest`: it

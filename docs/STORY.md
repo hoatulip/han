@@ -17,7 +17,7 @@ defeated. The antagonist is taught to write a wobbly character again.
 | Who | Want | Fear | Voice |
 |---|---|---|---|
 | **Mo 墨** (vi: Mặc), about ten, apprentice at an ink maker's, a brush as tall as they are, ink on sleeves and nose | To bring the colour back | That blots prove they are not good enough | Short, warm, stubborn |
-| **Dot 点** (vi: Chấm), a river otter whose tail tip is a brush | Dumplings, and Mo | Heights | Jokes first, notices feelings first |
+| **Dot 点** (vi: Chấm), a river otter whose paws are always wet with ink and leave dots wherever they go | Dumplings, and Mo | Heights | Jokes first, notices feelings first |
 | **Jing 净** (vi: Tịnh, "clean"), the rival, Bai's student, spotless grey robe | To be perfect | The first mistake | Precise, then shy, then funny |
 | **Master Bai 白** (vi: Bạch tiên sinh, "white, blank"), the Pale Scholar, once the greatest calligrapher, tall, white sleeves like blank scrolls | A world with no crooked stroke in it | His own shaking hand | Quiet and courteous. Never shouts, never threatens anyone |
 | **Six guardians**, large, old and troubled | Their own name back | | See below |

@@ -21,3 +21,6 @@ Each entry: what went wrong or slowly, what changed, and whether it helped. Revi
 | 0 | Lanes tested against small seed data. Real content broke three learning tests the moment they met. | Merge content first and early; every lane merges `main` daily and before reporting | Open |
 | 0 | A usage limit stopped nine lanes at once. Seven had work that existed only in the container. | Automatic snapshots to `wip/<lane>`, an hourly restart check, `harness/RESUME.md` | Yes: resumed within minutes of the reset, nothing lost |
 | 0 | Nine lanes at full speed used a five-hour allowance in about one hour. | Design lane retired, lanes told to work economically, priority order for short capacity | Open |
+| 0 | The coordinator gave drawing notes before the panel had seen anything, and one of them (cloth grain on figures) made the work worse. | The coordinator checks facts, rules and gaps. Taste notes come from the panel | Yes, from art round 2 |
+| 0 | The content lane scored its own Vietnamese at 94. An outside reader found 3 blockers and 8 major faults. | No lane scores its own work for a gate. Language, art and play are judged by fresh reviewers | Yes |
+| 0 | A reviewer cleaned up with a wildcard in the shared scratch folder and could have removed another agent's files. | Every reviewer gets a private folder and deletes only what it listed | Yes, from the next round |

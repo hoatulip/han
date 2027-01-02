@@ -6,13 +6,13 @@ import { stagesOf } from '@/cards';
 import { say, sfx } from '@/audio';
 import type { Glyph, ReviewEvent } from '@/contract/types';
 import { getGlyph, getGrammar, getSentence, getWord } from '@/content';
-import { t, tl } from '@/i18n';
+import { locale, t, tl } from '@/i18n';
 import { Hanzi } from '../Hanzi';
 import { calm } from '../probe';
 import { itemOf, orderOk, plain, skillOf, type Step, type StepOf } from '../session';
 import { WriteCast, type WriteCastResult } from '../strokes/WriteCast';
 import { PaleCard } from './PaleCard';
-import { canHear, Contour, info, Pinyin, Say, toneName, useSay } from './bits';
+import { canHear, Contour, info, patternText, Pinyin, Say, toneName, useSay } from './bits';
 
 export interface Outcome { correct: boolean; hinted: boolean; /** what was chosen, for the explanation */ given?: string; reviews?: ReviewEvent[]; skipped?: boolean; ms?: number }
 export interface StepProps<S extends Step = Step> {
@@ -151,12 +151,24 @@ function Choose({ step, done, onAnswer, openPinyin }: StepProps<StepOf<'choose'>
   </Body>;
 }
 
-function Tone({ step, done, onAnswer }: StepProps<StepOf<'tone'>>): JSX.Element {
+// Vietnamese has tone marks that look the same and sound different. Said once, before the first tone question.
+const NOTED = 'hanling.pinyin.note';
+let noted = false;
+const needsNote = () => { if (locale.peek() !== 'vi' || noted) return false; try { return !localStorage.getItem(NOTED); } catch { return true; } };
+function Tone(p: StepProps<StepOf<'tone'>>): JSX.Element {
+  const [note, setNote] = useState(needsNote);
+  if (!note) return <ToneAsk {...p} />;
+  const ok = () => { noted = true; try { localStorage.setItem(NOTED, '1'); } catch { /* private window: once per visit */ } setNote(false); };
+  return <><Body class="lr-center"><div class="lr-card lr-tip" data-note="pinyin"><h2 class="hl-h2">{t('learn.pinyinNoteTitle')}</h2><p class="hl-body">{t('learn.pinyinNote')}</p></div></Body>
+    <Foot><button class="hl-btn is-primary is-wide" data-primary onClick={ok}>{t('learn.tipGot')}</button></Foot></>;
+}
+function ToneAsk({ step, done, onAnswer }: StepProps<StepOf<'tone'>>): JSX.Element {
+  const t0 = useRef(performance.now());
   const g = getGlyph(step.glyph), bare = g.pinyin.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g, '').normalize('NFC');
   return <Body class="lr-center lr-split">
     <div class="lr-ask"><div class="lr-tonehead"><Hanzi char={g.id} size={72} /><Pinyin big tone={done ? g.tone : undefined}>{done || !canHear() ? g.pinyin : bare}</Pinyin></div>
       {canHear() && <Sound it={{ type: 'glyph', id: g.id }} onPeek={() => {}} toneless />}</div>
-    <div class="lr-options is-chars n2" role="group">{step.options.map((o, i) => <button key={o} data-opt={o} data-key={i + 1} aria-disabled={!!done} class={`hl-option lr-toneopt ${done ? (o === g.tone ? 'is-good' : String(o) === done.given ? 'is-bad' : 'is-dim') : ''}`} onClick={() => !done && onAnswer({ correct: o === g.tone, hinted: !canHear(), given: String(o) })}>
+    <div class="lr-options is-chars n2" role="group">{step.options.map((o, i) => <button key={o} data-opt={o} data-key={i + 1} aria-disabled={!!done} class={`hl-option lr-toneopt ${done ? (o === g.tone ? 'is-good' : String(o) === done.given ? 'is-bad' : 'is-dim') : ''}`} onClick={() => !done && onAnswer({ correct: o === g.tone, hinted: !canHear(), given: String(o), ms: Math.round(performance.now() - t0.current) })}>
       <Contour tone={o} w={104} /><b>{toneName(o)}</b><span>{t(`learn.tone${o}`)}</span></button>)}</div>
   </Body>;
 }
@@ -248,8 +260,8 @@ function Tip({ step, onNext }: StepProps<StepOf<'tip'>>): JSX.Element {
   const g = getGrammar(step.grammar), s = getSentence(step.example);
   useSay(s.id, step.id, 500);
   return <><Body class="lr-center"><div class="lr-card lr-tip">
-    <p class="hl-label lr-kicker">{t('learn.tipTitle')}</p><h2 class="hl-h2">{tl(g.title)}</h2>
-    <p class="lr-pattern">{g.pattern}</p>
+    <h2 class="hl-h2">{tl(g.title)}</h2>
+    <p class="lr-pattern">{patternText(g.pattern)}</p>
     <div class="lr-example"><Hanzi char={s.tokens.join('') + s.end} size={Math.min(46, 280 / (s.tokens.join('').length + 0.6))} /><Pinyin>{s.spoken ?? s.pinyin}</Pinyin><span class="lr-mean">{tl(s.meaning)}</span><Say id={s.id} label={t('learn.listen')} /></div>
     <p class="hl-body">{tl(g.explain)}</p>
   </div></Body><Foot><button class="hl-btn is-primary is-wide" data-primary onClick={onNext}>{t('learn.tipGot')}</button></Foot></>;
@@ -295,7 +307,9 @@ export function StepView(p: StepProps): JSX.Element {
 export function reviewsOf(step: Step, o: Outcome, ms: number): ReviewEvent[] {
   if (o.reviews) return o.reviews;
   const it = itemOf(step); if (!it) return [];
-  return [{ itemId: it.id, itemType: it.type, skill: skillOf(step), correct: o.correct, ms: o.ms ?? ms, hinted: o.hinted || !!step.retry }];
+  // In recall the card that was due is the one that moves. One stroke out of a whole character is weaker proof of writing, so it counts as helped.
+  const skill = (step.way?.key.split('|')[1] as ReviewEvent['skill'] | undefined) ?? skillOf(step), part = step.kind === 'missing' && !!step.way;
+  return [{ itemId: it.id, itemType: it.type, skill, correct: o.correct, ms: o.ms ?? ms, hinted: o.hinted || !!step.retry || part }];
 }
 /** The right answer in a form the harness can act on. */
 export function solution(s: Step): unknown {

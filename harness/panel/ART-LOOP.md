@@ -14,6 +14,11 @@ brings the image, and they agree one line per card ("木: trunk, one bough, two 
 directly and settle disagreements themselves. Truth of the strokes wins over beauty; beauty wins over everything else. The linguist still judges the
 result strictly, and the blind panel, who took no part, has the last word.
 
+## Lessons from the first card round
+A letter filled with texture is not a picture: fill, outline and glow make a costume. A card works when you would name the thing first and notice the
+character second (山, 木, 人 did; 水, 火 did not). So: no contour lines around strokes, no even width where the real thing would vary, a real place under it,
+and the object lights and touches that place.
+
 ## Roles
 | Role | Does | Never does |
 |---|---|---|

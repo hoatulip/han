@@ -28,6 +28,20 @@
   }
  },
  {
+  "id": "greeting",
+  "tier": "entry",
+  "world": "w2",
+  "title": {
+   "en": "Saying hello",
+   "vi": "Lời chào"
+  },
+  "pattern": "Someone + 好",
+  "explain": {
+   "en": "Name the person, then add 好 (good): 你好, 妈妈好, 大家好. It is a wish, not a description, so there is no 很 and no \"is\".",
+   "vi": "Muốn chào ai, gọi người đó rồi thêm 好: 你好, 妈妈好, 大家好. Khác tiếng Việt, lời chào không cần từ \"chào\" và không cần nói mình là ai."
+  }
+ },
+ {
   "id": "shi",
   "tier": "entry",
   "world": "w2",
@@ -38,7 +52,7 @@
   "pattern": "A + 是 + B",
   "explain": {
    "en": "是 links two nouns: 你是好人。 It never changes: am, is and are are all 是. Do not use it before an adjective: \"I am fine\" is 我很好. For close family, \"my\" needs no extra word: 我妈妈.",
-   "vi": "是 giống \"là\", nối hai danh từ. Nhưng tiếng Trung dùng 我 và 你 với mọi người, nên mẹ có thể nói với con: 我是你妈妈。 Chú ý 我妈妈 là \"mẹ tôi\": \"tôi\" đứng trước \"mẹ\"."
+   "vi": "是 giống \"là\", nối hai danh từ. Tiếng Trung không đổi cách xưng hô như \"mẹ, con, anh, em\": trong nhà chỉ cần 我 và 你, nên mẹ nói với con: 我是你妈妈。 Với người cần kính trọng có chữ 您, bạn sẽ gặp sau. 我妈妈 là \"mẹ tôi\"."
   }
  },
  {
@@ -52,7 +66,7 @@
   "pattern": "Subject + 很 + Adjective",
   "explain": {
    "en": "Put 很 where English has \"is\": 我家很小。 It is a soft link here, not a strong \"very\". Without it, the sentence sounds like a comparison. For strong feeling, use 好: 你家好大！ \"Your home is so big!\"",
-   "vi": "Tiếng Việt nói \"Nhà tôi nhỏ\", tiếng Trung thường thêm 很: 我家很小。 很 ở đây rất nhẹ, không mạnh bằng \"rất\". Bỏ 很 đi, câu nghe như đang so sánh. Muốn cảm thán thì dùng 好: 你家好大！ \"Nhà bạn to quá!\""
+   "vi": "Tiếng Việt nói \"Nhà tôi nhỏ\", tiếng Trung thường thêm 很: 我家很小。 很 ở đây rất nhẹ, không mạnh bằng \"rất\", có câu dịch là \"lắm\". Bỏ 很 đi, câu nghe như đang so sánh. Muốn cảm thán thì dùng 好: 你家好大！ \"Nhà bạn to quá!\""
   }
  },
  {
@@ -192,7 +206,7 @@
   "pattern": "Subject + 在 + Place (+ Verb)",
   "explain": {
    "en": "在 already means \"be at\", so no 是: 妈妈在家。 When there is an action too, the place goes before the verb, the opposite of English: 我在家学中文。 \"I study Chinese at home.\"",
-   "vi": "在 giống \"ở\": 妈妈在家。 Chỗ dễ sai: khi có hành động, nơi chốn phải đứng trước động từ. \"Tôi học tiếng Trung ở nhà\" là 我在家学中文。 Đừng để 在家 ở cuối câu."
+   "vi": "在 giống \"ở\": 妈妈在家。 Chỗ dễ sai: khi có hành động, nơi chốn phải đứng trước động từ. \"Tôi học tiếng Trung ở nhà\" là 我在家学中文。 Đừng để 在家 sau động từ: không nói 我学中文在家."
   }
  },
  {
@@ -215,12 +229,12 @@
   "world": "w6",
   "title": {
    "en": "When comes early",
-   "vi": "Thời gian đứng trước"
+   "vi": "Khi nào? Nói trước"
   },
-  "pattern": "Time + Subject + Verb / Subject + Time + Verb",
+  "pattern": "今天 + Subject + Verb / Subject + 今天 + Verb",
   "explain": {
-   "en": "Time words go before the verb, never at the end. \"I'm going tomorrow\" is 明天我去 or 我明天去. Both are right. Dates run from big to small: 二月一日 is month, then day.",
-   "vi": "Tiếng Việt nói được cả \"Mai tôi đi\" lẫn \"Tôi đi ngày mai\". Tiếng Trung chỉ đặt thời gian trước động từ: 明天我去 hoặc 我明天去. Ngày tháng nói từ lớn đến nhỏ: 二月一日 là \"ngày 1 tháng 2\"."
+   "en": "Words for when go before the verb: \"I'm going tomorrow\" is 明天我去 or 我明天去. Words for how long go after it: 我学了一年中文。 Dates run from big to small: 二月一日 is month, then day.",
+   "vi": "Tiếng Việt nói được cả \"Mai tôi đi\" lẫn \"Tôi đi ngày mai\". Tiếng Trung luôn đặt từ chỉ lúc nào trước động từ: 明天我去 hoặc 我明天去. Từ chỉ bao lâu thì đứng sau: 我学了一年中文。 Ngày tháng nói từ lớn đến nhỏ: 二月一日."
   }
  },
  {

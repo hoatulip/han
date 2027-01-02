@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest';
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { render } from 'preact';
+import { Card, hasCard, stagesOf } from '@/cards';
+import manifest from '@/cards/generated/manifest.json';
+const dir = 'src/cards/generated', all = Object.entries(manifest);
+describe('character cards', () => {
+  it('has the first twelve', () => { for (const c of '山水火木人大日月口小林明') expect(hasCard(c), c).toBe(true); });
+  it('bakes only cards that keep the character true', () => {
+    for (const [c, m] of all) { expect(m.m1, `${c} coverage`).toBeGreaterThanOrEqual(95); expect(m.m2, `${c} spill`).toBeLessThanOrEqual(30); expect(m.m3, `${c} parts and holes`).toBe(true); expect(m.m4, `${c} contrast`).toBeGreaterThanOrEqual(95); }
+  });
+  it('keeps files and manifest in step, each small', () => {
+    expect(readdirSync(dir).filter((f) => f.endsWith('.webp')).sort()).toEqual(all.map(([, m]) => m.file).sort());
+    for (const [c, m] of all) { expect(existsSync(`${dir}/${m.file}`)).toBe(true); expect(statSync(`${dir}/${m.file}`).size, c).toBe(m.bytes); expect(m.bytes, c).toBeLessThan(32000); }
+  });
+  it('draws a picture with a name, and falls back to the character', () => {
+    const el = document.createElement('div');
+    render(<Card id="山" size={120} title="mountain" />, el); const img = el.querySelector('img')!; expect(img.alt).toBe('mountain'); expect(img.width).toBe(120);
+    render(<Card id="龘" />, el); expect(el.querySelector('img')).toBeNull(); expect(el.textContent).toBe('龘');
+    expect(hasCard('constructor')).toBe(false); expect(stagesOf('山')).toEqual(['picture', 'modern']);
+  });
+});

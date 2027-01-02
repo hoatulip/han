@@ -186,7 +186,7 @@ function Writer(p: WriterProps): JSX.Element | null {
     <div class="lr-tools">
       {p.mode === 'trace'
         ? <button class="hl-btn is-small" disabled={demo || cast} onClick={() => { setDemo(true); tell(''); }}><Icon name="play" size={20} /><span>{t('learn.watch')}</span></button>
-        : <button class="hl-btn is-small" disabled={cast || guide >= 2} onClick={hint}><Icon name="hint" size={20} /><span>{t('learn.hint')}</span></button>}
+        : <button class="hl-btn is-small" data-hint disabled={cast || guide >= 2} onClick={hint}><Icon name="hint" size={20} /><span>{t('learn.hint')}</span></button>}
       {p.canSkip !== false && <button class="hl-btn is-small is-quiet" disabled={cast} data-skip onClick={() => finish(true)}>{p.skipLabel ?? t('learn.skipWrite')}</button>}
       {p.onCancel && <button class="hl-btn is-small is-quiet" data-cancel disabled={cast} onClick={p.onCancel}>{t('learn.back')}</button>}
     </div>

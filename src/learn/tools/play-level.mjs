@@ -1,5 +1,6 @@
 // Plays a level in a real browser, drawing strokes with touch events made from the medians plus hand wobble.
 // node src/learn/tools/play-level.mjs <levelId> [--out dir] [--size 375x629] [--lang vi] [--wrong 0.2] [--strokes bad]
+//   levelId `recall` makes 12 items due first and plays the daily recall.
 //   [--calm] [--mute] [--keys] [--seed 3] [--port 8120] [--shots all|kinds|none] [--max n] [--url address]
 import { mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -35,6 +36,15 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
 const url = opt('url', `http://localhost:${opt('port', 8120)}/?level=${level}&seed=${seed}&lang=${opt('lang', 'en')}`);
 await page.goto(url);
+if (level === 'recall') {
+  await page.evaluate((lang) => {
+    const K = 'hanling.save', s = JSON.parse(localStorage.getItem(K) ?? '{}'), cards = {};
+    const all = [['日', 'glyph'], ['月', 'glyph'], ['山', 'glyph'], ['水', 'glyph'], ['大', 'glyph'], ['明', 'glyph'], ['木', 'glyph'], ['大人', 'word'], ['山水', 'word'], ['w1-s02', 'sentence'], ['w1-s01', 'sentence'], ['人', 'glyph']];
+    all.forEach(([itemId, itemType], i) => { const skill = ['read', 'listen', 'write', 'build'][i % 4] === 'write' && itemType !== 'glyph' ? 'build' : ['read', 'listen', 'write', 'build'][i % 4]; cards[`${itemId}|${skill}`] = { itemId, itemType, skill, due: 1, card: { due: 1, stability: 2, difficulty: 5, elapsed_days: 1, scheduled_days: 1, learning_steps: 0, reps: 2, lapses: 0, state: 2, last_review: 1 } }; });
+    localStorage.setItem(K, JSON.stringify({ ...s, v: s.v ?? 1, locale: lang, welcomed: true, levels: { 'w1-l1': { stars: 3, passed: true } }, cards }));
+  }, opt('lang', 'en'));
+  await page.goto(`http://localhost:${opt('port', 8120)}/?seed=${seed}&lang=${opt('lang', 'en')}#/recall/go`); await page.reload();
+}
 await page.waitForFunction(() => window.__hanLearn?.current || document.querySelector('[data-turn], .talk-box'), null, { timeout: 15000 });
 
 let n = 0, strokes = 0, bad = 0;
@@ -57,7 +67,7 @@ async function check(name) {
       if (r.width < 43.5 || r.height < 43.5) o.push(`small ${e.className} ${Math.round(r.width)}x${Math.round(r.height)}`);
       if (r.left < -1 || r.right > innerWidth + 1) o.push(`cut ${e.className}`);
     }
-    for (const e of q('[data-primary],[data-next],[data-writer]')) {
+    for (const e of q('[data-primary],[data-next],[data-writer],[data-hint],[data-skip]')) {
       const r = e.getBoundingClientRect();
       if (r.bottom > innerHeight + 1 || r.top < 0) o.push(`off screen ${e.className} ${Math.round(r.bottom)}`);
     }
@@ -111,6 +121,7 @@ for (; n < max; n++) {
   const S = c.step, name = S.kind + (S.ask ? '-' + S.ask : '') + (S.mode ? '-' + S.mode : '') + (S.peek ? '-peek' : '') + (S.pin ? '-final' : '');
   const miss = S.kind !== 'meet' && S.kind !== 'tip' && rnd() < wrong;
   await page.waitForTimeout(S.kind === 'meet' ? 220 : 120);
+  if (await page.$('[data-note]')) { await shot('note'); await check('note'); log.push('note'); await page.click('[data-primary]'); await page.waitForTimeout(150); }
   await check(name); await shot(name); log.push(name + (S.retry ? '*' : ''));
   const wait = () => page.waitForFunction((id) => window.__hanLearn.current?.step?.id !== id || document.querySelector('[data-next]') || document.querySelector('[data-turn], .talk-box'), S.id, { timeout: 20000 }).catch(async (e) => { await page.screenshot({ path: `${out}/zz-stuck.png` }); console.log('stuck at', name, log.join(' '), errors); throw e; });
   if (S.kind === 'meet') {
