@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Locale } from '@/contract/types';
 import { Companion, Icon } from '@/art';
-import { music, say, sfx } from '@/audio';
+import { fuseSfx, say, sfx } from '@/audio';
 import { allLevels, getGlyph } from '@/content';
 import { locale, t, tl } from '@/i18n';
 import { useModule } from '../lazy';
@@ -11,6 +11,7 @@ import { CharCard, Hero, reach, Scene, titleHasHero } from '../parts';
 import { WritePadPlaceholder } from '../parts/placeholder';
 import { swap } from '../router';
 import { settle } from '../settle';
+import { playHere } from '../tune';
 import { save, update } from '../store';
 import { Pinyin, ToneLine, Zh } from '../ui/bits';
 import { Waiting } from './Play';
@@ -33,6 +34,7 @@ export function LanguagePicker({ onPick }: { onPick: (l: Locale) => void }) {
 
 export function TitleScreen() {
   const [begun, setBegun] = useState(false);
+  useEffect(() => playHere('title'), []);          // and on through the first strokes, until the sun rises
   if (begun) return <FirstCast />;
   return (
     <main class="screen title">
@@ -65,8 +67,8 @@ function FirstCast() {
   const world = allLevels[0]!.world, g = getGlyph(phase === 'bright' ? '明' : FIRST);
   const size = Math.round(Math.max(240, Math.min(innerWidth * 0.86, innerHeight * 0.56, 420)));
   const on = useRef<HTMLButtonElement>(null);
-  const sunUp = (how: string) => { if (phase !== 'write') return; setWrote(how !== 'skipped'); setPhase('sun'); sfx('unlock'); music.play(world); setTimeout(() => void say(FIRST), 600); };
-  const bright = () => { setPhase('bright'); sfx('fuse'); setTimeout(() => void say('明'), 400); };
+  const sunUp = (how: string) => { if (phase !== 'write') return; setWrote(how !== 'skipped'); setPhase('sun'); sfx('unlock'); playHere(world); setTimeout(() => void say(FIRST), 600); };
+  const bright = () => { setPhase('bright'); fuseSfx('明'); setTimeout(() => void say('明'), 400); };
   useEffect(() => { on.current?.focus({ preventScroll: true }); }, [phase]);
   const start = () => { sfx('page'); settle(); update(() => ({ welcomed: true, written: wrote ? [FIRST] : [] })); swap({ at: 'map' }); };
   return (

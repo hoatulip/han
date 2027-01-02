@@ -29,8 +29,10 @@ export function startPrefs(forced: Locale | null): void {
     root.motion = calm() ? 'less' : 'full';
     root.motionSet = motion;
     root.text = text;
-    audioSettings.value = { sfx, music, voice, muted };
+    audioSettings.value = { sfx, music, voice, muted: muted || !touched.value };
   });
 }
+/** Nothing sounds before the first touch or key, not even in a browser that would allow it. What the screen asked for starts then. */
+export const touched = signal(false);
 /** Story lines appear whole: chosen in the settings, and always with calm motion. */
 export const wholeLines = () => calm() || save.value.settings.lines === 'whole';

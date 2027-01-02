@@ -2,12 +2,13 @@
 import { useEffect, useRef } from 'preact/hooks';
 import type { Level, LevelResult, Skill } from '@/contract/types';
 import { Companion, Guardian, Icon } from '@/art';
-import { music, say, sfx } from '@/audio';
+import { say, sfx } from '@/audio';
 import { allLevels, getGlyph, getWorld, sentences } from '@/content';
 import { t, tl } from '@/i18n';
 import { canDo } from '../levels';
 import { CharCard, Hero, Scene } from '../parts';
 import { calm } from '../prefs';
+import { playHere } from '../tune';
 import { swap } from '../router';
 import { fadedness, isPassed, save, type recordResult } from '../store';
 import { Pinyin, Zh } from '../ui/bits';
@@ -54,7 +55,7 @@ export function ResultScreen({ level, result: r, news, onRetry }: { level: Level
   const main = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     main.current?.focus({ preventScroll: true });
-    music.play('home');
+    playHere(r.passed && !next ? 'ending' : 'home');
     sfx(r.passed ? 'win' : 'lose');
     if (!r.passed || calm()) return;
     const ids = Array.from({ length: r.stars }, (_, i) => setTimeout(() => sfx('star', i), 320 + i * 240));

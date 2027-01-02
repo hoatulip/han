@@ -1,8 +1,8 @@
 // Before a level: what you will meet, what to do, and how well it went last time.
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { Level, PuzzleGoal, PuzzleLevel } from '@/contract/types';
 import { Guardian, Icon, TileArt } from '@/art';
-import { say, sfx } from '@/audio';
+import { preloadVoice, say, sfx } from '@/audio';
 import { allLevels, getGlyph, getGrammar, getSentence, getWorld } from '@/content';
 import { t, tl } from '@/i18n';
 import { gloss } from '../levels';
@@ -53,6 +53,7 @@ function Charms({ l }: { l: PuzzleLevel }) {
 
 export function LevelSheet({ level: l, number, onClose }: { level: Level; number: number; onClose: () => void }) {
   const world = getWorld(l.world), old = save.value.levels[l.id];
+  useEffect(() => preloadVoice(l.kind === 'puzzle' ? l.fusions : [...l.glyphs, ...('words' in l ? l.words : [])]), [l.id]);
   const title = l.kind === 'boss' ? t('shell.wake', { name: tl(world.guardian) }) : t(`shell.kind.${l.kind}`);
   const next = isWalkedRound(save.value, l) && !old?.passed ? allLevels[allLevels.indexOf(l) + 1] : undefined;
   // One grammar idea per lesson is enough to promise.

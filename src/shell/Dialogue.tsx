@@ -14,7 +14,8 @@ import { settle } from './settle';
 /** `zh` is a sentence id. The sentence is shown large above the words, with its pinyin, and spoken once. */
 export interface Line { who: string; portrait?: ComponentChildren; text: string; zh?: string }
 
-export function Dialogue({ lines, onDone }: { lines: Line[]; onDone: () => void }) {
+/** `onLine` tells which line has just begun. */
+export function Dialogue({ lines, onLine, onDone }: { lines: Line[]; onLine?: (at: number) => void; onDone: () => void }) {
   const [at, setAt] = useState(0);
   const [shown, setShown] = useState(0);          // letters visible so far
   const box = useRef<HTMLButtonElement>(null);
@@ -31,6 +32,7 @@ export function Dialogue({ lines, onDone }: { lines: Line[]; onDone: () => void 
     return () => clearInterval(id);
   }, [at, line?.text]);
 
+  useEffect(() => { if (line) onLine?.(at); }, [at]);
   useEffect(() => { if (zh) void say(zh.id); return stopVoice; }, [at]);
 
   if (!line) return null;

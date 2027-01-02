@@ -1,9 +1,9 @@
 // Hosts a level from another lane: loads it, catches its crashes, takes in its result.
-import { Component, type ComponentChildren, type JSX } from 'preact';
+import { Component, type ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { BrushLevel, Level, LessonLevel, LevelResult, ReviewEvent, ScreenProps } from '@/contract/types';
 import { Companion } from '@/art';
-import { music, stopVoice } from '@/audio';
+import { stopVoice } from '@/audio';
 import { allLevels, getGlyph, getWorld, storyBeats } from '@/content';
 import { t } from '@/i18n';
 import { report } from '../errors';
@@ -11,6 +11,7 @@ import { useModule } from '../lazy';
 import { LandLight } from '../parts';
 import { partyFor } from '../party';
 import { settle } from '../settle';
+import { playHere } from '../tune';
 import { back, holdBack, swap } from '../router';
 import { beatsAt } from '../story';
 import { dueNow, fadedness, isPassed, isWalkedRound, recordLeft, recordLoss, recordResult, save } from '../store';
@@ -78,7 +79,7 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   const [done, setDone] = useState<{ r: LevelResult; news: ReturnType<typeof recordResult> } | null>(null);
 
   useEffect(() => { if (!level) { toast(t('shell.noLevel')); swap({ at: 'map' }); } }, [level]);
-  useEffect(() => { if (level && !done) music.play(level.kind === 'boss' ? 'boss' : level.world); }, [level, done]);
+  useEffect(() => { if (level && !done) playHere(level.kind === 'boss' ? 'boss' : level.world); }, [level, done]);
   useEffect(() => stopVoice, []);
   const leave = () => back();
   const exit = useExit(leave, attempt);
@@ -119,13 +120,11 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   );
 }
 
-/** `written`: what was already written by hand in the opening. A lesson that knows the prop can begin with "you know this one". */
-type Lesson = (p: ScreenProps<LessonLevel>) => JSX.Element;
 function OneLevel({ level, mod, onDone, onExit, onLost }: { level: Level; mod: object; onDone: (r: LevelResult) => void; onExit: (soFar?: ReviewEvent[]) => void; onLost: () => void }) {
   const m = mod as typeof import('@/learn') & typeof import('@/puzzle');
   switch (level.kind) {
     case 'puzzle': return <m.PuzzleScreen level={level} onDone={onDone} onExit={onExit} onLost={onLost} party={partyFor(level)} />;
-    case 'lesson': { const Screen = m.LessonScreen as Lesson; return <Screen level={level} onDone={onDone} onExit={onExit} written={save.value.written} />; }
+    case 'lesson': return <m.LessonScreen level={level} onDone={onDone} onExit={onExit} written={save.value.written} />;
     case 'brush': return <m.BrushScreen level={level} onDone={onDone} onExit={onExit} />;
     case 'boss': return <m.BossScreen level={level} onDone={onDone} onExit={onExit} />;
   }

@@ -4,13 +4,14 @@ import { signal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Level, StoryBeat, World } from '@/contract/types';
 import { Companion, Guardian, Icon } from '@/art';
-import { music, sfx } from '@/audio';
+import { sfx } from '@/audio';
 import { allLevels, storyBeats, worlds } from '@/content';
 import { t, tl } from '@/i18n';
 import { Hero, Landmark, MapArt, Scene } from '../parts';
 import { between, kindIcon, layoutMap, MAP_W, pathThrough, type Section, type Spot } from '../levels';
 import { calm } from '../prefs';
 import { settle } from '../settle';
+import { playHere } from '../tune';
 import { back, go, route } from '../router';
 import { currentIndex, fadedness, isOpen, isPassed, save, totalStars, unlockEverything, update } from '../store';
 import { Stars, toast } from '../ui/bits';
@@ -106,7 +107,7 @@ export function MapScreen() {
     setAway(Math.abs(el.scrollTop - want) > el.clientHeight * 0.75);
   };
   const world = worlds[seen] ?? worlds[0]!;
-  useEffect(() => { music.play(world.id); }, [world.id]);
+  useEffect(() => { playHere(world.id); }, [world.id]);
 
   const open = (i: number) => {
     const l = allLevels[i]!;

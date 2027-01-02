@@ -33,6 +33,8 @@
 
 - Colour is never drained again. The light spreads from where the sun was written, so what is still pale is a place not yet reached, not a loss.
   The opening says so: "This light stays. The Blank still covers the rest of the valley."
+- Music changes once per story beat, not per line: switching with each speaker would chop it into pieces.
+- No sound before the first touch is enforced in one place, as "muted", because some browsers allow sound at once. Checked in Chromium with autoplay allowed.
 - Taps are held for 0.4 s after a story ends, and until the tapping pauses, never more than 1.5 s. Keys and screen readers are never held.
 - A board asks before leaving only once it has been touched.
 
@@ -51,7 +53,7 @@
 
 ## Requests
 - **Learn**: `LessonScreen` now receives `written?: string[]`, the characters already written in the opening (日, or nothing if it was skipped).
-  Please begin those with "you know this one" instead of teaching them from zero. Until then w1-l1 still teaches 日 twice. It belongs in `ScreenProps`.
+  Please begin those with "you know this one" instead of teaching them from zero. Until then w1-l1 still teaches 日 twice.
 - **Learn**: the guardian's bar itself (`Life` in `ui/Boss.tsx`) needs a visible label, such as "Memory". The shell only explains it on the sheet before.
 - **Learn**: in w4 and w5 the guardian on the phase card (`.lr-turnart`, `top: 7%` in `learn.css`) floats in the sky with its shadow. Stand it just above
   `.lr-turncard`. The shell's own story scenes are fine.
@@ -61,4 +63,3 @@
 - **Cards**: `stagesOf` still says picture and modern for all, so the oracle bone and seal buttons never show.
 - **Art**: remove the second `.hl-veil` from `art.css`. A pavilion with an empty scroll would be better than covering 日.
 - **Cards**: the moment `hasCard(id)` is true the shell shows `Card` in the scroll, sheets, results and first minute, and the evolution buttons follow `stagesOf`.
-- **Coordinator**: `written?: string[]` belongs in `ScreenProps`.
