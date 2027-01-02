@@ -304,5 +304,59 @@
    "O-24"
   ],
   "status": "design"
+ },
+ {
+  "id": "F-32",
+  "name": "Guests from Journey to the West, Three Kingdoms, Water Margin and Dream of the Red Chamber",
+  "lane": "saga",
+  "requests": [
+   "O-27"
+  ],
+  "status": "design"
+ },
+ {
+  "id": "F-33",
+  "name": "Wisdom thread: Confucius, Mencius and Laozi woven into chapters",
+  "lane": "saga",
+  "requests": [
+   "O-27"
+  ],
+  "status": "design"
+ },
+ {
+  "id": "F-34",
+  "name": "Martial arts thread: the words and spirit of the genre, with Jin Yong and Gu Long introduced as authors",
+  "lane": "saga",
+  "requests": [
+   "O-27"
+  ],
+  "status": "design"
+ },
+ {
+  "id": "F-35",
+  "name": "Modern voices: sourced quotations of Bruce Lee, Jack Ma, Stephen Chow, Jet Li, Fan Bingbing, Zhang Yimou and others",
+  "lane": "saga",
+  "requests": [
+   "O-27"
+  ],
+  "status": "design"
+ },
+ {
+  "id": "F-36",
+  "name": "Hong Kong and Taiwan cinema nights: original scenes around famous films and dramas",
+  "lane": "saga",
+  "requests": [
+   "O-27"
+  ],
+  "status": "design"
+ },
+ {
+  "id": "F-37",
+  "name": "Song nights: Mandarin, Cantonese and Hokkien pop from the 1990s to the 2020s",
+  "lane": "saga",
+  "requests": [
+   "O-27"
+  ],
+  "status": "design"
  }
 ]

@@ -6,6 +6,7 @@ const git = (...a) => { try { return execFileSync('git', a, { encoding: 'utf8', 
 const data = (n) => JSON.parse(readFileSync(`src/content/data/${n}.json`, 'utf8'));
 const [features, chapters, documents, bugs, panel, gates, tasks] = ['features', 'chapters', 'documents', 'bugs', 'panel', 'gates', 'tasks'].map(read);
 const LANES = ['design', 'research', 'content', 'art', 'cards', 'audio', 'puzzle', 'learn', 'shell', 'hanzi', 'radicals', 'lexicon', 'modes', 'saga'];
+const STEPS = ['HSK 1 to 5 characters and radicals', 'HSK 1 to 5 words and themed sets', 'Syllabus and sentences', 'New ways to play', 'Story, classics and martial arts', 'Modern voices, films and songs'];
 const STATES = { features: ['design', 'building', 'merged', 'verified', 'later', 'cut'], bugs: ['open', 'fixing', 'fixed', 'verified', 'declined'] };
 
 // Validation: a status must carry its proof.
@@ -15,6 +16,7 @@ dup(features, 'id'); dup(bugs, 'id'); dup(tasks, 'id');
 for (const t of tasks) {
   if (!['todo', 'doing', 'done', 'cut'].includes(t.status)) errors.push(`${t.id}: unknown status ${t.status}`);
   if (!features.some((f) => f.id === t.feature)) errors.push(`${t.id}: unknown feature ${t.feature}`);
+  if (!(t.step >= 1 && t.step <= 6)) errors.push(`${t.id}: step 1 to 6`);
   for (const n of t.needs) if (!tasks.some((x) => x.id === n)) errors.push(`${t.id}: needs unknown ${n}`);
   if (['done', 'cut'].includes(t.status) && !t.proof) errors.push(`${t.id}: ${t.status} needs proof`);
 }
@@ -61,7 +63,7 @@ ${table(['Id', 'Feature', 'Lane', 'Asked in', 'Status', 'Evidence'], features.ma
 
 ## Expansion tasks
 Plan: \`docs/EXPANSION.md\`. ${line(count(tasks, 'status'))}.
-${table(['Id', 'Feature', 'Lane', 'Task', 'Needs', 'Status', 'Proof'], tasks.map((t) => [t.id, t.feature, t.lane, t.title, t.needs.join(' '), t.status, t.proof || '']))}
+${[1, 2, 3, 4, 5, 6].map((n) => `### Step ${n}: ${STEPS[n - 1]}\n${table(['Id', 'Feature', 'Lane', 'Task', 'Needs', 'Status', 'Proof'], tasks.filter((t) => t.step === n).map((t) => [t.id, t.feature, t.lane, t.title, t.needs.join(' '), t.status, t.proof || '']))}`).join('\n')}
 
 ## Chapters
 Counted from the content on \`main\`.
