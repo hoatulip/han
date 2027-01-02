@@ -117,3 +117,6 @@ living or recent people are quoted only from the record, never drawn, voiced or 
 
 **D-037 Adventure stages are tried as a prototype first.** One lane designs the form and builds one stage beside the beta. Mo takes up characters met in the world and uses what they mean; the boards become places inside a stage. Our own names, look and moves:
 we learn from how gentle action games feel, and take nothing from any of them. The owner decides after playing it how much of the game becomes adventure.
+
+**D-038 Short famous lines are allowed.** The owner decided that snippets of lyrics and film lines are fine, because we quote famous lines and do not copy works. This changes D-034. The limits: one short line per song, two per film or drama, one per
+modern book, always with title, year and author, exact wording confirmed, and used to teach. The rules for real people stay.

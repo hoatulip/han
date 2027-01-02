@@ -32,3 +32,4 @@ Every visible design choice traces to a line here. Intent is paraphrased.
 | O-27 | Stories that weave in sayings of the classics, modern figures, film lines, the four great novels, martial arts fiction, and pop songs in Mandarin, Cantonese and Hokkien. New characters where needed, one coherent story. | In progress within the rights rules of D-034 (T-18 to T-20) |
 | O-28 | Every lane keeps its research, plans, decisions and audit trail in the repository with each push, so that no progress is lost. | Standing rule (harness/EXPANSION-BRIEF.md, harness/COORDINATION.md) |
 | O-29 | A special mode for some stages: third-person action in the spirit of the Kirby games, so that it becomes a true action RPG. The puzzles can be the mini-games. | In progress: design and a playable prototype (T-57 to T-61) |
+| O-30 | Short snippets of lyrics and film lines are fine: famous quotes and lines, not whole works. | Done: D-038, docs/EXPANSION.md |

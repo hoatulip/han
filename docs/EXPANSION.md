@@ -42,8 +42,8 @@ The types in `src/contract/types.ts` stay with the coordinator. The library has 
 | Source | We may | We do not |
 |---|---|---|
 | Confucius, Mencius, Laozi, the four great novels | Quote the original with chapter, retell, use the characters as guests in the story | Quote modern translations; invent "old sayings" |
-| Jin Yong, Gu Long | Name them and their books, tell who they were, teach the words of the genre (江湖, 侠, 师父) | Use their characters, plots or passages |
-| Films and dramas | Name them; quote **one short, famous line** with title and year for teaching, when a source confirms it; write our own scenes in that mood | Copy scenes or dialogue, use logos, posters or actors' faces |
-| Songs, in Mandarin, Cantonese and Hokkien, 1990s to 2020s | Title, singer, year, the words in the title, what the song is about in our words; write our own verses | **No lyrics, not even one line.** No melodies |
+| Jin Yong, Gu Long | Name them and their books, tell who they were, teach the words of the genre (江湖, 侠, 师父), one short famous line with book and year | Use their characters or plots in our story, copy passages |
+| Films and dramas | Name them; at most **two short, famous lines** with title and year, when a reliable source confirms the wording; write our own scenes in that mood | Copy scenes or dialogue, use logos, posters or actors' faces |
+| Songs, in Mandarin, Cantonese and Hokkien, 1990s to 2020s | Title, singer, lyricist, year, and at most **one short famous line** (about 15 characters) to teach its words; write our own verses | A verse or chorus, several lines of one song spread over chapters, the melody |
 | Living or recent people (Bruce Lee, Jack Ma, Stephen Chow, Jet Li, Fan Bingbing, Zhang Yimou and others) | A short quotation that they are on record as saying, with source and date; facts about their work | Make them characters, draw them, put words in their mouths, or suggest that they support the game. No quotation without a source |
-Anything modern is marked `rights: "review"` and stays out of the shipped game until the owner has decided on it.
+Short lines within these limits are marked `rights: "short-quote"` and may ship (owner's decision, 2 January 2027). Anything beyond them or doubtful is marked `"review"` and waits for the owner.
