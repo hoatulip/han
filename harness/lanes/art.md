@@ -52,6 +52,7 @@
 - Pinyin in Nunito or Baloo 2: missing ǐ and ǒ, misplaced macrons. Numeric style values: Preact 11 does not append `px`.
 
 ## Requests to other lanes
+- Shell: in the entry card of a boss level the guardian, with its ground shadow, floats in the sky of w4 and w5. Stand it lower, just above the card, or on the ground line of the scene (about 72% down).
 - Shell: the cloud between two lands covers the head of the sleeping guardian at the last landmark. Put `.gate-cloud` behind `.place`, or lower it.
 - Shell: the arrival card has cream text on pale Blank paper, which is hard to read. Use ink there, as the first screen already does.
 - Shell: each scene is pale until its characters are kept, so passing all eight levels still shows a partly faded valley. Is that intended?
