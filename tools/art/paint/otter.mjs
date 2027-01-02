@@ -7,10 +7,10 @@ const o = (sh = [-10, -16], x = {}) => ({ dark: F.furD, line: '#351f20', ln: 2.4
 // The head is one skull in space, built from egg shapes and turned for every view, so that Dot is the same animal from all sides.
 // Head space: x to her left, y down, z out of the face. Flat broad crown, low ears, wide whisker pads, eyes small and high, close to the nose.
 const EGG = { skull: [[0, 0, 0], [64, 45, 56]], jaw: [[0, 20, 12], [57, 32, 50]], pad: [[0, 16, 46], [37, 24, 36]] };
-const rot = (yaw, nod) => { const a = yaw / 57.3, b = nod / 57.3, [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)]; return ([x, y, z]) => { const X = x * ca + z * sa, Z = -x * sa + z * ca; return [X, y * cb - Z * sb, y * sb + Z * cb]; }; };
-const f0 = v => +v.toFixed(1), list = ps => ps.map(([x, y]) => `${f0(x)},${f0(y)}`).join(' ');
+export const rot = (yaw, nod) => { const a = yaw / 57.3, b = nod / 57.3, [ca, sa, cb, sb] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)]; return ([x, y, z]) => { const X = x * ca + z * sa, Z = -x * sa + z * ca; return [X, y * cb - Z * sb, y * sb + Z * cb]; }; };
+const f0 = v => +v.toFixed(1); export const list = ps => ps.map(([x, y]) => `${f0(x)},${f0(y)}`).join(' ');
 /** How far the outline of a turned egg lies from (ox, oy) in direction (c, s). */
-function reach([C, R], t, ox, oy, c, s) {
+export function reach([C, R], t, ox, oy, c, s) {
   const [cx, cy] = t(C), ax = [t([R[0], 0, 0]), t([0, R[1], 0]), t([0, 0, R[2]])], q = (i, j) => ax.reduce((n, a) => n + a[i] * a[j], 0), A = q(0, 0), B = q(0, 1), D = q(1, 1), k = A * D - B * B, f = (x, y) => (D * x * x - 2 * B * x * y + A * y * y) / k;
   const dx = ox - cx, dy = oy - cy, a = f(c, s), b = (f(dx + c, dy + s) - f(dx, dy) - a) / 2, e = f(dx, dy) - 1, h = b * b - a * e; return h < 0 ? 0 : Math.max(0, (-b + Math.sqrt(h)) / a);
 }
