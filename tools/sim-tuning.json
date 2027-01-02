@@ -249,7 +249,7 @@
    },
    {
     "kind": "fuse",
-    "id": "好",
+    "id": "你",
     "count": 3
    },
    {
@@ -351,7 +351,7 @@
    },
    {
     "kind": "fuse",
-    "id": "妈",
+    "id": "吗",
     "count": 3
    },
    {
@@ -459,7 +459,7 @@
   ]
  },
  "w5-p1": {
-  "moves": 22,
+  "moves": 20,
   "goals": [
    {
     "kind": "fuse",
@@ -468,18 +468,18 @@
    },
    {
     "kind": "fuse",
-    "id": "你",
+    "id": "看",
     "count": 3
    },
    {
     "kind": "collect",
     "id": "车",
-    "count": 36
+    "count": 32
    }
   ]
  },
  "w5-p2": {
-  "moves": 23,
+  "moves": 18,
   "goals": [
    {
     "kind": "fuse",
@@ -488,7 +488,7 @@
    },
    {
     "kind": "fuse",
-    "id": "林",
+    "id": "吃",
     "count": 3
    },
    {

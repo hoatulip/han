@@ -1,12 +1,12 @@
 // Fusion board. The rules are in engine.ts; this file turns touches into moves and events into pictures.
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { JSX } from 'preact';
 import type { LevelResult, PuzzleLevel, ReviewEvent, ScreenProps } from '@/contract/types';
 import { Companion, Icon, type Mood } from '@/art';
-import { say, sfx, unlockAudio } from '@/audio';
+import { castSfx, fuseSfx, say, sfx, unlockAudio } from '@/audio';
 import { allLevels, getGlyph, words } from '@/content';
 import { t } from '@/i18n';
-import { Scene } from '@/shell/parts';
+import { LandLight, Scene } from '@/shell/parts';
 import { addMoves, adjacent, aimed, apply, cast, castProblem, createGame, finale, LANTERN, starsFor, type Applied, type Board, type Cast, type Cell, type Move, type PuzzleState } from './engine';
 import { CastPad, Charm, CharmCard, InkDrops } from './casting';
 import { Fx } from './fx';
@@ -38,7 +38,7 @@ type Guide = 'fuse' | 'cast' | 'match' | null;
 export { powersFor } from './powers';
 export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chosen }: ScreenProps<PuzzleLevel>): JSX.Element {
   const level = useRef(withParty(given, chosen)).current;
-  const attempt = useRef(0);
+  const attempt = useRef(0), land = useContext(LandLight);  // how pale the land around the board still is
   const recipes = () => level.fusions.map((id) => ({ id, parts: getGlyph(id).parts as [string, string] }));
   const deal = () => createGame(level, recipes(), { seed: level.seed + attempt.current * 7907 });
   const game = useRef<PuzzleState>(null as never);
@@ -291,7 +291,7 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
       fuse: async (e) => {
         const id = e.id, discovery = isDiscovery(allLevels, level.id, id) && !recall.current.tally[id], first = !firstMade.current.has(id), voice = soundPart(id);
         firstMade.current.add(id);
-        sfx('fuse'); feel('wow', 1800);
+        fuseSfx(id); feel('wow', 1800);
         if (first && voice) void say(voice).then(() => (alive.current ? say(id) : undefined)); else void say(id);
         const way = discovery ? 'discovery' : first ? 'told' : 'brief';
         await new Promise<void>((ok) => {
@@ -327,7 +327,7 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
       chain: (n) => { feel('happy'); setCallout({ zh: n === 3 ? '好！' : n === 4 ? '很好！' : '太好了！', k: n === 3 ? 'praise3' : n === 4 ? 'praise4' : 'praise5', n: Date.now() }); },
       make: (sp) => { feel('wow'); once(sp === 'lantern' ? 'puzzle.tipLantern' : sp === 'bloom' ? 'puzzle.tipBloom' : 'puzzle.tipStroke'); },
       cast: async (e) => {
-        feel('wow', 2000); sfx('cast', e.big ? 1 : 0);
+        feel('wow', 2000); castSfx(e.id, e.big);
         const word = e.big ? `大${e.id}` : e.id;
         if (e.big && !words.some((w) => w.id === word)) void say(BIG).then(() => say(e.id)); else void say(word);
         await new Promise<void>((ok) => { const done = () => {}; setParty({ id: e.id, big: e.big, parts: [], way: 'brief', done }); flare(done, ok); });
@@ -442,7 +442,7 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
   const back = () => { if (game.current.movesLeft === level.moves && !Object.keys(recall.current.tally).length && !noted.current.length) exit(); else { sfx('tap'); stopAim(); setTip(null); setLeaving(true); } };
   const chips = s.goals.map((g, i) => ({ g, i })).filter(({ g }) => g.kind !== 'fuse' || !g.id);
   return (
-    <div class="hp hl" data-world={level.world} ref={root}>
+    <div class="hp hl" data-world={level.world} ref={root} style={{ '--pale': Math.max(0, land - 0.6) } as never}>
       <Scene world={level.world} dim />
       <div class={`hp-col${magic ? ' with-charms' : ''}${roomy ? ' is-roomy' : ''}`} inert={over === 'lost' || leaving || !!pad || !!lore || party?.way === 'discovery'}>
         <header class="hp-top">
