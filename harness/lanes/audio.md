@@ -8,7 +8,7 @@ Results for every clip: `docs/audio/voice-qa.json`.
 - **Clips live in `src/audio/voice`, not `public/voice`.** One mechanism serves both builds: separate files in the normal build, data
   inside the page in the one-file build, where no request is allowed.
 - **Kokoro v1.1-zh, full precision, driven by phonemes** built from the content's `spoken ?? pinyin`. The text front end never guesses a reading.
-- **Voices 10 (higher) and 98 (lower).** 24 voices were screened on 14 syllables, the best on the whole set. Others step in for single
+- **Voices 10 (higher) and 98 (lower).** About 40 voices were screened on 14 syllables, the best on the whole set. Others step in for single
   clips that the main voice cannot pass.
 - **Slow speech is the same clip, 1.35 times longer, pitch kept.** At 1.5 fewer words were still recognised.
 - **Effects follow the key of the music** and one five-note scale.
@@ -25,6 +25,11 @@ Results for every clip: `docs/audio/voice-qa.json`.
 | Short sentences that open on tone 3 (有人吗) | Started too high, heard as 诱人. Spoken after a carrier instead |
 | First full voice set | A third of each clip's energy was a thump below 60 Hz that no pass rule looked at. Found while checking the mix. Filtered, and now a rule |
 | Committing while the generator was writing clips | Twice a commit had a clip that the manifest did not know. Clips are now staged outside the repo and only `assemble` moves them in |
+| Merging shard logs by file date | An older row could replace a current one, and ten words dropped out at a time. The row that matches today's text now wins, and `assemble` refuses to change anything while clips are missing |
+
+## Still without a clip
+552 of 558 pass. 艮 gèn has none: the recogniser has no common word for gèn and writes 更 gèng, so it cannot be told apart. It stays out of the manifest.
+Only the higher voice speaks 耳/尔 ěr (the lower is heard as ér), 彳 chì (shì), 犭 quǎn (quán) and 大雪 (大学). Each was tried 15 to 25 times.
 
 ## Requests
 - **Puzzle:** `fuseSfx(id)` instead of `sfx('fuse')`, and `castSfx(id, big)` instead of `sfx('cast', big ? 1 : 0)`. Both pick the element from the

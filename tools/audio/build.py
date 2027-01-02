@@ -143,9 +143,13 @@ def make(shard, only, force):
 
 
 def load():
-    rows = {r['clip']: r for r in json.load(open(QA))['clips']} if os.path.exists(QA) else {}
-    for p in sorted(glob.glob(f'{WORK}/part-*.jsonl'), key=os.path.getmtime):
-        for l in open(p): r = json.loads(l); rows[r['clip']] = r
+    """Newest result per clip. Logs of different shards may hold old rows for the same clip, so a row that matches what should be said now wins."""
+    want = {f'{k}-{role}': code(it, role) for k, it in items().items() for role in 'fm'}; rows = {}
+    def take(r):
+        c = r['clip']; old = rows.get(c)
+        if not old or r['code'] == want.get(c) or old['code'] != want.get(c): rows[c] = r
+    if os.path.exists(QA): [take(r) for r in json.load(open(QA))['clips']]
+    for p in sorted(glob.glob(f'{WORK}/part-*.jsonl'), key=os.path.getmtime): [take(json.loads(l)) for l in open(p)]
     return rows
 
 
@@ -159,7 +163,8 @@ def assemble():
             r['ids'] = it['ids']; keep.append(r)
             if r['pass']:
                 for id in it['ids']: man.setdefault(id, {})[role] = r['clip']
-    used = {c for m in man.values() for c in m.values()}
+    used = {c for m in man.values() for c in m.values()}; short = [f'{k}-{role}' for k in items() for role in 'fm' if f'{k}-{role}' not in {r['clip'] for r in keep}]
+    if short: sys.exit(f'{len(short)} clips are not made yet, nothing was changed. Run make again: ' + ' '.join(short[:20]))
     for c in used:
         if os.path.exists(f'{STAGE}/{c}.mp3'): shutil.move(f'{STAGE}/{c}.mp3', f'{OUT}/{c}.mp3')
     for p in glob.glob(f'{OUT}/*.mp3'):
