@@ -1,0 +1,161 @@
+# numbers|Numbers|Con số|number
+#! From zero to a hundred million, and what people do with numbers all day: prices, phone numbers, dates, floors, turns in a queue.|Từ số không đến một trăm triệu, và những việc ngày nào cũng cần đến con số: giá tiền, số điện thoại, ngày tháng, số tầng, thứ tự.
+## zero-ten|Zero to ten|Từ không đến mười
+零||||zero|số không|linh|Also written 〇 in years and room numbers. Inside a long number it marks a gap: 一百零五 is 105.|Trong năm và số phòng còn viết là 〇. Ở giữa số dài, 零 báo có hàng bị trống: 一百零五 là 105, giống chữ "linh" trong "một trăm linh năm".
+一||||one|một|nhất|Its tone moves. Alone and in counting: yī. Before tone 4: yí (一万). Before tones 1, 2, 3: yì (一千).|Thanh của 一 thay đổi. Đứng một mình hay khi đếm: yī. Trước thanh 4: yí (一万). Trước thanh 1, 2, 3: yì (一千).
+二||||two (when counting)|hai (khi đếm)|nhị|Use 二 for the digit: 12, 20, second, room 2. For two of something, say 两.|Dùng 二 khi đọc chữ số: 12, 20, thứ hai, phòng số 2. Khi nói "hai cái gì đó" thì dùng 两. Tiếng Việt chỉ có một chữ "hai" nên chỗ này dễ nhầm.
+两||||two (of something)|hai (đi với lượng từ)|lưỡng|Before a measure word: 两个人, 两杯茶. Also 两点 (two o'clock), 两千, 两万. Never in 12 or 20.|Đứng trước lượng từ: 两个人, 两杯茶. Cũng nói 两点 (hai giờ), 两千, 两万. Không dùng trong 12 hay 20.
+三||||three|ba|tam
+四||||four|bốn|tứ|Sounds close to 死 (sǐ, to die), so some buildings skip the 4th floor.|Âm gần với 死 (sǐ, chết), nên có tòa nhà bỏ tầng 4. Cũng như "tứ" và "tử" trong tiếng Việt.
+五||||five|năm|ngũ
+六||||six|sáu|lục|A lucky number: things go smoothly.|Con số may mắn: mọi việc trôi chảy. Người Việt thì liên tưởng "lục" với "lộc".
+七||||seven|bảy|thất
+八||||eight|tám|bát|The luckiest digit, because it sounds like 发 (fā) in 发财, to get rich.|Số được chuộng nhất vì nghe gần giống 发 (fā) trong 发财, phát tài.
+九||||nine|chín|cửu|Sounds the same as 久 (long-lasting), so it stands for love that lasts.|Đồng âm với 久 (lâu dài), nên tượng trưng cho tình yêu bền lâu. Tiếng Việt cũng có "cửu" trong "vĩnh cửu".
+十||||ten|mười|thập
+## teens|Eleven to twenty|Từ mười một đến hai mươi
+十一|shí yī||number|eleven|mười một|thập nhất|Ten, one. From here on you add: no new words to learn until 100.|Mười rồi một, y như tiếng Việt. Ở đây 一 giữ nguyên yī.
+十二|shí èr||number|twelve|mười hai|thập nhị|Always 二, never 两.|Luôn là 二, không bao giờ là 两.
+十三|shí sān||number|thirteen|mười ba|thập tam
+十四|shí sì||number|fourteen|mười bốn|thập tứ|Shí rises, sì falls. Say it slowly against 四十 (40).|Shí đi lên, sì rơi xuống. Hãy đọc chậm và so với 四十 (40).
+十五|shí wǔ||number|fifteen|mười lăm|thập ngũ|Simply ten, five.|Tiếng Việt đổi "năm" thành "lăm", tiếng Trung giữ nguyên 五.
+十六|shí liù||number|sixteen|mười sáu|thập lục
+十七|shí qī||number|seventeen|mười bảy|thập thất
+十八|shí bā||number|eighteen|mười tám|thập bát
+十九|shí jiǔ||number|nineteen|mười chín|thập cửu
+二十|èr shí||number|twenty|hai mươi|nhị thập|Two tens. Not 两十.|Hai chục. Không nói 两十.
+## tens|Tens to a hundred|Chẵn chục đến một trăm
+二十一|èr shí yī||number|twenty-one|hai mươi mốt||All numbers up to 99 work like this: tens, 十, ones.|Mọi số đến 99 đều ghép như vậy: hàng chục, 十, hàng đơn vị. 一 không đổi thành "mốt" như tiếng Việt.
+二十二|èr shí èr||number|twenty-two|hai mươi hai||Both are 二.|Cả hai chỗ đều là 二.
+三十|sān shí||number|thirty|ba mươi|tam thập
+四十|sì shí||number|forty|bốn mươi|tứ thập|Falls, then rises. 十四 (14) is the other way round.|Rơi xuống rồi đi lên. 十四 (14) thì ngược lại.
+五十|wǔ shí||number|fifty|năm mươi|ngũ thập
+六十|liù shí||number|sixty|sáu mươi|lục thập
+七十|qī shí||number|seventy|bảy mươi|thất thập
+八十|bā shí||number|eighty|tám mươi|bát thập
+九十|jiǔ shí||number|ninety|chín mươi|cửu thập
+九十九|jiǔ shí jiǔ||number|ninety-nine|chín mươi chín||A number for lasting love: 99 roses say 久久, for a long, long time.|Con số của tình yêu lâu bền: 99 đóa hồng gợi chữ 久久, mãi mãi.
+百||||hundred|trăm|bách|Never alone: say 一百 for "a hundred".|Không đứng một mình khi đếm: "một trăm" là 一百.
+一百|yī bǎi||number|one hundred|một trăm|nhất bách|The 一 is needed, and its tone drops: yì bǎi.|Phải có 一, đọc là yì bǎi.
+## hundreds|Hundreds|Hàng trăm
+一百零一|yī bǎi líng yī||number|one hundred and one (101)|một trăm linh một (101)||零 stands where English says "and": it fills the empty tens place.|零 ở đúng chỗ của "linh" trong tiếng Việt: hàng chục bị trống.
+一百零五|yī bǎi líng wǔ||number|one hundred and five (105)|một trăm linh năm (105)
+一百一十|yī bǎi yī shí||number|one hundred and ten (110)|một trăm mười (110)||Inside a number, 10 to 19 say their 一: 一百一十, not 一百十. In quick speech people also say 一百一.|Ở giữa số lớn, 10 đến 19 phải đọc cả 一: 一百一十, khác với "một trăm mười". Nói nhanh còn nghe 一百一.
+一百一十五|yī bǎi yī shí wǔ||number|one hundred and fifteen (115)|một trăm mười lăm (115)
+一百五十|yī bǎi wǔ shí||number|one hundred and fifty (150)|một trăm năm mươi (150)||Short form: 一百五. So 一百五 is 150, and 105 needs its 零.|Nói gọn: 一百五. Nhớ rằng 一百五 là 150 (như "trăm rưỡi"), còn 105 phải có 零.
+两百|liǎng bǎi||number|two hundred|hai trăm||Common in speech. 二百 is right too, and usual in maths and forms.|Hay dùng khi nói. 二百 cũng đúng, thường gặp trong toán và giấy tờ.
+二百|èr bǎi||number|two hundred|hai trăm||Same number as 两百.|Cùng nghĩa với 两百.
+二百五|èr bǎi wǔ||number|250, short for 二百五十; also "fool"|250, nói gọn của 二百五十; cũng là "đồ ngốc"||Careful: calling a person 二百五 means they are a fool. For a price, say 两百五十块.|Cẩn thận: gọi ai là 二百五 tức là chê người đó ngốc. Nói giá tiền thì dùng 两百五十块 cho an toàn.
+三百|sān bǎi||number|three hundred|ba trăm|tam bách
+四百|sì bǎi||number|four hundred|bốn trăm|tứ bách
+五百|wǔ bǎi||number|five hundred|năm trăm|ngũ bách|Two third tones meet, so you say wú bǎi.|Hai thanh 3 đứng cạnh nhau nên đọc là wú bǎi.
+六百|liù bǎi||number|six hundred|sáu trăm|lục bách
+七百|qī bǎi||number|seven hundred|bảy trăm|thất bách
+八百|bā bǎi||number|eight hundred|tám trăm|bát bách
+九百|jiǔ bǎi||number|nine hundred|chín trăm|cửu bách|Said jiú bǎi.|Đọc là jiú bǎi.
+九百九十九|jiǔ bǎi jiǔ shí jiǔ||number|nine hundred and ninety-nine (999)|chín trăm chín mươi chín (999)
+## thousands|Thousands|Hàng nghìn
+千||||thousand|nghìn, ngàn|thiên
+一千|yī qiān||number|one thousand|một nghìn|nhất thiên
+一千零一|yī qiān líng yī||number|one thousand and one (1,001)|một nghìn không trăm linh một (1.001)||Two places are empty, but one 零 is enough.|Trống hai hàng nhưng chỉ cần một chữ 零. Tiếng Việt phải nói "không trăm linh".
+一千零五十|yī qiān líng wǔ shí||number|one thousand and fifty (1,050)|một nghìn không trăm năm mươi (1.050)||零 says that the hundreds are missing.|零 báo rằng hàng trăm bị trống, tương đương "không trăm".
+一千一百|yī qiān yī bǎi||number|one thousand one hundred (1,100)|một nghìn một trăm (1.100)||Short form: 一千一. Zeros at the end are never said.|Nói gọn: 一千一, giống "nghìn mốt". Số 0 ở cuối không đọc.
+一千二百三十四|yī qiān èr bǎi sān shí sì||number|1,234|1.234
+两千|liǎng qiān||number|two thousand|hai nghìn||两 is the normal choice with 千.|Với 千 thường dùng 两.
+五千|wǔ qiān||number|five thousand|năm nghìn
+九千九百九十九|jiǔ qiān jiǔ bǎi jiǔ shí jiǔ||number|9,999|9.999
+## wan|Ten thousand and beyond|Từ vạn trở lên
+万||||ten thousand|vạn, mười nghìn|vạn|Chinese counts in groups of four digits, not three. Put a mark after every four: 12,0000 is twelve 万, one hundred and twenty thousand.|Bạn đã biết "vạn", nhưng khi đọc số lớn người Việt ngày nay tính theo nghìn, triệu (ba chữ số). Tiếng Trung tính theo bốn chữ số: 12,0000 là mười hai vạn, tức 120 nghìn.
+一万|yī wàn||number|ten thousand (1,0000)|một vạn, mười nghìn (1,0000)|nhất vạn|Said yí wàn. Not 十千.|Đọc là yí wàn. Không nói 十千 dù tiếng Việt nói "mười nghìn".
+一万零五百|yī wàn líng wǔ bǎi||number|10,500|10.500
+一万二|yī wàn èr||number|12,000, short for 一万二千|12.000, nói gọn của 一万二千||The last unit drops away: 一万二 is 12,000, not 10,002.|Đơn vị cuối được lược bỏ: 一万二 là 12.000, không phải 10.002.
+两万|liǎng wàn||number|twenty thousand|hai vạn, hai mươi nghìn
+三万五千|sān wàn wǔ qiān||number|thirty-five thousand (3,5000)|ba mươi lăm nghìn (3,5000)||Three 万 and five 千.|Ba vạn năm nghìn. Hãy đổi sang "vạn" trước, rồi mới nói.
+十万|shí wàn||number|one hundred thousand (10,0000)|mười vạn, một trăm nghìn (10,0000)|thập vạn
+百万|bǎi wàn||number|a million (100,0000)|một triệu (100,0000)|bách vạn|A hundred 万. Chinese has no single word for a million.|Một trăm vạn. Tiếng Trung không có từ riêng cho "triệu".
+一千万|yī qiān wàn||number|ten million (1000,0000)|mười triệu (1000,0000)||The word 千万 alone also means "be sure to": 千万不要 is "never ever".|Riêng 千万 còn có nghĩa "nhất định phải": 千万不要 là "tuyệt đối đừng".
+亿||||hundred million|một trăm triệu|ức|The next step after 万: one 亿 is ten thousand 万. China has about 14 亿 people.|Bậc tiếp theo sau 万: một 亿 bằng một vạn 万. Trung Quốc có khoảng 14 亿 người. Đừng nhầm với "tỷ" (1.000 triệu).
+十亿|shí yì||number|one billion (10,0000,0000)|một tỷ (10,0000,0000)|thập ức
+## er-liang|Two kinds of two|Hai chữ "hai"
+两个|liǎng gè ~ liǎng ge||number|two (people, things)|hai (người, cái)||个 is light here.|个 đọc nhẹ.
+两点|liǎng diǎn||time|two o'clock|hai giờ||But 2:02 is 两点零二分, and the 2nd of a month is 二号.|Nhưng 2 giờ 02 phút là 两点零二分, còn mùng hai là 二号.
+第二|dì èr||number|second|thứ hai (trong thứ tự)|đệ nhị|Order always takes 二.|Thứ tự luôn dùng 二. Đừng nhầm với "thứ Hai" trong tuần, là 星期一.
+俩||||two (people), the two of|hai (người), cả hai||Already contains 个: 我们俩, never 俩个.|Đã gồm cả 个: 我们俩, không nói 俩个. Khẩu ngữ.
+双||双|||pair; double|đôi; kép|song|For things that come in twos: 一双鞋, 一双筷子.|Cho những thứ đi thành đôi: 一双鞋, 一双筷子.
+## order|Order|Thứ tự
+第||||(makes a number an order: first, second)|thứ (đứng trước số)|đệ|第 plus number: 第三 is third. No exceptions such as first, second.|第 cộng với số: 第三 là thứ ba. Giống "đệ" trong "đệ nhất".
+第一|dì yī||number|first|thứ nhất|đệ nhất|Here 一 keeps yī.|Ở đây 一 giữ nguyên yī.
+第十|dì shí||number|tenth|thứ mười|đệ thập
+最后||||last, finally|cuối cùng
+号||||number (room, bus, size); day of the month|số (phòng, xe, cỡ); ngày trong tháng|hiệu|三号 can be room 3, size 3 or the 3rd of the month.|三号 có thể là phòng số 3, cỡ số 3 hoặc ngày mùng 3.
+层||||floor, layer (measure word)|tầng, lớp (lượng từ)|tầng|Floors count from the ground: 一层 is the one you walk into.|Tầng bước vào từ ngoài đường là 一层, giống cách gọi "tầng 1" ở miền Bắc.
+楼||座|city|building; floor|tòa nhà, lầu; tầng|lâu|一楼 is the ground floor, so the British "first floor" is 二楼.|一楼 là tầng trệt (tầng 1 theo cách gọi miền Bắc), nên "lầu 1" của miền Nam là 二楼.
+次||||time, occasion (measure word)|lần|thứ|第一次: the first time. 三次: three times.|第一次: lần đầu tiên. 三次: ba lần.
+## prices|Prices and money|Giá tiền
+钱|||shop|money|tiền|tiền
+元||||yuan (written form)|đồng, tệ (dạng viết)|nguyên|On price tags and notes. In speech people say 块.|Thấy trên bảng giá và tờ tiền. Khi nói thì dùng 块.
+块||||yuan (spoken); piece|đồng, tệ (khi nói); miếng, cục|khối|五块 is five yuan. Also a measure word: 一块蛋糕.|五块 là năm tệ. Cũng là lượng từ: 一块蛋糕.
+角||||jiao, a tenth of a yuan (written); corner|hào (dạng viết); góc|giác
+毛||||jiao, ten cents (spoken); hair|hào (khi nói); lông|mao
+分||||cent; minute; point|xu; phút; điểm|phân|Price, clock or score: the word next to it tells you which.|Tiền, giờ hay điểm số: nhìn từ đứng cạnh là biết.
+多少||||how much, how many|bao nhiêu|đa thiểu|多少 plus 钱 asks a price. For a small number you expect, use 几.|多少钱 là hỏi giá. Khi đoán con số nhỏ thì dùng 几.
+几||||how many (a few); several|mấy|kỷ|几 for small numbers, with a measure word: 几个人.|Giống "mấy": dùng cho số nhỏ và cần lượng từ: 几个人.
+打折||||to give a discount|giảm giá|đả chiết|打八折 means you pay 80 percent, not that you save 80 percent.|打八折 là trả 80 phần trăm giá, tức là giảm 20 phần trăm, không phải giảm 80.
+>多少钱？|duō shao qián?|How much is it?|Bao nhiêu tiền?
+>三块五。|sān kuài wǔ.|Three yuan fifty.|Ba tệ rưỡi (3,5 tệ).|The last unit is left out: 三块五毛 becomes 三块五.|Đơn vị cuối được lược: 三块五毛 thành 三块五, giống cách nói "ba đồng rưỡi".
+>九十九块九。|jiǔ shí jiǔ kuài jiǔ.|99.90 yuan.|99,9 tệ.
+>两块二。|liǎng kuài èr.|Two yuan twenty.|Hai tệ hai hào.|First 两 (two of 块), then 二.|Trước là 两 (đi với 块), sau là 二.
+>一共一百零八块。|yī gòng yī bǎi líng bā kuài.|That is 108 yuan altogether.|Tổng cộng 108 tệ.
+>打八折，两百四十块。|dǎ bā zhé, liǎng bǎi sì shí kuài.|At 20 percent off, 240 yuan.|Giảm 20 phần trăm, còn 240 tệ.
+>太贵了，便宜一点儿吧。|tài guì le, pián yi yī diǎn r ba.|Too expensive. Make it a bit cheaper, please.|Đắt quá, bớt chút đi.
+## phone|Phone and room numbers|Số điện thoại, số phòng
+号码||个||number (phone, ticket, plate)|số (điện thoại, vé, xe)|hiệu mã
+手机号|shǒu jī hào|个|media|mobile number|số di động
+幺|yāo|||one, said for 1 in phone and room numbers|số một, cách đọc số 1 trong số điện thoại, số phòng||Used because yī and qī sound alike on a bad line. Chinese mobile numbers start with 幺.|Dùng vì yī và qī dễ nghe lẫn qua điện thoại. Số di động Trung Quốc nào cũng bắt đầu bằng 幺.
+>你的手机号是多少？|nǐ de shǒu jī hào shì duō shao?|What is your mobile number?|Số điện thoại của bạn là bao nhiêu?|Use 多少, not "what" 什么.|Hỏi bằng 多少, như "là bao nhiêu" trong tiếng Việt.
+>我的房间号是三零二。|wǒ de fáng jiān hào shì sān líng èr.|My room number is 302.|Số phòng của tôi là 302.|Room and phone numbers are read digit by digit, and 2 is 二.|Số phòng và số điện thoại đọc từng chữ số, số 2 là 二.
+>请打幺二零！|qǐng dǎ yāo èr líng!|Please call 120! (ambulance)|Làm ơn gọi 120! (cấp cứu)|Mainland China: 110 police, 119 fire, 120 ambulance. 1 is said yāo.|Ở Trung Quốc đại lục: 110 công an, 119 cứu hỏa, 120 cấp cứu. Số 1 đọc là yāo.
+## dates|Dates|Ngày tháng
+年|||time|year|năm|niên|Years are read digit by digit: 二〇二七年, èr líng èr qī nián.|Đọc năm theo từng chữ số: 二〇二七年, èr líng èr qī nián. Không đọc "hai nghìn không trăm".
+月|||time|month; moon|tháng; trăng|nguyệt
+日|||time|day (written date)|ngày (dạng viết)|nhật
+星期|||time|week|tuần|tinh kỳ|Monday to Saturday are 星期一 to 星期六, Sunday is 星期天.|星期一 là thứ Hai. Lấy thứ trong tiếng Việt trừ đi một: thứ Ba là 星期二, thứ Bảy là 星期六, Chủ nhật là 星期天.
+星期一|xīng qī yī||time|Monday|thứ Hai
+星期二|xīng qī èr||time|Tuesday|thứ Ba
+星期三|xīng qī sān||time|Wednesday|thứ Tư
+星期四|xīng qī sì||time|Thursday|thứ Năm
+星期五|xīng qī wǔ||time|Friday|thứ Sáu
+星期六|xīng qī liù||time|Saturday|thứ Bảy
+星期天|xīng qī tiān||time|Sunday|Chủ nhật||Also 星期日 in writing.|Trong văn viết còn có 星期日.
+一月|yī yuè||time|January|tháng Một, tháng Giêng|nhất nguyệt|Months are numbers: 一月 to 十二月. Here 一 keeps yī.|Tháng là con số như tiếng Việt: 一月 đến 十二月. 一 giữ nguyên yī.
+二月|èr yuè||time|February|tháng Hai|nhị nguyệt|二月 is February, 两个月 is two months.|二月 là tháng Hai, 两个月 là hai tháng.
+三月|sān yuè||time|March|tháng Ba|tam nguyệt
+四月|sì yuè||time|April|tháng Tư|tứ nguyệt
+五月|wǔ yuè||time|May|tháng Năm|ngũ nguyệt
+六月|liù yuè||time|June|tháng Sáu|lục nguyệt
+七月|qī yuè||time|July|tháng Bảy|thất nguyệt
+八月|bā yuè||time|August|tháng Tám|bát nguyệt
+九月|jiǔ yuè||time|September|tháng Chín|cửu nguyệt
+十月|shí yuè||time|October|tháng Mười|thập nguyệt
+十一月|shí yī yuè||time|November|tháng Mười một
+十二月|shí èr yuè||time|December|tháng Mười hai, tháng Chạp
+初一|chū yī||time|first day of a lunar month|mùng một (âm lịch)|sơ nhất|Days 1 to 10 of the lunar calendar take 初. 大年初一 is New Year's Day.|Mùng 1 đến mùng 10 âm lịch dùng 初, đúng như "mùng". 大年初一 là mùng một Tết.
+>今天几月几号？|jīn tiān jǐ yuè jǐ hào?|What is the date today?|Hôm nay là ngày mấy tháng mấy?|Month first, then day.|Tháng nói trước, ngày nói sau, ngược với tiếng Việt.
+>今天二〇二七年一月二号，星期六。|jīn tiān èr líng èr qī nián yī yuè èr hào, xīng qī liù.|Today is Saturday, 2 January 2027.|Hôm nay là thứ Bảy, ngày 2 tháng 1 năm 2027.|From big to small: year, month, day, weekday.|Đi từ lớn đến nhỏ: năm, tháng, ngày, thứ. Ngược hoàn toàn với tiếng Việt.
+>我的生日是八月十五号。|wǒ de shēng rì shì bā yuè shí wǔ hào.|My birthday is 15 August.|Sinh nhật tôi là ngày 15 tháng 8.
+## more|Parts and amounts|Phần và lượng
+半||||half|nửa, rưỡi|bán|两点半 is half past two, 半个 is half a piece.|两点半 là hai giờ rưỡi, 半个 là nửa cái. 半 đứng trước lượng từ khi là "nửa", đứng sau khi là "rưỡi".
+倍||||times, -fold|lần, gấp|bội|两倍 is twice as much.|两倍 là gấp đôi. Giống "bội" trong "bội số".
+百分之||||percent (stands before the number)|phần trăm (đứng trước số)|bách phân chi|百分之二十 is 20 percent: "of a hundred parts, twenty".|百分之二十 là 20 phần trăm. Tiếng Trung nói "phần trăm" trước, con số sau.
+点||||o'clock; point, dot; a little; to order|giờ; điểm, chấm; một chút; gọi món|điểm|In decimals it is the point: 三点五 is 3.5.|Trong số thập phân là dấu phẩy: 三点五 là 3,5.
+多||||many, much; more than|nhiều; hơn, ngoài|đa|After a number it means "more than": 二十多个 is twenty-something.|Đứng sau số nghĩa là "hơn": 二十多个 là hơn hai mươi cái.
+左右||||about, more or less (after the number)|khoảng (đứng sau số)|tả hữu|It follows the amount: 十点左右.|Đứng sau con số: 十点左右, khác với "khoảng mười giờ".
+加||||to add; plus|thêm, cộng|gia
+减||||to take away; minus|bớt, trừ|giảm
+等于||||to equal|bằng|đẳng ư
+单数|dān shù||number|odd number|số lẻ|đơn số
+双数|shuāng shù||number|even number|số chẵn|song số|Good things come in pairs, so gifts are often an even number, but not four.|Việc vui nên có đôi: quà thường chọn số chẵn, trừ số bốn. Người Việt lại hay chọn số lẻ khi tặng hoa.
+>二加三等于五。|èr jiā sān děng yú wǔ.|Two plus three is five.|Hai cộng ba bằng năm.
+## hand-signs|Hand signs for 1 to 10|Ký hiệu tay từ 1 đến 10
+// Words live above; the signs themselves are described in number-signs.json.
+=一 二 三 四 五 六 七 八 九 十
