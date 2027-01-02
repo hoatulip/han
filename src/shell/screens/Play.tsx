@@ -1,7 +1,7 @@
 // Hosts a level from another lane: loads it, catches its crashes, takes in its result.
 import { Component, type ComponentChildren, type JSX } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { BrushLevel, Level, LevelResult, PuzzleLevel, ScreenProps } from '@/contract/types';
+import type { BrushLevel, Level, LevelResult, PuzzleLevel, ReviewEvent, ScreenProps } from '@/contract/types';
 import { Companion } from '@/art';
 import { music, stopVoice } from '@/audio';
 import { allLevels, getGlyph, storyBeats } from '@/content';
@@ -10,7 +10,7 @@ import { report } from '../errors';
 import { useModule } from '../lazy';
 import { back, swap } from '../router';
 import { beatsAt } from '../story';
-import { dueNow, isPassed, isWalkedRound, recordLoss, recordResult, save } from '../store';
+import { dueNow, isPassed, isWalkedRound, recordLeft, recordLoss, recordResult, save } from '../store';
 import { toast } from '../ui/bits';
 import { ResultScreen } from './Result';
 import { StoryPlayer } from './Story';
@@ -24,6 +24,15 @@ export class Boundary extends Component<{ children: ComponentChildren; onCrash: 
     this.props.onCrash();
   }
   override render() { return this.state.broken ? this.props.fallback ?? null : this.props.children; }
+}
+
+/** The way out of a level halfway: keeps the answers given so far, once, however often the button is tapped. `turn` is the attempt. */
+function useExit(go: () => void, turn = 0): (soFar?: ReviewEvent[]) => void {
+  const kept = useRef(-1);
+  return (soFar) => {
+    if (kept.current !== turn) { kept.current = turn; recordLeft(soFar); }
+    go();
+  };
 }
 
 export function Waiting({ failed, retry }: { failed: boolean; retry: () => void }) {
@@ -45,6 +54,8 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   useEffect(() => { if (!level) { toast(t('shell.noLevel')); swap({ at: 'map' }); } }, [level]);
   useEffect(() => { if (level && !done) music.play(level.kind === 'boss' ? 'boss' : level.world); }, [level, done]);
   useEffect(() => stopVoice, []);
+  const leave = () => back();
+  const exit = useExit(leave, attempt);
   const losses = useRef(0);                                            // told by the board during this visit
   const unseen = (when: 'boss-intro' | 'boss-outro') => (level?.kind === 'boss' ? beatsAt(storyBeats, level.world, when).find((b) => !save.value.story.includes(b.id)) : undefined);
   // The page was closed while a woken guardian spoke: the map picks the story up there.
@@ -54,7 +65,6 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   const intro = done ? undefined : unseen('boss-intro'), outro = done?.r.passed ? unseen('boss-outro') : undefined;
   if (intro) return <StoryPlayer key={intro.id} beat={intro} faded={0.5} onDone={() => undefined} />;
   if (outro) return <StoryPlayer key={outro.id} beat={outro} onDone={() => undefined} />;
-  const leave = () => back();
   const finish = (r: LevelResult) => {
     const told = losses.current;
     losses.current = 0;
@@ -69,7 +79,7 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   return (
     <div class="screen host" data-world={level.world} key={attempt}>
       {!mod ? <Waiting failed={failed} retry={retry} /> : (
-        <Boundary onCrash={() => { toast(t('shell.crashed')); leave(); }}><OneLevel level={level} mod={mod} onDone={finish} onExit={leave} onLost={() => { losses.current++; recordLoss(level.id); }} /></Boundary>
+        <Boundary onCrash={() => { toast(t('shell.crashed')); leave(); }}><OneLevel level={level} mod={mod} onDone={finish} onExit={exit} onLost={() => { losses.current++; recordLoss(level.id); }} /></Boundary>
       )}
     </div>
   );
@@ -77,7 +87,7 @@ export function PlayScreen({ levelId }: { levelId: string }) {
 
 /** A board may be lost and replayed without leaving it. It tells us through `onLost`, once per loss, so the road can open after two. */
 type Board = (p: ScreenProps<PuzzleLevel> & { onLost?: () => void }) => JSX.Element;
-function OneLevel({ level, mod, onDone, onExit, onLost }: { level: Level; mod: object; onDone: (r: LevelResult) => void; onExit: () => void; onLost: () => void }) {
+function OneLevel({ level, mod, onDone, onExit, onLost }: { level: Level; mod: object; onDone: (r: LevelResult) => void; onExit: (soFar?: ReviewEvent[]) => void; onLost: () => void }) {
   const m = mod as typeof import('@/learn') & typeof import('@/puzzle');
   switch (level.kind) {
     case 'puzzle': { const Screen = m.PuzzleScreen as Board; return <Screen level={level} onDone={onDone} onExit={onExit} onLost={onLost} />; }
@@ -95,13 +105,14 @@ export function WriteScreen({ glyph }: { glyph: string }) {
   }, [glyph]);
   useEffect(() => { if (!level) swap({ at: 'scroll' }); }, [level]);
   useEffect(() => stopVoice, []);
-  if (!level) return null;
   const leave = () => back({ at: 'scroll', glyph });
+  const exit = useExit(leave);
+  if (!level) return null;
   return (
     <div class="screen host" data-world={level.world}>
       {!mod ? <Waiting failed={failed} retry={retry} /> : (
         <Boundary onCrash={() => { toast(t('shell.crashed')); leave(); }}>
-          <mod.BrushScreen level={level} onExit={leave} onDone={(r) => {
+          <mod.BrushScreen level={level} onExit={exit} onDone={(r) => {
             recordResult({ ...r, learned: [] }, 'practice');
             if (r.passed) toast(t('shell.practised', { x: glyph }));
             leave();
@@ -122,12 +133,13 @@ export function RecallGo({ onDone }: { onDone: (r: LevelResult) => void }) {
   }, []);
   useEffect(() => { if (!items.length) swap({ at: 'recall' }); }, []);
   useEffect(() => stopVoice, []);
-  if (!items.length) return null;
   const leave = () => back({ at: 'recall' });
+  const exit = useExit(leave);
+  if (!items.length) return null;
   return (
     <div class="screen host" data-world="w1">
       {!mod ? <Waiting failed={failed} retry={retry} /> : (
-        <Boundary onCrash={() => { toast(t('shell.crashed')); leave(); }}><mod.RecallScreen items={items} onDone={onDone} onExit={leave} /></Boundary>
+        <Boundary onCrash={() => { toast(t('shell.crashed')); leave(); }}><mod.RecallScreen items={items} onDone={onDone} onExit={exit} /></Boundary>
       )}
     </div>
   );

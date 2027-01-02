@@ -9,9 +9,7 @@ const entries = manifest.clips as Record<string, Entry>;
 
 // Separate files in the normal build, so a page loads only what it says; data URIs in the one-file build.
 declare const __SINGLE__: boolean;
-const urls: Record<string, string> = typeof __SINGLE__ !== 'undefined' && __SINGLE__
-  ? import.meta.glob<string>('./voice/*.mp3', { eager: true, query: '?inline', import: 'default' })
-  : import.meta.glob<string>('./voice/*.mp3', { eager: true, query: '?url&no-inline', import: 'default' });
+const urls: Promise<Record<string, string>> = (__SINGLE__ ? import('./clips-inline') : import('./clips-url')).then((m) => m.default, () => ({}));
 
 const buffers = new Map<string, Promise<AudioBuffer | null>>();
 
@@ -25,8 +23,8 @@ async function bytes(url: string): Promise<ArrayBuffer> {
 function load(name: string): Promise<AudioBuffer | null> {
   let p = buffers.get(name);
   if (!p) {
-    const m = mixer(), url = urls[`./voice/${name}.mp3`];
-    p = !m || !url ? Promise.resolve(null) : bytes(url).then((b) => m.ctx.decodeAudioData(b)).catch(() => { buffers.delete(name); return null; });
+    const m = mixer(); if (!m) return Promise.resolve(null);
+    p = urls.then((u) => bytes(u[`./voice/${name}.mp3`]!)).then((b) => m.ctx.decodeAudioData(b)).catch(() => { buffers.delete(name); return null; });
     buffers.set(name, p);
     if (buffers.size > 220) buffers.delete(buffers.keys().next().value!); // keep memory flat in long sessions
   }
@@ -78,7 +76,8 @@ export async function speak(id: string, slow: boolean): Promise<void> {
   duckMusic(true);
   try {
     const p = pick(id, slow);
-    if (p && (await resume()) && me === token) {
+    if (p) {
+      if (!(await resume()) || me !== token) return; // before the first tap nothing may sound, and the learner can press again
       const buf = await Promise.race([load(p.name), new Promise<null>((r) => setTimeout(() => r(null), 4000))]);
       if (me !== token) return;
       if (buf) return await playClip(buf, p.stretch);

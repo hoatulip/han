@@ -16,7 +16,7 @@ export const shell: Record<string, L10n> = {
   // title and first minute
   tagline: s('Write a character, and the world answers.', 'Viết một chữ, cả thế giới đáp lời.'),
   begin: s('Begin', 'Bắt đầu'),
-  iSpeak: s('I speak', 'Ngôn ngữ'),
+  preview: s('Preview', 'Bản thử'), iSpeak: s('I speak', 'Ngôn ngữ'),
   firstBlank: s('The world has lost its ink.', 'Thế giới đã mất hết mực.'),
   firstAsk: s('Write the sun with your finger.', 'Dùng ngón tay viết chữ mặt trời.'),
   firstSkip: s('Just show me', 'Cho mình xem thôi'),
