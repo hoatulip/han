@@ -5,26 +5,26 @@
 import { at, dryShape, face, flow, form, g, hi, ink, line, lo, mix, P, paper, rib, shape } from './kit.mjs';
 export const C = { skin: '#eebd93', skinD: '#c98463', hair: '#2a2b3d', hairD: '#171826', hairL: '#4b5674', coat: '#3f8f92', coatD: '#1f5566', great: '#2a6277', greatD: '#173f58', cream: '#f2e4c4', creamD: '#cdb288', sash: '#d9a04a', pants: '#465069', pantsD: '#2b3149', red: '#cb4a31', redD: '#8f2a2b', shoe: '#5b3a32', wood: '#8a5a38', ink: '#1c2236', inkL: '#46557a' };
 const n1 = v => Math.round(v * 10) / 10, pt = (...a) => a.map(q => `${n1(q[0])},${n1(q[1])}`).join(' '), mid = (a, b, t = .5) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-const lk = (p, w0, w1, c = C.hair) => shape(rib(p, [w0, w1, 1.5], 0), c);
+export const lk = (p, w0, w1, c = C.hair) => shape(rib(p, [w0, w1, 1.5], 0), c);
 
 // ---------- face parts ----------
 /** An eye with a lid that has weight. open 0 to 1.2, look [dx, dy]; k squeezes it as the face turns away. */
-function eye(x, y, k = 1, { open = 1, look = [1, 0], tilt = 0, dir = 1, iris = ['#3b2630', '#8c5636'] } = {}) {
+export function eye(x, y, k = 1, { open = 1, look = [1, 0], tilt = 0, dir = 1, iris = ['#3b2630', '#8c5636'] } = {}) {
   const h = 9.6 * open, w = 11 * k, [a, b] = iris, id = `e${Math.round(x * 31 + y * 7 + h * 3 + w)}${Math.abs(Math.round(tilt))}`;
   const lens = `M${-w} ${h * .18}C${-w * .8} ${-h * .95} ${w * .35} ${-h * 1.15} ${w} ${-h * .1}C${w * .8} ${h * .75} ${-w * .4} ${h * .95} ${-w} ${h * .18}Z`;
   return `<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${dir} 1)"><clipPath id="${id}"><path d="${lens}"/></clipPath><path d="${lens}" fill="#fbf3e6"/><g clip-path="url(#${id})"><path d="M-20 -20H20V${-h * .36}Q0 ${-h * .7} -20 ${-h * .1}Z" fill="#c9a9a0" opacity=".6"/><ellipse cx="${look[0] * 2.4 * k}" cy="${look[1] * 2.5}" rx="${6.8 * k}" ry="8.6" fill="${a}"/><ellipse cx="${look[0] * 2.4 * k}" cy="${look[1] * 2.5 + 4}" rx="${4.4 * k}" ry="4" fill="${b}"/></g>`
     + `<circle cx="${look[0] * 2.4 * k - 2.2 * k}" cy="${look[1] * 2.5 - 3}" r="${2.2 * Math.min(1, open)}" fill="#fffdf6"/>` + shape(`${-w - 3},${h * .4}! ${-w * .75},${-h * .5 - 2.2} ${-w * .17},${-h * .78 - 3.6} ${w * .45},${-h * .66 - 3.2} ${w + 2.5},${-h * .05}! ${w * .44},${-h * .64} ${-w * .17},${-h * .76} ${-w * .7},${-h * .47}`, C.hairD) + ink(`${-w * .5},${-h * .72 - 5.6} ${w * .15},${-h * .82 - 6.6} ${w * .75},${-h * .5 - 6}`, '#b87358', 1.3) + ink(`${-w * .3},${h * .98} ${w * .2},${h * 1.02} ${w * .7},${h * .7}`, '#8a4a40', 1.5) + '</g>';
 }
-const shut = (x, y, k, up, tilt = 0) => at(ink(up ? `${-11 * k},4 0,-6 ${11 * k},3` : `${-11 * k},-2 0,5 ${11 * k},-1`, C.hairD, 4.6) + (up ? '' : ink(`${-9 * k},1 ${-12 * k},6`, C.hairD, 2)), x, y, 1, tilt);
-const brow = (p, w = 4.4) => ink(p, C.hairD, w);
+export const shut = (x, y, k, up, tilt = 0) => at(ink(up ? `${-11 * k},4 0,-6 ${11 * k},3` : `${-11 * k},-2 0,5 ${11 * k},-1`, C.hairD, 4.6) + (up ? '' : ink(`${-9 * k},1 ${-12 * k},6`, C.hairD, 2)), x, y, 1, tilt);
+export const brow = (p, w = 4.4) => ink(p, C.hairD, w);
 /** One streak of ink over the cheekbone, always the near cheek, always the same slant. */
-const streak = (x, y, k = 1, r = 0) => at(shape('-13,1 -6,-4 4,-5 15,-7! 9,-3 13,-2! 5,1 -3,4 -10,5', C.ink), x, y, k, r - 10);
-const blush = (x, y, k = 1) => `<ellipse cx="${x}" cy="${y}" rx="${9 * k}" ry="5" fill="#e0714e" opacity=".3"/>`;
-const skinO = { dark: C.skinD, line: '#7d4234', sh: [0, 0], flat: 1 };
-const fringe = list => list.map(([p, a, b]) => lk(p, a, b)).join('') ;
-const tie = (x, y, r) => at(form('-10,-9 8,-11 12,2 9,12 -9,10', C.red, { dark: C.redD, sh: [-3, -5], flat: 1 }) + line('-3,-10 -2,10', C.redD, 2), x, y, 1, r);
+export const streak = (x, y, k = 1, r = 0) => at(shape('-13,1 -6,-4 4,-5 15,-7! 9,-3 13,-2! 5,1 -3,4 -10,5', C.ink), x, y, k, r - 10);
+export const blush = (x, y, k = 1) => `<ellipse cx="${x}" cy="${y}" rx="${9 * k}" ry="5" fill="#e0714e" opacity=".3"/>`;
+export const skinO = { dark: C.skinD, line: '#7d4234', sh: [0, 0], flat: 1 };
+export const fringe = list => list.map(([p, a, b]) => lk(p, a, b)).join('') ;
+export const tie = (x, y, r) => at(form('-10,-9 8,-11 12,2 9,12 -9,10', C.red, { dark: C.redD, sh: [-3, -5], flat: 1 }) + line('-3,-10 -2,10', C.redD, 2), x, y, 1, r);
 /** Tail of hair in separate locks, thrown by the movement: list of lock paths. */
-const tailOf = list => list.map(([p, a, b], i) => lk(p, a, b, i % 2 ? C.hairD : C.hair)).join('');
+export const tailOf = list => list.map(([p, a, b], i) => lk(p, a, b, i % 2 ? C.hairD : C.hair)).join('');
 
 // ---------- six heads, skull centre at 0,0, about 118 tall ----------
 export const heads = {
@@ -67,7 +67,7 @@ for (const k of Object.keys(heads)) { const f = heads[k]; heads[k] = o => face(f
 export const MO_EYE = { iris: ['#3b2630', '#8c5636'] };
 
 // ---------- body parts ----------
-const coatO = { dark: C.coatD, line: '#14323f', ln: 2.6 };
+export const coatO = { dark: C.coatD, line: '#14323f', ln: 2.6 };
 /** The brush: as tall as Mo, bamboo with joints, a cord, a full wet head. From butt a to tip b. */
 export function brush(a, b, tip = C.ink) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]), r = Math.atan2(b[0] - a[0], a[1] - b[1]) * 180 / Math.PI, L = l - 120, hot = tip !== C.ink;
@@ -75,9 +75,9 @@ export function brush(a, b, tip = C.ink) {
     + line(`-9,6 -14,20 -8,34`, C.red, 3.5) + form(`-12,${-L - 10} -25,${-L - 36} -23,${-L - 66} -8,${-L - 92} 3,${-l}! 9,${-L - 90} 24,${-L - 62} 24,${-L - 34} 12,${-L - 10}`, hot ? '#f3e3c0' : '#e8dcc4', { dark: hot ? '#e0a860' : '#b9a68a', sh: [-9, 0], ln: 2.4, flat: 1, in: dryShape(`-40,${-L - 30} -10,${-L - 22} 6,${-L - 36} 40,${-L - 24} 40,${-l - 20} -40,${-l - 20}`, tip) + ink(`-12,${-L - 44} -11,${-L - 68} 0,${-l + 14}`, hot ? '#fff6d0' : C.inkL, 5) }), a[0], a[1], 1, r);
 }
 /** A closed hand round a shaft lying along angle r (0 = upright). */
-const grip = (x, y, r = 0, f = 1) => at(form('-15,-15 -2,-19 13,-16 18,-4 16,10 6,17 -9,15 -17,4', C.skin, { ...skinO, sh: [-3, -5], in: [-8, 0, 8].map(v => line(`2,${v} 15,${v + 1}`, C.skinD, 2)).join('') }) + form('-16,-4 -6,-12 8,-9 10,-3 -2,1 -12,6', C.skin, { ...skinO, sh: [-2, -3] }), x, y, 1.12, r, f);
+export const grip = (x, y, r = 0, f = 1) => at(form('-15,-15 -2,-19 13,-16 18,-4 16,10 6,17 -9,15 -17,4', C.skin, { ...skinO, sh: [-3, -5], in: [-8, 0, 8].map(v => line(`2,${v} 15,${v + 1}`, C.skinD, 2)).join('') }) + form('-16,-4 -6,-12 8,-9 10,-3 -2,1 -12,6', C.skin, { ...skinO, sh: [-2, -3] }), x, y, 1.12, r, f);
 /** The working arm: sleeve rolled above the elbow and tied, then a real forearm with a wrapped wrist. */
-function workArm(S, E, W, o = {}) {
+export function workArm(S, E, W, o = {}) {
   const [ux, uy] = [(W[0] - E[0]), (W[1] - E[1])], l = Math.hypot(ux, uy), nx = -uy / l, ny = ux / l, b = o.bulge ?? 1, m = mid(E, W, .32);
   return form(rib(pt(E, [m[0] + nx * 4 * b, m[1] + ny * 4 * b], mid(E, W, .72), W), [33, 38, 27, 22], .5), C.skin, { ...skinO, sh: [-6, -7] }) + form(rib(pt(mid(E, W, .66), mid(E, W, .95)), [29, 25], .1), C.cream, { dark: C.creamD, sh: [-5, -5], flat: 1, in: line(pt(mid(E, W, .76), [mid(E, W, .76)[0] + nx * 14, mid(E, W, .76)[1] + ny * 14]), C.creamD, 2) })
     + form(rib(pt(S, [mid(S, E, .45)[0] + (o.cap ?? [0, 0])[0], mid(S, E, .45)[1] + (o.cap ?? [0, 0])[1]], E), [o.w ?? 62, 60, 46], .6), C.coat, { ...coatO, sh: [-9, -12], in: ink(pt(mid(S, E, .4), mid(S, E, .75), E), C.coatD, 7) }) + form(rib(pt(mid(S, E, .84), mid(S, E, 1.06)), [56, 54], .25), hi(C.coat, .16), { ...coatO, sh: [-6, -9], flat: 1 }) + line(pt([mid(S, E, .8)[0] - 20 * nx, mid(S, E, .8)[1] - 20 * ny], [mid(S, E, .8)[0] + 22 * nx, mid(S, E, .8)[1] + 22 * ny]), C.red, 4);
@@ -85,7 +85,7 @@ function workArm(S, E, W, o = {}) {
 /** The long sleeve, slit open along its whole length so that it flies as a sheet: narrow at the shoulder, wide at the hem, one edge turned over to show the pale lining.
  *  The hem has been dipped and torn for years: it hangs in wet tatters of different length. p: middle line, w: widths along it, ink: how much of it has drunk ink,
  *  turn: which edge folds over (1 or -1), from where. */
-function great(p, w, inkAt, folds, drops = [], turn = 1, from = .34) {
+export function great(p, w, inkAt, folds, drops = [], turn = 1, from = .34) {
   const c = flow(p, 60), W = t => { const u = Math.min(1, t) * (w.length - 1), i = Math.min(w.length - 2, Math.floor(u)); return (w[i] + (w[i + 1] - w[i]) * (u - i)) / 2; }, nor = i => { const A = c[Math.max(0, i - 1)], B = c[Math.min(59, i + 1)], l = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1; return [-(B[1] - A[1]) / l, (B[0] - A[0]) / l]; }, on = (t, u) => { const i = Math.min(59, Math.max(0, Math.round(t * 59))), [nx, ny] = nor(i), h = W(t) * u, over = Math.max(0, t - 1) * 300, [fx, fy] = [ny, -nx]; return [c[i][0] + nx * h + fx * over, c[i][1] + ny * h + fy * over]; };
   const wave = (t, s) => 1 + .09 * Math.sin(t * 11 + s * 2 + w[2]), s = [0, .14, .28, .42, .56, .7, .84, .95].map(t => on(t, wave(t, 1))), q = [.95, .84, .7, .56, .42, .28, .14, 0].map(t => on(t, -wave(t, -1)));
   // tatters, across the hem from one edge to the other: [middle, half width, how far it hangs]
@@ -96,17 +96,17 @@ function great(p, w, inkAt, folds, drops = [], turn = 1, from = .34) {
     + lap + drops.map(([x, y, r, t = 0]) => at(shape('0,-1.7! .8,-.3 .9,.5 0,1.1 -.9,.5 -.8,-.3', C.ink), x, y, r, t)).join('');
 }
 /** The other arm, out of the slit: pale undersleeve, then the hand. hold: true for a fist, 'open' for fingers spread. */
-const slit = (S, E, H, r, hold = true, f = 1) => form(rib(pt(S, E, mid(E, H, .8)), [46, 42, 28], .4), C.cream, { dark: C.creamD, line: '#7d6a52', sh: [-7, -9], flat: 1, in: ink(pt(mid(S, E, .6), E, mid(E, H, .5)), C.creamD, 6) }) + line(pt([mid(E, H, .7)[0] - 9, mid(E, H, .7)[1] - 9], [mid(E, H, .7)[0] + 9, mid(E, H, .7)[1] + 9]), C.red, 5)
+export const slit = (S, E, H, r, hold = true, f = 1) => form(rib(pt(S, E, mid(E, H, .8)), [46, 42, 28], .4), C.cream, { dark: C.creamD, line: '#7d6a52', sh: [-7, -9], flat: 1, in: ink(pt(mid(S, E, .6), E, mid(E, H, .5)), C.creamD, 6) }) + line(pt([mid(E, H, .7)[0] - 9, mid(E, H, .7)[1] - 9], [mid(E, H, .7)[0] + 9, mid(E, H, .7)[1] + 9]), C.red, 5)
   + (hold === 'open' ? at([['6,-10 16,-26 22,-38', 9], ['11,-5 28,-16 38,-24', 9], ['13,2 32,0 42,-2', 8.5], ['10,8 26,14 34,18', 8]].map(([p, w]) => form(rib(p, [w, w, w * .55]), C.skin, { ...skinO, sh: [-2, -2], ln: 1.6 })).join('') + form('-14,-10 2,-15 15,-8 16,7 4,15 -12,12', C.skin, { ...skinO, sh: [-4, -5] }) + form(rib('-4,-10 -4,-24 4,-32', [10, 9, 5]), C.skin, { ...skinO, sh: [-2, -2], ln: 1.6 }), H[0], H[1], 1.1, r, f) : grip(H[0], H[1], r, f));
-function leg(H, K, A, foot, back) {
+export function leg(H, K, A, foot, back) {
   const c = back ? mix(C.pants, C.pantsD, .6) : C.pants, k1 = mid(H, K, .5), dx = K[0] - (H[0] + A[0]) / 2, s = Math.sign(dx) || 1;
   return form(rib(pt(mid(K, A, .1), [mid(K, A, .4)[0] - s * 4, mid(K, A, .4)[1]], A), [42, 42, 27], .2), back ? C.creamD : C.cream, { dark: back ? lo(C.creamD, .2) : C.creamD, sh: [-9, 0], ln: 2, flat: 1, in: [.34, .52, .7, .88].map(t => { const q = mid(K, A, t); return line(pt([q[0] - 24, q[1] + 6], [q[0] + 24, q[1] - 5]), lo(C.creamD, .18), 2.4); }).join('') })
     + form(rib(pt(H, [k1[0] + s * 5, k1[1]], K, mid(K, A, .16)), [76, 72, 60, 52], .3), c, { dark: back ? lo(c, .35) : C.pantsD, sh: [-15, -6], ln: 2.4, in: ink(pt(mid(H, K, .55), mid(H, K, .85), K), C.pantsD, 7) })
     + at(form('-22,-20 -24,-2 -20,14 12,15 44,14 50,6 38,-5 16,-10 8,-22', back ? lo(C.shoe, .2) : C.shoe, { dark: lo(C.shoe, .5), sh: [-3, -7], ln: 2, flat: 1 }) + shape('-21,11 14,13 49,10 48,17 12,19 -20,18', C.cream), A[0] + foot[1], A[1] + foot[2], 1, foot[0], foot[3] ?? 1);
 }
-const scarfWrap = (p, w = [32, 44, 40, 30]) => form(rib(p, w), C.red, { dark: C.redD, line: '#571a22', sh: [-6, -13], ln: 2.4, flat: 1, in: ink(p, C.redD, 5) });
-const scarfTail = (p, w, o) => paper(p, w, { face: C.red, back: C.redD, shade: mix(C.red, C.redD, .5), edgeC: '#571a22', turns: 1.6, phase: .3, n: 70, ...o });
-const coat = (p, folds, hem, sash, collar) => form(p, C.coat, { ...coatO, sh: [-22, -10], in: folds.map(([q, w]) => ink(q, C.coatD, w)).join('') + line(hem, C.sash, 8) + form(rib(collar, [17, 19, 17], 0), C.cream, { dark: C.creamD, sh: [-5, -4], flat: 1, ln: 1.4 }) }) + form(rib(sash[0], [26, 31, 26], .2), C.sash, { dark: lo(C.sash, .32), sh: [-10, -9], ln: 2.2, flat: 1, in: ink(sash[0], lo(C.sash, .4), 4) }) + sash.slice(1).map(p2 => form(rib(p2, [13, 18, 10], 0), C.sash, { dark: lo(C.sash, .32), sh: [-5, -3], flat: 1 })).join('');
+export const scarfWrap = (p, w = [32, 44, 40, 30]) => form(rib(p, w), C.red, { dark: C.redD, line: '#571a22', sh: [-6, -13], ln: 2.4, flat: 1, in: ink(p, C.redD, 5) });
+export const scarfTail = (p, w, o) => paper(p, w, { face: C.red, back: C.redD, shade: mix(C.red, C.redD, .5), edgeC: '#571a22', turns: 1.6, phase: .3, n: 70, ...o });
+export const coat = (p, folds, hem, sash, collar) => form(p, C.coat, { ...coatO, sh: [-22, -10], in: folds.map(([q, w]) => ink(q, C.coatD, w)).join('') + line(hem, C.sash, 8) + form(rib(collar, [17, 19, 17], 0), C.cream, { dark: C.creamD, sh: [-5, -4], flat: 1, ln: 1.4 }) }) + form(rib(sash[0], [26, 31, 26], .2), C.sash, { dark: lo(C.sash, .32), sh: [-10, -9], ln: 2.2, flat: 1, in: ink(sash[0], lo(C.sash, .4), 4) }) + sash.slice(1).map(p2 => form(rib(p2, [13, 18, 10], 0), C.sash, { dark: lo(C.sash, .32), sh: [-5, -3], flat: 1 })).join('');
 
 // ---------- poses ----------
 export const poses = {
