@@ -2,26 +2,32 @@
 
 ## Done
 - Painting engine, measures M1 to M4, contact sheet and baker in `tools/cards`.
-- First twelve cards: 山 水 火 木 人 大 日 月 口 小 林 明. Sheet: `docs/art/cards-round1.jpg`.
+- Round 1: first twelve cards, `docs/art/cards-round1.jpg`. Blind panel: 61% of 433 judgements, target 95%.
+- Round 2: all twelve repainted as real places with the art lane's kit, `docs/art/cards-round2.jpg`. All pass M1 to M4 and the linguist's L1 to L4 (日 明 小 only after one repair; 人 passes L3 narrowly, so do not turn the figure further toward the viewer). Baked at 384 px.
 - `src/cards` serves baked WebP files; a character without a drawing falls back to text.
 
 ## Decided
-- One outline per object, one colour family per object, and a ground that stays quiet.
-- Compound cards are painted from their own strokes, not by moving a finished part: moved parts left doubled edges in 明.
-- If an edge is weak, change the value of the object or the ground. Do not add an outline.
+- The thing stands in a real place and lights it or touches it: fire on logs, river between rocks, sun over a sea of cloud.
+- No contour line or glow band around strokes. If an edge is weak, change the value of the object or the ground.
+- People share the art lane's rules: one line of action, two flat tones, light from the top left, no grain.
+- Dark skin and deep cloth tones keep figures readable against a pale sky.
+- Keep the turns, joints and feet of the true strokes even when the object would be rounder without them.
+- A hook is the end of its stroke: nothing may continue past it.
+- Compound cards are painted from their own strokes, not by moving a finished part.
 - `stagesOf` lists no old forms until they are redrawn and checked.
 
 ## What failed, and why
-- 山: lobed scales looked like asparagus; a foothill of little trees or draped folds stopped being rock; long snow streaks read as icicles; full white caps lost the tips against the sky.
-- 水: spiral ends on dark blue read as painted wood; foam dashes as lace.
+- Strokes filled with a texture read as a costume on a letter; the object has to have its own shape.
+- 山: lobed scales looked like asparagus; a foothill of little trees stopped being rock; long snow streaks read as icicles; full white caps lost the tips against the sky.
+- 水: spiral ends read as painted wood; foam dashes as lace; large foam dots as popcorn.
 - 火: thin curls read as worms; bright flames behind drowned the lower strokes.
-- 木 林: forked trunk tops read as claws; root prongs as extra strokes; bulbous feet as clubs.
-- 人: a dark line along the face passed M4 and read as a beard. Tanned skin in the hat's shade solved it.
-- 大: a flat T-pose had no life; a flying sash read as a stroke.
+- 木 林: forked trunk tops read as claws, pointed ones as spearheads; root prongs as extra strokes; bulbous feet as clubs.
+- 人: a dark line along the face passed M4 and read as a beard. Darker skin in the hat's shade solved it.
+- 大: a flat T-pose had no life; a flying sash read as a stroke; a few houses at the ankles were too few to show the size.
 - 口: bright red square lips read as lipstick.
-- 日: hair-thin rays vanished; flames in the measured layer became a picture frame.
-- 小: a seedling is not "small"; an ant beside the sand made the grains look large; smooth grains read as coffee beans.
+- 日: hair-thin rays vanished; many short even rays read as fur; a smooth oval rim read as the digit 0 with a bar, and hid where strokes 1, 2 and 4 begin and end.
+- 小: a seedling is not "small"; sand grains read as coffee beans; giant fingers stopped reading as fingers; a child standing on one leg turned the hook into a side branch.
 
 ## Open
-- Blind panel verdict on the first twelve, then the other 61 briefs in `docs/research/CARD-BRIEFS.md`.
+- Blind panel verdict on round 2, then the other 61 briefs in `docs/research/CARD-BRIEFS.md`.
 - Oracle and seal stages.
