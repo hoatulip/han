@@ -60,7 +60,8 @@
 
 /* ---------- Type ---------- */
 .hl { font: 500 var(--fs-md)/1.5 var(--font-body); color: var(--ink); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
-[class*='hl-'] { font-variant-numeric: lining-nums; }
+/* The book face has old-style figures. Counters need figures of one height, and every `font:` shorthand would reset it */
+* { font-variant-numeric: lining-nums !important; }
 .hl-title { font: 800 var(--fs-3xl)/1.05 var(--font-display); letter-spacing: -.01em; color: var(--ink); margin: 0; }
 .hl-h1 { font: 800 var(--fs-2xl)/1.15 var(--font-display); color: var(--ink); margin: 0; }
 .hl-h2 { font: 700 var(--fs-xl)/1.2 var(--font-display); color: var(--ink); margin: 0; }
@@ -80,7 +81,7 @@
   --b: #ecdfc0; --b2: #d5c397; --on: var(--ink);
   position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 50px; min-width: var(--tap); padding: 7px 22px 9px; border: 0; border-radius: 9px; background: none;
-  font: 700 var(--fs-lg)/1.1 var(--font-display); font-variant-numeric: lining-nums; color: var(--on); text-decoration: none; cursor: pointer; user-select: none;
+  font: 700 var(--fs-lg)/1.1 var(--font-display); color: var(--on); text-decoration: none; cursor: pointer; user-select: none;
   filter: drop-shadow(1.5px 2.5px 0 #14232b3d); transition: transform var(--t-fast) var(--ease-soft); touch-action: manipulation;
 }
 .hl-btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--paint-wash) 0 0 / 100% 100% no-repeat var(--b); clip-path: var(--cut); }
@@ -120,7 +121,7 @@
 .hl-option.is-bad { border-image-source: var(--paint-slip-bad); color: #82220f; }
 .hl-option.is-used { opacity: .35; }
 
-.hl-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 3px 11px; border-radius: 4px 7px 5px 8px; background: var(--paper-2); color: var(--ink); font: 700 var(--fs-sm)/1.2 var(--font-body); font-variant-numeric: lining-nums; }
+.hl-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 3px 11px; border-radius: 4px 7px 5px 8px; background: var(--paper-2); color: var(--ink); font: 700 var(--fs-sm)/1.2 var(--font-body); }
 .hl-chip.is-accent { background: var(--accent-soft); color: var(--accent-d); }
 .hl-chip.is-night { background: #24345ce6; color: #fff6df; }
 

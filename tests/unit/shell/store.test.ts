@@ -79,6 +79,20 @@ describe('colour', () => {
   });
 });
 
+describe('leaving halfway', () => {
+  it('keeps the answers once, and nothing else', async () => {
+    const a = await fresh(), before = a.save.value, some = [ev('日'), ev('月', { skill: 'listen', correct: false })];
+    a.recordLeft(some); a.recordLeft([...some]); a.recordLeft(undefined); a.recordLeft([]);
+    const s = a.save.value;
+    expect(Object.values(s.cards).map((c) => [c.itemId, c.skill]).sort()).toEqual([['日', 'read'], ['月', 'listen']].sort());
+    expect({ ...s, cards: 0 }).toEqual({ ...before, cards: 0 });                          // no level, no day, nobody met
+    const once = s.cards;
+    a.recordResult(result('w1-l1', { learned: ['日'], reviews: some }), 'level');           // the same answers inside a later result
+    expect(a.save.value.cards).toEqual(once);
+    expect(Object.keys(a.save.value.met)).toEqual(['日']);
+  });
+});
+
 describe('recording', () => {
   it('survives a reload, with writes batched', async () => {
     const a = await fresh();

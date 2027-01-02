@@ -19,7 +19,7 @@ export const puzzle: Record<string, L10n> = {
   hiddenPart: { en: 'hidden part', vi: 'phần chưa biết' },
   recipeLabel: { en: 'Recipe for {c}', vi: 'Cách ghép {c}' },
 
-  guideFuse: { en: 'Slide {a} onto {b}. What do {am} and {bm} make?', vi: 'Vuốt {a} sang {b}. {am} với {bm} ghép thành chữ gì nhỉ?' },
+  guideFuse: { en: 'Slide {a} onto {b}. What do {am} and {bm} make?', vi: 'Vuốt {a} sang {b}. Ghép {am} với {bm} thì thành chữ gì nhỉ?' },
   guideMatch: { en: 'Now line up three {a}.', vi: 'Giờ xếp ba {a} thẳng hàng nhé.' },
   guideFree: { en: 'You have it. Fusing clears the most!', vi: 'Bạn nắm được rồi. Ghép chữ xóa được nhiều ô nhất!' },
   callFull: { en: 'Find {a} next to {b}, and swap them.', vi: 'Tìm {a} nằm cạnh {b} rồi đổi chỗ.' },
@@ -78,6 +78,11 @@ export const puzzle: Record<string, L10n> = {
   power去: { en: '{c} sends one kind of tile away. Pick it.', vi: '{c} cho một loại ô rời đi. Chọn đi.' },
   power雨: { en: '{c} falls in every column.', vi: '{c} rơi xuống mọi cột.' },
   power雪: { en: '{c} settles on the bottom rows.', vi: '{c} phủ kín mấy hàng dưới cùng.' },
+  big水: { en: '{c}: a flood down three columns.', vi: '{c}: nước lũ tràn ba cột.' },
+  big火: { en: '{c}: a big fire burns three rows.', vi: '{c}: lửa lớn cháy lan ba hàng.' },
+  big山: { en: '{c}: a great mountain, all the way to the ground.', vi: '{c}: ngọn núi lớn, rộng dần xuống tận đáy.' },
+  big雨: { en: '{c}: two drops in every column.', vi: '{c}: mỗi cột hai giọt mưa lớn.' },
+  big雪: { en: '{c}: deep snow on three rows.', vi: '{c}: tuyết dày phủ ba hàng dưới.' },
 
   lostTitle: { en: 'The Blank is thick here today.', vi: 'Hôm nay Màn Trắng dày quá.' },
   lostBody: { en: 'Out of moves. What you learned stays with you.', vi: 'Hết lượt rồi. Nhưng những gì bạn học được vẫn còn đó.' },

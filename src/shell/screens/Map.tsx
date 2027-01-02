@@ -129,7 +129,7 @@ export function MapScreen() {
       </header>
       <div class="map-scroll" ref={scroller} onScroll={onScroll} tabIndex={-1}>
         <div class="map-land" style={{ height: px(map.height) }}>
-          {map.sections.map((x, w) => <WorldPart key={x.world.id} x={x} u={u} near={Math.abs(w - seen) <= 1} now={now} top={w === map.sections.length - 1} open={open} />)}
+          {map.sections.map((x, w) => <WorldPart key={x.world.id} x={x} u={u} wide={size.w > MAP_W * 2 * u} near={Math.abs(w - seen) <= 1} now={now} top={w === map.sections.length - 1} open={open} />)}
           <div class="walkers" ref={group} style={{ zIndex: 20, '--u': u } as never}>
             <button class="buddy" tabIndex={-1} aria-hidden="true" style={{ left: left(spot.x - side * aside), bottom: px(spot.y - 14) }} onClick={() => open(now)}>
               {!isPassed(s, allLevels[now]!.id) && <span class="buddy-say">{t(now === 0 ? 'shell.start' : 'shell.next')}</span>}
@@ -175,7 +175,8 @@ function Arrival({ world, onDone }: { world: World; onDone: () => void }) {
   );
 }
 
-function WorldPart({ x, u, near, now, top, open }: { x: Section; u: number; near: boolean; now: number; top: boolean; open: (i: number) => void }) {
+/** `wide`: the window is wider than the painting, so the land goes on, mirrored, at both sides. */
+function WorldPart({ x, u, wide, near, now, top, open }: { x: Section; u: number; wide: boolean; near: boolean; now: number; top: boolean; open: (i: number) => void }) {
   const s = save.value, { world, start, spots, way, height } = x;
   const passed = world.levels.filter((l) => isPassed(s, l.id)).length, closed = !isOpen(s, allLevels, start);
   const px = (n: number) => `${(n * u).toFixed(1)}px`;
@@ -184,7 +185,7 @@ function WorldPart({ x, u, near, now, top, open }: { x: Section; u: number; near
   const road = pathThrough(top ? way.slice(0, -1) : way, height);
   return (
     <section class="land" data-world={world.id} data-closed={closed} aria-label={tl(world.name)} style={{ bottom: px(x.bottom), height: px(height), '--u': u } as never}>
-      <div class="land-art" style={{ width: px(MAP_W * 2), marginLeft: px(-MAP_W), '--faded': fadeOf(world) } as never}>{near && <MapArt world={world.id} />}</div>
+      <div class="land-art" style={{ width: px(MAP_W * 2), marginLeft: px(-MAP_W), '--faded': fadeOf(world) } as never}>{near && <><MapArt world={world.id} />{wide && ['left', 'right'].map((k) => <div key={k} class={`land-more is-${k}`}><MapArt world={world.id} /></div>)}</>}</div>
       {start > 0 && <svg class="gate-cloud" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C14 40 42 42 54 52 66 24 108 26 120 48 138 30 166 32 180 50 200 26 238 28 252 50 270 36 294 38 308 52 326 32 360 36 370 54 382 46 394 50 400 58V78C380 92 352 88 340 76 322 92 290 90 278 76 260 90 226 92 212 76 192 92 158 90 146 76 126 90 96 90 82 76 62 92 30 90 18 76 10 84 2 82 0 78Z" /></svg>}
       {!MapArt.paintsRoad && <svg class="land-road" width={px(MAP_W)} height={px(height)} style={{ marginLeft: px(-MAP_W / 2) }} viewBox={`${-MAP_W / 2} 0 ${MAP_W} ${height}`} aria-hidden="true">
         <path class="p-edge" d={road} /><path class="p-road" d={road} />{trod.length > 1 && <path class="p-trod" d={pathThrough(trod, height)} />}
