@@ -33,5 +33,5 @@
 - Simulated players are not people. Real first-try rates decide.
 
 ## Requests
-- shell: `LevelSheet` has no line for the goal kind `mist`, so third boards show an empty row. `party` and `powersFor` are ready for CR-11.
+- shell: `party` and `powersFor` are ready for CR-11.
 - art: a cheaper PowerFx for slow devices (script alone took 10 to 20 ms a frame at 4 times slowdown, one frame in ten).
