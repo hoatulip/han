@@ -106,4 +106,4 @@ Also: asking a reviewer "which character is this?" is weak evidence, because the
 and real people who read no Chinese must confirm the cards in the beta.
 
 **D-033 Roughs before paint.** Every new card idea is drawn as a flat rough first, checked against the strokes by the linguist, and named by fresh viewers who are told nothing about Chinese. Only ideas that are named at a glance
-and recall no known work are painted. In the first two goes this dropped eight ideas in minutes that would have cost painting rounds.
+and recall no known work are painted. In the first two goes this dropped seven ideas in minutes that would have cost painting rounds.
