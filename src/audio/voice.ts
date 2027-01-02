@@ -1,10 +1,13 @@
 // Spoken Mandarin. Plays measured clips from the manifest; falls back to the device voice; always resolves.
 import { sentences } from '@/content';
 import { audioSettings, duckMusic, mixer, onVisibility, resume } from './context';
+import { stretchData } from './stretch';
 import manifest from './voice/manifest.json';
 
-/** f: higher voice, m: lower voice, s: slow reading. Each is a file name in src/audio/voice without the ending. */
-interface Entry { f?: string; m?: string; s?: string }
+/** f: higher voice, m: lower voice. Each is a file name in src/audio/voice without the ending. */
+interface Entry { f?: string; m?: string }
+/** How much longer a slow reading lasts. */
+const SLOW = 1.5;
 const entries = manifest.clips as Record<string, Entry>;
 
 // Separate files in the normal build, so a page loads only what it says; data URIs in the one-file build.
@@ -35,33 +38,15 @@ const turn = new Map<string, number>();
 /** Higher voice first, then the two take turns, so learners hear the tone and not one person's voice. */
 function pick(id: string, slow: boolean): { name: string; stretch: number } | null {
   const e = Object.hasOwn(entries, id) ? entries[id] : undefined; if (!e) return null;
-  if (slow && e.s) return { name: e.s, stretch: 1 };
   const both = [e.f, e.m].filter((x): x is string => !!x); if (!both.length) return null;
   const n = turn.get(id) ?? 0; if (!slow) turn.set(id, n + 1);
-  return { name: both[(slow ? Math.max(0, n - 1) : n) % both.length], stretch: slow ? 1.5 : 1 };
+  return { name: both[(slow ? Math.max(0, n - 1) : n) % both.length], stretch: slow ? SLOW : 1 };
 }
 export const hasClip = (id: string) => Object.hasOwn(entries, id);
 
 /** Fetch and decode ahead of time, so the first listen has no delay. Safe to call with any ids. */
 export function preload(ids: string[]) {
   for (const id of ids) { const e = Object.hasOwn(entries, id) ? entries[id] : undefined; for (const n of [e?.f, e?.m]) if (n) void load(n); }
-}
-
-/** Slower without lowering the pitch: overlapping windows, each moved to where it best matches the last (WSOLA). */
-export function stretchData(x: Float32Array, sr: number, by: number): Float32Array {
-  const W = Math.round(sr * 0.03) & ~1, H = W / 2, S = Math.round(sr * 0.008), n = Math.round(x.length * by), out = new Float32Array(n + W);
-  const win = Float32Array.from({ length: W }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / W)); let prev = 0;
-  for (let o = 0; o < n; o += H) {
-    const want = Math.round(o / by); let best = want, score = -Infinity;
-    if (o > 0) for (let d = -S; d <= S; d += 2) {
-      const a = want + d, b = prev + H; if (a < 0 || a + W > x.length || b + H > x.length) continue;
-      let c = 0, e = 1e-9; for (let i = 0; i < H; i += 3) { c += x[a + i] * x[b + i]; e += x[a + i] * x[a + i]; }
-      c /= Math.sqrt(e); if (c > score) { score = c; best = a; }
-    }
-    for (let i = 0; i < W; i++) out[o + i] += (x[best + i] ?? 0) * (o === 0 && i < H ? 1 : win[i]);
-    prev = best;
-  }
-  return out.subarray(0, n);
 }
 
 let stopCurrent: (() => void) | null = null, token = 0;

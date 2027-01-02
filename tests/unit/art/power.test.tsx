@@ -4,7 +4,7 @@ import { PowerFx } from '@/art';
 import { boxOf, lasts, paintPower } from '@/art/power';
 
 /** Records what is drawn, so that a frame can be compared with another. */
-const recorder = () => { const log: string[] = []; const g = new Proxy({} as Record<string, unknown>, { get: (o, k) => k in o ? o[k as string] : k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : (...a: number[]) => { log.push(`${String(k)} ${a.map((v) => typeof v === 'number' ? v.toFixed(3) : '').join(' ')}`); }, set: (o, k, v) => { o[k as string] = v; return true; } }); return { g: g as unknown as CanvasRenderingContext2D, log }; };
+const recorder = () => { const log: string[] = []; const g = new Proxy({} as Record<string, unknown>, { get: (o, k) => k in o ? o[k as string] : /^create/.test(String(k)) ? () => ({ addColorStop() {} }) : (...a: number[]) => { log.push(`${String(k)} ${a.map((v) => typeof v === 'number' ? v.toFixed(3) : '').join(' ')}`); }, set: (o, k, v) => { o[k as string] = v; return true; } }); return { g: g as unknown as CanvasRenderingContext2D, log }; };
 const row: [number, number][] = [0, 1, 2, 3, 4].map((x) => [x, 2]);
 
 describe('what a cast looks like', () => {

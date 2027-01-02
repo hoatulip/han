@@ -5,11 +5,12 @@
 - 95 matte charms without faces, tested: every character in the content has one, and no two share shape and colour. 19 brush-cut icons.
 - Cast: Mo, Dot, Jing, Bai, the Moon Weaver, six guardians. Baked poses, portraits and `Traveller`.
 - Round 2 (answers to panel round 1): Mo drawn from gesture with six heads, Dot as a true otter with eight moods, title lit only by the stroke, fire, river, waterfall and `PowerFx` from one brush stroke, Bai redrawn, Jing and the Moon Weaver with their own faces, clouds in masses, no grain anywhere, half-closed eyes for the mountain.
+- Round 3 (answers to panel round 2): backgrounds painted stroke by stroke, clouds as single silhouettes, pines in needle clumps, ledges and gullies on peaks. Guardians 2 to 5 redrawn from one action line. Bai bends with his whole body and has real hands. Jing, the Moon Weaver and sleeping Dot redrawn, Dot has front, upward and backward heads. Water, light, rain and mountain rewritten. House from its corner, title with Bai far off on a ledge.
 - Scenes title, home, w1. Map w1 with its road, three landmarks in open and done. Checked inside the running game at 390 x 844.
 
 ## Not done
 - w2 to w6 have no scene, map or landmark of their own. They borrow w1 or home under a colour wash. This is a stand-in, not finished art.
-- Logo, app icons. Guardians 2 to 5 and the w1 map are still the round 1 drawings, without the grain. Jing and the Moon Weaver exist only as portraits. Only w1 has an `asleep` guardian.
+- Logo, app icons. The w1 map and landmarks are still the round 1 drawings. Jing and the Moon Weaver exist only as portraits. Only w1 has an `asleep` guardian.
 
 ## Decided
 - Figures are baked to WebP: filters are too slow on phones, and a picture costs 10 to 45 KB.
@@ -21,6 +22,11 @@
 - Bai's scraper mirrors Mo's brush: same pole, same height. It says what he is against, and a push blade cannot be taken for a weapon.
 
 ## Failed, and why
+- A displacement filter on every edge: reviewers saw a filter, not a brush. Real strokes laid in a canvas at bake time solved it, and cost no more bytes.
+- Mo's sleeve hanging to an ink point came too close to an ink-dipped tail. It is a square, open water sleeve now.
+- The Moon Weaver's big bun and drop earring recalled other characters. Check every silhouette for what it reminds people of, not only for what we meant.
+- Water in even light and dark ribs, with curled ends, recalled a known series. It is a wash that pools, with dry spray and one direction.
+- Big water as an arch over the board read as a hoop. It now falls in from the left and surges up on the right.
 - Cloth grain on figures: it was static at phone size and split figures from the world. Removed.
 - One head with the face swapped for each mood: every pose looked pasted. Mo has six head drawings now.
 - The gold stroke as an even arc of parallel lines still read as a rainbow. Uneven pressure and an S-shaped path fixed it.
@@ -40,6 +46,7 @@
 - Shell: the cloud between two lands covers the head of the sleeping guardian at the last landmark. Put `.gate-cloud` behind `.place`, or lower it.
 - Shell: the arrival card has cream text on pale Blank paper, which is hard to read. Use ink there, as the first screen already does.
 - Shell: each scene is pale until its characters are kept, so passing all eight levels still shows a partly faded valley. Is that intended?
+- Shell: the home scene has Dot asleep by the fire. Recall also shows a large awake Dot in front of it, so there are two. Use another scene there, or leave `Companion` out.
 - Puzzle: `PowerFx` is ready. `.hp-board` clips its overflow, so place it outside the clip, in the same coordinates.
 - Shell: on the map Mo may use `pose="walk"` while moving. `Companion` has `sly` and `cross` for moments when Dot should not simply be glad.
 - Everyone: use `.hl-pinyin` for pinyin, and strings with `px` in `style`.

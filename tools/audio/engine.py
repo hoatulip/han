@@ -66,7 +66,7 @@ def cut(x, k, n=1):
     e = dsp.env_db(x, SR, 0.005, 0.016)
     def edge(i):
         t0, tp = toks[i][1], toks[i - 1][1]; lo, hi = int(max(tp + 0.12, t0 - 0.30) / 0.005), int((t0 + 0.03) / 0.005)
-        return None if hi - lo < 4 else lo + int(np.argmin(e[lo:hi]))
+        lo = max(0, lo); return None if hi - lo < 4 else lo + int(np.argmin(e[lo:hi]))
     a, b = edge(k), edge(k + n) if k + n < 0 else len(e)
     return None if a is None or b is None or b <= a else x[int(a * 0.005 * SR):int(b * 0.005 * SR)]
 

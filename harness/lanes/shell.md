@@ -7,6 +7,8 @@
   level sheet, results, scroll of character cards, recall, settings, shared `Dialogue`.
 - CR-02: sun meets moon, beats from `@/content` with Skip and spoken sentences, the open road after two losses, gifts on the result and in the scroll.
   Accepted in Chromium on a build with every lane in it, in both languages, with pointer and with keyboard only.
+- The phone's back button inside a level asks the level to leave (`data-exit`, then `data-leave`), keeps the answers, and a second press always leaves.
+  Checked in Chromium by `src/shell/tools/check-back.mjs`. Before this, back closed a lesson without a question and lost the answers.
 - Leaving a level halfway: `onExit(soFar)` is applied to the cards once. No level played, nobody met, no practice day.
 - From CR-11: bond names, "Level n", "Would like a visit". Not yet: trading charms on the level sheet.
 - Pages at `/han/`: worker scope, manifest, offline and hash routes checked. A push to main publishes only while `PAGES_LIVE` is "true".
@@ -40,8 +42,7 @@
 - **Puzzle** (needed to finish CR-02.3 on the board itself): call the optional prop `onLost?.()` once per loss. The shell already passes it and saves the loss at
   once. On the second loss show "Go on, come back later" (calls `onLeave`) next to "Again", in place of "Move on with 1 star" at the third.
   Until then the road opens when a learner leaves the board twice without winning. For CR-11: `powersFor(level)` and `party?: string[]`.
-- **Learn**: hand over the answers with `onExit(reviews)`; the screens still call it empty, so today nothing is kept. The phone's back button does not pass through
-  `onExit`: calling `recordReview` (`@/shell/store`) as each answer is given would cover it, and the same event in the result is not counted twice.
+- **Puzzle**: pass the reviews so far to `onExit`, and mark "To map" on the lost sheet with `data-leave`, so the phone's back button does the same there.
 - **Learn**: in 日 a middle stroke drawn all the way to the right wall (70% of the pad) is refused, 66% is accepted. Many people write it full width.
   "The Blank" is Khoảng Trắng in learn's Vietnamese and Màn Trắng everywhere else.
 - **Cards**: `stagesOf` still says picture and modern for all, so the oracle bone and seal buttons never show.

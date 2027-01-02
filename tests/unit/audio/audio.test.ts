@@ -4,7 +4,7 @@ import { audioSettings, castSfx, fuseSfx, hasVoice, music, preloadVoice, say, sf
 import { CHORDS, SCORES, parseTune } from '@/audio/scores';
 import { step } from '@/audio/sfx';
 import { partialsData, pluckData } from '@/audio/synth';
-import { stretchData } from '@/audio/voice';
+import { stretchData } from '@/audio/stretch';
 import manifest from '@/audio/voice/manifest.json';
 import { glyphs, sentences, words } from '@/content';
 
@@ -67,9 +67,9 @@ describe('synthesis', () => {
 
 describe('voice manifest', () => {
   const files = new Set(readdirSync('src/audio/voice').filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)));
-  const clips = manifest.clips as Record<string, { f?: string; m?: string; s?: string }>;
+  const clips = manifest.clips as Record<string, { f?: string; m?: string }>;
   it('points only at files that exist, and no file is unused', () => {
-    const used = new Set(Object.values(clips).flatMap((c) => [c.f, c.m, c.s]).filter((x): x is string => !!x));
+    const used = new Set(Object.values(clips).flatMap((c) => [c.f, c.m]).filter((x): x is string => !!x));
     for (const u of used) { expect(files.has(u), u).toBe(true); expect(u).toMatch(/^[a-z0-9-]+$/); } for (const f of files) expect(used.has(f), f).toBe(true);
   });
   it('hasVoice agrees with the manifest', () => { for (const x of [...glyphs, ...words, ...sentences]) expect(hasVoice(x.id)).toBe(x.id in clips); expect(hasVoice('constructor')).toBe(false); expect(existsSync('src/audio/voice/manifest.json')).toBe(true); });

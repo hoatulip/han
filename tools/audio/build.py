@@ -3,6 +3,7 @@
   build.py make [--shard i/n] [--only id,id] [--force]   generate, measure, encode; results go to the work folder
   build.py assemble                                      merge results, write the manifest and docs/audio/voice-qa.json
   build.py compare VOICE..                               whole syllable set in the given voices, first attempt only
+  build.py slow [1.5]                                    measure shipped clips after the game's slow playback
   build.py recheck                                       measure the shipped files again, without the text to speech model
 
 Content is read from src/content/data. A clip ships only when it passes. See tools/audio/README.md."""
@@ -85,7 +86,7 @@ def measure(y, it, sid):
 
 
 def valley(en, a, b):
-    lo, hi = int(max(a + 0.08, b - 0.25) / 0.005), int((b + 0.03) / 0.005); hi = min(hi, len(en))
+    lo, hi = int(max(a + 0.08, b - 0.25) / 0.005), int((b + 0.03) / 0.005); hi = min(hi, len(en)); lo = max(0, min(lo, hi))
     return int((lo + int(np.argmin(en[lo:hi])) if hi > lo else b / 0.005) * 0.005 * SR)
 
 
@@ -101,13 +102,12 @@ def finish(y):
         return open(f'{d}/a.mp3', 'rb').read(), sf.read(f'{d}/b.wav', dtype='float32')[0]
 
 
-def attempts(it, role, flip):
-    k = it['kind']; V = F if role == 'f' or (role == 's' and not flip) else M
+def attempts(it, role):
+    k = it['kind']; V = F if role == 'f' else M
     if k == 'syllable':
         t = it['syls'][0][2]; cars = {0: ['after', 'listen', 'mid'], 3: ['listen', 'mid', 'again']}.get(t, ['mid', 'xie', 'listen'])
         yield from ((V[0], c, s) for c in cars for s in (0.85, 0.75)); yield from ((v, c, 0.85) for v in V[1:] for c in cars)
     elif k == 'word': yield from ((V[0], w, s) for w, s in (('alone', 0.9), ('alone', 0.8), ('mid', 0.85), ('xie', 0.85), ('mid', 0.75))); yield from ((v, w, 0.85) for v in V[1:] for w in ('alone', 'mid'))
-    elif role == 's': yield from ((v, 'alone', s) for v in V[:2] for s in (0.68, 0.74, 0.62))
     else: yield from ((v, 'alone', s) for v in V for s in (0.95, 0.88))
 
 
@@ -125,11 +125,11 @@ def make(shard, only, force):
     for i, (key, it) in enumerate(items().items()):
         if i % n != i0 or (only and not set(only) & set(it['ids'])): continue
         flip = it['kind'] == 'sentence' and int(re.sub(r'\D', '', key)) % 2 == 1  # sentences alternate between the two voices
-        for role in ('fm' if it['kind'] != 'sentence' else ('m' if flip else 'f') + 's'):
+        for role in ('fm' if it['kind'] != 'sentence' else 'm' if flip else 'f'):
             h = code(it, role); old = done.get(f'{key}-{role}')
             if old and old['code'] == h and not force and (not old['pass'] or os.path.exists(f'{OUT}/{key}-{role}.mp3')): continue
             best = None; tried = []
-            for sid, how, speed in attempts(it, role, flip):
+            for sid, how, speed in attempts(it, role):
                 y = speak(it, sid, how, speed)
                 if y is None or len(y) < SR * 0.12: tried.append(f'{sid}/{how}/{speed}: no cut'); continue
                 mp3, z = finish(y); r = measure(z, it, sid); r.update(voice=sid, how=how, speed=speed, bytes=len(mp3)); tried.append(f"{sid}/{how}/{speed}: {r['heard']}")
@@ -153,7 +153,7 @@ def load():
 def assemble():
     rows = load(); man = {}; keep = []
     for key, it in items().items():
-        for role in 'fms':
+        for role in 'fm':
             r = rows.get(f'{key}-{role}')
             if not r or r['code'] != code(it, role): continue
             r['ids'] = it['ids']; keep.append(r)
@@ -164,7 +164,7 @@ def assemble():
         if os.path.basename(p)[:-4] not in used: os.remove(p)
     json.dump(dict(clips=man), open(f'{OUT}/manifest.json', 'w'), ensure_ascii=False, separators=(',', ':'), sort_keys=True)
     S = {}; size = sum(os.path.getsize(p) for p in glob.glob(f'{OUT}/*.mp3'))
-    for kind, role in [('syllable', 'f'), ('syllable', 'm'), ('word', 'f'), ('word', 'm'), ('sentence', 'f'), ('sentence', 'm'), ('sentence', 's')]:
+    for kind, role in [('syllable', 'f'), ('syllable', 'm'), ('word', 'f'), ('word', 'm'), ('sentence', 'f'), ('sentence', 'm')]:
         R = [r for r in keep if r['kind'] == kind and r['clip'].endswith('-' + role)]
         S[f'{kind}-{role}'] = dict(clips=len(R), passed=sum(r['pass'] for r in R), firstTry=sum(r['pass'] and r['tries'] == 1 for r in R), toneRecognised=sum(bool(r.get('recognised')) and r['pass'] for r in R))
     ids = {i for it in items().values() for i in it['ids']}
@@ -187,11 +187,23 @@ def compare_voices(ids):
         print(f"voice {sid} n {len(rows)} pass {k('pass')} syllable {k('syllables')} tone-recognised {k('recognised')} tone-shape {k('shape')} | {bad}", flush=True)
 
 
+def slow_check(by):
+    """Is a clip still understood after the game's own slow playback? Runs src/audio/stretch.ts over every shipped word and sentence."""
+    it = items(); rows = [r for r in json.load(open(QA))['clips'] if r['pass'] and r['kind'] != 'syllable']; good = {'word': [0, 0, 0], 'sentence': [0, 0, 0]}
+    with tempfile.TemporaryDirectory() as d:
+        for r in rows: sf.read(f"{OUT}/{r['clip']}.mp3", dtype='float32')[0].tofile(f"{d}/{r['clip']}.f32")
+        subprocess.run(['npx', 'tsx', f'{REPO}/tools/audio/stretch.mts', d, by], check=True, cwd=REPO)
+        for r in rows:
+            syl, tone = compare(zh.heard(e.asr(np.fromfile(f"{d}/{r['clip']}.f32", dtype=np.float32))), it[r['clip'][:-2]]); g = good[r['kind']]; g[0] += 1; g[1] += syl; g[2] += tone
+    print('slow x' + by, {k: dict(clips=v[0], syllables=v[1], tones=v[2]) for k, v in good.items()})
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]; opt = lambda n, d=None: a[a.index(n) + 1] if n in a else d
     if a[0] == 'make': make(tuple(map(int, opt('--shard', '0/1').split('/'))), (opt('--only') or '').split(',') if '--only' in a else None, '--force' in a)
     elif a[0] == 'assemble': assemble()
     elif a[0] == 'compare': compare_voices(map(int, a[1:]))
+    elif a[0] == 'slow': slow_check(a[1] if len(a) > 1 else '1.5')
     elif a[0] == 'recheck':
         it = items(); bad = 0
         for r in json.load(open(QA))['clips']:
