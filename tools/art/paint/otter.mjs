@@ -8,7 +8,7 @@ const o = (sh = [-10, -16], x = {}) => ({ dark: F.furD, line: '#351f20', ln: 2.4
 function eye(x, y, k, m) {
   const shut = (p, w = 4.6) => at(ink(p, F.nose, w), x, y, k), dx = m === 'sly' ? 4 : m === 'sad' ? 2 : 1.5, dy = m === 'sad' ? -3 : m === 'wow' ? -2 : 0, r = m === 'wow' ? 13 : 11.4;
   if (m === 'happy') return shut('-12,5 -2,-6 11,3', 5.4); if (m === 'sleepy') return shut('-12,-2 0,5 12,-1', 5);
-  const lid = { idle: '-20,-20 20,-20 16,-8 1,-14 -15,-6', wow: '', sad: '-20,-20 20,-20 16,-10 0,-8 -17,3', sly: '-20,-20 20,-20 16,-1 0,-3 -16,-1', cross: '-20,-20 20,-20 15,2 2,-3 -14,-10' }[m];
+  const lid = { idle: '-20,-20 20,-20 15,-11 1,-15 -14,-10', wow: '', sad: '-20,-20 20,-20 16,-10 0,-8 -17,3', sly: '-20,-20 20,-20 16,-1 0,-3 -16,-1', cross: '-20,-20 20,-20 15,2 2,-3 -14,-10' }[m];
   return at(shape(`${-r - 4},3 ${-r * .4},${-r * .9 - 2} ${r * .7},${-r * .8 - 2} ${r + 4},1 ${r * .5},${r * .9 + 1} ${-r * .6},${r * .9}`, mix(F.fur, F.furD, .7)) + `<ellipse rx="${r}" ry="${r}" fill="#241620"/><ellipse cx="${dx * .6}" cy="${r * .35}" rx="${r * .62}" ry="${r * .5}" fill="#7a4428"/><circle cx="${dx - 3}" cy="${dy - 3.4}" r="${m === 'wow' ? 4.2 : 3.7}" fill="#fffaf0"/><circle cx="${dx + 4}" cy="${dy + 5}" r="1.6" fill="#fffaf0" opacity=".7"/>` + (lid ? shape(lid, F.fur) + line(lid.split(' ').slice(2).join(' '), F.nose, 3.6) : ''), x, y, k);
 }
 /** The blot on Dot's brow: the dot stroke itself, first thing anyone learns to write. Ink never washes out of otter fur. */

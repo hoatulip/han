@@ -20,7 +20,7 @@ for (const name of names.filter(n => !want.length || want.some(w => n.startsWith
   if (!force && book[name]?.hash === hash && existsSync(new URL(name + '.webp', dir))) continue;
   const k = out / box[2], w = out, h = Math.round(box[3] * k);
   const html = z => `<body style="margin:0;background:transparent;overflow:hidden"><div style="position:absolute;left:${-box[0] * z}px;top:${-box[1] * z}px;width:${W * z}px;height:${H * z}px">${svg(W, H, inner).replace(/width="\d+" height="\d+"/, `width="${W * z}" height="${H * z}" style="overflow:visible"`)}</div></body>`;
-  const done = L ? await paintLayers(p, L, W, H) : fig && await paintFigure(p, html(1), Math.round(box[2]), Math.round(box[3]), fig);
+  const done = L ? await paintLayers(p, L, W, H) : fig && await paintFigure(p, html(fig.zoom ?? 1), Math.round(box[2] * (fig.zoom ?? 1)), Math.round(box[3] * (fig.zoom ?? 1)), fig);
   await p.setViewportSize({ width: w, height: h });
   if (done) { await p.setContent(`<body style="margin:0;background:transparent;overflow:hidden"><img src="${done}" style="display:block;width:${w}px;height:${h}px"></body>`); await p.evaluate(() => document.images[0].decode()); }
   else await p.setContent(html(k));

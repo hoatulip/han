@@ -30,11 +30,11 @@ export const front = () => {
     + paint(oldPine(1120, 1486, 560, -1, ['#1a1f3a', '#10253f', '#1a3a4c', '#33585c'], 6) + leaves(1090, 1484, 110, 60, ['#10253f', '#1a3a4c', '#33585c'], 9))
     // shadows start under the soles and fall away from the stroke
     + `<g fill="#0f2c3c" opacity=".55" transform="translate(-48 0)"><path d="M330 1452C360 1440 400 1444 420 1452C470 1470 560 1500 640 1516C560 1512 420 1490 330 1462Z"/><path d="M612 1452C650 1440 690 1444 706 1454C740 1474 800 1502 860 1516C780 1512 680 1486 612 1464Z"/><path d="M776 1468C820 1456 860 1458 880 1468C920 1486 960 1502 1010 1510C920 1512 830 1492 776 1478Z"/></g>`
-    , cast2 = at(lit(mo('cast', { tip: '#ffb83e' }), { cast: '#8f93c6', by: .62, rim: '#ffdf94', dx: 5, dy: -8, wash: .42 }), 146, 832, .74) + at(lit(otter('wow'), { cast: '#8f93c6', by: .6, rim: '#ffdf94', dx: 9, dy: -9, wash: .4 }), 894, 1228, .43, 0, -1) + at(dots([[0, 0], [46, 10], [96, 2]]), 892, 1486, .7)
+    , cast2 = at(lit(mo('cast', { tip: '#ffb83e' }), { cast: '#8f93c6', by: .42, rim: '#ffd07a', dx: 5, dy: -5, wash: .2 }), 146, 832, .74) + at(lit(otter('wow'), { cast: '#8f93c6', by: .42, rim: '#ffd07a', dx: -7, dy: -5, wash: .24 }), 894, 1228, .43, 0, -1) + at(dots([[0, 0], [46, 10], [96, 2]]), 892, 1486, .7)
     // grass in front of the soles
     + edge(grass(71, 26, 268, 378, 1462, 1472, 30, feet) + grass(72, 26, 550, 672, 1462, 1474, 30, feet) + grass(73, 24, 730, 856, 1474, 1484, 26, cast))
     , near = paint(shape('-40,1960! -40,1740 120,1716 300,1760 480,1830 640,1870 820,1850 1120,1790! 1120,1960!', '#102a44')) + edge(grass(51, 120, -30, 1110, 1900, 1950, 130, ['#0c1f3a', '#12324a', '#1f4f54'])) + edge(petals(6, 22, 40, 900, 1050, 1700, ['#ffd06a', '#fff3c4', '#ffb26a'], 8));
   return { sweep, ground, cast2, near };
 };
-export const layers = () => { const f = front(); return [[back() + f.ground + f.near, { seed: 4, focus: [[420, 1470, 260], [840, 950, 130]] }], [watcher(), figure(.5, { tint: null, vary: 1 })], [f.sweep], [f.cast2, figure(.82, { tint: ['#ffd9a0', '#5a5f9a', .45] })]]; };
+export const layers = () => { const f = front(); return [[back() + f.ground + f.near, { seed: 4, focus: [[420, 1470, 260], [840, 950, 130]] }], [watcher(), figure(.5, { tint: null, vary: 1 })], [f.sweep], [f.cast2, figure(.6, { tint: ['#ffd9a0', '#5a5f9a', .3] })]]; };
 void g;

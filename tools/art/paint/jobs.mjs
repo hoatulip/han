@@ -12,16 +12,22 @@ import * as title from './scene-title.mjs';
 import * as home from './scene-home.mjs';
 import * as w1 from './scene-w1.mjs';
 import * as w2 from './scene-w2.mjs';
-const scenes = { title, home, w1, w2 };
+import * as w3 from './scene-w3.mjs';
+import * as w4 from './scene-w4.mjs';
+import * as w5 from './scene-w5.mjs';
+import * as w6 from './scene-w6.mjs';
+const scenes = { title, home, w1, w2, w3, w4, w5, w6 };
 /** A scene as layers from back to front. Those with `paint` go under the brush (brushwork.mjs); figures stay crisp. */
 export const sceneLayers = n => { const m = scenes[n]; return m.layers().map(([s, paint], i) => ({ svg: svg(1080, 1920, s + (i ? '' : finish(1080, 1920))), paint })); };
 /** A map, drawn on 800 x 1320 and painted at the size it is kept. */
 export const mapSvg = w => mapLayers(w).map(([s, paint]) => ({ svg: svg(800, 1320, s + finish(800, 1320)).replace('width="800" height="1320"', 'width="1040" height="1716"'), paint }));
+/** Small portraits are painted at twice their size. */
+const portrait = figure(.8, { zoom: 2, tint: null });
 const KB = 1024, moods = ['idle', 'happy', 'wow', 'sad', 'sleepy'], otterMoods = [...moods, 'sly', 'cross'];
 export function jobs() {
   const J = {}, add = (n, page, out, max, draw, o = {}) => { J[n] = { page, out, max: max * KB, draw, ...(o.solid ? {} : { fig: figure(page[0] / 900 * (n.startsWith('dot') ? 1.25 : 1)) }), ...o }; };
-  for (const p of Object.keys(who)) for (const m of p === 'dot' ? otterMoods : moods) if (!(p === 'bai' && (m === 'sleepy' || m === 'happy'))) add(`face-${p}-${m}`, [300, 300], 224, 11, () => who[p](m), { solid: true });
-  for (const w of ['w1', 'w2', 'w3', 'w4', 'w5']) for (const m of ['troubled', 'calm']) add(`face-${w}-${m}`, [300, 300], 224, 12, () => guard(w, m), { solid: true });
+  for (const p of Object.keys(who)) for (const m of p === 'dot' ? otterMoods : moods) if (!(p === 'bai' && (m === 'sleepy' || m === 'happy'))) add(`face-${p}-${m}`, [300, 300], 224, 11, () => who[p](m), { solid: true, fig: portrait });
+  for (const w of ['w1', 'w2', 'w3', 'w4', 'w5']) for (const m of ['troubled', 'calm']) add(`face-${w}-${m}`, [300, 300], 224, 12, () => guard(w, m), { solid: true, fig: portrait });
   // one box for every pose, so feet stay put when the pose changes
   for (const p of ['idle', 'walk', 'cast', 'hurt', 'cheer', 'write']) add(`mo-${p}`, [900, 900], 440, 27, () => hero(p), { box: [-50, -90, 980, 980] });
   for (const m of [...otterMoods, 'run']) add(`dot-${m}`, [600, 600], 300, 14, () => otter(m), { box: [-50, -26, 650, 612] });

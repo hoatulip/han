@@ -32,11 +32,11 @@ function stroke(g: CanvasRenderingContext2D, way: P2[], w: number[], c: Ink3, he
   const n = 56, mid = sample(way, n), r = rng(seed);
   const nor = mid.map((_, i): P2 => { const a = mid[Math.max(0, i - 1)]!, b = mid[Math.min(n - 1, i + 1)]!, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; });
   const strand = (u: number, t0: number, t1: number, fat: number, col: string) => {
-    const a = Math.max(t0, tail * (1 + .25 * Math.sin(u * 9 + seed))), b = Math.min(t1, head), i0 = Math.max(0, Math.round(a * (n - 1))), i1 = Math.min(n - 1, Math.round(b * (n - 1))), ph = r() * 9;
+    const a = Math.max(t0, tail * (1 + .25 * Math.sin(u * 9 + seed))), b = Math.min(t1, head < 1 ? head - .1 * u * u - .09 * r() : 1), i0 = Math.max(0, Math.round(a * (n - 1))), i1 = Math.min(n - 1, Math.round(b * (n - 1))), ph = r() * 9;
     if (i1 - i0 < 2) return;
-    const L: P2[] = [], R: P2[] = [], live = head < 1 && b >= head - .001;
+    const L: P2[] = [], R: P2[] = [], live = head < 1 && t1 >= head - .2;
     for (let i = i0; i <= i1; i++) {
-      const t = i / (n - 1), q = (i - i0) / (i1 - i0), h = widthAt(w, t), body = Math.min(1, q * 6 + (a > 0 ? 0 : .7)) * (live ? Math.min(1, (1 - q) * 5 + .25) : (1 - q) ** .55);
+      const t = i / (n - 1), q = (i - i0) / (i1 - i0), h = widthAt(w, t), body = Math.min(1, q * 6 + (a > 0 ? 0 : .7)) * (live ? Math.min(1, (1 - q) * 3.4) ** .7 : (1 - q) ** .55);
       const half = h * fat * body * (1 + .2 * Math.sin(t * 29 + ph)), o = u * h * (1 + .05 * Math.sin(t * 17 + ph)), [x, y] = mid[i]!, [nx, ny] = nor[i]!;
       L.push([x + nx * (o + half), y + ny * (o + half)]); R.push([x + nx * (o - half), y + ny * (o - half)]);
     }
@@ -71,54 +71,82 @@ export function boxOf(cells: P2[]): [x0: number, y0: number, x1: number, y1: num
 /** Length in milliseconds. A big cast has more to say. */
 export const lasts = (b: Blast): number => b.big ? 700 : 620;
 
+const SMOKE: Ink3 = ['rgba(43,37,58,.2)', 'rgba(74,66,92,.16)', 'rgba(150,140,160,.16)'];
+/** Smoke: a few thin strokes that curl up and come apart, no two alike. */
+function wisps(g: CanvasRenderingContext2D, x: number, w: number, y: number, k: number, seed: number): void {
+  const r = rng(seed); for (let i = 0; i < 3; i++) { const X = x + w * (.1 + .38 * i + .12 * r()), H = 1 + 1.1 * r(), s = r() < .5 ? 1 : -1, d = .12 * i, up = -.5 * k; stroke(g, [[X, y + up], [X - .3 * s, y - H * .3 + up], [X + .32 * s, y - H * .58 + up], [X - .1 * s, y - H * .84 + up], [X + .5 * s, y - H + up]], [.05, .34, .5, .26, .02], SMOKE, out(part(k, d, d + .45)), part(k, .5, 1), seed + i, .5, 5, true); }
+}
 /** Fire: one gesture that runs low along the row, turns up at the end and comes back over itself as a wave does. A few tongues tear loose from it. */
 function fire(g: CanvasRenderingContext2D, b: Blast, t: number): void {
   const [x0, y0, x1, y1] = boxOf(b.cells), w = x1 - x0, h = y1 - y0, end = dry(t), z = b.big ? 1.9 : 1, foot = y1 - .04;
   breath(g, x0 + w / 2, y0 + h / 2, w * .66, h * .8 + .5, '255,190,96', .6 * Math.sin(Math.PI * clamp(t * 1.05)));
   const turn = (k: number, c: Ink3, fat: number, d: number, sd: number) => {
     const way: P2[] = b.big ? [[x0 - .6, y1 - .3], [x0 + w * .4, y1 - .1 - k * .2], [x1 - .4, y1 - .6], [x1 + .3 - k * .3, y0 + h * .4], [x1 - 1.3, y0 - .5 + k * .5], [x0 + w * .4, y0 - .2 + k * .5], [x0 + w * .3, y0 + h * .5], [x0 + w * .55, y0 + h * .62]]
-      : [[x0 - .9, foot - .05], [x0 + w * .22, foot - .42 - k * .1], [x0 + w * .55, foot - .3 - k * .12], [x1 - .5, foot - .5 - k * .1], [x1 + .55 - k * .3, foot - 1.25], [x1 - .2, foot - 2 + k * .25], [x1 - 1.5, foot - 2.05 + k * .3], [x1 - 2.7, foot - 1.5 + k * .1]];
-    stroke(g, way, (b.big ? [.3, 1.1, 1.3, 1.25, 1, .7, .4, .04] : [.14, .78, .92, 1.05, .84, .6, .34, .03]).map(v => v * fat), c, soft(part(t, d, .56 + d)), end, sd, .66, 17);
+      : [[x0 - .9, foot - .05], [x0 + w * .22, foot - .42 - k * .1], [x0 + w * .55, foot - .3 - k * .12], [x1 - .5, foot - .42 - k * .1], [x1 + .3, foot - 1], [x1 + .2 - k * .1, foot - 1.9], [x1 + .75 - k * .2, foot - 2.7]];
+    stroke(g, way, (b.big ? [.3, 1.1, 1.3, 1.25, 1, .7, .4, .04] : [.1, .5, .62, .76, .74, .46, .02]).map(v => v * fat), c, soft(part(t, d, .56 + d)), end, sd, .66, 17);
   };
   turn(0, TONE.fireA, 1.25, 0, 5);
-  const n = b.big ? Math.round(w * .6) : 4;
+  const n = b.big ? Math.round(w * .6) : Math.max(3, Math.round(w * .8));
   for (let layer = 0; layer < (b.big ? 3 : 2); layer++) for (let i = 0; i < n - layer; i++) {
     const r = rng(5 + i * 7 + layer * 101), x = x0 + (i + .4 + layer * .5 + (r() - .5) * .7) / n * w, born = .06 + (x - x0) / w * .3 + layer * .03, k = part(t, born, born + .28); if (k <= 0) continue;
-    const H = [2.05, 1.5, .92][layer]! * (.5 + .8 * r()) * z * (b.big ? .8 : 1), sway = .12 * Math.sin(t * 9 + i), lean = -.62 * H, sw = i % 2 ? 1 : -1, c = [TONE.fireA, TONE.fireB, TONE.fireC][layer]!, W = z * (1 - layer * .2) * (.7 + .5 * r());
+    const H = [2.05, 1.5, .92][layer]! * (.5 + .8 * r()) * z * (b.big ? .8 : 1.15), sway = .12 * Math.sin(t * 9 + i), lean = -.62 * H, sw = i % 2 ? 1 : -1, c = [TONE.fireA, TONE.fireB, TONE.fireC][layer]!, W = z * (1 - layer * .2) * (.7 + .5 * r());
     stroke(g, [[x + .45, foot - .15], [x + .2 + .1 * sw * z, foot - H * .3], [x - .06 * sw * z + lean * .2, foot - H * .58], [x + .1 * sw * z + lean * .58 + sway, foot - H * .8], [x + lean + sway, foot - H]], [.3, .86, .6, .24, .02].map(v => v * W), c, out(k), part(t, .58 + born * .5, 1.02), 5 + i + layer * 40, .74, 9);
   }
   turn(.5, TONE.fireB, .72, .05, 6); turn(.8, TONE.fireC, .3, .09, 7);
   flick(g, [x0 + w * .6, y1 - 1.2 * z], -2.2, 1.6, 14, 2, TONE.fireB, part(t, .3, .95), 8, -.3);
   flick(g, [x1 - 1.5, y1 - 1.9 * z], 2.9, 1.4, 10, 1.5, TONE.fireC, part(t, .46, .95), 77, .2);
-  for (let i = 0; i < 4; i++) breath(g, x0 + w * (i + .2) / 4 - .5 * t, y0 - .5 - .9 * part(t, .5, 1) - (i % 2) * .3, .9, .5, '43,37,58', .24 * Math.sin(Math.PI * part(t, .5, 1)));
+  wisps(g, x0 + w * .1, w * .8, y0 - .1 - (b.big ? .4 : .9), part(t, .46, 1), 90);
 }
-/** A wash that has run out on wet paper: flat and pale, with the pigment gathered at its edge. */
-function pool(g: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, rgb: string, a: number, seed: number): void {
-  if (a <= 0 || rx <= 0) return;
-  const r = rng(seed), q: P2[] = Array.from({ length: 13 }, (_, i) => { const v = i / 13 * 6.283, d = .8 + .34 * r(); return [x + Math.cos(v) * rx * d, y + Math.sin(v) * ry * d]; });
-  const way = () => { g.beginPath(); q.forEach((p, i) => { const e = q[(i + 1) % 13]!, m: P2 = [(p[0] + e[0]) / 2, (p[1] + e[1]) / 2]; if (i) g.quadraticCurveTo(p[0], p[1], m[0], m[1]); else g.moveTo(m[0], m[1]); }); const e = q[1]!; g.quadraticCurveTo(q[0]![0], q[0]![1], (q[0]![0] + e[0]) / 2, (q[0]![1] + e[1]) / 2); g.closePath(); };
-  way(); g.fillStyle = `rgba(${rgb},${a * .5})`; g.fill(); g.strokeStyle = `rgba(${rgb},${a * .7})`; g.lineWidth = .06; g.stroke();
+const INK = { deep: '30,66,110', blue: '52,112,148', teal: '86,160,172', pale: '150,204,208' };
+const closed = (g: CanvasRenderingContext2D, q: P2[]): void => { const n = q.length; q.forEach((p, i) => { const e = q[(i + 1) % n]!, m: P2 = [(p[0] + e[0]) / 2, (p[1] + e[1]) / 2]; if (i) g.quadraticCurveTo(p[0], p[1], m[0], m[1]); else g.moveTo(m[0], m[1]); }); const e = q[1]!; g.quadraticCurveTo(q[0]![0], q[0]![1], (q[0]![0] + e[0]) / 2, (q[0]![1] + e[1]) / 2); g.closePath(); };
+/** Slivers the wet brush jumped over: they stay bare paper. */
+const bare = (g: CanvasRenderingContext2D, n: number, r: () => number, at: (u: number, v: number) => P2, l: number): void => { for (let i = 0; i < n; i++) { const [x, y] = at(r() * 2 - 1, r()), z = .03 + .05 * r(), L = l * (.4 + .9 * r()), b = (r() - .5) * .16; g.moveTo(x, y); g.quadraticCurveTo(x + z + b, y + L * .5, x + b * .4, y + L); g.quadraticCurveTo(x - z + b, y + L * .45, x, y); g.closePath(); } };
+/** Ink let loose on wet paper: three thin washes, each with its own ragged edge, and pigment gathered here and there along the rim. */
+function bloom(g: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, tones: string[], a: number, seed: number, holes = 0): void {
+  if (a <= 0 || rx <= .02) return;
+  tones.forEach((c, l) => {
+    const r = rng(seed + l * 17), n = 22, z = 1 - l * .2, q: P2[] = Array.from({ length: n }, (_, i) => { const v = i / n * 6.283, d = z * (.78 + .16 * Math.sin(v * 3 + seed) + .3 * r() * (r() < .3 ? 1.5 : .6)); return [x + Math.cos(v) * rx * d + (l * .08 * rx), y + Math.sin(v) * ry * d]; });
+    g.beginPath(); closed(g, q); bare(g, holes, r, (u, v) => [x + u * rx * .6 * z, y + (v - .5) * ry * z], ry * .5); g.fillStyle = `rgba(${c},${a * (.5 - l * .07)})`; g.fill('evenodd');
+    if (!l) for (let i = 0; i < n; i += 2 + Math.floor(r() * 3)) { const A = q[i]!, B = q[(i + 1) % n]!, C = q[(i + 2) % n]!; g.beginPath(); g.moveTo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2); g.quadraticCurveTo(B[0], B[1], (B[0] + C[0]) / 2, (B[1] + C[1]) / 2); g.lineWidth = .04 + .06 * r(); g.strokeStyle = `rgba(${tones[0]},${a * .55})`; g.stroke(); }
+  });
 }
-/** Water: one heavy fall thrown in from the side. It strikes the floor and the whole weight of it breaks away to the right; a thin wash creeps left.
- *  Big water does not fall, it arrives: a wall that leans over the board and collapses. */
-function water(g: CanvasRenderingContext2D, b: Blast, t: number): void {
-  const [x0, , x1, y1] = boxOf(b.cells), tall = b.cells.filter(c => b.cells.some(q => q[0] === c[0] && q[1] !== c[1])), cols = [...new Set((tall.length ? tall : b.cells).map(c => c[0]))].sort((p, q) => p - q), c = cols[Math.floor((cols.length - 1) / 2)]! + .5, top = Math.min(...b.cells.map(q => q[1])), h = y1 - top, w = x1 - x0, end = dry(t);
-  const spread = out(part(t, .36, .8)), gone = 1 - part(t, .74, 1);
-  for (let i = 0; i < 4; i++) pool(g, c + [-.3, .24, .5, -.1][i]! * w * spread, y1 - .16 - .06 * i, w * [.34, .42, .26, .5][i]! * spread, .34 + .1 * (i % 2), ['63,139,158', '122,198,205', '47,111,140', '190,230,228'][i]!, .8 * gone, 30 + i);
-  if (b.big) {
-    const k = soft(part(t, 0, .6)), H = h + .7, fall = part(t, .42, .8);
-    breath(g, x0 + w / 2, y1 - h / 2, w * .7, h * .7, '190,232,234', .4 * k * gone);
-    const wall = (d: number, tone: Ink3, fat: number, sd: number, wash: boolean) => stroke(g, [[x0 - 1, y1 - H * 1.1], [x0 + w * .03, y1 - H * .7 - d * .1], [x0 + w * .2 + d * .1, y1 - H * .34], [x0 + w * .5, y1 - 1 - d * .12], [x0 + w * .82 - d * .15, y1 - H * .34 - fall * .3], [x1 + .25 - d * .2, y1 - H * (.74 + fall * .1)], [x1 + .9, y1 - H * 1.2]], [.3, 1.5, 2.1, 2, 2.2, 1.4, .05].map(v => v * fat), tone, k, end, sd, .6, 26, wash);
-    wall(0, TONE.deep, 1.15, 40, true); wall(.5, TONE.water, .78, 41, true); wall(1, ['#7ac6cd', '#cfeeea', '#ffffff'], .3, 42, true);
-    flick(g, [x1, y1 - H * .7], -1.5, 2, 26, 2.3, TONE.water, part(t, .44, 1), 43, 1.3); flick(g, [x0 + w * .45, y1 - 1.1], -1.3, 1.6, 16, 2, TONE.water, part(t, .3, .9), 44, 1);
-  } else {
-    const k = soft(part(t, 0, .58)), X = c, way = (d: number): P2[] => [[X - 1.9, top - 1.1], [X - .75, top - .2 + d * .1], [X + .12 - d * .06, top + h * .32], [X - .04 + d * .1, top + h * .64], [X + .28, y1 - .5], [X + w * .3, y1 - .3], [x1 + .5, y1 - .75], [x1 + 1, y1 - 1.5]];
-    breath(g, X, top + h / 2, 1.2, h * .6, '190,232,234', .4 * k * gone);
-    stroke(g, way(0), [.16, .8, 1.15, 1.05, 1.3, .95, .5, .03], TONE.deep, k, end, 40, .6, 20, true); stroke(g, way(1), [.05, .4, .66, .6, .8, .55, .26, .02], TONE.water, k, end, 41, .5, 14, true);
-    stroke(g, [[X + .1, y1 - .6], [X - w * .2, y1 - .22], [x0 - .2, y1 - .16]], [.5, .5, .03], TONE.water, out(part(t, .42, .76)), end, 45, .4, 9, true);
-    flick(g, [X + .6, y1 - .5], -.75, 1.3, 20, 2.1, TONE.water, part(t, .38, .98), 43, 1.1); flick(g, [x1, y1 - .8], -.9, .9, 10, 1.2, ['#7ac6cd', '#cfeeea', '#ffffff'], part(t, .5, 1), 44, .7);
+/** A curtain of wet ink running down the paper: its sides wander, its lower edge comes in runs and drips of different length, and where it thins the paper shows. top dries first. */
+function run(g: CanvasRenderingContext2D, x: number, w: number, y0: number, y1: number, tones: string[], a: number, seed: number, holes: number): void {
+  if (a <= 0 || y1 - y0 < .05) return;
+  const H = y1 - y0;
+  tones.forEach((c, l) => {
+    const r = rng(seed + l * 31), n = 9, W = w / 2 * (1 - l * .17), dx = (r() - .5) * w * .12, side = (s: number, t: number) => x + dx + s * W * (.72 + .2 * Math.sin(t * 5 + seed + l * 2 + s) + .16 * r() + .16 * t), q: P2[] = [];
+    for (let i = 0; i <= n; i++) q.push([side(-1, i / n), y0 + H * .84 * i / n]);
+    const m = Math.max(3, Math.round(w * 1.1)), lead = -.5 + r(); for (let i = 0; i < m; i++) { const u = -1 + 2 * (i + .2 + .6 * r()) / m, d = r() ** 3, z = W / m * (.3 + .5 * r()), low = y0 + H * .84 + Math.min(.7, H * .3) * Math.max(0, 1 - Math.abs(u - lead) * 1.1), X = x + dx + u * W; q.push([X - z, low - .12 * r()]); q.push([X - z * .3, low + .1 + .5 * d]); q.push([X, low + .16 + 1.1 * d]); q.push([X + z * .3, low + .1 + .5 * d]); q.push([X + z * 1.1, low - .2 * r()]); }
+    for (let i = n; i >= 0; i--) q.push([side(1, i / n), y0 + H * .84 * i / n + (i ? 0 : .5 * r())]);
+    for (let i = 3; i > 0; i--) q.push([x + dx + W * (i / 2 - 1) * .7, y0 - (i % 2 ? .1 : .9) * r() * Math.min(1, H)]);
+    g.beginPath(); closed(g, q); bare(g, holes, r, (u, v) => [x + dx + u * W * .7, y0 + H * v * .7], Math.min(1.5, H * .3)); g.fillStyle = `rgba(${c},${a * (.46 - l * .05)})`; g.fill('evenodd');
+  });
+}
+/** Splash: gouts thrown up and outward, each a wet blob on a thinning neck, then loose beads. */
+function splash(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, n: number, k: number, seed: number): void {
+  if (k <= 0 || k >= 1) return;
+  const r = rng(seed), tones = [INK.blue, INK.teal, INK.deep];
+  for (let i = 0; i < n; i++) {
+    const u = (i + .5) / n * 2 - 1 + (r() - .5) * .3, H = h * (1 - .55 * u * u) * (.55 + .6 * r()), e = out(k), X = x + u * w * .45, tx = x + u * w * (.5 + .5 * e), ty = y - H * 4 * k * (1 - k) * .98 + .1, z = (.12 + .15 * r()) * (1 - k * .55), c = tones[i % 3]!, b = (.72 - .1 * (i % 3)) * (1 - k ** 3);
+    g.fillStyle = `rgba(${c},${b})`; const root = z * (1.9 + 1.4 * r()) * (1 - .5 * k), bx = X + (tx - X) * .25, by = y + (ty - y) * .7;
+    g.beginPath(); g.moveTo(X - root, y + .06); g.quadraticCurveTo(bx - z * .5, by, tx, ty); g.quadraticCurveTo(bx + z * .9, by + .1, X + root, y + .06); g.closePath(); g.fill();
+    for (let j = 0; j < 3; j++) { const d = z * (.5 - .13 * j) * (.6 + .6 * r()), f = .18 + .3 * j, vx = tx + (tx - bx) * f, vy = ty + (ty - by) * f * (1 - k) + k * k * .5, tilt = Math.atan2(ty - by, tx - bx); g.beginPath(); g.ellipse(vx, vy, d * 1.5, d * .85, tilt, 0, 6.3); g.fill(); }
   }
-  breath(g, c + w * .2, y1 - .3, w * .5, .6, '240,255,250', .75 * Math.sin(Math.PI * part(t, .4, 1)));
+}
+/** Water: a bowl of wet ink emptied over the paper. It runs down in drips, meets the floor, throws itself up, and what is left spreads, pales and dries from the middle outward. */
+function water(g: CanvasRenderingContext2D, b: Blast, t: number): void {
+  const [x0, , x1, y1] = boxOf(b.cells), tall = b.cells.filter(c => b.cells.some(q => q[0] === c[0] && q[1] !== c[1])), cols = [...new Set((tall.length ? tall : b.cells).map(c => c[0]))].sort((p, q) => p - q), c = (cols[0]! + cols[cols.length - 1]!) / 2 + .5, top = Math.min(...b.cells.map(q => q[1])), h = y1 - top, w = x1 - x0, W = b.big ? w * 1.02 : 1.7;
+  const fall = part(t, 0, .4) ** 1.5, gone = 1 - soft(part(t, .68, 1)), leave = soft(part(t, .38, .74)), wide = out(part(t, .34, .78)), y = y1 - .2;
+  bloom(g, c, y, w * .66 * wide + .1, (b.big ? .95 : .62) * (.4 + .6 * wide), [INK.teal, INK.blue, INK.pale], .95 * gone * (wide > 0 ? 1 : 0), 31, 7);
+  bloom(g, c - w * .26, y + .05, w * .3 * wide, .34 * wide, [INK.deep, INK.blue], .6 * gone, 35, 3); bloom(g, c + w * .3, y - .08, w * .24 * wide, .28 * wide, [INK.blue, INK.teal], .6 * gone, 38, 3);
+  if (leave < 1) {
+    const head = top - .9 + (h + .8) * fall, tail = top - .9 + (h + .7) * leave, a = 1 - part(t, .56, .76);
+    if (b.big) { run(g, c - w * .24, w * .56, tail - .2, head - .5, [INK.blue, INK.teal, INK.deep], a, 61, 9); run(g, c + w * .27, w * .5, tail + .1, head - 1.1 + fall, [INK.teal, INK.blue, INK.pale], a, 65, 8); }
+    run(g, c, W * (b.big ? .6 : 1), tail, head, [INK.blue, INK.teal, INK.deep], a, 41, b.big ? 9 : 6);
+  }
+  splash(g, c, y1 - .15, b.big ? w * .8 : w * .55, b.big ? h * .8 : 1.9, b.big ? 11 : 8, part(t, .36, .74), 71);
+  if (b.big) splash(g, c + w * .1, y1 - .3, w * .6, h * .5, 6, part(t, .44, .82), 77);
 }
 /** Mountain: wet strokes lie flat along the ground, then heave. What you wrote becomes the ridge line, its dry edge the rock face; it stands, and goes back into mist. */
 function mountain(g: CanvasRenderingContext2D, b: Blast, t: number): void {
@@ -151,20 +179,19 @@ function light(g: CanvasRenderingContext2D, b: Blast, t: number): void {
   pts.forEach(([x, yy], i) => { const at = .06 + .42 * (x - xa) / span; flick(g, [x, yy], i * 2.4, 6.2, 9, 1.15, TONE.gold, part(t, at + .06, at + .6), 50 + i, .1); });
   const tip = way[5]!; flick(g, tip, -1.1, 1.1, 18, 2, TONE.gold, part(t, .46, 1), 90, .3);
 }
-/** Rain: ink gathers above, then slanting sheets come down in three waves, near and far, and the ground answers. */
+/** Rain: ink gathers above and bleeds downward, then long thin strokes come in gusts, each gust with its own slant, and every stroke ends where it falls, in a ring. */
 function rain(g: CanvasRenderingContext2D, b: Blast, t: number): void {
-  const [x0, y0, x1, y1] = boxOf(b.cells), w = x1 - x0, h = y1 - y0, r = rng(61), sl = -.34, end = part(t, .7, 1);
-  breath(g, x0 + w / 2, y0 + h / 2, w * .75, h * .8, '58,84,120', .3 * Math.sin(Math.PI * clamp(t * 1.02)));
-  stroke(g, [[x1 + 1.2, y0 - .55], [x0 + w * .7, y0 - 1.15], [x0 + w * .3, y0 - .55], [x0 - .6, y0 - .8]], [.2, 1.1, 1.3, .1], ['#33486e', '#5b769c', '#8fa9c2'], out(part(t, .04, .36)), end, 63, .5, 20, true);
-  stroke(g, [[x0 - 1, y0 - .5], [x0 + w * .3, y0 - 1], [x0 + w * .65, y0 - .6], [x1 + 1.1, y0 - 1.05]], [.3, 1, 1.15, .1], TONE.ink, out(part(t, 0, .3)), end, 60, .6, 20, true);
-  const n = Math.round(60 + w * 13);
+  const [x0, y0, x1, y1] = boxOf(b.cells), w = x1 - x0, h = y1 - y0, r = rng(61), a = soft(part(t, 0, .2)) * (1 - soft(part(t, .62, .96)));
+  breath(g, x0 + w / 2, y0 + h / 2, w * .75, h * .8, '58,84,120', .26 * Math.sin(Math.PI * clamp(t * 1.02)));
+  const sag = out(part(t, .02, .6)); [[.1, .46, 1.5], [.5, .6, 2.2], [.88, .44, 1.2]].forEach(([u, q, d], i) => { run(g, x0 + w * u!, w * q!, y0 - 1.3 - .2 * (i % 2), y0 - .7 + d! * .55 * sag, ['37,48,78', INK.deep, '91,118,156'], a * .9, 81 + i, 3); });
+  bloom(g, x0 + w * .3, y0 - .95, w * .42, .55, ['22,30,54', '37,48,78', INK.deep], a * .9, 91, 3); bloom(g, x0 + w * .78, y0 - .8, w * .34, .45, ['37,48,78', INK.deep, '91,118,156'], a * .9, 95, 3);
+  const n = Math.round(20 + w * 5), goal: P2[] = b.cells.map(([x, y]) => [x + .5, y + .62]);
   for (let i = 0; i < n; i++) {
-    const far = i % 3, wave = Math.floor(r() * 3), born = .12 + wave * .15 + r() * .09, k = part(t, born, born + .3), X = x0 - .2 + r() * (w + 1.3), L = [2.3, 1.6, 1][far]! * (.7 + .6 * r()), fat = [.13, .085, .05][far]! * (.8 + .5 * r()); r(); if (k <= 0 || k >= 1) continue;
-    const y = y0 - .9 + (h + 1 + L) * k, a = Math.min(y1, y), z = Math.max(y0 - .9, y - L); if (a <= z) continue; const at = (q: number): P2 => [X + sl * (q - y0), q], [ax, ay] = at(a), [zx, zy] = at(z), m = at(z + (a - z) * .7);
-    g.fillStyle = ['#2f6f92', '#5aa3ba', '#a9d3d9'][far]!; g.beginPath(); g.moveTo(zx, zy); g.quadraticCurveTo(m[0] - fat, m[1], ax - fat * .5, ay); g.lineTo(ax + fat * .5, ay); g.quadraticCurveTo(m[0] + fat, m[1], zx, zy); g.fill();
+    const gust = i % 3, sl = [-.3, -.46, -.2][gust]!, d = [.14, .28, .44][gust]! + r() * .1, near = r(), end = i < goal.length ? goal[i]! : [x0 + r() * (w + .4), y0 + .4 + r() * (h - .5)] as P2, k = part(t, d, d + .32), L = 2.8 + 2.4 * near, fat = .025 + .05 * near, tone = near > .6 ? INK.deep : near > .3 ? INK.blue : INK.teal;
+    if (k > 0 && k < 1) { const fly = end[1] - y0 + 1.2 + L, ya = y0 - 1.2 + fly * k, lo = Math.min(end[1], ya), up = Math.max(y0 - 1, ya - L); if (lo > up) { const X = (q: number) => end[0] + sl * (q - end[1]), m = lo - (lo - up) * .25, bow = .05 * (r() - .5); g.fillStyle = `rgba(${tone},.85)`; g.beginPath(); g.moveTo(X(up), up); g.quadraticCurveTo(X(m) - fat + bow, m, X(lo), lo); g.quadraticCurveTo(X(m) + fat + bow, m, X(up), up); g.fill(); } else r(); }
+    const q = part(t, d + .24, d + .56); if (q <= 0 || q >= 1) continue;
+    const z = (.25 + .4 * near) * out(q); g.strokeStyle = `rgba(${tone},${(1 - q) * .85})`; g.lineWidth = .09 * (1 - q) + .015; g.beginPath(); g.ellipse(end[0], end[1], z, z * .36, 0, .3 + near, 5.6 + near); g.stroke(); if (near > .45) { g.beginPath(); g.ellipse(end[0], end[1], z * .5, z * .18, 0, 2, 7); g.stroke(); flick(g, end, -1.57, 1.8, 3, .6, TONE.deep, q, 300 + i, .5); }
   }
-  // where it lands: a ring that widens and a little crown
-  b.cells.forEach(([x, y], i) => [0, 1].forEach(j => { const d = .3 + .17 * j + .1 * ((x * 7 + y * 3 + j) % 5) / 5, k = part(t, d, d + .34); if (k <= 0 || k >= 1) return; const X = x + .3 + .4 * j, Y = y + .84 - .2 * j; g.strokeStyle = `rgba(47,111,146,${(1 - k) * .9})`; g.lineWidth = .09 * (1 - k) + .02; g.beginPath(); g.ellipse(X, Y, .12 + .5 * out(k), .05 + .17 * out(k), 0, 0, 6.3); g.stroke(); flick(g, [X, Y], -1.57, 1.9, 6, .75, TONE.water, k, 200 + i * 9 + j, .7); }));
 }
 /** Everything else: one dab of ink on each cell in the direction the character moves. */
 function dab(g: CanvasRenderingContext2D, b: Blast, t: number): void {
