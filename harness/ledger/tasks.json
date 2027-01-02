@@ -271,6 +271,19 @@
   "step": 3
  },
  {
+  "id": "T-55",
+  "feature": "F-38",
+  "lane": "modes",
+  "title": "Chapter plan format: goal, characters, words, scene, mode, boss, guests, on one page",
+  "needs": [
+   "T-14",
+   "T-15",
+   "T-19"
+  ],
+  "status": "todo",
+  "step": 3
+ },
+ {
   "id": "T-15",
   "feature": "F-26",
   "lane": "modes",
@@ -471,6 +484,17 @@
   "title": "New recurring characters: only those the story needs, with designs by the art lane",
   "needs": [
    "T-19"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-56",
+  "feature": "F-38",
+  "lane": "modes",
+  "title": "First new chapter planned in that format and played on paper by the panel",
+  "needs": [
+   "T-55"
   ],
   "status": "todo",
   "step": 5

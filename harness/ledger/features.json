@@ -358,5 +358,15 @@
    "O-27"
   ],
   "status": "design"
+ },
+ {
+  "id": "F-38",
+  "name": "Game master: one chapter plan that joins syllabus, story, play and art, and keeps it simple",
+  "lane": "modes",
+  "requests": [
+   "O-26",
+   "O-27"
+  ],
+  "status": "design"
  }
 ]
