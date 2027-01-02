@@ -114,3 +114,6 @@ living or recent people are quoted only from the record, never drawn, voiced or 
 **D-035 HSK 1 to 5 means both lists.** The exam changed on 13 December 2026. We cover the new syllabus and HSK 2.0 together: 1,759 characters and 3,999 words. The new list leads the order.
 
 **D-036 One picture per part.** Frequent parts are painted once and reused in every character that contains them. Full paintings stay for pictographs and a few favourites.
+
+**D-037 Adventure stages are tried as a prototype first.** One lane designs the form and builds one stage beside the beta. Mo takes up characters met in the world and uses what they mean; the boards become places inside a stage. Our own names, look and moves:
+we learn from how gentle action games feel, and take nothing from any of them. The owner decides after playing it how much of the game becomes adventure.

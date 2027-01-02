@@ -370,6 +370,59 @@
   "step": 4
  },
  {
+  "id": "T-57",
+  "feature": "F-39",
+  "lane": "adventure",
+  "title": "Study of gentle action games; form chosen (side view, top view or 3D) with reasons",
+  "needs": [],
+  "status": "doing",
+  "step": 4
+ },
+ {
+  "id": "T-58",
+  "feature": "F-39",
+  "lane": "adventure",
+  "title": "Design: writing is casting in a living world, stage structure, growth, failure, accessibility",
+  "needs": [
+   "T-57"
+  ],
+  "status": "doing",
+  "step": 4
+ },
+ {
+  "id": "T-59",
+  "feature": "F-39",
+  "lane": "adventure",
+  "title": "Playable prototype of one stage in the Valley of First Light, with the match board as a mini-game",
+  "needs": [
+   "T-58"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
+  "id": "T-60",
+  "feature": "F-39",
+  "lane": "adventure",
+  "title": "Panel plays the prototype; owner decides how far it goes",
+  "needs": [
+   "T-59"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
+  "id": "T-61",
+  "feature": "F-39",
+  "lane": "adventure",
+  "title": "Art, sound and animation list for one finished stage, then six worlds",
+  "needs": [
+   "T-60"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
   "id": "T-18",
   "feature": "F-29",
   "lane": "saga",

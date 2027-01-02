@@ -28,6 +28,7 @@ plus one memory line. Only pictographs and the most loved characters get a paint
 | radicals | `src/cards/radicals/`, `tools/radicals/` | Pictures of the parts, roughs first (D-033) |
 | lexicon | `src/library/words/`, `tools/library/words/`, `docs/SYLLABUS.md` | Words, complete themed sets, syllabus |
 | modes | `docs/design/MODES.md` and prototypes in `src/modes/` | New ways to play |
+| adventure | `docs/design/ADVENTURE.md`, `src/adventure/` | Third-person action stages, with the puzzles as mini-games inside (F-39) |
 | saga | `docs/SAGA.md`, `docs/sayings/` | Story beyond world 6, sourced sayings, culture shelf |
 The types in `src/contract/types.ts` stay with the coordinator. The library has its own types in `src/library/types.ts`, owned by hanzi; lexicon proposes changes there.
 

@@ -368,5 +368,14 @@
    "O-27"
   ],
   "status": "design"
+ },
+ {
+  "id": "F-39",
+  "name": "Adventure stages: a third-person action RPG form, with the puzzles as mini-games inside",
+  "lane": "adventure",
+  "requests": [
+   "O-29"
+  ],
+  "status": "design"
  }
 ]

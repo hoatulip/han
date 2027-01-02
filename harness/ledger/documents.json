@@ -108,5 +108,10 @@
   "path": "docs/SAGA.md",
   "lane": "saga",
   "what": "Story beyond world 6"
+ },
+ {
+  "path": "docs/design/ADVENTURE.md",
+  "lane": "adventure",
+  "what": "Adventure stages"
  }
 ]
