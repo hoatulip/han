@@ -105,7 +105,8 @@
   "title": "Puzzle pieces look like a different, candy-coloured game",
   "foundBy": "art panel round 1",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "lane/surface: painted stones and paper cuts, outlines from the meaning"
  },
  {
   "id": "B-012",
@@ -187,8 +188,8 @@
  {
   "id": "B-020",
   "severity": "major",
-  "lane": "shell",
-  "title": "Leaving a level halfway loses the answers already given",
+  "lane": "puzzle",
+  "title": "Leaving a level halfway loses the answers already given. Lessons fixed by lane/shell; boards still keep none",
   "foundBy": "learn lane",
   "cycle": 0,
   "status": "fixing"
@@ -210,7 +211,8 @@
   "title": "The hint bubble covers the last row of the board at 375x629",
   "foundBy": "coordinator, screenshots",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "lane/surface: the hint lies over the goals or beside the board, never on tiles"
  },
  {
   "id": "B-023",
@@ -219,7 +221,8 @@
   "title": "On desktop the painted map ends in plain beige at both sides",
   "foundBy": "coordinator, screenshots",
   "cycle": 0,
-  "status": "open"
+  "status": "fixed",
+  "fix": "lane/shell: the land fills wide windows"
  },
  {
   "id": "B-024",
@@ -237,6 +240,16 @@
   "lane": "shell",
   "title": "The browser back button may close a level without keeping the answers",
   "foundBy": "learn lane, from reading the code",
+  "cycle": 0,
+  "status": "fixed",
+  "fix": "lane/shell: first press asks, second leaves, answers kept once (check-back.mjs)"
+ },
+ {
+  "id": "B-026",
+  "severity": "minor",
+  "lane": "learn",
+  "title": "国 and 回: an inner stroke that touches the frame is accepted. Teach it with a gentle tip (\"leave a little air\"), do not refuse it. After the beta.",
+  "foundBy": "learn lane",
   "cycle": 0,
   "status": "open"
  }

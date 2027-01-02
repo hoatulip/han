@@ -35,6 +35,9 @@
 - Lesson order: a greedy scheduler left three listening questions in a row in some seeds (B-003). Now it tries several orders and then trades places until the rules hold.
 - w2-l3 ran to 382 s (B-002). Optional rounds (match, extra word, missing stroke) now drop out above 315 s.
 
+- The middle stroke of 日 drawn to the far side was refused as too long, because the outlines stop short of the side and the limit was 1.5 times their length. Box strokes written side to side were refused 13 to 15% of the time. Now 0.3% guided and 0.1% from memory. Strokes outside a box are judged as before, and so are parts standing free in a frame (玉 in 国, the small box in 回), which properly stop short of it.
+- Open point: the normal length limit is 1.5 times the model, so it already lets some of those free parts reach the frame (国 stroke 6 from side to side about 8 times in 10). A stricter limit for them would be a new rule.
+
 ## Rules not fully met
 - R-25: w2-l3, w3-l3 and w6-l3 still bring two or three new patterns each. At most two get a card. Only moving sentences between lessons can fix the rest.
 - R-19: one voice per syllable unless the audio lane adds another.
