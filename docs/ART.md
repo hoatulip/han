@@ -7,11 +7,12 @@ Everything in `src/art` is original and drawn in code. Importing anything from `
 - Light always comes from the top left. Shade is one clean shape at the lower right. No gloss, no bevels, no sticker outlines.
 - Faces only on people, animals and the mountain who is asleep. Never on tiles or objects.
 - Healed land is saturated. Blank land is the same picture as pale paper.
-- One texture on everything, figures and world alike: a dry-brush edge where light turns to shade. Flat colour elsewhere. No grain.
+- Backgrounds are painted stroke by stroke (`tools/art/paint/brushwork.mjs`): the drawing is a sketch, a wide brush lays it in, smaller ones return only where there is more to say. Edges are hard at the `focus` of a scene, soft on turning forms and lost in mist. Figures stay flat and crisp in front.
+- On figures, a shadow edge is a long clean fold that breaks into dry brush only here and there. No grain.
 - Whatever glows lights the picture. `lit()` gives a figure the cast and rim of its place. Shadows start under the soles, grass overlaps them.
 - Fire, water, light and ink are one thing: `stroke()` in `kit.mjs`. It lands heavy, lifts, splits into bristles and flicks off drops. `fire`, `falls` and `current` in `land.mjs` are built on it, and `src/art/power.ts` is the same stroke moving.
 - Each pose is its own drawing with its own head. Never one head on many bodies.
-- Silhouettes that belong to one person: Mo has one sleeve far too long, soaked in ink, hanging to a point like a wet brush, and one ink streak on the near cheekbone. Bai has the long hat wings and a scraper that is Mo's brush with a blade for bristles. Dot has ink-wet paws that leave dots.
+- Silhouettes that belong to one person: Mo has one water sleeve far too long, cut square and soaked in ink, and one ink streak on the near cheekbone. The sleeve is cloth, never a tail or a pointed tip. Bai has the long hat wings and a scraper that is Mo's brush with an old plasterer's knife for bristles; the strips he peels carry fading words. Dot has ink-wet paws and the dot stroke on the brow. Jing has one plum accent: a collar that stands up like a blade on one side, and a brush through the topknot. The Moon Weaver's own white hair is the warp on a small loom with a crescent beam.
 
 ## Pictures
 | Component | Use |
@@ -77,8 +78,11 @@ look broken. The device font has all of them.
 | `.hl-pop .hl-rise .hl-wiggle` | entrance and "not quite" motion; switched off by reduced motion |
 
 ## Pieces and surfaces
-- Eight pigments only (`pigments` in `tiles.ts`). Two brush tones, an uneven edge, no gradient, no rim, no mark beside the character.
+- Eight pigments only (`pigments` in `tiles.ts`). `node tools/art/pieces.mjs [characters]` paints each piece with the scenes' own brush (`paint/brushwork.mjs`) into `src/art/pieces`, pulls the mean back to its pigment and calms the strokes until the character reads at 4.5:1 everywhere. Run it after changing `looks`, `shapes` or `pigments`; a test tells you when you forgot. `tileSvg` is the flat stand-in.
+- Nothing is drawn beside the character, and there is no gloss.
 - Within a board every two pieces differ in hue, value and outline. `tests/unit/art/pieces.test.ts` checks the real boards at 48 px in normal, red-blind and green-blind sight. A new id needs a line in `looks`; a new board may need another pigment.
+- Play screens stand in the painted place. A sheet is only as large as its work, low in the picture, and the board lets the land through its bed. Never cover the scene with a desk or a full card.
+- Text on a picture needs the ink wash. `node tools/art/wash-check.mjs` measures it in every world, both languages and two sizes (after a build).
 - Paper, slips, wood, rock, ink wash and brush-cut outlines are drawn by `tools/art/surfaces.mjs` into `src/art/generated/surfaces.css`. Change the script, run it, never edit the result.
 - They are used with `border-image: var(--paint-paper) 24 fill / 26px`. A filled border image covers the background of its own element, so put lines and marks in `::before`.
 - A hint is a slip of yellow paper with a red margin line, never a speech bubble, and never lies on the board.

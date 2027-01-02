@@ -106,7 +106,7 @@ function Leave({ onStay, onLeave }: { onStay: () => void; onLeave: () => void })
 /** What to say after an answer: the right one, and one reason. */
 function Feedback({ step, o, place, onNext }: { step: Step; o: Outcome; place?: number; onNext: () => void }) {
   const btn = useRef<HTMLButtonElement>(null);
-  useEffect(() => { btn.current?.focus({ preventScroll: true }); }, []);
+  useEffect(() => { btn.current?.focus({ preventScroll: true }); document.querySelector('.lr-paper.is-done :is(.lr-options, .lr-slots)')?.scrollIntoView({ block: 'nearest' }); }, []);
   const it = itemOf(step), good = o.correct, skill = skillOf(step);
   // Back to the moment: who said this in the story. It is played once the answer itself has been heard.
   const then = !good && !o.skipped && place !== undefined ? momentOf(step, place) : undefined;

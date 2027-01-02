@@ -8,7 +8,12 @@ import { Card } from '@/cards';
 import { glyphOnPage } from './kit';
 import { Painted, urlOf } from './painted';
 import { tileUri } from './tiles';
+import pieces from './generated/pieces.json';
 import icons from './generated/icons.json';
+
+const painted = import.meta.glob<string>('./pieces/*.webp', { eager: true, query: '?url', import: 'default' });
+/** The painted piece, or its flat drawing where none has been painted. */
+const pieceUrl = (id: string) => painted[`./pieces/${(pieces as Record<string, { file: string }>)[id]?.file}.webp`] ?? tileUri(id);
 
 export { tileColor } from './tiles';
 export { PowerFx } from './PowerFx';
@@ -31,7 +36,7 @@ export function Evolution(p: { id: string; progress: number; size?: number }): J
 /** Small flat version of a glyph for puzzle tiles: readable at 40 px, distinct in silhouette and colour. */
 export function TileArt(p: { id: string; size?: number }): JSX.Element {
   const n = p.size ?? 44;
-  return <img class="tile-art" src={tileUri(p.id)} width={n} height={n} alt={p.id} draggable={false} decoding="sync" style={{ display: 'block', width: `${n}px`, height: `${n}px`, pointerEvents: 'none', userSelect: 'none' }} />;
+  return <img class="tile-art" src={pieceUrl(p.id)} width={n} height={n} alt={p.id} draggable={false} decoding="sync" style={{ display: 'block', width: `${n}px`, height: `${n}px`, pointerEvents: 'none', userSelect: 'none' }} />;
 }
 /** Worlds still waiting for their own painting borrow another one under a wash of their key colour. */
 const stand: Record<string, [string, string]> = { w2: ['home', '#e8823a'], w3: ['home', '#6a3a8a'], w4: ['w1', '#1f6a68'], w5: ['w1', '#7cc0e8'], w6: ['home', '#2c3a80'] };
