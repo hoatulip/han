@@ -72,3 +72,4 @@
 - **Old forms:** the 大 oracle stage is repaired, 24 of 24 pass.
 - **New rule for all later cards:** `docs/research/CARD-SCENERY-RULE.md`, scenery must not write a stroke. Linked from the card briefs as rule 6. Own miss: round 3 大 already had a bright sash and I passed it without a note.
 - **口 goes to the baby bird** (two fresh viewers said open mouth; the yawn said happy or shouting). My preference for the yawn is dropped. Strokes are exact; corrections sent. To do once it passes: 口 brief becomes a memory picture with the human mouth as its origin line, and the mouth in 吃 喝 吗 和 becomes the same beak. Watch 只 and 鸟: both are bird cards.
+- **Rough5, stroke check (notes, not passes):** 小, 口, 人, 日 and 大 (1) may go to fresh viewers after small moves. 大 (2), a hill giant, is out: chest and head are boxes wider than the strokes. 大 (3) is out: clouds cut the legs. Learned: fixing one crossbar can bring another (the pack and the fist on 人).
