@@ -385,8 +385,8 @@
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "Oracle bones show a baby with a big head, arms out and legs wrapped.",
-   "vi": "Chữ giáp cốt vẽ em bé đầu to, hai tay dang ra, chân được quấn lại. Âm Hán Việt \"tử\" có trong \"phụ tử\" (cha con)."
+   "en": "Old forms show a small child: a big head, and in some characters a baby with arms out.",
+   "vi": "Chữ cổ vẽ một đứa bé đầu to. Khi nằm trong một số chữ khác thì là em bé dang hai tay. Âm Hán Việt \"tử\" có trong \"phụ tử\" (cha con)."
   },
   "originConfidence": "attested",
   "story": {
@@ -963,7 +963,7 @@
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "Oracle bones show the head of a sheep or goat from the front, with curling horns. The one character covers both animals.",
+   "en": "Oracle bones show the head of a sheep or goat from the front, with curved horns. The one character covers both animals.",
    "vi": "Chữ giáp cốt vẽ đầu con cừu hoặc dê nhìn thẳng, có cặp sừng cong. Một chữ chỉ chung cả hai loài. Âm Hán Việt \"dương\" có trong \"sơn dương\"."
   },
   "originConfidence": "attested",
@@ -1405,8 +1405,8 @@
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "Oracle bones show a flagpole, often with streamers. What the middle part is, perhaps a drum or a frame, is debated.",
-   "vi": "Chữ giáp cốt vẽ cột cờ, thường có dải cờ bay. Phần ở giữa là cái trống hay cái khung thì còn tranh luận. Âm Hán Việt là \"trung\", như trong \"trung tâm\"."
+   "en": "Oracle bones show a flagpole, sometimes with streamers. What the middle part is, perhaps a drum or a frame, is debated.",
+   "vi": "Chữ giáp cốt vẽ cột cờ, có khi kèm dải cờ bay. Phần ở giữa là cái trống hay cái khung thì còn tranh luận. Âm Hán Việt là \"trung\", như trong \"trung tâm\"."
   },
   "originConfidence": "debated",
   "story": {
@@ -1458,8 +1458,8 @@
   "kind": "phono-semantic",
   "parts": [],
   "origin": {
-   "en": "Oracle bones show two hands and crossed lines, which gave the sound, at a building. The child 子 was added later. Short form of 學.",
-   "vi": "Chữ giáp cốt vẽ hai bàn tay và các nét chéo (chỉ âm) bên một ngôi nhà. Đứa trẻ 子 được thêm sau. Phồn thể là 學. Âm Hán Việt chính là \"học\"."
+   "en": "Oracle bones show crossed lines, which gave the sound, above a building, often with two hands. The child 子 was added later. Short form of 學.",
+   "vi": "Chữ giáp cốt vẽ các nét chéo (chỉ âm) trên một ngôi nhà, nhiều khi có thêm hai bàn tay. Đứa trẻ 子 được thêm sau. Phồn thể là 學. Âm Hán Việt chính là \"học\"."
   },
   "originConfidence": "attested",
   "story": {
@@ -1481,8 +1481,8 @@
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "Oracle bones show a person with a marked or painted chest. First it meant \"pattern\", then \"writing\".",
-   "vi": "Chữ giáp cốt vẽ một người có hoa văn trên ngực. Nghĩa đầu tiên là \"hoa văn\", sau thành \"chữ viết\". Âm Hán Việt \"văn\" có trong \"văn học\"."
+   "en": "Oracle bones show a person with a broad chest, sometimes with a mark on it. First it meant \"pattern\", then \"writing\".",
+   "vi": "Chữ giáp cốt vẽ một người ngực rộng, có khi kèm hoa văn trên ngực. Nghĩa đầu tiên là \"hoa văn\", sau thành \"chữ viết\". Âm Hán Việt \"văn\" có trong \"văn học\"."
   },
   "originConfidence": "attested",
   "story": {
@@ -1769,8 +1769,8 @@
    "shape"
   ],
   "origin": {
-   "en": "The full form 會 is about things meeting, and its middle part is disputed. 会 comes from fast handwriting, so 人 and 云 are only its shape.",
-   "vi": "Phồn thể là 會, nghĩa gốc là \"gặp, hợp lại\". 会 bắt nguồn từ lối viết nhanh, nên 人 và 云 chỉ là hình dạng ngày nay. Âm Hán Việt \"hội\" có trong \"hội họp\"."
+   "en": "The full form 會 was a stack of three parts, usually read as a box with a lid, but that is disputed. 会 comes from fast handwriting, so 人 and 云 are only its shape.",
+   "vi": "Phồn thể 會 gồm ba phần chồng lên nhau, thường được hiểu là cái hộp có nắp, nhưng còn tranh luận. 会 bắt nguồn từ lối viết nhanh, nên 人 và 云 chỉ là hình dạng nay. Âm Hán Việt \"hội\" có trong \"hội họp\"."
   },
   "originConfidence": "later-form",
   "story": {
