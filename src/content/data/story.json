@@ -45,29 +45,29 @@
     {
      "who": "dot",
      "text": {
-      "en": "Mo, wake up! Every page in the house went white last night!",
-      "vi": "Mặc ơi, dậy mau! Đêm qua giấy trong nhà trắng trơn hết rồi!"
+      "en": "The sun is back! But look, everything else is still white.",
+      "vi": "Mặt trời có lại rồi! Nhưng nhìn kìa, những thứ khác vẫn trắng toát."
      }
     },
     {
      "who": "mo",
      "text": {
-      "en": "The valley too. Look, the mountain has lost its colour.",
-      "vi": "Cả thung lũng nữa kìa. Ngọn núi phai hết cả màu rồi."
+      "en": "Even the mountain. Who washed it all away?",
+      "vi": "Cả ngọn núi cũng thế. Ai tẩy sạch hết vậy?"
      }
     },
     {
      "who": "bai",
      "text": {
-      "en": "So many crooked strokes. Let me make it all clean.",
-      "vi": "Bao nhiêu là nét xiêu vẹo. Để ta làm sạch hết cho."
+      "en": "I did. So many crooked strokes! A white page has no mistakes.",
+      "vi": "Là ta. Bao nhiêu nét xiêu vẹo! Giấy trắng thì chẳng có lỗi nào."
      }
     },
     {
      "who": "dot",
      "text": {
-      "en": "The Blank takes what nobody remembers. So let's remember. Loudly!",
-      "vi": "Màn Trắng lấy đi những gì không ai còn nhớ. Thế thì mình nhớ cho nó biết tay!"
+      "en": "That's the Blank! It can't keep what we remember. So let's remember. Loudly!",
+      "vi": "Màn Trắng là thế đấy! Cái gì mình nhớ thì nó không giữ nổi. Nhớ cho nó biết tay!"
      }
     }
    ]
@@ -81,7 +81,7 @@
      "who": "dot",
      "text": {
       "en": "Faded characters fall apart. Quick, push the halves together!",
-      "vi": "Chữ phai là rã ra từng mảnh. Mau, đẩy hai nửa lại với nhau đi!"
+      "vi": "Chữ phai là rã ra từng mảnh. Mau, ghép hai nửa lại với nhau đi!"
      }
     },
     {
@@ -89,6 +89,34 @@
      "text": {
       "en": "Sun beside moon. I made an awful blot of that one once.",
       "vi": "Mặt trời với mặt trăng. Chữ này có lần mình làm nhòe tèm lem."
+     }
+    }
+   ]
+  },
+  {
+   "id": "w1-after-p1",
+   "world": "w1",
+   "when": "after:w1-p1",
+   "lines": [
+    {
+     "who": "bai",
+     "text": {
+      "en": "Who put the colour back? It was so tidy here.",
+      "vi": "Ai đem màu sắc về đây? Đang sạch sẽ gọn gàng là thế."
+     }
+    },
+    {
+     "who": "mo",
+     "text": {
+      "en": "We did. We remembered it.",
+      "vi": "Chúng cháu đấy ạ. Chúng cháu nhớ ra mà."
+     }
+    },
+    {
+     "who": "bai",
+     "text": {
+      "en": "One day a stroke will shake. Then you will want to hide it, as I did.",
+      "vi": "Rồi sẽ có ngày nét bút của cháu run. Khi ấy cháu cũng sẽ muốn giấu đi, như ta ngày trước."
      }
     }
    ]
@@ -140,6 +168,13 @@
       "en": "It will not come off. How odd.",
       "vi": "Nó không phai. Lạ thật."
      }
+    },
+    {
+     "who": "dot",
+     "text": {
+      "en": "See? What we remember, he can't wash away!",
+      "vi": "Thấy chưa? Cái gì mình nhớ, ông ấy không tẩy nổi đâu!"
+     }
     }
    ]
   },
@@ -148,6 +183,13 @@
    "world": "w1",
    "when": "boss-intro",
    "lines": [
+    {
+     "who": "bai",
+     "text": {
+      "en": "Do not wake him. Asleep, he is so neat.",
+      "vi": "Đừng gọi ông ấy dậy. Ngủ thế kia, trông gọn gàng biết bao."
+     }
+    },
     {
      "who": "guardian",
      "text": {
@@ -181,6 +223,13 @@
      "text": {
       "en": "Ah! I am a mountain! And I was having such a flat dream.",
       "vi": "À! Ta là núi. Ta vừa mơ một giấc mơ phẳng lì."
+     }
+    },
+    {
+     "who": "guardian",
+     "text": {
+      "en": "It was Bai who washed me. He wrote so beautifully once.",
+      "vi": "Chính Bạch tiên sinh đã tẩy chữ của ta. Ngày xưa ông ấy viết đẹp lắm."
      }
     },
     {

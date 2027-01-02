@@ -100,3 +100,7 @@ them again, so they play the repaired build in cycle 2. The gate still needs all
 
 **D-031 Art round 4: 77 percent (303 of 394).** Title and Mo pass every check from every reviewer; painted light and backgrounds pass everywhere. Powers fall to 33: they will be built from the
 strokes of the character the player has just written, an idea from the panel (Jade) that belongs to this game alone.
+
+**D-032 Cards round 3: 76 percent (396 of 522). People in the cards become Mo.** Nature cards score 84 to 98, cards with people 38 to 75, while Mo passes every check in the art rounds. One hero, one drawing method.
+Also: asking a reviewer "which character is this?" is weak evidence, because the model behind every reviewer reads Chinese whatever role it plays. The first-sight answers (what object do you see?) count for more,
+and real people who read no Chinese must confirm the cards in the beta.

@@ -112,7 +112,7 @@
   "id": "人口",
   "pinyin": "rén kǒu",
   "meaning": {
-   "en": "population",
+   "en": "number of people, population",
    "vi": "dân số"
   },
   "hanViet": "nhân khẩu",
@@ -156,7 +156,7 @@
   "pinyin": "kǒu shuǐ",
   "spoken": "kóu shuǐ",
   "meaning": {
-   "en": "saliva, drool",
+   "en": "spit, drool",
    "vi": "nước miếng, nước dãi"
   },
   "glyphs": [
@@ -227,7 +227,7 @@
   "id": "林木",
   "pinyin": "lín mù",
   "meaning": {
-   "en": "trees of a forest",
+   "en": "the trees of a wood",
    "vi": "cây rừng"
   },
   "glyphs": [
@@ -312,7 +312,7 @@
   "pinyin": "nǚ rén",
   "meaning": {
    "en": "woman",
-   "vi": "phụ nữ"
+   "vi": "người phụ nữ"
   },
   "hanViet": "nữ nhân",
   "glyphs": [

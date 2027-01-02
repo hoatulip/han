@@ -7,9 +7,10 @@ import { allLevels, getGlyph } from '@/content';
 import { locale, t, tl } from '@/i18n';
 import { useModule } from '../lazy';
 import { calm } from '../prefs';
-import { CharCard, Hero, Scene, titleHasHero } from '../parts';
+import { CharCard, Hero, reach, Scene, titleHasHero } from '../parts';
 import { WritePadPlaceholder } from '../parts/placeholder';
 import { swap } from '../router';
+import { settle } from '../settle';
 import { save, update } from '../store';
 import { Pinyin, ToneLine, Zh } from '../ui/bits';
 import { Waiting } from './Play';
@@ -67,11 +68,11 @@ function FirstCast() {
   const sunUp = (how: string) => { if (phase !== 'write') return; setWrote(how !== 'skipped'); setPhase('sun'); sfx('unlock'); music.play(world); setTimeout(() => void say(FIRST), 600); };
   const bright = () => { setPhase('bright'); sfx('fuse'); setTimeout(() => void say('明'), 400); };
   useEffect(() => { on.current?.focus({ preventScroll: true }); }, [phase]);
-  const start = () => { sfx('page'); update(() => ({ welcomed: true })); swap({ at: 'map' }); };
+  const start = () => { sfx('page'); settle(); update(() => ({ welcomed: true, written: wrote ? [FIRST] : [] })); swap({ at: 'map' }); };
   return (
     <main class="screen first" data-phase={phase} data-world={world}>
       <Scene world={world} faded={1} />
-      <div class="first-colour" aria-hidden="true"><Scene world={world} faded={0} /></div>
+      <div class="sunlit" aria-hidden="true" style={{ '--lit': phase === 'write' ? '0%' : phase === 'bright' ? reach(0.5) : '62%' } as never}><Scene world={world} faded={0} /></div>
       {phase === 'write' && <>
         <p class="first-ask plate" aria-live="polite"><b>{t('shell.firstBlank')}</b><span>{t('shell.firstAsk')}</span></p>
         <div class="first-write" style={{ width: `${size}px`, height: `${size}px` }}>{mod ? <Write char={FIRST} help="trace" look="paper" size={size} skipLabel={t('shell.firstSkip')} onDone={(o) => sunUp(o.how)} /> : <Waiting failed={failed} retry={retry} />}</div>
@@ -88,6 +89,7 @@ function FirstCast() {
             <button class="hl-btn is-round is-sun" aria-label={t('shell.hear', { x: g.id })} onClick={() => void say(g.id)}><Icon name="sound" /></button>
           </div>
           <p>{t(phase === 'bright' ? 'shell.brightTold' : wrote ? 'shell.firstTold' : 'shell.firstShown')}</p>
+          {phase === 'bright' && <p class="hl-small">{t('shell.brightStays')}</p>}
           <button class="hl-btn is-primary is-wide" ref={on} onClick={phase === 'sun' ? () => { sfx('page'); setPhase('join'); } : start}>{t(phase === 'sun' ? 'shell.firstMoon' : 'shell.firstNext')}</button>
         </section>
       </>}

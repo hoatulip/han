@@ -1,0 +1,1286 @@
+{
+ "round": 3,
+ "commit": "2c7850e",
+ "judges": "fresh AI reviewers",
+ "passed": false,
+ "share": 76,
+ "judged": 522,
+ "byCard": {
+  "火": 98,
+  "山": 95,
+  "木": 90,
+  "林": 88,
+  "水": 86,
+  "月": 84,
+  "明": 82,
+  "人": 75,
+  "大": 70,
+  "日": 66,
+  "口": 47,
+  "小": 38
+ },
+ "byCheck": {
+  "S4": 100,
+  "S5": 98,
+  "S2": 88,
+  "F6": 85,
+  "F7": 83,
+  "F2": 79,
+  "F1": 77,
+  "S1": 75,
+  "F4": 67,
+  "S3": 48,
+  "F5": 35,
+  "F3": 19
+ },
+ "firstSight": {
+  "林": [
+   "two trees",
+   "two trees",
+   "two trees",
+   "two trees"
+  ],
+  "大": [
+   "girl legs spread",
+   "giant kid, arms out",
+   "kid jumping (star jump)",
+   "giant person, legs astride"
+  ],
+  "明": [
+   "strange shapes (sun, moon)",
+   "letters: sun, moon",
+   "letters, sun and moon behind",
+   "strange shapes, sun and moon behind"
+  ],
+  "小": [
+   "girl with leaves",
+   "girl with leaf-wings",
+   "girl with leaf wings",
+   "tiny person holding leaves"
+  ],
+  "山": [
+   "mountains",
+   "mountains",
+   "mountains",
+   "mountain peaks"
+  ],
+  "日": [
+   "strange ring, sun",
+   "strange red frame (sun behind)",
+   "burning letter O",
+   "strange burning frame, sun"
+  ],
+  "月": [
+   "strange shape (moon)",
+   "crescent moon letter",
+   "moon, letter shape",
+   "strange shape, crescent moon"
+  ],
+  "口": [
+   "open mouth",
+   "wide open mouth",
+   "big mouth, shouting",
+   "wide open mouth"
+  ],
+  "木": [
+   "tree",
+   "tree",
+   "tree",
+   "tree"
+  ],
+  "火": [
+   "fire",
+   "fire",
+   "fire",
+   "campfire flames"
+  ],
+  "人": [
+   "person walking",
+   "walking traveller",
+   "person walking",
+   "person striding"
+  ],
+  "水": [
+   "waterfalls / streams",
+   "streams, waterfall",
+   "waterfalls / river",
+   "waterfall streams"
+  ]
+ },
+ "charMatch": [
+  48,
+  48
+ ],
+ "limit": "The reviewers play people who read no Chinese, but the model behind them does, so charMatch is weak evidence. firstSight is better. Real non-readers must confirm in the beta.",
+ "key": {
+  "c01": "林",
+  "c02": "大",
+  "c03": "明",
+  "c04": "小",
+  "c05": "山",
+  "c06": "日",
+  "c07": "月",
+  "c08": "口",
+  "c09": "木",
+  "c10": "火",
+  "c11": "人",
+  "c12": "水"
+ },
+ "reviews": {
+  "P1": {
+   "reviewer": "P1 Mia",
+   "part1": {
+    "c01": "two trees",
+    "c02": "girl legs spread",
+    "c03": "strange shapes (sun, moon)",
+    "c04": "girl with leaves",
+    "c05": "mountains",
+    "c06": "strange ring, sun",
+    "c07": "strange shape (moon)",
+    "c08": "open mouth",
+    "c09": "tree",
+    "c10": "fire",
+    "c11": "person walking",
+    "c12": "waterfalls / streams"
+   },
+   "part2": {
+    "c01": {
+     "char": "林",
+     "meaning": "woods"
+    },
+    "c02": {
+     "char": "大",
+     "meaning": "big"
+    },
+    "c03": {
+     "char": "明",
+     "meaning": "bright"
+    },
+    "c04": {
+     "char": "小",
+     "meaning": "small"
+    },
+    "c05": {
+     "char": "山"
+    },
+    "c06": {
+     "char": "日"
+    },
+    "c07": {
+     "char": "月"
+    },
+    "c08": {
+     "char": "口"
+    },
+    "c09": {
+     "char": "木"
+    },
+    "c10": {
+     "char": "火"
+    },
+    "c11": {
+     "char": "人"
+    },
+    "c12": {
+     "char": "水"
+    }
+   },
+   "checks": {
+    "c01": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": false,
+     "F4": true,
+     "F6": true,
+     "F7": true
+    },
+    "c02": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": false,
+     "F4": false,
+     "F6": true,
+     "F7": false
+    },
+    "c03": {
+     "S1": false,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    },
+    "c04": {
+     "S1": true,
+     "S2": false,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": false,
+     "F2": false,
+     "F3": false,
+     "F4": true,
+     "F5": false,
+     "F6": false,
+     "F7": false
+    },
+    "c05": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F4": false,
+     "F6": true,
+     "F7": true
+    },
+    "c06": {
+     "S1": false,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F4": false,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    },
+    "c07": {
+     "S1": false,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": false,
+     "F2": true,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true
+    },
+    "c08": {
+     "S1": true,
+     "S2": false,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": false,
+     "F2": true,
+     "F3": false,
+     "F4": false,
+     "F5": true,
+     "F6": false,
+     "F7": false
+    },
+    "c09": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": false,
+     "F4": true,
+     "F6": true,
+     "F7": true
+    },
+    "c10": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true
+    },
+    "c11": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": false,
+     "F2": true,
+     "F3": false,
+     "F4": false,
+     "F6": true,
+     "F7": true
+    },
+    "c12": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": false,
+     "F2": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    }
+   },
+   "findings": [
+    {
+     "card": "c08",
+     "severity": "high",
+     "problem": "The face is unsettling: a rubbery square mouth with shiny lip streaks and a flat black hole, tiny nostrils, mask-like skin. It looks like another artist's work and I would skip past it.",
+     "fix": "Pull the camera back so the head and shoulders show, thin and matte the lips, paint warm dark red inside the mouth instead of pure black, and keep only softly squared corners."
+    },
+    {
+     "card": "c06",
+     "severity": "high",
+     "problem": "I see a furry red-orange ring hovering in front of a sun. The sun is already there behind it, so the ring is just a letter on a scene.",
+     "fix": "Remove the big pale disc. Make the ring itself the glowing rim of the sun, with its light falling on the clouds."
+    },
+    {
+     "card": "c03",
+     "severity": "high",
+     "problem": "The left half has the same ring-over-sun problem and the right half looks like a letter. Without Chinese I get a pretty sky with symbols on it, not one thing.",
+     "fix": "Make the left shape the actual sun and the right shape the actual moon, both lighting the sea and the boat, with no second disc behind."
+    },
+    {
+     "card": "c04",
+     "severity": "medium",
+     "problem": "She looks like a paper doll: tube torso, one fused peg leg, a stuck-on smile. The leaves hang from her hands for no reason, and the card looks like a picture book for small kids, not like the others.",
+     "fix": "Give her a real jump or glide with the leaves catching air, two readable legs and a lifted hem. Paint a deep grass forest behind her instead of a flat pale wash."
+    },
+    {
+     "card": "c07",
+     "severity": "medium",
+     "problem": "The moon edge is lovely, but the pale blue stroke and two bars are not anything I can name, so the whole still reads as a letter in the sky.",
+     "fix": "Make the left stroke a clear trail of moonlit mist joining the lake, and the bars real drifting clouds that cross the moon."
+    },
+    {
+     "card": "c02",
+     "severity": "medium",
+     "problem": "Stiff star pose, long neck, flat legs, a stock cartoon grin. Her clothes hang still even though her hair blows. The tiny village is the only thing that says big.",
+     "fix": "Tilt the spine, put weight on one leg, let sleeves and coat hem fly the same way as the hair, soften the grin and cast her shadow over the village."
+    },
+    {
+     "card": "c12",
+     "severity": "medium",
+     "problem": "The water looks like pieces of blue ribbon laid on a flat green slope with rocks round the edges. It does not run downhill or join anything, and the middle is cluttered.",
+     "fix": "Make the streams follow the folds of the hill, fade their edges into mist and spray, cut the rocks by half and let them end in a pool."
+    },
+    {
+     "card": "c11",
+     "severity": "medium",
+     "problem": "Great mood, but the legs stretch like elastic, the arms are squashed into a lump on the chest and the empty field is flat.",
+     "fix": "Shorten the front shoe and the stride a little, show one clear hand on the pack strap, and add a path or layers of distance."
+    },
+    {
+     "card": "c01",
+     "severity": "low",
+     "problem": "The short stub on the left tree looks like a growth, the side props look like planks, and it is hard to tell them from legs.",
+     "fix": "Turn the stub into a broken branch with a few leaves and make the slanted pieces flare into roots at the ground."
+    },
+    {
+     "card": "c05",
+     "severity": "low",
+     "problem": "The peaks are beautiful but the bottom edge is cut out cleanly, so they look like a floating toy bridge.",
+     "fix": "Dissolve the base into the mist and let a lower ridge overlap it."
+    }
+   ],
+   "best": "c10",
+   "weakest": "c08",
+   "voice": "I'd keep the fire, the moon and the mountains on my wall, but not the set yet, because the people look like a different, cheaper app and that mouth would make me close it."
+  },
+  "P10": {
+   "reviewer": "P10 Jade",
+   "part1": {
+    "c01": "two trees",
+    "c02": "giant kid, arms out",
+    "c03": "letters: sun, moon",
+    "c04": "girl with leaf-wings",
+    "c05": "mountains",
+    "c06": "strange red frame (sun behind)",
+    "c07": "crescent moon letter",
+    "c08": "wide open mouth",
+    "c09": "tree",
+    "c10": "fire",
+    "c11": "walking traveller",
+    "c12": "streams, waterfall"
+   },
+   "part2": {
+    "c01": {
+     "char": "林",
+     "meaning": "woods"
+    },
+    "c02": {
+     "char": "大",
+     "meaning": "big"
+    },
+    "c03": {
+     "char": "明",
+     "meaning": "bright"
+    },
+    "c04": {
+     "char": "小",
+     "meaning": "small"
+    },
+    "c05": {
+     "char": "山"
+    },
+    "c06": {
+     "char": "日"
+    },
+    "c07": {
+     "char": "月"
+    },
+    "c08": {
+     "char": "口"
+    },
+    "c09": {
+     "char": "木"
+    },
+    "c10": {
+     "char": "火"
+    },
+    "c11": {
+     "char": "人"
+    },
+    "c12": {
+     "char": "水"
+    }
+   },
+   "checks": {
+    "c01": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F6": true,
+     "F7": true
+    },
+    "c02": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": false,
+     "F3": false,
+     "F4": false,
+     "F6": true,
+     "F7": true
+    },
+    "c03": {
+     "S1": false,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true
+    },
+    "c04": {
+     "S1": true,
+     "S2": false,
+     "S3": false,
+     "S4": true,
+     "S5": false,
+     "F1": false,
+     "F2": false,
+     "F3": false,
+     "F4": true,
+     "F5": false,
+     "F6": false,
+     "F7": false
+    },
+    "c05": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F6": true,
+     "F7": true
+    },
+    "c06": {
+     "S1": false,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F4": false,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    },
+    "c07": {
+     "S1": false,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true
+    },
+    "c08": {
+     "S1": true,
+     "S2": false,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": false,
+     "F4": false,
+     "F5": true,
+     "F6": false,
+     "F7": false
+    },
+    "c09": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F6": true,
+     "F7": true
+    },
+    "c10": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    },
+    "c11": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": false,
+     "F2": true,
+     "F3": false,
+     "F4": false,
+     "F6": true,
+     "F7": true
+    },
+    "c12": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    }
+   },
+   "notes": {
+    "S5": "c04 reminds me of The Secret World of Arrietty: a tiny girl among giant grass, leaves and a snail.",
+    "part2": "c01: woods and forest both fit two trees, so the meaning was a guess. c04: the picture says tiny, but I see a girl with leaf wings before I see a character."
+   },
+   "findings": [
+    {
+     "card": "c04",
+     "severity": "high",
+     "problem": "The body is not drawn like a body. Both shins melt into one fat brown hook, the sleeves are white tubes with no shoulder or elbow, the torso is a flat blue cylinder and the white sleeves nearly vanish into the pale green. It reads as a paper doll with leaf wings, and the background has no depth or time of day.",
+     "fix": "Redraw the jump: tilt hips against shoulders, separate the two legs with a dark gap, give the sleeves elbows and folds, let the hem and sash trail up, and put darker out-of-focus grass behind the white sleeves. Use one clear sunbeam direction."
+    },
+    {
+     "card": "c08",
+     "severity": "high",
+     "problem": "The mouth is a square rubber frame with glossy highlights, stuck on a face that goes edge to edge. The nose is two little marks and the mouth does not pull the cheeks or jaw. It is a bit scary and looks like a different film.",
+     "fix": "Pull back so the whole head and some shoulder show, make the lips thinner and matte with no white shine, drop the jaw, push the cheeks up and squash the eyes as in a real shout or yawn."
+    },
+    {
+     "card": "c06",
+     "severity": "high",
+     "problem": "The sun is already there as a big pale disc, so the red shape is a letter standing in front of a scene. Alone it looks like a furry red picture frame or rusty metal.",
+     "fix": "Remove the separate disc and make the frame itself the glowing rim of the sun, brightest inside and fading to sky outside, with its light landing on the clouds."
+    },
+    {
+     "card": "c03",
+     "severity": "medium",
+     "problem": "Same red frame problem on the left, and the sun and moon halves just sit side by side as two letters. The colour split is pretty, but the boat is the only real object.",
+     "fix": "Make the left stroke shape the sun itself without a second disc, and let light from both sides meet on the boat and water."
+    },
+    {
+     "card": "c02",
+     "severity": "medium",
+     "problem": "Good big pose, but no action line: the torso is a straight post, the legs spread like a compass and the sleeves are flat boards. The ponytail blows while the robe barely moves. White scratches over the clothes look like a texture filter, and sunset light never touches the figure.",
+     "fix": "Put a slight S-curve through the spine, weight on one foot, real folds from shoulder and belt, robe hem and sash blowing the same way as the hair, and a warm rim light from the horizon."
+    },
+    {
+     "card": "c11",
+     "severity": "medium",
+     "problem": "The stride is huge but the upper body is bolt upright and the arms are folded into a lump, so it looks like legs glued to a standing person. The feet hover above the field, and the field is one flat band.",
+     "fix": "Lean the chest forward over the front foot, make the hand on the strap clear, let coat and scarf stream back, add contact shadows and a path going into the distance."
+    },
+    {
+     "card": "c10",
+     "severity": "medium",
+     "problem": "The colours are gorgeous but the flames are chunky with a hard edge, and the dark red tips look like separate thorns. The feet do not really grow out of the logs.",
+     "fix": "Break the edges with tapering licks, let the tips fade into the strokes, and start both feet inside the log piles with embers under them."
+    },
+    {
+     "card": "c12",
+     "severity": "medium",
+     "problem": "The streams are flat blue slabs on a dark hill and do not follow the slope, so they look cut out. The rocks are sprinkled along the edge like a border.",
+     "fix": "Vary width and direction with the ground, add long dry-brush flow lines and mist at the falls, and sink some rocks into the water."
+    },
+    {
+     "card": "c07",
+     "severity": "low",
+     "problem": "Lovely mood and the big curve does feel like a moon, but the flat inner edge, top hook and blue bar still make it a letter painted in moon colours.",
+     "fix": "Make the crescent more curved on the inside and turn the left stroke into softer moonlit mist."
+    },
+    {
+     "card": "c01",
+     "severity": "low",
+     "problem": "The short stub on the left tree looks like a loose bean stuck to the trunk, and the slanting legs read as props more than roots.",
+     "fix": "Give the stub a broken-branch end with a leaf or two, and flare the slanted pieces into the trunk as roots."
+    }
+   ],
+   "best": "c09",
+   "weakest": "c04",
+   "voice": "I would collect the trees, the moon and the fire for sure, but not the people ones yet, because the girl's clothes and legs look like cut paper and I would want to redraw her."
+  },
+  "P2": {
+   "reviewer": "P2 Leo, 8, with parent Sam",
+   "part1": {
+    "c01": "two trees",
+    "c02": "kid jumping (star jump)",
+    "c03": "letters, sun and moon behind",
+    "c04": "girl with leaf wings",
+    "c05": "mountains",
+    "c06": "burning letter O",
+    "c07": "moon, letter shape",
+    "c08": "big mouth, shouting",
+    "c09": "tree",
+    "c10": "fire",
+    "c11": "person walking",
+    "c12": "waterfalls / river"
+   },
+   "part2": {
+    "c01": {
+     "char": "林",
+     "meaning": "woods"
+    },
+    "c02": {
+     "char": "大",
+     "meaning": "big"
+    },
+    "c03": {
+     "char": "明",
+     "meaning": "bright"
+    },
+    "c04": {
+     "char": "小",
+     "meaning": "small"
+    },
+    "c05": {
+     "char": "山"
+    },
+    "c06": {
+     "char": "日"
+    },
+    "c07": {
+     "char": "月"
+    },
+    "c08": {
+     "char": "口"
+    },
+    "c09": {
+     "char": "木"
+    },
+    "c10": {
+     "char": "火"
+    },
+    "c11": {
+     "char": "人"
+    },
+    "c12": {
+     "char": "水"
+    }
+   },
+   "checks": {
+    "c01": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": true,
+     "F5": null,
+     "F6": true,
+     "F7": true
+    },
+    "c02": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": true,
+     "F4": true,
+     "F5": null,
+     "F6": true,
+     "F7": true
+    },
+    "c03": {
+     "S1": false,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    },
+    "c04": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": false,
+     "F2": false,
+     "F3": false,
+     "F4": true,
+     "F5": null,
+     "F6": true,
+     "F7": true
+    },
+    "c05": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": false,
+     "F3": null,
+     "F4": true,
+     "F5": null,
+     "F6": true,
+     "F7": true
+    },
+    "c06": {
+     "S1": false,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    },
+    "c07": {
+     "S1": false,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true
+    },
+    "c08": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": false,
+     "F4": false,
+     "F5": null,
+     "F6": false,
+     "F7": false
+    },
+    "c09": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": true,
+     "F5": null,
+     "F6": true,
+     "F7": true
+    },
+    "c10": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true
+    },
+    "c11": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": true,
+     "F4": true,
+     "F5": null,
+     "F6": true,
+     "F7": true
+    },
+    "c12": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    }
+   },
+   "findings": [
+    {
+     "card": "c08",
+     "severity": "high",
+     "problem": "Scary. The mouth is a black square hole with thick shiny lips and it fills the whole face, like it will eat me. It also does not match the other cards: everything else is a far-away scene.",
+     "fix": "Move the camera back so we see head, shoulders and sky. Make the inside warm dark red with a clear tongue, thin matte lips, and happy singing eyes."
+    },
+    {
+     "card": "c06",
+     "severity": "high",
+     "problem": "It is a red burning letter O (or a picture frame) in front of a sun. The real sun is behind it, so the strokes are not the sun. The red looks like rust or meat.",
+     "fix": "Make the strokes the glowing rim of the sun itself: gold to orange, soft edge melting into the glow, and remove the second disc behind."
+    },
+    {
+     "card": "c03",
+     "severity": "high",
+     "problem": "I see two letters with a sun and some water behind them. The left one has the same rusty frame problem, and the right one is moon-coloured letter paint.",
+     "fix": "Make the left part a real glowing sun and the right part a real crescent with cloud bars, with no extra disc. Let the light of both meet on the boat so it says bright."
+    },
+    {
+     "card": "c04",
+     "severity": "medium",
+     "problem": "Her legs look broken: one fat brown stump bent into a hook, and the other foot pokes out from behind. I said leaf wings or flying, not small.",
+     "fix": "Draw two readable legs tucked up behind in a hop, with knee and ankle. Make the grass and snail much bigger than her so small is the first thing you notice."
+    },
+    {
+     "card": "c12",
+     "severity": "medium",
+     "problem": "The water looks like stiff ribbons or ice stuck on a dark field. The side streams start at a few rocks and stop in the air, and the white bits look like popcorn.",
+     "fix": "Join the streams to the hills with a source and a pool, let the ends break into spray and mist, and use long flowing brush lines instead of white blobs."
+    },
+    {
+     "card": "c07",
+     "severity": "medium",
+     "problem": "The moon is only the right side. The left leg and two bars look like a letter, so it is halfway between a moon and the letter.",
+     "fix": "Make the crescent the brightest and fullest part, and turn the left stroke and bars into real drifting cloud or moonlight with soft ends."
+    },
+    {
+     "card": "c01",
+     "severity": "medium",
+     "problem": "The left tree has a chopped log stuck on its side and the diagonal legs look like props leaning on it. Two trees also does not tell me woods or forest.",
+     "fix": "Grow the short stub out of the trunk as a root or broken branch with matching bark, curve the legs in as roots, and hint at more trees close behind."
+    },
+    {
+     "card": "c02",
+     "severity": "medium",
+     "problem": "I say he is jumping, because his shadows are away from his feet. The head looks like a mask on a long neck, with the hair like a helmet.",
+     "fix": "Plant both feet on the ground with touching shadows, let the houses reach only his ankles and clouds pass his knees, and shorten the neck."
+    },
+    {
+     "card": "c11",
+     "severity": "low",
+     "problem": "The legs are super long and the top half is stiff. There is just one fist at the chest, so I asked where his other arm went.",
+     "fix": "Lean the body into the step, show the hand gripping the pack strap clearly, and shorten the back leg a little."
+    },
+    {
+     "card": "c05",
+     "severity": "low",
+     "problem": "The mountains hover: the two bottoms are round like feet hanging over the mist. I cannot tell if the pale circle is sun or moon.",
+     "fix": "Fade the bases into the mist and add foothills, and give the light a clear morning colour with one lit side on each peak."
+    }
+   ],
+   "best": "c10",
+   "weakest": "c08",
+   "voice": "I'd collect the fire one and the tree and the walking guy, but not the big mouth, you have to turn that one over at bedtime. (Sam: yes, once the sun and the mouth are fixed.)",
+   "notes": "null = check does not apply. Findings capped at 10."
+  },
+  "P8": {
+   "reviewer": "P8 Iris",
+   "part1": {
+    "c01": "two trees",
+    "c02": "giant person, legs astride",
+    "c03": "strange shapes, sun and moon behind",
+    "c04": "tiny person holding leaves",
+    "c05": "mountain peaks",
+    "c06": "strange burning frame, sun",
+    "c07": "strange shape, crescent moon",
+    "c08": "wide open mouth",
+    "c09": "tree",
+    "c10": "campfire flames",
+    "c11": "person striding",
+    "c12": "waterfall streams"
+   },
+   "part2": {
+    "c01": {
+     "char": "林",
+     "meaning": "woods"
+    },
+    "c02": {
+     "char": "大",
+     "meaning": "big"
+    },
+    "c03": {
+     "char": "明",
+     "meaning": "bright"
+    },
+    "c04": {
+     "char": "小",
+     "meaning": "small"
+    },
+    "c05": {
+     "char": "山"
+    },
+    "c06": {
+     "char": "日"
+    },
+    "c07": {
+     "char": "月"
+    },
+    "c08": {
+     "char": "口"
+    },
+    "c09": {
+     "char": "木"
+    },
+    "c10": {
+     "char": "火"
+    },
+    "c11": {
+     "char": "人"
+    },
+    "c12": {
+     "char": "水"
+    }
+   },
+   "checks": {
+    "c01": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": false,
+     "F5": null,
+     "F6": true,
+     "F7": true
+    },
+    "c02": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": false,
+     "F3": false,
+     "F4": false,
+     "F5": null,
+     "F6": true,
+     "F7": true
+    },
+    "c03": {
+     "S1": false,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    },
+    "c04": {
+     "S1": true,
+     "S2": false,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": false,
+     "F2": false,
+     "F3": false,
+     "F4": true,
+     "F5": false,
+     "F6": false,
+     "F7": false
+    },
+    "c05": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": true,
+     "F5": null,
+     "F6": true,
+     "F7": true
+    },
+    "c06": {
+     "S1": false,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": false,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    },
+    "c07": {
+     "S1": false,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": false,
+     "F2": true,
+     "F3": null,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    },
+    "c08": {
+     "S1": true,
+     "S2": false,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": false,
+     "F4": false,
+     "F5": false,
+     "F6": false,
+     "F7": false
+    },
+    "c09": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": false,
+     "F2": false,
+     "F3": null,
+     "F4": false,
+     "F5": null,
+     "F6": true,
+     "F7": true
+    },
+    "c10": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": true,
+     "F5": true,
+     "F6": true,
+     "F7": true
+    },
+    "c11": {
+     "S1": true,
+     "S2": true,
+     "S3": false,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": true,
+     "F4": false,
+     "F5": null,
+     "F6": true,
+     "F7": true
+    },
+    "c12": {
+     "S1": true,
+     "S2": true,
+     "S3": true,
+     "S4": true,
+     "S5": true,
+     "F1": true,
+     "F2": true,
+     "F3": null,
+     "F4": true,
+     "F5": false,
+     "F6": true,
+     "F7": true
+    }
+   },
+   "findings": [
+    {
+     "card": "c06",
+     "severity": "high",
+     "problem": "No object. It is a rust-coloured furry frame hung in front of a separate sun. The sun is the background, and the strokes depict nothing.",
+     "fix": "Make the strokes the sun: one glowing squared disc with a burning rim and the cloud crossing its face. Delete the second disc behind it."
+    },
+    {
+     "card": "c03",
+     "severity": "high",
+     "problem": "Same dead frame on the left, and on the right a pale ribbon that is neither beam nor cloud. I see two emblems posed over a split sky, so the idea of sun and moon giving light is lost.",
+     "fix": "Rebuild the left half from a repaired c06. Make the ribbon an obvious moonbeam landing on the water, and let both lights fall on the boat and its passenger."
+    },
+    {
+     "card": "c08",
+     "severity": "high",
+     "problem": "Instantly a mouth, but grotesque: thick angular rubber lips with shiny streaks, a flat black hole and a mask-like face. It is loud and glossy in a quiet set, with a different scale and a different heroine.",
+     "fix": "Pull the camera back to show the whole head, thin and soften the lips, drop the highlights, warm the mouth interior, and cast the girl from c02, c04 and c11."
+    },
+    {
+     "card": "c04",
+     "severity": "high",
+     "problem": "The pose does not explain itself. A stiff tube body with a folded brown leg like a fish-hook, leaves as weights, and a sleepy mascot snail. The green wash behind has no depth. Small comes only from the props.",
+     "fix": "Redraw the legs as a readable tucked jump, give the spine a curve, paint layered out-of-focus grass behind, and make the snail an observed animal without the smile."
+    },
+    {
+     "card": "c07",
+     "severity": "medium",
+     "problem": "The crescent is lovely, but the left stroke and two bars are vapour of no known kind, so half the picture is still lettering. The night sky is a flat backdrop.",
+     "fix": "Turn the left stroke into a moonlit cloud edge or beam that reaches the lake, and add far hills and mist behind the shore."
+    },
+    {
+     "card": "c12",
+     "severity": "medium",
+     "problem": "Good water colour, but the streams are cut-out strips lying on a hillside, with no source, no slope and popcorn foam. The right-hand pieces join awkwardly.",
+     "fix": "Carve rock channels and ledges under each stream, run water from the mountain behind, break the hard edges with spray, and paint foam with brush marks instead of blobs."
+    },
+    {
+     "card": "c02",
+     "severity": "medium",
+     "problem": "A paper-doll star jump: flat feet, a level torso, a frontal stare, and scratch texture that looks like dirt on the face. The warm sky never lights her, and the villages are stamped copies.",
+     "fix": "Tilt hips and shoulders, throw cloth and hair one way, add warm rim light from the low sun, clean the face, and vary or cluster the houses."
+    },
+    {
+     "card": "c01",
+     "severity": "medium",
+     "problem": "The left tree is amputated, its short right limb a stump hanging in mid-air. Props leaning on trunks look like carpentry rather than growth.",
+     "fix": "Give the short limb a reason, such as a broken bough with fresh shoots, and blend the diagonals into the trunks as buttress roots."
+    },
+    {
+     "card": "c11",
+     "severity": "low",
+     "problem": "The best figure, with a real stride, but the near arm is a knot of cloth and fist at the chest and the legs are stretched like compasses.",
+     "fix": "Redraw the arm gripping the pack strap with a clear elbow, and bend the front knee slightly."
+    },
+    {
+     "card": "c05",
+     "severity": "low",
+     "problem": "Strong mountain read and handsome colour, but the massif has rounded potato bottoms and floats above an empty lower third.",
+     "fix": "Dissolve the bases into the mist and add one dim foreground ridge or lake to ground it."
+    }
+   ],
+   "best": "c10",
+   "weakest": "c06",
+   "voice": "I would keep the fire, the mountains and the tree today, but I would not collect the set until the suns stop being picture frames and the people stop being paper dolls."
+  }
+ }
+}
