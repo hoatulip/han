@@ -7,12 +7,14 @@
 - Round 2 (answers to panel round 1): Mo drawn from gesture with six heads, Dot as a true otter with eight moods, title lit only by the stroke, fire, river, waterfall and `PowerFx` from one brush stroke, Bai redrawn, Jing and the Moon Weaver with their own faces, clouds in masses, no grain anywhere, half-closed eyes for the mountain.
 - Round 3 (answers to panel round 2): backgrounds painted stroke by stroke, clouds as single silhouettes, pines in needle clumps, ledges and gullies on peaks. Guardians 2 to 5 redrawn from one action line. Bai bends with his whole body and has real hands. Jing, the Moon Weaver and sleeping Dot redrawn, Dot has front, upward and backward heads. Water, light, rain and mountain rewritten. House from its corner, title with Bai far off on a ledge.
 - Round 4 (answers to panel round 3): every figure painted by the brush at bake time, Mo's sleeve as an open sheet, Dot curled, portraits redrawn for each mood, Bai aged, guardians as one family with a word each, water and rain as wet ink.
+- Round 5 (answers to panel round 4): casts built from the strokes of the written character, Dot's head as one skull in space, mountain with a river for a beard, a new forest cat, tapered feathers, the lantern woman's neck and two hands, scrape marks in place of blank patches, a home scene with one horizon and the brushes under the eave, Bai's robe on a body with both shoulders, hair clear of the eyes in sad portraits.
 - All eight scenes, six maps and the landmarks of every world, each with its own hour and light.
 - Scenes title, home, w1. Map w1 with its road, three landmarks in open and done. Checked inside the running game at 390 x 844.
 
 ## Not done
+- Round 4 points 6 and 7: props on the ground plane (paddies, forest plank, market stalls, cloud bridges) and a path shape, crossing and landmark of its own for each map. Path shapes need `src/shell/levels.ts`, so they must change together with the shell lane.
 - Logo and app icons. Jing and the Moon Weaver exist only as portraits. Only w1 has an `asleep` guardian.
-- `PowerFx` has not been timed on a phone.
+- `PowerFx` has not been timed on a phone. In headless Chromium on this machine, without a graphics card, a frame takes 7 to 13 ms.
 
 ## Decided
 - Figures are baked to WebP: filters are too slow on phones, and a picture costs 10 to 45 KB.
@@ -24,6 +26,10 @@
 - Bai's scraper mirrors Mo's brush: same pole, same height. It says what he is against, and a push blade cannot be taken for a weapon.
 
 ## Failed, and why
+- Water as ink let loose on wet paper (stacked see-through shapes): a curtain or a jellyfish to all four reviewers. Opaque strokes of the character itself solved it.
+- First casts of 明 and 喝 sent strokes out to every tile as crumbs. A cast needs one picture in the middle and the tiles joined to it.
+- River out of the mountain's open mouth: looked as if he was sick. It now falls from under the moss of his chin.
+- Blank patches on guardians: looked unfinished. Scrape marks with a ghost of the drawing tell what happened.
 - Figures as clean vector fills on painted ground read as stickers, to all four reviewers in round 3. Baking them through the same stroke painter solved it; colours must first be bled outward past the edge, or the strokes drag in the empty background.
 - The first light on painted figures covered a broad plane: in the title picture it made Mo's face a pale mask and her hair blond. Narrow rim, weak wash.
 - Mo's square open sleeve read as a cut pipe. A sheet with a turned edge and tatters replaces it.

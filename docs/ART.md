@@ -10,10 +10,13 @@ Everything in `src/art` is original and drawn in code. Importing anything from `
 - Backgrounds are painted stroke by stroke (`tools/art/paint/brushwork.mjs`): the drawing is a sketch, a wide brush lays it in, smaller ones return only where there is more to say. Edges are hard at the `focus` of a scene, soft on turning forms and lost in mist. Figures stay flat and crisp in front.
 - Figures go under the same brush when they are baked (`figure()` in `brushwork.mjs`): two or three strokes to a fill, colour caught from sky and grass, the original edge cut clean again at the end. Wrap a face in `face()` and it stays finely drawn, in scenes too.
 - Whatever glows lights the picture. `lit()` gives a figure the cast of its place, and a rim only where the form faces the light, swelling and dying along the edge. Keep `wash` under .3 or it bleaches faces and hair. Shadows start under the soles.
-- Fire and light are one stroke: `stroke()` in `kit.mjs` and in `src/art/power.ts`. It lands heavy, lifts and ends in a wet ragged tip. Water is not a stroke: it is ink let loose on wet paper (`bloom`, `run`, `splash`), with pigment at the rim and slivers of bare paper.
+- A cast is the written character at work (`src/art/power.ts`). It stands still for about 190 ms so that it can be read, then its own strokes become the thing: the hook of 水 falls, the legs of 火 burn, the uprights of 山 rise, 日 and 月 wind into sun and moon, 口 in 喝 and 吃 becomes a bowl. Every stroke is opaque: three overlapping laps, then 12 to 34 hairs in broken tones, each ending in its own place, and paper grain that eats the paint away at the end. Never stack see-through shapes. Water everywhere uses the same hand. Centre lines come from `node tools/art/cast-strokes.mjs`.
 - Each pose is its own drawing with its own head. Never one head on many bodies.
 - Silhouettes that belong to one person: Mo has one sleeve far too long, slit open so that it flies as a sheet, with a turned edge and a torn hem soaked in ink, and one ink streak on the near cheekbone. Never a tail, never a tube. Bai has the long hat wings, one full beard, and a scraper that is Mo's brush with a blade.
-- Guardians are one family: big plain silhouette, the place itself growing on them, one thing in the hand at most, no clothes on animals. Each wears a cinnabar cord with its own word (`tag()`). In trouble the strip is blank and parts of the body have gone back to bare paper (`lose()`).
+- Guardians are one family: big plain silhouette, the place itself growing on them, one thing in the hand at most, no clothes on animals. Each wears a cinnabar cord with its own word (`tag()`). In trouble the strip is blank and a blade has gone over parts of the body: `lose()` lays long dry scrape marks with a ghost of the drawing in them.
+- Animal heads (Dot, the forest cat) are egg shapes in space, turned by `rot(yaw, nod)` and melted into one outline by `reach()` in `otter.mjs`. New view or mood: change the angles, never draw a second skull. No eyebrows on animals: feeling sits in ears, lids, whiskers and mouth.
+- Cloth is shadow shapes that hang from shoulder, elbow, belt and knee, not ruled lines. An arm leaves a sleeve in this order: dark mouth, arm, sleeve over both, hand.
+- Buildings near the viewer are placed with a camera (`V(x, y, z)` in `scene-home.mjs`), so that every edge meets the horizon of the scene.
 - A portrait mood is a new drawing from the shoulders up: `turn()` in `faces.mjs` moves the features round the head as a solid.
 
 ## Pictures
@@ -26,7 +29,7 @@ Everything in `src/art` is original and drawn in code. Importing anything from `
 | `Portrait({who, mood, size, world})` | mo, dot, jing, bai, weaver, `guardian` with `world`, or `guardian-w3`. An unknown name gives an empty box |
 | `Guardian({world, hp, mood, size})` | Colour returns as `hp` falls. 0 or `happy` is calm, `sleepy` is asleep (w1) |
 | `Scene({world, dim, faded})` | Fills its parent. `dim` darkens a little, so text on it stays cream |
-| `PowerFx({id, big, cells, cell, onEnd})` | A cast painted over the board, 620 or 700 ms. Put it beside the board in a box of the same size with visible overflow: paint spills up to 2 cells. `onEnd` is called once. Reduced motion shows one still for 420 ms |
+| `PowerFx({id, big, cells, cell, onEnd})` | A cast painted over the board, 680 or 700 ms. Put it beside the board in a box of the same size with visible overflow: paint spills up to 2 cells. `onEnd` is called once. Reduced motion shows one still for 420 ms |
 | `MapArt({world})`, `Landmark({kind, state, world})` | The land with its road, 800 x 1320 units as in `src/shell/levels.ts`; places beside it |
 | `TileArt({id, size})`, `tileColor(id)` | A flat painted stone, seal, leaf or paper cut with the character on it. Outline and pigment per id in `looks` (`src/art/tiles.ts`) |
 | `Icon({name, size})` | One ink, takes the text colour |

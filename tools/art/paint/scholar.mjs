@@ -101,5 +101,5 @@ const poses = {
     // near arm up between him and the light: the sleeve slides down to the elbow
     + shape('500,262 452,262 414,330 418,420 470,440', C.inD) + wrist('500,390 466,330 450,284', [56, 46, 34]) + form('650,384 590,372 530,330 492,270! 454,340 448,430 470,520 512,588! 566,548 620,486 672,440', C.robe, { ...R, sh: [-16, -16], in: hang([['650,410 590,420 540,390 500,330 490,420 510,570 560,540 620,480', .7]]) + ink('490,278 456,344 452,430 474,518 512,580', C.in, 10) }) + fingers(444, 258, -10, -1, 1.04),
 };
-export const scholar = (mood = 'calm', o = {}) => poses[mood](o);
+export const scholar = (mood = 'calm', o = {}) => mood === 'hurt' ? at(poses.hurt(o), -36, 0) : poses[mood](o);
 void g;
