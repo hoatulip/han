@@ -427,6 +427,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
           <RecipeCard s={s} r={r} recipe={main} tight={rest.length > 1} onPeek={() => { sfx('tap'); setRecall(reveal(recall.current, main.id)); }} />
           {rest.length > 0 && <div class="hp-minis">{rest.map((x) => <RecipeMini key={x.id} s={s} r={r} recipe={x} onOpen={() => { sfx('tap'); setFocus(x.id); if (clueOf(r, x.id) === 'sound') void say(x.id); }} />)}</div>}
         </section>}
+        {!main && <i />}
         <div class="hp-box" ref={box}>
           <div class="hp-frame">
             <i class="hp-knot" aria-hidden="true" /><i class="hp-knot is-r" aria-hidden="true" />

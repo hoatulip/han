@@ -60,7 +60,7 @@
      {
       "kind": "collect",
       "id": "山",
-      "count": 50
+      "count": 80
      }
     ],
     "moves": 18,
@@ -1409,10 +1409,10 @@
      {
       "kind": "collect",
       "id": "车",
-      "count": 44
+      "count": 60
      }
     ],
-    "moves": 21,
+    "moves": 25,
     "size": {
      "cols": 6,
      "rows": 8
