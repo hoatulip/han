@@ -55,15 +55,15 @@
      {
       "kind": "fuse",
       "id": "明",
-      "count": 5
+      "count": 6
      },
      {
       "kind": "collect",
       "id": "山",
-      "count": 15
+      "count": 50
      }
     ],
-    "moves": 20,
+    "moves": 18,
     "size": {
      "cols": 6,
      "rows": 7
@@ -118,15 +118,15 @@
      {
       "kind": "fuse",
       "id": "明",
-      "count": 8
+      "count": 4
      },
      {
       "kind": "collect",
       "id": "人",
-      "count": 17
+      "count": 44
      }
     ],
-    "moves": 21,
+    "moves": 22,
     "size": {
      "cols": 6,
      "rows": 7
@@ -194,15 +194,24 @@
      {
       "kind": "fuse",
       "id": "林",
-      "count": 3
+      "count": 2
      },
      {
       "kind": "fuse",
       "id": "明",
-      "count": 3
+      "count": 2
+     },
+     {
+      "kind": "collect",
+      "id": "山",
+      "count": 36
+     },
+     {
+      "kind": "mist",
+      "count": 10
      }
     ],
-    "moves": 19,
+    "moves": 20,
     "size": {
      "cols": 6,
      "rows": 7
@@ -212,6 +221,50 @@
      "火",
      "山",
      "明"
+    ],
+    "mist": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     2,
+     2,
+     1,
+     0,
+     0,
+     2,
+     2,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
     ]
    },
    {
@@ -309,15 +362,20 @@
      {
       "kind": "fuse",
       "id": "你",
-      "count": 5
+      "count": 2
      },
      {
       "kind": "fuse",
       "id": "好",
-      "count": 5
+      "count": 2
+     },
+     {
+      "kind": "collect",
+      "id": "大",
+      "count": 44
      }
     ],
-    "moves": 18,
+    "moves": 20,
     "size": {
      "cols": 6,
      "rows": 7
@@ -376,12 +434,17 @@
      {
       "kind": "fuse",
       "id": "妈",
-      "count": 6
+      "count": 3
      },
      {
       "kind": "fuse",
       "id": "爸",
-      "count": 6
+      "count": 3
+     },
+     {
+      "kind": "collect",
+      "id": "子",
+      "count": 50
      }
     ],
     "moves": 18,
@@ -465,12 +528,21 @@
      {
       "kind": "fuse",
       "id": "家",
-      "count": 6
+      "count": 3
      },
      {
       "kind": "fuse",
       "id": "们",
-      "count": 6
+      "count": 3
+     },
+     {
+      "kind": "collect",
+      "id": "女",
+      "count": 36
+     },
+     {
+      "kind": "mist",
+      "count": 13
      }
     ],
     "moves": 19,
@@ -483,6 +555,64 @@
      "火",
      "山",
      "大"
+    ],
+    "mist": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     0,
+     2,
+     2,
+     1,
+     2,
+     2,
+     0,
+     0,
+     0,
+     2,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
     ]
    },
    {
@@ -588,17 +718,17 @@
     ],
     "goals": [
      {
-      "kind": "collect",
-      "id": "三",
-      "count": 19
-     },
-     {
       "kind": "fuse",
       "id": "好",
-      "count": 9
+      "count": 3
+     },
+     {
+      "kind": "collect",
+      "id": "三",
+      "count": 44
      }
     ],
-    "moves": 21,
+    "moves": 19,
     "size": {
      "cols": 6,
      "rows": 7
@@ -661,15 +791,15 @@
      {
       "kind": "fuse",
       "id": "吃",
-      "count": 9
+      "count": 4
      },
      {
       "kind": "collect",
       "id": "茶",
-      "count": 19
+      "count": 44
      }
     ],
-    "moves": 19,
+    "moves": 18,
     "size": {
      "cols": 6,
      "rows": 8
@@ -744,15 +874,24 @@
      {
       "kind": "fuse",
       "id": "吗",
-      "count": 9
+      "count": 5
      },
      {
       "kind": "fuse",
       "id": "吃",
-      "count": 6
+      "count": 5
+     },
+     {
+      "kind": "collect",
+      "id": "鱼",
+      "count": 36
+     },
+     {
+      "kind": "mist",
+      "count": 10
      }
     ],
-    "moves": 21,
+    "moves": 18,
     "size": {
      "cols": 7,
      "rows": 8
@@ -762,6 +901,64 @@
      "吃",
      "喝",
      "火"
+    ],
+    "mist": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     2,
+     2,
+     1,
+     2,
+     2,
+     0,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
     ]
    },
    {
@@ -862,15 +1059,15 @@
      {
       "kind": "fuse",
       "id": "狗",
-      "count": 9
+      "count": 3
      },
      {
       "kind": "collect",
       "id": "羊",
-      "count": 19
+      "count": 44
      }
     ],
-    "moves": 20,
+    "moves": 18,
     "size": {
      "cols": 6,
      "rows": 8
@@ -929,15 +1126,15 @@
      {
       "kind": "fuse",
       "id": "看",
-      "count": 8
+      "count": 6
      },
      {
       "kind": "collect",
       "id": "心",
-      "count": 15
+      "count": 44
      }
     ],
-    "moves": 19,
+    "moves": 24,
     "size": {
      "cols": 7,
      "rows": 8
@@ -1016,17 +1213,21 @@
      {
       "kind": "fuse",
       "id": "猫",
-      "count": 5
+      "count": 3
      },
      {
       "kind": "fuse",
       "id": "看",
-      "count": 5
+      "count": 3
      },
      {
       "kind": "fuse",
       "id": "只",
       "count": 3
+     },
+     {
+      "kind": "mist",
+      "count": 10
      }
     ],
     "moves": 18,
@@ -1039,6 +1240,64 @@
      "火",
      "山",
      "大"
+    ],
+    "mist": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     2,
+     0,
+     0,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
     ]
    },
    {
@@ -1145,15 +1404,15 @@
      {
       "kind": "fuse",
       "id": "们",
-      "count": 9
+      "count": 6
      },
      {
       "kind": "collect",
       "id": "车",
-      "count": 19
+      "count": 44
      }
     ],
-    "moves": 20,
+    "moves": 21,
     "size": {
      "cols": 6,
      "rows": 8
@@ -1211,12 +1470,12 @@
      {
       "kind": "fuse",
       "id": "家",
-      "count": 9
+      "count": 3
      },
      {
       "kind": "collect",
       "id": "来",
-      "count": 17
+      "count": 36
      }
     ],
     "moves": 21,
@@ -1300,15 +1559,24 @@
      {
       "kind": "fuse",
       "id": "国",
-      "count": 9
+      "count": 5
      },
      {
       "kind": "fuse",
       "id": "回",
-      "count": 6
+      "count": 5
+     },
+     {
+      "kind": "collect",
+      "id": "学",
+      "count": 42
+     },
+     {
+      "kind": "mist",
+      "count": 16
      }
     ],
-    "moves": 20,
+    "moves": 18,
     "size": {
      "cols": 7,
      "rows": 8
@@ -1318,6 +1586,64 @@
      "去",
      "山",
      "大"
+    ],
+    "mist": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     2,
+     2,
+     2,
+     2,
+     2,
+     0,
+     0,
+     2,
+     0,
+     1,
+     0,
+     2,
+     0,
+     0,
+     2,
+     0,
+     1,
+     0,
+     2,
+     0,
+     0,
+     2,
+     2,
+     2,
+     2,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
     ]
    },
    {
@@ -1426,15 +1752,20 @@
      {
       "kind": "fuse",
       "id": "天",
-      "count": 8
+      "count": 3
      },
      {
       "kind": "fuse",
       "id": "明",
-      "count": 5
+      "count": 3
+     },
+     {
+      "kind": "collect",
+      "id": "年",
+      "count": 30
      }
     ],
-    "moves": 23,
+    "moves": 20,
     "size": {
      "cols": 7,
      "rows": 8
@@ -1502,15 +1833,20 @@
      {
       "kind": "fuse",
       "id": "雪",
-      "count": 8
+      "count": 3
      },
      {
       "kind": "fuse",
       "id": "的",
-      "count": 5
+      "count": 3
+     },
+     {
+      "kind": "collect",
+      "id": "风",
+      "count": 44
      }
     ],
-    "moves": 22,
+    "moves": 20,
     "size": {
      "cols": 7,
      "rows": 8
@@ -1590,20 +1926,25 @@
      {
       "kind": "fuse",
       "id": "会",
-      "count": 5
+      "count": 2
      },
      {
       "kind": "fuse",
       "id": "想",
-      "count": 5
+      "count": 2
      },
      {
       "kind": "fuse",
       "id": "和",
-      "count": 5
+      "count": 2
+     },
+     {
+      "kind": "collect",
+      "id": "人",
+      "count": 36
      }
     ],
-    "moves": 21,
+    "moves": 18,
     "size": {
      "cols": 7,
      "rows": 8

@@ -4,11 +4,12 @@
 - Tokens and classes, contrast tested. Contact sheets and camera.
 - 95 matte charms without faces, tested: every character in the content has one, and no two share shape and colour. 19 brush-cut icons.
 - Cast: Mo, Dot, Jing, Bai, the Moon Weaver, six guardians. Baked poses, portraits and `Traveller`.
+- Round 2 (answers to panel round 1): Mo drawn from gesture with six heads, Dot as a true otter with eight moods, title lit only by the stroke, fire, river, waterfall and `PowerFx` from one brush stroke, Bai redrawn, Jing and the Moon Weaver with their own faces, clouds in masses, no grain anywhere, half-closed eyes for the mountain.
 - Scenes title, home, w1. Map w1 with its road, three landmarks in open and done. Checked inside the running game at 390 x 844.
 
 ## Not done
 - w2 to w6 have no scene, map or landmark of their own. They borrow w1 or home under a colour wash. This is a stand-in, not finished art.
-- `PowerFx`, logo, app icons. Jing and the Moon Weaver exist only as portraits. Only w1 has an `asleep` guardian.
+- Logo, app icons. Guardians 2 to 5 and the w1 map are still the round 1 drawings, without the grain. Jing and the Moon Weaver exist only as portraits. Only w1 has an `asleep` guardian.
 
 ## Decided
 - Figures are baked to WebP: filters are too slow on phones, and a picture costs 10 to 45 KB.
@@ -16,7 +17,16 @@
 - `Companion` stays the otter alone, not an alias for `Traveller`: the shell places Mo and Dot side by side, and an alias would draw Mo twice.
 - Load only latin and vietnamese font subsets. Pinyin uses the device font.
 
+- Mo's odd feature is the sleeve. Reason: an ink maker's apprentice would wear the ink, and the sleeve moves like a brush, so it carries the line of action in every pose.
+- Bai's scraper mirrors Mo's brush: same pole, same height. It says what he is against, and a push blade cannot be taken for a weapon.
+
 ## Failed, and why
+- Cloth grain on figures: it was static at phone size and split figures from the world. Removed.
+- One head with the face swapped for each mood: every pose looked pasted. Mo has six head drawings now.
+- The gold stroke as an even arc of parallel lines still read as a rainbow. Uneven pressure and an S-shaped path fixed it.
+- Clouds as stacked discs looked like scales. Each mass is now one shape in three tones, lost at the lower edge.
+- `PowerFx` with a flame per row, or a fall per column, looked like strips and braids. One large gesture per cast.
+- Jing's first new face was an adult in make-up. Shorter chin, bigger eyes, no lash wing.
 - Kawaii character spirits: glossy, the same face on everything, rejected by the owner. Deleted. Faces on objects were the root of it.
 - Streaky wash over figures: read as dirt. Wash is now for backgrounds only.
 - Paper scroll drawn as a fat ribbon: read as a cut tube. It is now a strip that turns, showing face, edge and back, and tapers.
@@ -30,4 +40,6 @@
 - Shell: the cloud between two lands covers the head of the sleeping guardian at the last landmark. Put `.gate-cloud` behind `.place`, or lower it.
 - Shell: the arrival card has cream text on pale Blank paper, which is hard to read. Use ink there, as the first screen already does.
 - Shell: each scene is pale until its characters are kept, so passing all eight levels still shows a partly faded valley. Is that intended?
+- Puzzle: `PowerFx` is ready. `.hp-board` clips its overflow, so place it outside the clip, in the same coordinates.
+- Shell: on the map Mo may use `pose="walk"` while moving. `Companion` has `sly` and `cross` for moments when Dot should not simply be glad.
 - Everyone: use `.hl-pinyin` for pinyin, and strings with `px` in `style`.

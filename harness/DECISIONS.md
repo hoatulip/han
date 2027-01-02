@@ -82,3 +82,9 @@ order given, after the first integrated build. Counts of 72 characters in those 
 - Puzzle pieces are flat matte painted stones and seals in landscape colours, about eight hues in all, never two alike on one board. No bevel, no candy.
 - Working screens are objects in this world: paper on a stone desk, an ink level for progress, brush-cut marks. No lipped buttons, no mascot with a speech bubble.
 - New lane `surface` takes pieces, tokens, buttons and paper, using the art lane's kit, so two lanes still draw with one hand.
+
+**D-026 Knowing the characters should make boards easy.** The target "a player who knows the characters wins 85 to 95 percent" contradicts R-27 (knowledge must pay
+off): any limit where novices win half is one that knowledge beats. Replaced by "uses 55 to 70 percent of the moves". Three stars now need 35 percent of moves to spare.
+
+**D-027 Art round 2: 68 percent (181 of 268).** Mo passes at 96. Clouds, edges, powers and the sleeping otter do not. Resemblances found by single reviewers (Moon
+Weaver, striped water, pointed ink tip) are all changed: one reviewer seeing it is enough.
