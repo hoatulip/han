@@ -35,7 +35,7 @@
 
 ## Known weak points
 - w3-p3 and w4-p3 invite only 1.0 and 1.3 casts a game, under the target of 2.
-- Counts on later boards stay large (up to 60). Watch whether that scares beginners.
+- Counts on later boards stay large (up to 50). Watch whether that scares beginners.
 - w1-p2 has one thing to make.
 - Slow phones: with the CPU slowed 4 times and no graphics chip, a cast runs at 15 to 30 frames a second. The machine was busy with other lanes, so measure again on a real phone.
 - Simulated players are not people. Real first-try rates decide.
