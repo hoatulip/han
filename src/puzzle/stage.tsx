@@ -257,11 +257,13 @@ export class Stage {
   /** A cast character at work: one painted sweep in the shape of its cells. The tiles go while the paint is at its fullest. */
   private async magic(e: Ev<'cast'>) {
     const paint = this.dye(e.id), box = document.createElement('div'), mid = this.center(e.at ?? Math.floor(this.rows / 2) * this.cols + Math.floor(this.cols / 2));
+    // Paint at 1.2 pixels to the point, scaled up: at 2 a slow phone draws fire at 10 frames a second, and nobody sees the difference in half a second.
+    const fine = Math.min(1, 1.2 / Math.min(2, window.devicePixelRatio || 1));
     // Beside the board, not in it: the board clips and the paint spills over its frame.
-    box.style.cssText = `position:absolute;left:${this.host.offsetLeft}px;top:${this.host.offsetTop}px;width:${this.cols * this.cell}px;height:${this.rows * this.cell}px`;
+    box.style.cssText = `position:absolute;left:${this.host.offsetLeft}px;top:${this.host.offsetTop}px;width:${this.cols * this.cell}px;height:${this.rows * this.cell}px;transform:scale(${1 / fine});transform-origin:0 0`;
     this.layer.append(box);
     const end = () => { render(null, box); box.remove(); };
-    render(<PowerFx id={e.id} big={e.big} cells={e.cells.map((c): [number, number] => [c % this.cols, Math.floor(c / this.cols)])} cell={this.cell} onEnd={end} />, box);
+    render(<PowerFx id={e.id} big={e.big} cells={e.cells.map((c): [number, number] => [c % this.cols, Math.floor(c / this.cols)])} cell={this.cell * fine} onEnd={end} />, box);
     this.fx.burst(mid[0], mid[1], paint, e.big ? 18 : 10, 1.2);
     if (!this.calm()) this.anim(this.host, [{ translate: '0 0' }, { translate: '4px -5px' }, { translate: '-5px 4px' }, { translate: '3px 2px' }, { translate: '0 0' }], e.big ? 420 : 280);
     await this.wait(this.calm() ? 190 : 310);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { aimed, apply, cast, castProblem, createGame, legalCasts, legalMoves, levelProblems, type Board, type PuzzleState } from '@/puzzle/engine';
 import { invariants, ofType, plain, replay, rnd } from './checks';
+import { powersFor, withParty } from '@/puzzle/powers';
 import { boardOf, recipes, levels } from './fixtures';
 
 const rows = ['山日水木山', '水木月山水', '木山水山木', '山水山水山', '水木山木水'];
@@ -105,5 +106,19 @@ describe('the Blank on the cells', () => {
       }
       expect(s.status === 'won').toBe(!s.mist.some(Boolean));
     }
+  });
+});
+
+describe('a party of one\'s own', () => {
+  const l = { ...levels[0]!, world: 'w3', tiles: [...'日月山水鱼'], helpers: ['明', '水', '大'] } as Board;
+  it('offers only powers that do something here', () => {
+    expect(powersFor(l)).toEqual(['水', '火', '山', '明', '吃', '喝', '去', '雨', '雪', '大']);
+    expect(powersFor({ ...l, world: 'w1', tiles: [...'木山小'] })).toEqual(['水', '火', '山', '去', '雨', '雪']);
+  });
+  it('keeps the sleeping charm, drops what cannot be used, and falls back to the level', () => {
+    expect(withParty(l, ['火', '大', '山']).helpers).toEqual(['明', '火', '大']);
+    expect(withParty(l, ['大']).helpers).toEqual(l.helpers);
+    expect(withParty(l)).toBe(l);
+    for (const p of [['火', '山'], ['吃', '喝'], ['雪', '大']]) expect(levelProblems(withParty(l, p), recipes)).toEqual([]);
   });
 });

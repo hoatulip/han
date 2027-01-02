@@ -211,7 +211,7 @@
       "count": 10
      }
     ],
-    "moves": 20,
+    "moves": 19,
     "size": {
      "cols": 6,
      "rows": 7
@@ -375,7 +375,7 @@
       "count": 44
      }
     ],
-    "moves": 20,
+    "moves": 19,
     "size": {
      "cols": 6,
      "rows": 7
@@ -434,12 +434,12 @@
      {
       "kind": "fuse",
       "id": "妈",
-      "count": 3
+      "count": 4
      },
      {
       "kind": "fuse",
       "id": "爸",
-      "count": 3
+      "count": 4
      },
      {
       "kind": "collect",
@@ -545,7 +545,7 @@
       "count": 13
      }
     ],
-    "moves": 19,
+    "moves": 18,
     "size": {
      "cols": 7,
      "rows": 8
@@ -791,12 +791,12 @@
      {
       "kind": "fuse",
       "id": "吃",
-      "count": 4
+      "count": 5
      },
      {
       "kind": "collect",
       "id": "茶",
-      "count": 44
+      "count": 50
      }
     ],
     "moves": 18,
@@ -891,7 +891,7 @@
       "count": 10
      }
     ],
-    "moves": 18,
+    "moves": 19,
     "size": {
      "cols": 7,
      "rows": 8
@@ -1412,7 +1412,7 @@
       "count": 60
      }
     ],
-    "moves": 25,
+    "moves": 23,
     "size": {
      "cols": 6,
      "rows": 8
@@ -1478,7 +1478,7 @@
       "count": 36
      }
     ],
-    "moves": 21,
+    "moves": 20,
     "size": {
      "cols": 7,
      "rows": 8
@@ -1765,7 +1765,7 @@
       "count": 30
      }
     ],
-    "moves": 20,
+    "moves": 18,
     "size": {
      "cols": 7,
      "rows": 8
@@ -1941,7 +1941,7 @@
      {
       "kind": "collect",
       "id": "人",
-      "count": 36
+      "count": 40
      }
     ],
     "moves": 18,
