@@ -239,5 +239,14 @@
   "foundBy": "learn lane, from reading the code",
   "cycle": 0,
   "status": "open"
+ },
+ {
+  "id": "B-026",
+  "severity": "minor",
+  "lane": "learn",
+  "title": "国 and 回: an inner stroke that touches the frame is accepted. Teach it with a gentle tip (\"leave a little air\"), do not refuse it. After the beta.",
+  "foundBy": "learn lane",
+  "cycle": "",
+  "status": "open"
  }
 ]
