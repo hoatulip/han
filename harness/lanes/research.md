@@ -58,7 +58,7 @@
 - **Blind round 2:** 日 read as a glowing frame, 小 and 口 failed on drawing. 日 was solved by turning the values round (bright round disc, darker strokes). Round 3: the linguist passes all 12; the blind panel decides.
 - **Old forms:** `docs/research/OLD-FORMS.md` and `old-forms.json`: oracle bone and small seal geometry for the 12, checked by eye against real reference shapes.
 - **Corrected:** our briefs described old 月 as two curves. The references show one almost straight line and one bow. Descriptions from memory are leads too: check them against shapes.
-- **Worlds 2 to 6 checked the same way:** 34 oracle descriptions compared with the two glyph sets.
+- **Worlds 2 to 6 checked the same way:** 36 oracle descriptions compared with the two glyph sets.
   - Wrong: 子 (alone it is a head with hair and legs; the baby with arms is the form inside 好) and 今 (two level lines, not one).
   - Made more exact: most others, for example 在, 耳, 心, 羊, 学, 雨. Basic picture confirmed.
   - New: 会, and the relatives 或 (for 国) and 龢 (for 和), each labelled as what it is.
