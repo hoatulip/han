@@ -124,8 +124,7 @@ def make(shard, only, force):
     i0, n = shard; os.makedirs(WORK, exist_ok=True); done = load(); log = open(f'{WORK}/part-{i0}.jsonl', 'a')
     for i, (key, it) in enumerate(items().items()):
         if i % n != i0 or (only and not set(only) & set(it['ids'])): continue
-        flip = it['kind'] == 'sentence' and int(re.sub(r'\D', '', key)) % 2 == 1  # sentences alternate between the two voices
-        for role in ('fm' if it['kind'] != 'sentence' else 'm' if flip else 'f'):
+        for role in 'fm':
             h = code(it, role); old = done.get(f'{key}-{role}')
             if old and old['code'] == h and not force and (not old['pass'] or os.path.exists(f'{OUT}/{key}-{role}.mp3')): continue
             best = None; tried = []
