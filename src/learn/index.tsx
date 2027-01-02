@@ -19,7 +19,7 @@ let opened = 0;
 const fixedSeed = (): number | undefined => { const q = typeof location === 'undefined' ? null : new URLSearchParams(location.search + '&' + location.hash.split('?')[1]).get('seed'); return q ? +q : undefined; };
 const newSeed = (id: string): number => fixedSeed() ?? seedOf(`${id}${Date.now()}${opened++}`);
 
-export function LessonScreen({ level, onDone, onExit, written }: ScreenProps<LessonLevel> & { written?: string[] }): JSX.Element {
+export function LessonScreen({ level, onDone, onExit, written }: ScreenProps<LessonLevel>): JSX.Element {
   const { steps, learned, first } = useMemo(() => { const h = historyBefore(level, locale.peek()); return { steps: buildSession(level, h, newSeed(level.id), written), learned: level.glyphs.filter((g) => !h.glyphs.includes(g)), first: h.lessons === 0 }; }, [level]);
   return <Session kind="lesson" place={placeOf(level.id)} pale={level.glyphs} steps={steps} world={level.world} openPinyin={first} onExit={onExit} onFinish={(run) => onDone(result(level, run, learned))} />;
 }

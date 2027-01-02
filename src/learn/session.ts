@@ -319,7 +319,7 @@ export function buildSession(level: LessonLevel, h: History, seed: number, writt
   };
   cards.forEach((gr, i) => {
     const list = S.filter((s) => s.grammar === gr), one = add(mk.understand(list[0].id, i ? 'sound' : 'char', among), 3 + i * 0.3);
-    const tip = add(mk.tip(gr, (list[1] ?? list[0]).id), 3.5 + i * 0.3, [one]);
+    const tip = add(mk.tip(gr, list[1]?.id ?? h.sentences.find((x) => getSentence(x).grammar === gr) ?? list[0].id), 3.5 + i * 0.3, [one]);
     build(list, list[0].id, 4.6 + i * 0.4, [tip]);
   });
   // With no new pattern the lesson still understands and builds one line.

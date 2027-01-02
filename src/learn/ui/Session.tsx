@@ -128,7 +128,7 @@ function Feedback({ step, o, place, onNext, onUndo }: { step: Step; o: Outcome; 
   return <div class={`lr-sheet ${o.skipped ? 'is-skip' : good ? 'is-good' : 'is-bad'}`} data-feedback={o.skipped ? 'skip' : good ? 'good' : 'bad'}>
     <div class="lr-sheet-in">
       <p class="lr-verdict"><span class="lr-seal"><Icon name={good ? 'check' : 'redo'} size={20} /></span>{title}</p>
-      {!o.skipped && it && skill !== 'write' && <FullItem it={it} />}
+      {!o.skipped && it && skill !== 'write' && <FullItem it={it} silent={good && changesOf(it).length > 0} />}
       {!o.skipped && <Why step={step} o={o} />}
       {then && <button class="lr-moment" data-moment={then.sentence.id} onClick={() => void say(then.sentence.id)}>
         <span class="lr-momentface" aria-hidden="true"><Portrait who={faceOf(then.who, then.world)} size={56} /></span>

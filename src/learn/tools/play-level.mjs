@@ -1,6 +1,6 @@
 // Plays a level in a real browser, drawing strokes with touch events made from the medians plus hand wobble.
 // node src/learn/tools/play-level.mjs <levelId> [--out dir] [--size 375x629] [--lang vi] [--wrong 0.2] [--strokes bad]
-//   [--quiet] presses "I can't listen now" the first time it is offered.
+//   [--text largest] sets the text size.  [--quiet] presses "I can't listen now" the first time it is offered.
 //   levelId `recall` makes 12 items due first and plays the daily recall.
 //   [--calm] [--mute] [--keys] [--seed 3] [--port 8120] [--shots all|kinds|none] [--max n] [--url address]
 import { mkdirSync } from 'node:fs';
@@ -48,6 +48,7 @@ if (level === 'recall') {
 }
 await page.waitForFunction(() => window.__hanLearn?.current || document.querySelector('[data-turn], .talk-box'), null, { timeout: 15000 });
 
+if (opt('text')) await page.evaluate((v) => { document.documentElement.dataset.text = v; }, opt('text'));
 let idle = 0, n = 0, strokes = 0, bad = 0;
 async function shot(name) {
   if (shots === 'none') return;

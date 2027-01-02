@@ -50,11 +50,11 @@ export function useSay(id: string | undefined, key: string, delay = 260) {
 }
 
 /** Character, sound and meaning together. Only for after an answer, or a first meeting. */
-export function FullItem({ it, size = 44 }: { it: ItemRef; size?: number }): JSX.Element {
+export function FullItem({ it, size = 44, silent }: { it: ItemRef; size?: number; /** the sound is written elsewhere on the slip */ silent?: boolean }): JSX.Element {
   const x = info(it), long = it.type === 'sentence';
   return <div class={`lr-full ${long ? 'is-long' : ''}`}>
     <Hanzi char={x.text} size={long ? Math.min(34, 300 / [...x.text].length) : size} />
-    <span class="lr-full-t"><Pinyin tone={x.tone}>{x.pinyin}</Pinyin><span class="lr-mean">{x.meaning}</span></span>
+    <span class="lr-full-t">{!silent && <Pinyin tone={x.tone}>{x.pinyin}</Pinyin>}<span class="lr-mean">{x.meaning}</span></span>
   </div>;
 }
 
