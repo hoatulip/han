@@ -25,14 +25,14 @@ Status: 73 of 73 characters.
 
 ### 日 (4 strokes, historical)
 - **Oldest form:** Oracle bone. The sun, a round shape with a dot or short line inside. *(attested)*
-- **Picture:** The sun itself, rounded at the corners, its rim a thick band of gold fire with one bright bar across its face.
+- **Picture:** A great round pale-gold sun sinking into lit cloud. The strokes are its burning limb, deep red to orange, and one dark cloud bank crosses its face.
 - **Strokes:**
   1. left edge of the sun's burning rim
   2. top edge and right edge of the same rim, turning in one sweep
-  3. the bright bar across the sun's face (the old mark inside the sun)
+  3. the dark cloud bank across the sun's face (where the old form has its mark)
   4. bottom edge of the rim, closing the sun
-- **Flourish:** Soft light and small flame licks breathing outward from strokes 1, 2 and 4, all round the outside. False stroke risk: any ray as thick as a stroke, and any second bar inside (that makes 目).
-- **Oracle form:** A rounded, slightly uneven ring, as round as you can draw it, with one dot or one short level line in the centre.
+- **Flourish:** Soft glow round the disc, thin cloud wisps running on from stroke 3 at the left only. Bright disc, darker strokes: the other way round it reads as a picture frame. False stroke risk: hard spikes, a sharp disc edge, any second bar inside (makes 目).
+- **Oracle form:** A closed ring with one short level line or dot in the centre that touches nothing. Meant as round, usually carved as a soft-cornered square.
 - **Avoid:** No face on the sun. No window, box or lantern. Do not explain the mark as a sunspot or a bird. Stroke 3 stops short of the right edge: keep the gap.
 - **Blind:** says sun
 - **Look-alikes:** 目 口 回
@@ -46,7 +46,7 @@ Status: 73 of 73 characters.
   3. upper thin cloud across the dim part
   4. lower thin cloud across the dim part
 - **Flourish:** Moon glow off the outer side of stroke 2; cloud mist trailing away left from the foot of stroke 1 and from the free ends of 3 and 4. False stroke risk: mist closing the open foot (makes 日 or 目), or a third cloud bar.
-- **Oracle form:** A leaning crescent: two curved lines that meet in points at top and bottom. Some forms have one short line inside, some have none.
+- **Oracle form:** A crescent of two lines: one almost straight upright and one bow beside it, the ends of the bow running a little past the upright. Some forms have one short line inside, some have none.
 - **Avoid:** No full moon. Do not lay the character over a separate crescent: stroke 2 must be the crescent. No face in the moon. Keep the foot open.
 - **Blind:** says moon / crescent moon
 - **Look-alikes:** 日 目 有
@@ -118,16 +118,17 @@ Status: 73 of 73 characters.
 
 ### 小 (3 strokes, memory)
 - **Oldest form:** Oracle bone. Three small dots or grains, perhaps sand. *(attested)*
-- **Picture:** A thumb-high child in an acorn cap hopping among giant grass stems, next to a ladybird as big as the child's head.
+- **Picture:** A thumb-high child gliding down between giant grass stems, holding a green leaf in each hand, a snail close by.
 - **Strokes:**
-  1. the child: head, narrow robe and both legs together, the hook is the feet flicked left at the very bottom
-  2. the left sleeve and hand, hanging out to the side
-  3. the right sleeve and hand, hanging out to the side
-- **Flourish:** A pale petal cape behind the shoulders, filling the gaps between body and sleeves; blurred giant grass at the sides. False stroke risk: a cape dark enough to join the three parts, a standing leg below the hook, the ladybird near 2 or 3 as a fourth mark.
-- **Oracle form:** Three short separate marks close together, often one above and two below, like three grains.
-- **Avoid:** Caption it as a picture to remember: the old form was three grains, not a child. Not something being split in two either. The three strokes must not touch.
+  1. the child: head, narrow robe and both legs together, the hook is the feet trailing left at the very bottom
+  2. the left leaf, dark and whole
+  3. the right leaf, dark and whole
+- **Flourish:** Pale sleeves joining shoulder and leaf in the quiet layer, without outline; giant grass, a dew drop and a snail at the edges. False stroke risk: sleeves dark enough to join the three parts, anything below the hook, a fourth dark mark near the leaves.
+- **Oracle form:** Three short separate upright marks that touch nothing, often one above and two below, sometimes side by side.
+- **Avoid:** Caption it as a picture to remember: the old form was three marks, not a child. Not something being split in two either. The three strokes must look separate at 40 px.
 - **Blind:** big · water · fire · **small**
 - **Look-alikes:** 水 火 了
+- **Backup:** The same child with arms tucked in; the two side strokes are seeds or petals drifting down beside it.
 
 ### 火 (4 strokes, historical)
 - **Oldest form:** Oracle bone. Fire, rising flames. *(attested)*
@@ -188,7 +189,7 @@ Status: 73 of 73 characters.
   7. moon: upper thin cloud
   8. moon: lower thin cloud
 - **Flourish:** Warm light streaming from the sun toward the moon, turning cool as it passes, kept behind the strokes. False stroke risk: a beam that joins stroke 2 to stroke 5, mist closing the foot of the moon.
-- **Oracle form:** A small round sun with a dot inside, next to a leaning crescent. Left and right are not fixed in the old forms.
+- **Oracle form:** A small square or round sun with a short mark inside, next to a crescent (one upright, one bow, one short line inside). Left and right are not fixed in the old forms.
 - **Avoid:** Do not present sun and moon as the only history: the window version existed too. Use the same sun and moon as on the 日 and 月 cards.
 - **Blind:** dark · month · eye · **bright**
 - **Look-alikes:** 日 月 的

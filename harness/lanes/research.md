@@ -55,3 +55,6 @@
 - **Judged, world 1 (L1 to L4, by the linguist):** first full set 10 of 12 (林, 小 blocked); repaint 9 of 12 (日, 明, 小 blocked on L1); repair 12 of 12. 人 passes L3 only narrowly.
 - **Failed and learned:** (1) 小 as falling sand failed twice: grains drawn at stroke size look big, and an ant beside them made it worse. Small needs a small *body* next to big things. It is now a child, marked as a memory picture.
   (2) Rounding a shape until it looks natural can erase the strokes: the oval sun had no corner, joint or feet, and read as a zero. (3) A hook must be the end of its stroke: nothing may continue below it.
+- **Blind round 2:** 日 read as a glowing frame, 小 and 口 failed on drawing. 日 was solved by turning the values round (bright round disc, darker strokes). Round 3: the linguist passes all 12; the blind panel decides.
+- **Old forms:** `docs/research/OLD-FORMS.md` and `old-forms.json`: oracle bone and small seal geometry for the 12, checked by eye against real reference shapes.
+- **Corrected:** our briefs described old 月 as two curves. The references show one almost straight line and one bow. Descriptions from memory are leads too: check them against shapes. The other worlds' oracle descriptions still need this check before anyone draws them.
