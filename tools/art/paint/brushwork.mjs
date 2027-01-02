@@ -41,13 +41,13 @@ export async function brushwork(image, o) {
     }
   }
   // the finest drawing comes back only at the focus, a breath of it elsewhere
-  const [kc, K] = cv(); K.drawImage(src, 0, 0); K.globalCompositeOperation = 'destination-in'; const [mc, M] = cv(); M.fillStyle = `rgba(0,0,0,${o.keep ?? .16})`; M.fillRect(0, 0, w, h); for (const [x, y, q, a = .62] of o.focus ?? []) { const g = M.createRadialGradient(x, y, 0, x, y, q); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.6, `rgba(0,0,0,${a * .75})`); g.addColorStop(1, 'rgba(0,0,0,0)'); M.fillStyle = g; M.fillRect(0, 0, w, h); } K.drawImage(mc, 0, 0); O.drawImage(kc, 0, 0);
+  const [kc, K] = cv(); K.drawImage(src, 0, 0); K.globalCompositeOperation = 'destination-in'; const [mc, M] = cv(); M.fillStyle = `rgba(0,0,0,${o.keep ?? .16})`; M.fillRect(0, 0, w, h); for (const [x, y, q, a = .62] of o.focus ?? []) { const g = M.createRadialGradient(x, y, 0, x, y, q); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(a > .8 ? .8 : .6, `rgba(0,0,0,${a * (a > .8 ? .95 : .75)})`); g.addColorStop(1, 'rgba(0,0,0,0)'); M.fillStyle = g; M.fillRect(0, 0, w, h); } K.drawImage(mc, 0, 0); O.drawImage(kc, 0, 0);
   if (o.cut) { O.globalCompositeOperation = 'destination-in'; O.drawImage(im, 0, 0, w, h); }
   return out.toDataURL('image/png');
 }
 /** How figures are painted: two or three strokes to a fill, faces kept fine. k: pixels per page unit. Anything marked data-face in the drawing is a place to finish. */
 export const figure = (k = 1, o = {}) => ({ cut: 1, sizes: [15, 8, 4.4, 2.4].map(v => v * k), vary: 1.7, keep: .2, flat: 62, seed: 5, tint: ['#a9c4e0', '#7f9a52', .5], ...o });
-const faces = p => p.evaluate(() => [...document.querySelectorAll('[data-face]')].map(e => { const b = e.getBoundingClientRect(), g = +e.dataset.face || 1; return [b.x + b.width / 2, b.y + b.height / 2, Math.min(b.width, b.height) * .62 * g, .86]; }));
+const faces = p => p.evaluate(() => [...document.querySelectorAll('[data-face]')].map(e => { const b = e.getBoundingClientRect(), g = +e.dataset.face || 1; return [b.x + b.width / 2, b.y + b.height / 2, Math.min(b.width, b.height) * .66 * g, .94]; }));
 /** One figure on a transparent ground: html is what the page shows. */
 export async function paintFigure(p, html, w, h, o) {
   await p.setViewportSize({ width: w, height: h }); await p.setContent(html); const focus = await faces(p), png = 'data:image/png;base64,' + (await p.screenshot({ omitBackground: true })).toString('base64');
