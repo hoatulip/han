@@ -88,3 +88,6 @@ off): any limit where novices win half is one that knowledge beats. Replaced by 
 
 **D-027 Art round 2: 68 percent (181 of 268).** Mo passes at 96. Clouds, edges, powers and the sleeping otter do not. Resemblances found by single reviewers (Moon
 Weaver, striped water, pointed ink tip) are all changed: one reviewer seeing it is enough.
+
+**D-028 Cards round 2: 72 percent (373 of 520).** Fire and mountain pass everything and become the standard. The sun lost its strokes when round and lost the sun when
+exact, so linguist and creative director agree each concept in writing before painting, instead of passing finished cards back and forth. The other 61 cards wait for world 1.
