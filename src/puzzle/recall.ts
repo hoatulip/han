@@ -48,8 +48,9 @@ export function made(r: Recall, id: string, ms: number): Recall {
   const was = r.tally[id] ?? { clean: 0, guided: 0, helped: 0, read: 0, ms: [] }, stage = r.stage[id] ?? 0;
   const t: Tally = { ...was, ms: [...was.ms, ms] };
   if (r.open[id]) t.helped++; else if (stage === 0) t.guided++; else { t.clean++; if (stage >= 3) t.read++; }
-  // At the top it alternates between meaning and sound.
-  const next = r.open[id] ? stage : stage >= 4 ? 3 : stage + 1;
+  // At the top it alternates between meaning and sound. A sound is only a question when there are two things to make:
+  // on a board with one recipe it would have one answer, so there the help stops at the meaning.
+  const top = Object.keys(r.stage).length > 1 ? 4 : 3, next = r.open[id] ? stage : stage >= top ? 3 : stage + 1;
   return { ...r, open: { ...r.open, [id]: false }, stage: { ...r.stage, [id]: next }, tally: { ...r.tally, [id]: t } };
 }
 

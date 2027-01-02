@@ -55,20 +55,20 @@
      {
       "kind": "fuse",
       "id": "明",
-      "count": 6
+      "count": 4
      },
      {
       "kind": "collect",
       "id": "山",
-      "count": 80
+      "count": 40
      }
     ],
-    "moves": 18,
+    "moves": 12,
     "size": {
      "cols": 6,
      "rows": 7
     },
-    "seed": 101,
+    "seed": 34,
     "helpers": [
      "明"
     ]
@@ -711,15 +711,22 @@
      "二",
      "三",
      "女",
-     "子"
+     "子",
+     "马"
     ],
     "fusions": [
-     "好"
+     "好",
+     "妈"
     ],
     "goals": [
      {
       "kind": "fuse",
       "id": "好",
+      "count": 3
+     },
+     {
+      "kind": "fuse",
+      "id": "妈",
       "count": 3
      },
      {
@@ -782,16 +789,23 @@
      "乞",
      "米",
      "茶",
-     "喝"
+     "女",
+     "子"
     ],
     "fusions": [
-     "吃"
+     "吃",
+     "好"
     ],
     "goals": [
      {
       "kind": "fuse",
       "id": "吃",
-      "count": 5
+      "count": 3
+     },
+     {
+      "kind": "fuse",
+      "id": "好",
+      "count": 3
      },
      {
       "kind": "collect",
@@ -1050,15 +1064,22 @@
      "句",
      "马",
      "羊",
-     "鸟"
+     "鸟",
+     "女"
     ],
     "fusions": [
-     "狗"
+     "狗",
+     "妈"
     ],
     "goals": [
      {
       "kind": "fuse",
       "id": "狗",
+      "count": 3
+     },
+     {
+      "kind": "fuse",
+      "id": "妈",
       "count": 3
      },
      {
@@ -1395,16 +1416,23 @@
      "门",
      "车",
      "上",
-     "下"
+     "下",
+     "尔"
     ],
     "fusions": [
-     "们"
+     "们",
+     "你"
     ],
     "goals": [
      {
       "kind": "fuse",
       "id": "们",
-      "count": 6
+      "count": 3
+     },
+     {
+      "kind": "fuse",
+      "id": "你",
+      "count": 3
      },
      {
       "kind": "collect",
@@ -1460,16 +1488,22 @@
      "豕",
      "来",
      "去",
-     "在",
-     "中"
+     "中",
+     "木"
     ],
     "fusions": [
-     "家"
+     "家",
+     "林"
     ],
     "goals": [
      {
       "kind": "fuse",
       "id": "家",
+      "count": 3
+     },
+     {
+      "kind": "fuse",
+      "id": "林",
       "count": 3
      },
      {

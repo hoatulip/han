@@ -162,3 +162,16 @@ export function LostSheet(p: { s: PuzzleState; made: string[]; losses: number; e
       </div>
     </div>);
 }
+/** Asked before a played board is left. The phone's back button presses [data-leave], so a second back leaves. */
+export function LeaveSheet(p: { onStay: () => void; onLeave: () => void }): JSX.Element {
+  return (
+    <div class="hp-over is-sheet" role="dialog" aria-modal="true" aria-labelledby="hp-leave" onKeyDown={(e) => { if (e.key === 'Escape') p.onStay(); }}>
+      <div class="hl-sheet hp-lost hl-rise">
+        <div class="hp-lost-top"><Companion mood="idle" size={72} /><div><h2 class="hl-h2" id="hp-leave">{t('puzzle.leaveTitle')}</h2><p class="hl-small">{t('puzzle.leaveBody')}</p></div></div>
+        <div class="hp-acts">
+          <FocusBtn class="hl-btn is-primary is-wide" onClick={p.onStay}>{t('puzzle.carryOn')}</FocusBtn>
+          <button class="hl-btn is-quiet is-wide" data-leave onClick={p.onLeave}>{t('puzzle.back')}</button>
+        </div>
+      </div>
+    </div>);
+}

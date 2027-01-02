@@ -151,6 +151,8 @@ describe('around the edges of a game', () => {
     expect(lost.status).toBe('lost');
     expect(apply(lost, legalMoves(lost)[0]).state).toBe(lost);
     expect(starsFor(lost)).toBe(0);
+    // The short first board, 12 moves: a newcomer who wins in 6 or 7 gets three stars, in 8 to 10 two.
+    expect([5, 6, 7, 8, 10, 11, 12].map((used) => starsFor({ ...lost, status: 'won', movesUsed: used, movesLeft: 12 - used }))).toEqual([3, 3, 3, 2, 2, 1, 1]);
     const more = addMoves(lost, 5).state;
     expect(more).toMatchObject({ status: 'playing', movesLeft: 5 });
     expect(apply(more, bestMove(more)!).state.movesLeft).toBe(4);

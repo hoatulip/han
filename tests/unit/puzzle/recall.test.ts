@@ -7,10 +7,16 @@ import { levels, recipes } from './fixtures';
 const [first, second] = levels, s1 = createGame(first, recipes), s2 = createGame(second, recipes), all = [first, second] as Level[];
 describe('recipe help', () => {
   it('fades one step each time a character is made unaided', () => {
-    let r = startRecall(s1, all);
+    const two = { ...s1, recipes: s2.recipes };
+    let r = startRecall(two, all);
     const seen = [clueOf(r, '明')];
     for (let i = 0; i < 6; i++) { r = made(r, '明', 1000); seen.push(clueOf(r, '明')); }
     expect(seen).toEqual(['full', 'half', 'whole', 'meaning', 'sound', 'meaning', 'sound']);
+  });
+  it('never asks by sound alone on a board where only one thing can be made', () => {
+    let r = startRecall(s1, all);
+    for (let i = 0; i < 9; i++) { r = made(r, '明', 1000); expect(clueOf(r, '明')).not.toBe('sound'); }
+    expect(clueOf(r, '明')).toBe('meaning');
   });
   it('stays put when the learner had to look', () => {
     let r = made(startRecall(s1, all), '明', 1);

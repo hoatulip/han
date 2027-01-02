@@ -9,7 +9,8 @@ import { t } from '@/i18n';
 import { addMoves, adjacent, aimed, apply, cast, castProblem, createGame, finale, LANTERN, starsFor, type Applied, type Board, type Cast, type Cell, type Move, type PuzzleState } from './engine';
 import { CastPad, Charm, CharmCard, InkDrops } from './casting';
 import { Fx } from './fx';
-import { GoalChip, Line, LostSheet, MadeCard, RecipeCard, RecipeMini, short, soundPart, WonFlourish, type Celebration } from './panels';
+import { GoalChip, LeaveSheet, Line, LostSheet, MadeCard, RecipeCard, RecipeMini, short, soundPart, WonFlourish, type Celebration } from './panels';
+import { guideStep, lineFor, stepOf, type Line as Saying } from './guide';
 import { bestCast, bestMove, type Legal } from './players';
 import { BIG, BRUSHFUL, powers, withParty } from './powers';
 import { clueOf, isDiscovery, made, retryRecall, reveal, reviewsOf, startRecall, uncover, type Recall } from './recall';
@@ -23,12 +24,14 @@ declare global { interface Window { __hanPuzzle?: PuzzleHook } }
 const EXTRA = 5, IDLE_MS = 8000;
 /** Losses in a row per level, kept while the app is open, so leaving and coming back does not take the help away. */
 const losing = new Map<string, number>();
+/** That all charms drink from one brush is said once, the first time two are ready. */
+let sharedTold = false;
 const calm = () => {
   const set = document.documentElement.dataset.motion;
   return set ? set === 'less' : typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 };
 const pause = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
-type Tip = { k: string; zh?: Record<string, string>; vars?: Record<string, string> };
+type Tip = Saying;
 type Guide = 'fuse' | 'cast' | 'match' | null;
 
 export { powersFor } from './powers';
@@ -53,7 +56,9 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
   const [cursor, setCursor] = useState<Cell | null>(null);
   const [heard, setHeard] = useState('');
   const [mood, setMood] = useState<{ m: Mood; n: number }>({ m: 'idle', n: 0 });
-  const [guided, setGuided] = useState<[string, string] | null>(null); // the two tiles the hand is pointing at
+  const [guided, setGuided] = useState<Tip | null>(null);  // the line that belongs to what the hand is pointing at
+  const [leaving, setLeaving] = useState(false);
+  const [roomy, setRoomy] = useState(false);              // the board leaves a band free for what the otter says
   const [big, setBig] = useState(false);                  // 大 is waiting for the character it will make big
   const [aim, setAim] = useState<{ id: string; at: Cell } | null>(null);
   const [pad, setPad] = useState<{ id: string; at: Cell | null; big: boolean } | null>(null);
@@ -86,20 +91,27 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
     stage.current.hand(null); stage.current.nudge(null);
     if (ended.current || s.status !== 'playing') return;
     if (guide.current && guide.current !== 'cast') {
-      const want = guide.current, m = bestMove(s, (x) => x.kind === want);
-      if (m) { stage.current.nudge(m); stage.current.hand(m); setGuided([s.board[m.a]!.id, s.board[m.b]!.id]); return; }
+      const step = guideStep(s, guide.current);
+      if (step) { stage.current.nudge(step.move); stage.current.hand(step.move); setGuided(lineFor(s, step, short)); return; }
     }
+    setGuided(null);
     // Waiting only ever gives away what the recipe already shows, so the learner keeps the chance to remember.
-    idle.current = window.setTimeout(() => { if (!busy.current) stage.current.nudge(bestMove(game.current, canShow)); }, IDLE_MS);
+    idle.current = window.setTimeout(() => {
+      if (busy.current || aiming.current || game.current.movesLeft <= 0) return;
+      setTip(null); stage.current.nudge(bestMove(game.current, canShow));
+    }, IDLE_MS);
   };
   const onHint = () => {
     if (busy.current || ended.current || aiming.current) return;
+    if (guided) { sfx('tap'); point(); return; }             // the hand is already showing one move: never two at once
     const s = game.current, call = s.recipes[s.call]?.id;
     const m = bestMove(s, (x) => x.kind === 'fuse' && fusedBy(x) === call) ?? bestMove(s);
     if (!m) return;
     clearTimeout(idle.current); sfx('tap');
     const id = m.kind === 'fuse' ? fusedBy(m) : undefined;
     if (id) { if (clueOf(recall.current, id) !== 'full') setRecall(reveal(recall.current, id)); setFocus(id); }
+    const step = stepOf(s, m);
+    if (step) flash(lineFor(s, step, short, true), 6000); else setTip(null);
     stage.current.nudge(m);
   };
 
@@ -107,14 +119,15 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
   const play = async (m: Move) => {
     busy.current = true;
     clearTimeout(idle.current);
-    stage.current.hand(null); stage.current.nudge(null); stage.current.pick(null); picked.current = null;
+    stage.current.hand(null); stage.current.nudge(null); stage.current.pick(null); picked.current = null; setGuided(null);
     const done = apply(game.current, m), swap = done.events[0]!;
     if (swap.type !== 'swap' || !swap.ok) {
       await stage.current.bounce(m.a, m.b);
       if (!alive.current) return;
       flash({ k: 'puzzle.nothing' }, 3000);
       busy.current = false;
-      return;
+      if (guide.current) idle.current = window.setTimeout(() => { if (!busy.current) point(); }, 3000);
+      return false;
     }
     thinking.current = performance.now() - settledAt.current;
     game.current = done.state;
@@ -132,6 +145,7 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
     busy.current = false;
     if (done.state.status !== 'playing') await finish();
     else if (done.state.movesLeft <= 0) flash({ k: 'puzzle.lastBrush' }, 9000);
+    else if (!sharedTold && done.state.ink >= BRUSHFUL && done.state.helpers.filter((h) => h.awake && h.id !== BIG).length > 1) { sharedTold = true; flash({ k: 'puzzle.oneBrush' }, 7000); }
   };
 
   // ---------- casting ----------
@@ -193,16 +207,18 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
   const wanted = useRef<string | null>(null);
   const pump = async () => {
     if (busy.current) return;
+    let bounced = false;
     while (queue.current.length && !ended.current) {
       const q = queue.current.shift()!, b = game.current.board, a = b.findIndex((x) => x?.k === q.ka), c = b.findIndex((x) => x?.k === q.kb);
       stage.current.hurry = queue.current.length > 0;
-      if (a >= 0 && c >= 0 && adjacent(game.current, a, c)) await play({ a, b: c });
+      if (a >= 0 && c >= 0 && adjacent(game.current, a, c)) bounced = (await play({ a, b: c })) === false;
       if (!alive.current) return;
     }
     stage.current.hurry = false;
     const id = wanted.current;
     wanted.current = null;
-    if (!ended.current) { point(); if (id) tapCharm(id); }
+    // After a useless swap the line says why for a moment, and only then does the hand come back.
+    if (!ended.current) { if (!bounced || !guide.current) point(); if (id) tapCharm(id); }
   };
   /** Takes a move in terms of the tiles the player sees, so a move made during a cascade still means what it meant. */
   const ask = (a: Cell, b: Cell) => {
@@ -320,8 +336,12 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
       reshuffle: () => flash({ k: 'puzzle.reshuffled' }),
     }));
     const fit = () => {
-      const r = box.current!.getBoundingClientRect(), cell = Math.floor(Math.min((r.width - 24) / level.size.cols, (r.height - 24) / level.size.rows, 84));
+      const r = box.current!.getBoundingClientRect(), size = (h: number) => Math.floor(Math.min((r.width - 24) / level.size.cols, (h - 24) / level.size.rows, 84));
+      // What the otter says gets a band of its own under the board when that costs next to nothing. Otherwise it lies on the recipe.
+      const beside = innerHeight <= 560 && innerWidth > innerHeight, band = parseFloat(getComputedStyle(box.current!).getPropertyValue('--band')) || 60, full = size(r.height), less = size(r.height - band);
+      const room = !beside && !!level.helpers?.length && less >= (full >= 60 ? full * 0.86 : Math.max(full - 3, 44)), cell = room ? less : full;
       if (cell < 8) return;
+      setRoomy(room);
       host.current!.style.width = `${cell * level.size.cols}px`; host.current!.style.height = `${cell * level.size.rows}px`;
       host.current!.parentElement!.style.setProperty('--cell', `${cell}px`);
       s.resize(cell); f.resize();
@@ -405,8 +425,6 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
   const s = shown, r = recall.current, main = s.recipes.find((x) => x.id === focus) ?? s.recipes[s.call];
   const rest = s.recipes.filter((x) => x !== main), few = s.movesLeft <= 5;
   const standing = (): Tip => {
-    if (guide.current === 'fuse' && main) { const [a, b] = guided ?? main.parts; return { k: 'puzzle.guideFuse', zh: { a, b }, vars: { am: short(a), bm: short(b) } }; }
-    if (guide.current === 'match') { const g = s.goals.find((x) => x.kind === 'collect' && x.id); return g?.id ? { k: 'puzzle.guideMatch', zh: { a: g.id } } : { k: 'puzzle.matchTip' }; }
     if (guide.current === 'cast') return { k: 'puzzle.guideCast', zh: { c: s.helpers.find((h) => h.awake)?.id ?? '' } };
     if (!main) return { k: 'puzzle.matchTip' };
     const [a, b] = main.parts, clue = clueOf(r, main.id);
@@ -416,13 +434,18 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
     return clue === 'meaning' ? { k: 'puzzle.callMeaning', vars: { cm: short(main.id) } } : { k: 'puzzle.callSound', vars: { p: getGlyph(main.id).pinyin } };
   };
   const magic = s.helpers.length > 0;
+  // While the hand points at a move, the line is about that move and nothing else.
+  const said = guided ?? tip ?? (guide.current === 'cast' ? standing() : null);
+  const exit = () => onExit([...reviewsOf(recall.current, game.current, true), ...noted.current]);
+  // A board that has been played is worth a question. One that has not can simply be closed.
+  const back = () => { if (game.current.movesLeft === level.moves && !Object.keys(recall.current.tally).length && !noted.current.length) exit(); else { sfx('tap'); stopAim(); setTip(null); setLeaving(true); } };
   const chips = s.goals.map((g, i) => ({ g, i })).filter(({ g }) => g.kind !== 'fuse' || !g.id);
   return (
     <div class="hp hl" data-world={level.world} ref={root}>
       <Scene world={level.world} dim />
-      <div class="hp-col" inert={over === 'lost' || !!pad || !!lore || party?.way === 'discovery'}>
+      <div class={`hp-col${magic ? ' with-charms' : ''}${roomy ? ' is-roomy' : ''}`} inert={over === 'lost' || leaving || !!pad || !!lore || party?.way === 'discovery'}>
         <header class="hp-top">
-          <button class="hl-btn is-round" data-exit onClick={() => onExit([...reviewsOf(recall.current, game.current, true), ...noted.current])} aria-label={t('puzzle.back')}><Icon name="back" size={24} /></button>
+          <button class="hl-btn is-round" data-exit onClick={back} aria-label={t('puzzle.back')}><Icon name="back" size={24} /></button>
           <div class="hp-goals">{chips.map(({ g, i }) => <GoalChip key={i} g={g} bump={bumps.current[i] ?? 0} covered={!!g.id && !!r.wordOnly[g.id]} onPeek={() => { sfx('tap'); setRecall(uncover(recall.current, g.id!)); }} />)}</div>
           <div class={`hp-moves${few ? ' is-few' : ''}`} role="img" aria-label={t('puzzle.movesLeft', { n: s.movesLeft })}><b key={s.movesLeft}>{s.movesLeft}</b><small>{t('puzzle.moves')}</small></div>
         </header>
@@ -441,9 +464,10 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
             {callout && <div class="hp-callout" key={callout.n} aria-hidden="true"><b lang="zh-Hans">{callout.zh}</b><span>{t(`puzzle.${callout.k}`)}</span></div>}
           </div>
         </div>
+        {magic && said && <p class="hp-say" role="status"><Line {...said} /></p>}
         <footer class={`hp-foot${magic ? ' has-charms' : ''}${guide.current === 'cast' ? ' is-guide' : ''}`}>
           <span class={`hp-pal is-${mood.m}`} key={mood.n}><Companion mood={mood.m} size={72} /></span>
-          {(!magic || tip || guide.current) ? <p class="hp-say" role="status"><Line {...(tip ?? standing())} /></p> : null}
+          {!magic && <p class="hp-say" role="status"><Line {...(said ?? standing())} /></p>}
           {magic && <div class="hp-charms"><InkDrops s={s} />{s.helpers.map((h) => <Charm key={h.id} id={h.id} s={s} big={big} on={aim?.id === h.id || (h.id === BIG && big)} onTap={() => tapCharm(h.id)} onHold={() => { stopAim(); setTip(null); setLore(h.id); }} />)}</div>}
           {aim ? <button class="hl-btn is-round hp-hint" onClick={() => { stopAim(); setTip(null); point(); }} aria-label={t('puzzle.notNow')}><Icon name="close" size={24} /></button>
             : <button class="hl-btn is-sun is-round hp-hint" onClick={onHint} aria-label={t('puzzle.hint')}><Icon name="hint" size={26} /></button>}
@@ -454,6 +478,7 @@ export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chos
       {party && <MadeCard c={party} />}
       {lore && <CharmCard id={lore} onClose={() => { setLore(null); point(); }} />}
       {pad && <CastPad id={pad.id} big={pad.big} known={taughtBefore} onCast={castIt} onBack={() => { setPad(null); stopAim(); setTip(null); point(); }} />}
+      {leaving && !over && <LeaveSheet onStay={() => { setLeaving(false); if (!busy.current) point(); }} onLeave={exit} />}
       {over === 'lost' && <LostSheet s={s} made={Object.keys(r.tally)} losses={losing.get(level.id) ?? 1} extra={EXTRA} onRetry={restart} onExtra={carryOn} onLeave={() => onDone(result(false, 0, game.current))} />}
       {over && over !== 'lost' && <WonFlourish stars={over.stars} onSkip={() => skipWin.current()} />}
     </div>);

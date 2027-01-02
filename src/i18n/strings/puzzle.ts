@@ -21,6 +21,8 @@ export const puzzle: Record<string, L10n> = {
 
   guideFuse: { en: 'Slide {a} onto {b}. What do {am} and {bm} make?', vi: 'Vuốt {a} sang {b}. Ghép {am} với {bm} thì thành chữ gì nhỉ?' },
   guideMatch: { en: 'Now line up three {a}.', vi: 'Giờ xếp ba {a} thẳng hàng nhé.' },
+  hintFuse: { en: 'Try this: {a} onto {b}.', vi: 'Thử vuốt {a} sang {b} xem.' },
+  hintMatch: { en: 'Try this: three {a} in a line.', vi: 'Thử xếp ba {a} thẳng hàng xem.' },
   guideFree: { en: 'You have it. Fusing clears the most!', vi: 'Bạn nắm được rồi. Ghép chữ xóa được nhiều ô nhất!' },
   callFull: { en: 'Find {a} next to {b}, and swap them.', vi: 'Tìm {a} nằm cạnh {b} rồi đổi chỗ.' },
   callTwin: { en: '{a} needs a twin. Swap two that touch.', vi: '{a} cần một bạn giống hệt. Đổi chỗ hai ô cạnh nhau.' },
@@ -60,6 +62,9 @@ export const puzzle: Record<string, L10n> = {
   bigNeeds: { en: '{c} is big, and it drinks two drops of ink.', vi: '{c} là to, nên cần tới hai giọt mực.' },
   bigNow: { en: '{c} is waiting. What should be big?', vi: '{c} đang chờ. Bạn muốn phóng to chữ nào?' },
   lastBrush: { en: 'No moves left, but there is ink in your brush. One last cast!', vi: 'Hết lượt rồi, nhưng bút vẫn còn mực. Thi triển lần cuối nào!' },
+  oneBrush: { en: 'One brush for all: cast one, and the others need new ink too.', vi: 'Các chữ dùng chung một cây bút: thi triển một chữ thì những chữ kia cũng phải chờ mực mới.' },
+  leaveTitle: { en: 'Leave for now?', vi: 'Tạm nghỉ nhé?' },
+  leaveBody: { en: 'This board starts fresh next time. The characters you made stay with you.', vi: 'Lần sau bàn này sẽ bắt đầu lại. Những chữ bạn đã ghép vẫn còn đó.' },
   gotIt: { en: 'Got it', vi: 'Hiểu rồi' },
   holdCharm: { en: 'Hold, or press ?, to read about it', vi: 'Giữ, hoặc bấm ?, để xem giải thích' },
   mist: { en: 'the Blank', vi: 'Màn Trắng' },

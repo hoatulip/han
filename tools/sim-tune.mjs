@@ -36,7 +36,7 @@ if (process.argv.includes('--moves')) {
     const mid = trial(l, recipes, PLAYERS.knows, 200, { endless: 90 }).runs.map((x) => x.used).sort((a, b) => a - b)[100], tried = new Map();
     const novice = (m) => { if (!tried.has(m)) tried.set(m, 100 * trial({ ...l, moves: m }, recipes, PLAYERS.novice, 400).win); return tried.get(m); };
     let m = l.moves; const want = WAVE[l.id], dir = novice(m) > want ? -1 : 1;
-    while (m + dir >= 18 && m + dir <= 30 && Math.abs(novice(m + dir) - want) < Math.abs(novice(m) - want) && mid / (m + dir) >= 0.5) m += dir;
+    while (m + dir >= (l.id === 'w1-p1' ? 12 : 18) && m + dir <= 30 && Math.abs(novice(m + dir) - want) < Math.abs(novice(m) - want) && mid / (m + dir) >= 0.5) m += dir;
     const best = { m, n: novice(m) };
     console.log(`${l.id} ${l.moves} -> ${best.m}  novice ${Math.round(best.n)}/${WAVE[l.id]}  knows uses ${Math.round((100 * mid) / best.m)}%`);
     out[l.id] = { moves: best.m, goals: l.goals, ...(l.mist ? { mist: l.mist } : {}) };
@@ -45,13 +45,13 @@ if (process.argv.includes('--moves')) {
   process.exit(0);
 }
 for (const base of levels.filter((l) => WAVE[l.id] && (!only || only.includes(l.id)))) {
-  const nov = WAVE[base.id], first = base.id === 'w1-p1', [lo, hi] = [18, first ? 20 : 30];
+  const nov = WAVE[base.id], first = base.id === 'w1-p1', [lo, hi] = first ? [12, 12] : [18, 30];
   const mist = SHAPES[base.id]?.join('').split('').map((x) => Number(x) || 0), level = mist ? { ...base, mist } : base;
   if (mist && mist.length !== level.size.cols * level.size.rows) throw new Error(`${base.id}: the shape does not fit`);
   const wishes = level.goals.filter((g) => g.kind === 'fuse').map((g) => ({ ...g }));
   const also = level.goals.find((g) => g.kind === 'collect') ?? (ALSO[base.id] && { kind: 'collect', id: ALSO[base.id], count: 10 });
   let best = null; const seen = new Set();
-  for (const n of first ? [4, 6, 8, 9] : wishes.length > 2 ? [2, 3] : wishes.length > 1 ? [2, 3, 4, 5] : [3, 4, 6]) for (const c of also ? (mist ? [12, 20, 28, 36, 42] : [12, 18, 24, 30, 36, 44, 50, 60, 70]) : [0]) {
+  for (const n of first ? [4] : wishes.length > 2 ? [2, 3] : wishes.length > 1 ? [2, 3, 4, 5] : [3, 4, 6]) for (const c of also ? (mist ? [12, 20, 28, 36, 42] : [12, 18, 24, 30, 36, 44, 50, 60, 70]) : [0]) {
     const goals = [...wishes.map((g) => ({ ...g, count: n })), ...(also ? [{ ...also, count: c }] : []), ...(mist ? [{ kind: 'mist', count: mist.filter(Boolean).length }] : [])];
     const key = JSON.stringify(goals); if (seen.has(key)) continue; seen.add(key);
     const play = (p) => trial({ ...level, goals }, recipes, PLAYERS[p], games, { endless: 90 }), needs = (t) => t.runs.map((x) => (x.won ? x.used : 999)).sort((a, b) => a - b);

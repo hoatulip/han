@@ -275,7 +275,8 @@ export function validateContent(): Report {
         if (tiles.size !== l.tiles.length) err(at, 'a tile is listed twice');
         if (tiles.size < 4 || tiles.size > 6) err(at, `has ${tiles.size} kinds of tile, needs 4 to 6`);
         if (l.size.cols < 6 || l.size.cols > 7 || l.size.rows < 7 || l.size.rows > 8) err(at, 'board size is out of range');
-        if (l.moves < 18 || l.moves > 30) err(at, `${l.moves} moves is out of range`);
+        // The very first board is the one exception: small numbers and few moves, so a newcomer finds it neither empty nor daunting (playtest 1).
+        if (l.moves < (l.id === 'w1-p1' ? 12 : 18) || l.moves > 30) err(at, `${l.moves} moves is out of range`);
         if (seeds.has(l.seed)) err(at, 'seed used twice');
         seeds.add(l.seed);
         if (!l.goals.length) err(at, 'has no goal');
