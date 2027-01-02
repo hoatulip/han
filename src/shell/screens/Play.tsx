@@ -120,7 +120,7 @@ export function PlayScreen({ levelId }: { levelId: string }) {
 }
 
 /** `written`: what was already written by hand in the opening. A lesson that knows the prop can begin with "you know this one". */
-type Lesson = (p: ScreenProps<LessonLevel> & { written?: string[] }) => JSX.Element;
+type Lesson = (p: ScreenProps<LessonLevel>) => JSX.Element;
 function OneLevel({ level, mod, onDone, onExit, onLost }: { level: Level; mod: object; onDone: (r: LevelResult) => void; onExit: (soFar?: ReviewEvent[]) => void; onLost: () => void }) {
   const m = mod as typeof import('@/learn') & typeof import('@/puzzle');
   switch (level.kind) {
