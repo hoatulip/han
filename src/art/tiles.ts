@@ -142,18 +142,23 @@ export function glyphFit(id: string, [cx, cy, w, h]: readonly number[]) {
   const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), k = Math.min(w! / (x1 - x0 + 14), h! / (y1 - y0 + 14), .36);
   return { k, cx: cx!, cy: cy!, mx: (x0 + x1) / 2, my: (y0 + y1) / 2 };
 }
+/** What a painter needs to know about a piece: its cut outline, its pigment and the character as exact ink. */
+export function partsOf(id: string) {
+  const [name, pig] = pieceOf(id), { o, b, kind } = shapes[name] as Shape, seed = parseInt(hash(id + name).slice(1), 36) | 0, ink = glyphInk(pig);
+  const f = glyphFit(id, b), n = medians(id).length, bold = n > 9 ? 4 : n > 6 ? 7 : 12;
+  const em = f ? `<path transform="translate(${f.cx} ${f.cy}) scale(${f.k.toFixed(3)}) translate(${-f.mx} ${-f.my})" d="${glyphPath(id)}" fill="${ink}" stroke="${ink}" stroke-width="${bold}" stroke-linejoin="round"/>` : '';
+  return { kind, pig, seed, ink, em, box: b, c: pigments[pig] as string, dk: toneOf(pig), d: o.map((x, i) => line(edge(x, seed + i * 31))).join('') };
+}
 const cache = new Map<string, string>();
+/** The piece as flat vector paint. It stands in wherever no painted picture exists (tools/art/pieces.mjs paints them). */
 export function tileSvg(id: string): string {
   let s = cache.get(id); if (s) return s;
-  const [name, pig] = pieceOf(id), { o, b } = shapes[name] as Shape, c = pigments[pig], dk = toneOf(pig), ink = glyphInk(pig), seed = parseInt(hash(id + name).slice(1), 36) | 0;
-  const parts = o.map((x, i) => edge(x, seed + i * 31)), d = parts.map(p => line(p)).join(''), R = rng(seed + 5), deep = mix(dk, '#1c2434', .5);
+  const { seed, em, c, dk, d } = partsOf(id), R = rng(seed + 5), deep = mix(dk, '#1c2434', .5);
   // the second tone: one more pass of the brush across the foot of the piece, its upper edge broken where the bristles ran dry
   const wy = 134 + R() * 14, tilt = .2 + R() * .14, up: string[] = [];
   for (let x = -12; x <= 212; x += 8) up.push(`${x} ${(wy - x * tilt + (R() - .5) * 9).toFixed(1)}`);
   const wash = `M-12 212L${up.join('L')}L212 212Z`;
   const streaks = Array.from({ length: 7 }, (_, i) => { const x = R() * 130 - 8, l = 44 + R() * 70, h = 1.6 + R() * 2.6, y = wy - x * tilt - 5 - (i % 4) * 7 - R() * 3; return `M${x | 0} ${y | 0}l${l * .6 | 0} ${(-l * .6 * tilt - h).toFixed(1)} ${l * .4 | 0} ${(-l * .4 * tilt + h * .6).toFixed(1)} ${-l * .5 | 0} ${(l * .5 * tilt + h * .9).toFixed(1)}z`; }).join('');
-  const f = glyphFit(id, b), n = medians(id).length, bold = n > 9 ? 4 : n > 6 ? 7 : 12;
-  const em = f ? `<path transform="translate(${f.cx} ${f.cy}) scale(${f.k.toFixed(3)}) translate(${-f.mx} ${-f.my})" d="${glyphPath(id)}" fill="${ink}" stroke="${ink}" stroke-width="${bold}" stroke-linejoin="round"/>` : '';
   s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -8 220 220"><clipPath id="a"><path d="${d}"/></clipPath><path d="${d}" transform="translate(2.5 3.5)" fill="${deep}" stroke="${deep}" stroke-width="1.5" stroke-linejoin="round"/><path d="${d}" fill="${c}"/>`
     + `<g clip-path="url(#a)"><path d="${wash}${streaks}" fill="${dk}"/></g>${em}</svg>`;
   cache.set(id, s); return s;
