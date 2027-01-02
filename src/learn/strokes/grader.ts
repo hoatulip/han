@@ -147,22 +147,29 @@ function sideAt(m: readonly Pt[], y: number): { x: number; tall: number } | unde
   }
   return undefined;
 }
-/** A level stroke inside a box or frame (日 目 月 国 雪): one earlier stroke makes the top and the right side, another often the left.
- *  How far such a stroke reaches is a matter of style, in print and by hand, as long as it stays inside. */
+/** The centre line stops about half a brush width short of a side it touches. */
+const NEAR = 50;
+/** A level stroke that belongs to a box (日 目 月 田 雪): one earlier stroke makes the top and the right side, another often the left.
+ *  How far such a stroke reaches is a matter of style, in print and by hand, as long as it stays inside.
+ *  A part standing free in a frame (玉 in 国, the small box in 回) is not one of these: it has to stop short of the frame. */
 export function frameOf(all: readonly (readonly Pt[])[], index: number): Frame | undefined {
   const m = all[index]; if (!m || m.length < 2) return undefined;
   const a = m[0], b = m[m.length - 1], w = b[0] - a[0], mid = (a[1] + b[1]) / 2;
   if (w < 60 || Math.abs(b[1] - a[1]) > w * 0.3 || m.some((p) => p[0] < a[0] - 20 || p[0] > b[0] + 20 || Math.abs(p[1] - mid) > w * 0.35)) return undefined;
-  let best: Frame | undefined;
+  let best: Frame | undefined, joins = false;
   for (const roof of all.slice(0, index)) {
     const side = sideAt(roof, b[1]);
-    if (!side || side.x < (a[0] + b[0]) / 2 || roof[0][1] >= a[1] || roof[0][0] > a[0] + 70 || side.tall < (side.x - roof[0][0]) * 0.45) continue;
-    let left = a[0];
+    if (!side || side.x < (a[0] + b[0]) / 2 || roof[0][1] >= a[1] || roof[0][0] > a[0] + 70 || side.tall < (side.x - roof[0][0]) * 0.38) continue;
+    let left = Infinity;
     for (const post of all.slice(0, index)) { const p = post !== roof && dist(post[0], roof[0]) < 150 ? sideAt(post, a[1]) : undefined; if (p && p.x < left) left = p.x; }
     // The nearest side counts: for the small box in 回 that is its own.
-    if (!best || side.x < best.right) best = { left, right: side.x };
+    if (best && side.x >= best.right) continue;
+    // It belongs to the box when the model itself starts at the near side, or when the grid of 田 holds it: an upright from roof to floor.
+    const grid = all.some((v) => { const on = v === roof || v === m ? undefined : sideAt(v, mid); return on && on.x > a[0] + w * 0.2 && on.x < b[0] - w * 0.2 && v[0][1] - roof[0][1] < side.tall * 0.25 && v[v.length - 1][1] - v[0][1] > side.tall * 0.6; });
+    joins = left < Infinity ? a[0] - left <= NEAR || grid : side.x - b[0] <= NEAR * 2;
+    best = { left: Math.min(left, a[0]), right: side.x };
   }
-  return best && best.right > b[0] ? best : undefined;
+  return best && joins && best.right > b[0] ? best : undefined;
 }
 
 /** The stroke as long as this hand made it, but never shorter than the model and never beyond the sides. */

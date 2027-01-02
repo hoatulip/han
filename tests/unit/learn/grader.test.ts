@@ -82,9 +82,17 @@ describe('inner horizontals of a box may touch both sides', { timeout: 60_000 },
   const inner = every.flatMap((x) => { const f = frameOf(x.all, x.i); return f ? [{ ...x, f }] : []; });
   const names = inner.map((x) => x.c + (x.i + 1));
   it('knows which strokes sit in a box, and leaves every other stroke alone', () => {
-    for (const x of ['日3', '日4', '目3', '目4', '目5', '月3', '月4', '明3', '明4', '明7', '明8', '国3', '国4', '国6', '国8', '回6', '白4', '是3', '有5']) expect(names).toContain(x);
-    // Strokes that cross, stand free, hang under a roof, are dots, or belong to the small box in 回.
+    for (const x of ['日3', '日4', '目3', '目4', '目5', '月3', '月4', '明3', '明4', '明7', '明8', '国8', '回6', '白4', '是3', '有5', '相7', '雪10', '苗6', '猫9', '鱼5']) expect(names).toContain(x);
+    // Strokes that cross, hang under a roof, are dots, or belong to the small box in 回.
     for (const x of ['一1', '二1', '二2', '三2', '大1', '天1', '天2', '女3', '子3', '木1', '马3', '鸟5', '家4', '爱7', '雨7', '国7', '回5', '口3', '中3', '上2', '手2']) expect(names).not.toContain(x);
+  });
+  it('parts standing free in a frame keep the normal length limit', () => {
+    for (const x of ['国3', '国4', '国6', '国7', '回5']) expect(names).not.toContain(x);
+    const all = strokeData('国')!.m;
+    for (const i of [2, 3]) for (const leniency of [1, 1.1, 1.3]) {
+      const m = all[i], y = m[0][1]; expect(gradeStroke(m, m, { all, index: i, leniency }).ok).toBe(true);
+      expect(gradeStroke([[245, y], [525, y - 8], [808, y - 16]], m, { all, index: i, leniency }).ok, `国${i + 1}`).toBe(false);
+    }
   });
   it('the middle stroke of 日 passes at any length from the model to the far side, and stops there', () => {
     const all = strokeData('日')!.m, m = all[2], to = (x: number): Pt[] => [[345, 490], [(345 + x) / 2, 482], [x, 474]];
