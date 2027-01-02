@@ -1,12 +1,10 @@
 /* Learn lane. Colours and type come from the art tokens; fallbacks keep the screens usable without them. */
 .lr { position: fixed; inset: 0; z-index: 5; overflow: hidden; background: var(--paper-2, #fbf0d9); color: var(--ink, #24343a); font: 500 17px/1.45 var(--font-body, system-ui); }
 .lr button { touch-action: manipulation; }
-/* The land stays in sight above, a flat rock is the desk, paper lies on it */
-.lr { --desk: 86px; } .lr:has(.lr-boss) { --desk: 162px; } .lr:has(.lr-boss.is-small) { --desk: 124px; }
-.lr-col::before { content: ''; position: absolute; z-index: -1; left: 50%; translate: -50% 0; width: 100vw; top: calc(var(--desk) + env(safe-area-inset-top)); bottom: 0; background: var(--paint-desk) 50% 0 / max(100%, 400px) max(100%, 560px) no-repeat #8b9f9d; }
-/* With room at the sides, what Mo writes with lies beside the paper */
-@media (min-width: 1080px) and (min-height: 640px) { .lr-col::after { content: ''; position: absolute; z-index: -1; left: 50%; translate: -50% 0; width: 1040px; height: 330px; bottom: 9%; background: var(--paint-tools-l) 0 62% / 178px auto no-repeat, var(--paint-tools-r) 100% 0 / 190px auto no-repeat; pointer-events: none; } }
-.lr-col { position: relative; isolation: isolate; height: 100%; max-width: 620px; margin: 0 auto; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-left)) 0 max(12px, env(safe-area-inset-right)); gap: 8px; }
+/* The painted place fills the screen. The sheet is only as large as its work and stands low in the picture, so the sky and the land stay in sight above and around it */
+.lr > .hl-scene .hl-scene-dim { opacity: .18; }
+.lr-col { position: relative; isolation: isolate; height: 100%; max-width: 620px; margin: 0 auto; display: grid; grid-template-rows: auto minmax(min-content, 1fr) minmax(0, auto) auto; grid-template-columns: minmax(0, 1fr); padding: max(8px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-right)); gap: 8px; }
+.lr-top { margin: 0 -10px; } .lr-guide, .lr-boss { align-self: end; }
 .lr :focus-visible { outline: 3px solid var(--sky-d, #1f6585); outline-offset: 2px; }
 .lr h1:focus { outline: none; }
 
@@ -25,7 +23,7 @@
 .lr-bubble h1, .lr-bosstext h1 { margin: 0; font: 700 var(--fs-lg, 20px)/1.2 var(--font-display, system-ui); }
 
 /* A sheet of paper lying in the scene */
-.lr-paper { position: relative; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; margin: 0 2px -12px; padding: 12px 0; border: 0 solid transparent; border-image: var(--paint-paper) 24 fill / 24px / 5px 5px 8px stretch; }
+.lr-paper { position: relative; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; margin: 0; padding: 10px 0; border: 0 solid transparent; border-image: var(--paint-paper) 24 fill / 24px / 5px 5px 8px stretch; }
 .lr-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
 .lr-center { align-items: center; text-align: center; }
 .lr-split { justify-content: space-evenly; }
