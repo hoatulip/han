@@ -8,6 +8,7 @@ Each entry: what went wrong or slowly, what changed, and whether it helped. Revi
 4. Design change requests are reviewed by the coordinator before any lane sees them.
 5. The rubric is frozen during a cycle.
 6. The ledger is regenerated at each merge, gate run and panel. A "verified" feature or a "fixed" bug must carry its proof or the tool fails.
+7. Every push carries its own record: lane log, research with sources, plans and decisions. The merge script warns when a lane's log did not change.
 
 ## Log
 | Cycle | Observation | Change | Did it help |
