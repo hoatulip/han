@@ -64,7 +64,7 @@ function Clue({ r, id, big }: { r: Recall; id: string; big?: boolean }) {
   if (clue === 'sound') return <span class="hp-clue-sound"><Icon name="sound" size={big ? 22 : 18} /><Pinyin id={id} /></span>;
   return <span class="hp-clue-char"><Ink id={id} size={big ? 38 : 32} />{big && <small>{short(id)}</small>}</span>;
 }
-export function RecipeCard({ s, r, recipe, tight, onPeek }: { s: PuzzleState; r: Recall; recipe: Recipe; tight: boolean; onPeek: () => void }): JSX.Element {
+export function RecipeCard({ s, r, recipe, tight, small, onPeek }: { s: PuzzleState; r: Recall; recipe: Recipe; tight: boolean; /** the button shows its picture only */ small: boolean; onPeek: () => void }): JSX.Element {
   const clue = clueOf(r, recipe.id), calling = s.recipes[s.call]?.id === recipe.id, [a, b] = recipe.parts;
   const name = clue === 'meaning' ? short(recipe.id) : clue === 'sound' ? getGlyph(recipe.id).pinyin : recipe.id;
   return (
@@ -76,7 +76,7 @@ export function RecipeCard({ s, r, recipe, tight, onPeek }: { s: PuzzleState; r:
           ? <button class="hp-clue-btn" aria-label={t('puzzle.listen')} onClick={() => void say(recipe.id)}><Clue r={r} id={recipe.id} big /></button>
           : <Clue r={r} id={recipe.id} big />}
       </div>
-      {clue !== 'full' && <button class="hp-peek" onClick={onPeek} aria-label={t('puzzle.peek')}><Icon name="hint" size={tight ? 22 : 18} />{!tight && t('puzzle.peek')}</button>}
+      {clue !== 'full' && <button class="hp-peek" onClick={onPeek} aria-label={t('puzzle.peek')}><Icon name="hint" size={tight ? 22 : 18} />{!tight && !small && t('puzzle.peek')}</button>}
       <Count s={s} id={recipe.id} />
     </div>);
 }
@@ -144,21 +144,20 @@ export function WonFlourish({ stars, onSkip }: { stars: number; onSkip: () => vo
       </div>
     </div>);
 }
-export function LostSheet(p: { s: PuzzleState; made: string[]; losses: number; extra: number; onRetry: () => void; onExtra: () => void; onMoveOn: () => void; onLeave: () => void }): JSX.Element {
+export function LostSheet(p: { s: PuzzleState; made: string[]; losses: number; extra: number; onRetry: () => void; onExtra: () => void; onLeave: () => void }): JSX.Element {
   const next = p.s.recipes.find((r) => !p.made.includes(r.id));
   const need = p.s.goals.filter((g) => g.have < g.count);
   return (
     <div class="hp-over is-sheet" role="dialog" aria-modal="true" aria-labelledby="hp-lost">
       <div class="hl-sheet hp-lost hl-rise">
         <div class="hp-lost-top"><Companion mood="happy" size={72} /><div><h2 class="hl-h2" id="hp-lost">{t('puzzle.lostTitle')}</h2><p class="hl-small">{t('puzzle.lostBody')}</p></div></div>
-        <div class="hp-need"><span class="hl-label">{t('puzzle.stillNeed')}</span>{need.map((g, i) => <span class="hl-chip" key={i}>{g.id && <Zh id={g.id} />}{g.id ? short(g.id) : g.kind === 'fuse' ? t('puzzle.anyFuse', { n: '' }) : t(g.kind === 'score' ? 'puzzle.points' : 'puzzle.anyTiles')} × {g.count - g.have}</span>)}</div>
+        <div class="hp-need"><span class="hl-label">{t('puzzle.stillNeed')}</span>{need.map((g, i) => <span class="hl-chip" key={i}>{g.id && <Zh id={g.id} />}{g.id ? short(g.id) : g.kind === 'fuse' ? t('puzzle.anyFuse', { n: '' }) : t(g.kind === 'score' ? 'puzzle.points' : g.kind === 'mist' ? 'puzzle.mist' : 'puzzle.anyTiles')} × {g.count - g.have}</span>)}</div>
         {p.made.length > 0 && <><p class="hl-label">{t('puzzle.youMade')}</p><Learned ids={p.made} /></>}
         {next && p.losses < 3 && <><p class="hl-label">{t('puzzle.tryMaking')}</p><p class="hp-lesson"><Zh id={next.parts[0]} /> + <Zh id={next.parts[1]} /> = <Zh id={next.id} /> <span>{short(next.id)}</span></p></>}
         <div class="hp-acts">
           {p.losses >= 2 && <button class="hl-btn is-sun is-wide" onClick={p.onExtra}>{t('puzzle.extra', { n: p.extra })}</button>}
           <FocusBtn class="hl-btn is-primary is-wide" onClick={p.onRetry}><Icon name="redo" size={22} />{t('puzzle.retry')}</FocusBtn>
-          {p.losses >= 3 && <button class="hl-btn is-wide" onClick={p.onMoveOn}>{t('puzzle.moveOn')}</button>}
-          <button class="hl-btn is-quiet is-wide" onClick={p.onLeave}>{t('puzzle.toMap')}</button>
+          <button class={`hl-btn is-wide${p.losses >= 2 ? '' : ' is-quiet'}`} data-leave onClick={p.onLeave}>{t(p.losses >= 2 ? 'puzzle.goOn' : 'puzzle.toMap')}</button>
         </div>
       </div>
     </div>);

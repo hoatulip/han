@@ -5,7 +5,7 @@ import { blob, glyphPath, hasGlyph, hash, lo, medians, mix, oval, puffs, rng } f
 
 /** Eight pigments in all, each with the one ink that reads on both of its tones. */
 export const pigments = {
-  gold: '#f3c45e', paper: '#f9f0dc', seal: '#bb4a33', night: '#2f4a86', pine: '#234a3a', river: '#589fc8', grass: '#8aa84c', blossom: '#e0b3bf',
+  gold: '#f3c45e', paper: '#f9f0dc', seal: '#bb4a33', night: '#2f4a86', pine: '#234a3a', river: '#589fc8', grass: '#8aa84c', blossom: '#e6bcd6',
 } as const;
 export type Pigment = keyof typeof pigments;
 const dark = new Set<Pigment>(['seal', 'night', 'pine']);
@@ -90,11 +90,11 @@ export type ShapeName = keyof typeof shapes;
 
 /** id -> outline and pigment. The outline pictures the meaning where it can, otherwise it is a plain stone. */
 const looks: Record<string, [ShapeName, Pigment]> = {
-  日: ['sun', 'gold'], 月: ['moon', 'paper'], 山: ['ridge', 'night'], 水: ['drop', 'river'], 人: ['robe', 'night'], 口: ['seal', 'blossom'], 大: ['boulder', 'night'], 小: ['leaf', 'grass'], 火: ['flame', 'seal'], 木: ['tree', 'grass'], 林: ['grove', 'pine'], 明: ['both', 'gold'],
+  日: ['sun', 'gold'], 月: ['moon', 'paper'], 山: ['ridge', 'night'], 水: ['drop', 'river'], 人: ['robe', 'night'], 口: ['seal', 'seal'], 大: ['boulder', 'night'], 小: ['leaf', 'grass'], 火: ['flame', 'seal'], 木: ['tree', 'grass'], 林: ['grove', 'pine'], 明: ['both', 'gold'],
   我: ['tablet', 'seal'], 你: ['pair', 'pine'], 好: ['pair', 'blossom'], 女: ['dome', 'river'], 子: ['bundle', 'paper'], 妈: ['pair', 'river'], 爸: ['boulder', 'pine'], 是: ['boulder', 'gold'], 不: ['kite', 'night'], 很: ['slant', 'gold'], 家: ['house', 'seal'], 们: ['pair', 'paper'],
-  一: ['one', 'grass'], 二: ['two', 'gold'], 三: ['three', 'night'], 两: ['gate', 'night'], 个: ['tablet', 'grass'], 吃: ['bowl', 'blossom'], 喝: ['gourd', 'river'], 米: ['bowl', 'paper'], 茶: ['teapot', 'grass'], 鱼: ['fish', 'river'], 有: ['heel', 'gold'], 要: ['basin', 'blossom'], 吗: ['horse', 'gold'],
-  马: ['horse', 'pine'], 羊: ['ram', 'paper'], 鸟: ['bird', 'river'], 狗: ['dog', 'gold'], 手: ['hand', 'paper'], 目: ['eye', 'night'], 耳: ['ear', 'blossom'], 心: ['heart', 'seal'], 猫: ['cat', 'night'], 只: ['bird', 'grass'], 爱: ['heart', 'blossom'], 看: ['eye', 'pine'],
-  门: ['gate', 'seal'], 车: ['cart', 'gold'], 上: ['rise', 'night'], 下: ['fall', 'river'], 来: ['grain', 'grass'], 去: ['slant', 'river'], 在: ['dome', 'paper'], 中: ['flag', 'seal'], 国: ['wall', 'pine'], 学: ['book', 'seal'], 文: ['slip', 'paper'], 回: ['seal', 'river'],
+  一: ['one', 'grass'], 二: ['two', 'gold'], 三: ['three', 'night'], 两: ['gate', 'night'], 个: ['tablet', 'grass'], 吃: ['bowl', 'blossom'], 喝: ['gourd', 'river'], 米: ['bowl', 'paper'], 茶: ['teapot', 'grass'], 鱼: ['fish', 'paper'], 有: ['heel', 'gold'], 要: ['basin', 'blossom'], 吗: ['horse', 'gold'],
+  马: ['horse', 'pine'], 羊: ['ram', 'paper'], 鸟: ['bird', 'river'], 狗: ['dog', 'gold'], 手: ['hand', 'paper'], 目: ['eye', 'night'], 耳: ['ear', 'river'], 心: ['heart', 'blossom'], 猫: ['cat', 'night'], 只: ['bird', 'grass'], 爱: ['heart', 'seal'], 看: ['eye', 'pine'],
+  门: ['gate', 'seal'], 车: ['cart', 'gold'], 上: ['rise', 'night'], 下: ['fall', 'river'], 来: ['grain', 'grass'], 去: ['slant', 'river'], 在: ['dome', 'paper'], 中: ['flag', 'seal'], 国: ['wall', 'pine'], 学: ['book', 'gold'], 文: ['slip', 'paper'], 回: ['seal', 'river'],
   今: ['bell', 'seal'], 天: ['vault', 'river'], 年: ['grain', 'river'], 生: ['sprout', 'pine'], 雨: ['rain', 'night'], 雪: ['snow', 'paper'], 风: ['sail', 'grass'], 的: ['pebble', 'blossom'], 了: ['heel', 'blossom'], 会: ['cloud', 'blossom'], 想: ['heart', 'river'], 和: ['petals', 'gold'],
   亻: ['robe', 'pine'], 父: ['tablet', 'night'], 巴: ['heel', 'grass'], 宀: ['house', 'gold'], 豕: ['pig', 'blossom'], 尔: ['facet', 'gold'], 乞: ['slant', 'night'], 八: ['rise', 'river'], 囗: ['wall', 'night'], 玉: ['facet', 'grass'], 相: ['tree', 'pine'], 禾: ['grain', 'gold'], 云: ['cloud', 'paper'], 白: ['pebble', 'paper'], 勺: ['ladle', 'seal'], 彐: ['basin', 'gold'],
   彳: ['heel', 'river'], 艮: ['kite', 'pine'], 犭: ['paw', 'gold'], 句: ['slip', 'grass'], 苗: ['sprout', 'grass'], 氵: ['drop', 'night'],
@@ -142,18 +142,23 @@ export function glyphFit(id: string, [cx, cy, w, h]: readonly number[]) {
   const x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), k = Math.min(w! / (x1 - x0 + 14), h! / (y1 - y0 + 14), .36);
   return { k, cx: cx!, cy: cy!, mx: (x0 + x1) / 2, my: (y0 + y1) / 2 };
 }
+/** What a painter needs to know about a piece: its cut outline, its pigment and the character as exact ink. */
+export function partsOf(id: string) {
+  const [name, pig] = pieceOf(id), { o, b, kind } = shapes[name] as Shape, seed = parseInt(hash(id + name).slice(1), 36) | 0, ink = glyphInk(pig);
+  const f = glyphFit(id, b), n = medians(id).length, bold = n > 9 ? 4 : n > 6 ? 7 : 12;
+  const em = f ? `<path transform="translate(${f.cx} ${f.cy}) scale(${f.k.toFixed(3)}) translate(${-f.mx} ${-f.my})" d="${glyphPath(id)}" fill="${ink}" stroke="${ink}" stroke-width="${bold}" stroke-linejoin="round"/>` : '';
+  return { kind, pig, seed, ink, em, box: b, c: pigments[pig] as string, dk: toneOf(pig), d: o.map((x, i) => line(edge(x, seed + i * 31))).join('') };
+}
 const cache = new Map<string, string>();
+/** The piece as flat vector paint. It stands in wherever no painted picture exists (tools/art/pieces.mjs paints them). */
 export function tileSvg(id: string): string {
   let s = cache.get(id); if (s) return s;
-  const [name, pig] = pieceOf(id), { o, b } = shapes[name] as Shape, c = pigments[pig], dk = toneOf(pig), ink = glyphInk(pig), seed = parseInt(hash(id + name).slice(1), 36) | 0;
-  const parts = o.map((x, i) => edge(x, seed + i * 31)), d = parts.map(p => line(p)).join(''), R = rng(seed + 5), deep = mix(dk, '#1c2434', .5);
+  const { seed, em, c, dk, d } = partsOf(id), R = rng(seed + 5), deep = mix(dk, '#1c2434', .5);
   // the second tone: one more pass of the brush across the foot of the piece, its upper edge broken where the bristles ran dry
   const wy = 134 + R() * 14, tilt = .2 + R() * .14, up: string[] = [];
   for (let x = -12; x <= 212; x += 8) up.push(`${x} ${(wy - x * tilt + (R() - .5) * 9).toFixed(1)}`);
   const wash = `M-12 212L${up.join('L')}L212 212Z`;
   const streaks = Array.from({ length: 7 }, (_, i) => { const x = R() * 130 - 8, l = 44 + R() * 70, h = 1.6 + R() * 2.6, y = wy - x * tilt - 5 - (i % 4) * 7 - R() * 3; return `M${x | 0} ${y | 0}l${l * .6 | 0} ${(-l * .6 * tilt - h).toFixed(1)} ${l * .4 | 0} ${(-l * .4 * tilt + h * .6).toFixed(1)} ${-l * .5 | 0} ${(l * .5 * tilt + h * .9).toFixed(1)}z`; }).join('');
-  const f = glyphFit(id, b), n = medians(id).length, bold = n > 9 ? 4 : n > 6 ? 7 : 12;
-  const em = f ? `<path transform="translate(${f.cx} ${f.cy}) scale(${f.k.toFixed(3)}) translate(${-f.mx} ${-f.my})" d="${glyphPath(id)}" fill="${ink}" stroke="${ink}" stroke-width="${bold}" stroke-linejoin="round"/>` : '';
   s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -8 220 220"><clipPath id="a"><path d="${d}"/></clipPath><path d="${d}" transform="translate(2.5 3.5)" fill="${deep}" stroke="${deep}" stroke-width="1.5" stroke-linejoin="round"/><path d="${d}" fill="${c}"/>`
     + `<g clip-path="url(#a)"><path d="${wash}${streaks}" fill="${dk}"/></g>${em}</svg>`;
   cache.set(id, s); return s;

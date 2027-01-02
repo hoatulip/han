@@ -91,7 +91,7 @@ export const puzzle: Record<string, L10n> = {
   tryMaking: { en: 'Next time, try this', vi: 'Lần tới thử ghép chữ này nhé' },
   retry: { en: 'Try again', vi: 'Chơi lại' },
   extra: { en: 'Add {n} moves, free', vi: 'Thêm {n} lượt, miễn phí' },
-  moveOn: { en: 'Move on with 1 star', vi: 'Đi tiếp với 1 sao' },
+  goOn: { en: 'Go on, come back later', vi: 'Đi tiếp, quay lại sau' },
   toMap: { en: 'Back to the map', vi: 'Về bản đồ' },
 
   boardLabel: { en: 'Board, {r} rows and {c} columns. Arrow keys move. Enter picks up a tile, then an arrow swaps it.', vi: 'Bàn chơi {r} hàng, {c} cột. Dùng phím mũi tên để di chuyển. Nhấn Enter để chọn ô, rồi nhấn mũi tên để đổi chỗ.' },

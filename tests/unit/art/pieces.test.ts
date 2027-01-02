@@ -1,8 +1,10 @@
 // The puzzle pieces as a player sees them: every board's set told apart by colour, by value and by outline, with any kind of colour sight.
 import { describe, expect, it } from 'vitest';
+import { existsSync } from 'node:fs';
+import painted from '@/art/generated/pieces.json';
 import { glyphs } from '@/content';
 import worlds from '@/content/data/worlds.json';
-import { edge, glyphFit, glyphInk, inkPoints, pieceOf, pigments, shapes, tileSvg, toneOf, type Pigment } from '@/art/tiles';
+import { edge, glyphFit, glyphInk, hasTile, inkPoints, partsOf, pieceOf, pigments, shapes, tileSvg, toneOf, type Pigment } from '@/art/tiles';
 // @ts-expect-error plain script, shared with the contact sheet
 import { contrast, eyes, oklab, worst } from '../../../tools/art/vision.mjs';
 
@@ -42,4 +44,10 @@ describe('pieces', () => {
     for (const { id } of glyphs) { const f = glyphFit(id, shapes[pieceOf(id)[0]].b)!, m = inkPoints(id), w = Math.max(...m.map((p) => p[0])) - Math.min(...m.map((p) => p[0])), h = Math.max(...m.map((p) => p[1])) - Math.min(...m.map((p) => p[1])); expect(Math.max(w, h) * f.k, id).toBeGreaterThan(104); }
   });
   it('flat paint: no gradient, no filter', () => { for (const { id } of glyphs) expect(tileSvg(id)).not.toMatch(/gradient|filter/i); });
+});
+describe('the painted pictures', () => {
+  const book = painted as Record<string, { file: string; look: string; mean: string; contrast: number }>;
+  it('every piece is painted from its present outline and pigment', () => { for (const { id } of glyphs.filter((g) => hasTile(g.id))) { const x = partsOf(id); expect(book[id]?.look, `${id}: run node tools/art/pieces.mjs ${id}`).toBe(`${x.pig} ${x.seed}`); expect(existsSync(`src/art/pieces/${book[id]!.file}.webp`), id).toBe(true); } });
+  it('the character reads on the real paint', () => { for (const [id, x] of Object.entries(book)) expect(x.contrast, id).toBeGreaterThanOrEqual(4.5); });
+  it.each(boards)('%s: the real paint is as easy to tell apart', (_, t) => { for (const [a, b] of pairs(t)) expect(worst(book[a]!.mean, book[b]!.mean), a + b).toBeGreaterThan(8.5); });
 });

@@ -58,8 +58,9 @@ const middle = (x: number[]) => [...x].sort((a, b) => a - b)[Math.floor(x.length
  * One review per character, not one per fusion. Plain matches never count as learning.
  * build: made from memory = correct. Made only from the full recipe = correct but hinted. Needed it uncovered, or a goal
  * that was never made = not yet known. read: made from its meaning or its sound, without seeing it.
+ * With `leaving`, only what was made counts: walking away from a character is not getting it wrong.
  */
-export function reviewsOf(r: Recall, s: PuzzleState): ReviewEvent[] {
+export function reviewsOf(r: Recall, s: PuzzleState, leaving = false): ReviewEvent[] {
   const out: ReviewEvent[] = [];
   const glyph = (itemId: string, skill: 'build' | 'read', correct: boolean, hinted: boolean, ms: number) =>
     out.push({ itemId, itemType: 'glyph', skill, correct, hinted, ms: Math.round(ms) });
@@ -69,7 +70,7 @@ export function reviewsOf(r: Recall, s: PuzzleState): ReviewEvent[] {
       glyph(x.id, 'build', t.clean > 0 || t.helped === 0, t.clean === 0, middle(t.ms));
       if (t.read) glyph(x.id, 'read', true, false, middle(t.ms));
     }
-    else if (s.goals.some((g) => g.kind === 'fuse' && g.id === x.id)) glyph(x.id, 'build', false, true, 0);
+    else if (!leaving && s.goals.some((g) => g.kind === 'fuse' && g.id === x.id)) glyph(x.id, 'build', false, true, 0);
   }
   return out;
 }

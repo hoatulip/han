@@ -10,16 +10,9 @@
    {
     "kind": "collect",
     "id": "山",
-    "count": 50
+    "count": 80
    }
-  ],
-  "sim": {
-   "novice": 95,
-   "knows": 100,
-   "knowsUses": 39,
-   "casts": 1.1,
-   "bestMoveUses": 39
-  }
+  ]
  },
  "w1-p2": {
   "moves": 22,
@@ -34,17 +27,10 @@
     "id": "人",
     "count": 44
    }
-  ],
-  "sim": {
-   "novice": 85,
-   "knows": 100,
-   "knowsUses": 55,
-   "casts": 2.3,
-   "bestMoveUses": 41
-  }
+  ]
  },
  "w1-p3": {
-  "moves": 20,
+  "moves": 19,
   "goals": [
    {
     "kind": "fuse",
@@ -109,17 +95,10 @@
    0,
    0,
    0
-  ],
-  "sim": {
-   "novice": 71,
-   "knows": 100,
-   "knowsUses": 55,
-   "casts": 2.1,
-   "bestMoveUses": 40
-  }
+  ]
  },
  "w2-p1": {
-  "moves": 20,
+  "moves": 19,
   "goals": [
    {
     "kind": "fuse",
@@ -136,14 +115,7 @@
     "id": "大",
     "count": 44
    }
-  ],
-  "sim": {
-   "novice": 81,
-   "knows": 100,
-   "knowsUses": 60,
-   "casts": 2.3,
-   "bestMoveUses": 50
-  }
+  ]
  },
  "w2-p2": {
   "moves": 18,
@@ -151,29 +123,22 @@
    {
     "kind": "fuse",
     "id": "妈",
-    "count": 3
+    "count": 4
    },
    {
     "kind": "fuse",
     "id": "爸",
-    "count": 3
+    "count": 4
    },
    {
     "kind": "collect",
     "id": "子",
     "count": 50
    }
-  ],
-  "sim": {
-   "novice": 65,
-   "knows": 100,
-   "knowsUses": 61,
-   "casts": 2,
-   "bestMoveUses": 50
-  }
+  ]
  },
  "w2-p3": {
-  "moves": 19,
+  "moves": 18,
   "goals": [
    {
     "kind": "fuse",
@@ -252,14 +217,7 @@
    0,
    0,
    0
-  ],
-  "sim": {
-   "novice": 53,
-   "knows": 100,
-   "knowsUses": 63,
-   "casts": 2.5,
-   "bestMoveUses": 53
-  }
+  ]
  },
  "w3-p1": {
   "moves": 19,
@@ -274,14 +232,7 @@
     "id": "三",
     "count": 44
    }
-  ],
-  "sim": {
-   "novice": 80,
-   "knows": 100,
-   "knowsUses": 63,
-   "casts": 2.8,
-   "bestMoveUses": 47
-  }
+  ]
  },
  "w3-p2": {
   "moves": 18,
@@ -289,24 +240,17 @@
    {
     "kind": "fuse",
     "id": "吃",
-    "count": 4
+    "count": 5
    },
    {
     "kind": "collect",
     "id": "茶",
-    "count": 44
+    "count": 50
    }
-  ],
-  "sim": {
-   "novice": 68,
-   "knows": 100,
-   "knowsUses": 56,
-   "casts": 2.5,
-   "bestMoveUses": 39
-  }
+  ]
  },
  "w3-p3": {
-  "moves": 18,
+  "moves": 19,
   "goals": [
    {
     "kind": "fuse",
@@ -385,14 +329,7 @@
    0,
    0,
    0
-  ],
-  "sim": {
-   "novice": 46,
-   "knows": 100,
-   "knowsUses": 61,
-   "casts": 1.1,
-   "bestMoveUses": 56
-  }
+  ]
  },
  "w4-p1": {
   "moves": 18,
@@ -407,14 +344,7 @@
     "id": "羊",
     "count": 44
    }
-  ],
-  "sim": {
-   "novice": 76,
-   "knows": 100,
-   "knowsUses": 61,
-   "casts": 2.7,
-   "bestMoveUses": 39
-  }
+  ]
  },
  "w4-p2": {
   "moves": 24,
@@ -429,14 +359,7 @@
     "id": "心",
     "count": 44
    }
-  ],
-  "sim": {
-   "novice": 59,
-   "knows": 100,
-   "knowsUses": 58,
-   "casts": 3.9,
-   "bestMoveUses": 42
-  }
+  ]
  },
  "w4-p3": {
   "moves": 18,
@@ -518,17 +441,10 @@
    0,
    0,
    0
-  ],
-  "sim": {
-   "novice": 56,
-   "knows": 100,
-   "knowsUses": 56,
-   "casts": 1.4,
-   "bestMoveUses": 50
-  }
+  ]
  },
  "w5-p1": {
-  "moves": 21,
+  "moves": 23,
   "goals": [
    {
     "kind": "fuse",
@@ -538,19 +454,12 @@
    {
     "kind": "collect",
     "id": "车",
-    "count": 44
+    "count": 60
    }
-  ],
-  "sim": {
-   "novice": 75,
-   "knows": 100,
-   "knowsUses": 48,
-   "casts": 2.2,
-   "bestMoveUses": 38
-  }
+  ]
  },
  "w5-p2": {
-  "moves": 21,
+  "moves": 20,
   "goals": [
    {
     "kind": "fuse",
@@ -562,14 +471,7 @@
     "id": "来",
     "count": 36
    }
-  ],
-  "sim": {
-   "novice": 58,
-   "knows": 100,
-   "knowsUses": 62,
-   "casts": 3.7,
-   "bestMoveUses": 38
-  }
+  ]
  },
  "w5-p3": {
   "moves": 18,
@@ -651,17 +553,10 @@
    0,
    0,
    0
-  ],
-  "sim": {
-   "novice": 48,
-   "knows": 100,
-   "knowsUses": 61,
-   "casts": 1.8,
-   "bestMoveUses": 56
-  }
+  ]
  },
  "w6-p1": {
-  "moves": 20,
+  "moves": 18,
   "goals": [
    {
     "kind": "fuse",
@@ -678,14 +573,7 @@
     "id": "年",
     "count": 30
    }
-  ],
-  "sim": {
-   "novice": 69,
-   "knows": 100,
-   "knowsUses": 55,
-   "casts": 2.9,
-   "bestMoveUses": 40
-  }
+  ]
  },
  "w6-p2": {
   "moves": 20,
@@ -705,14 +593,7 @@
     "id": "风",
     "count": 44
    }
-  ],
-  "sim": {
-   "novice": 47,
-   "knows": 100,
-   "knowsUses": 70,
-   "casts": 3.7,
-   "bestMoveUses": 65
-  }
+  ]
  },
  "w6-p3": {
   "moves": 18,
@@ -735,15 +616,8 @@
    {
     "kind": "collect",
     "id": "人",
-    "count": 36
+    "count": 40
    }
-  ],
-  "sim": {
-   "novice": 65,
-   "knows": 100,
-   "knowsUses": 56,
-   "casts": 3.4,
-   "bestMoveUses": 50
-  }
+  ]
  }
 }
