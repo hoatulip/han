@@ -55,7 +55,7 @@ button.hp-goal { cursor: pointer; border-image: var(--paint-slip) 20 fill / 18px
 .hp[data-world='w6'] { --edge: #1e2649; --tray: var(--paint-tray-w6); --bed: #c0c8d0; --bed-2: #b5bec8; --tuft: var(--paint-tuft-silver); }   /* indigo, silver grass */
 .hp-knot { position: absolute; z-index: 3; top: -9px; left: 26px; width: 62px; height: 22px; background: var(--tuft, none) 0 0 / 100% 100% no-repeat; }
 .hp-knot.is-r { left: auto; right: 40px; top: -6px; width: 44px; height: 16px; transform: scaleX(-1); }
-.hp-board { position: relative; touch-action: none; cursor: grab; outline: none; overflow: hidden; background: conic-gradient(var(--bed-2) 90deg, var(--bed) 0 180deg, var(--bed-2) 0 270deg, var(--bed) 0) 0 0 / calc(var(--cell) * 2) calc(var(--cell) * 2); }
+.hp-board { position: relative; touch-action: none; cursor: grab; outline: none; overflow: hidden; background: conic-gradient(color-mix(in srgb, var(--bed-2) 62%, transparent) 90deg, color-mix(in srgb, var(--bed) 48%, transparent) 0 180deg, color-mix(in srgb, var(--bed-2) 62%, transparent) 0 270deg, color-mix(in srgb, var(--bed) 48%, transparent) 0) 0 0 / calc(var(--cell) * 2) calc(var(--cell) * 2); }
 .hp-tile { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; }
 .hp-body { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
 .hp-art { display: grid; place-items: center; line-height: 1; }

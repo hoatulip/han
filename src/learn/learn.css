@@ -1,12 +1,10 @@
 /* Learn lane. Colours and type come from the art tokens; fallbacks keep the screens usable without them. */
 .lr { position: fixed; inset: 0; z-index: 5; overflow: hidden; background: var(--paper-2, #fbf0d9); color: var(--ink, #24343a); font: 500 17px/1.45 var(--font-body, system-ui); }
 .lr button { touch-action: manipulation; }
-/* The land stays in sight above, a flat rock is the desk, paper lies on it */
-.lr { --desk: 86px; } .lr:has(.lr-boss) { --desk: 162px; } .lr:has(.lr-boss.is-small) { --desk: 124px; }
-.lr-col::before { content: ''; position: absolute; z-index: -1; left: 50%; translate: -50% 0; width: 100vw; top: calc(var(--desk) + env(safe-area-inset-top)); bottom: 0; background: var(--paint-desk) 50% 0 / max(100%, 400px) max(100%, 560px) no-repeat #8b9f9d; }
-/* With room at the sides, what Mo writes with lies beside the paper */
-@media (min-width: 1080px) and (min-height: 640px) { .lr-col::after { content: ''; position: absolute; z-index: -1; left: 50%; translate: -50% 0; width: 1040px; height: 330px; bottom: 9%; background: var(--paint-tools-l) 0 62% / 178px auto no-repeat, var(--paint-tools-r) 100% 0 / 190px auto no-repeat; pointer-events: none; } }
-.lr-col { position: relative; isolation: isolate; height: 100%; max-width: 620px; margin: 0 auto; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-left)) 0 max(12px, env(safe-area-inset-right)); gap: 8px; }
+/* The painted place fills the screen. The sheet is only as large as its work and stands low in the picture, so the sky and the land stay in sight above and around it */
+.lr > .hl-scene .hl-scene-dim { opacity: .18; }
+.lr-col { position: relative; isolation: isolate; height: 100%; max-width: 620px; margin: 0 auto; display: grid; grid-template-rows: auto minmax(min-content, 1fr) minmax(0, auto) auto; grid-template-columns: minmax(0, 1fr); padding: max(8px, env(safe-area-inset-top)) max(22px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-right)); gap: 8px; }
+.lr-top { margin: 0 -10px; } .lr-guide, .lr-boss { align-self: end; }
 .lr :focus-visible { outline: 3px solid var(--sky-d, #1f6585); outline-offset: 2px; }
 .lr h1:focus { outline: none; }
 
@@ -25,7 +23,7 @@
 .lr-bubble h1, .lr-bosstext h1 { margin: 0; font: 700 var(--fs-lg, 20px)/1.2 var(--font-display, system-ui); }
 
 /* A sheet of paper lying in the scene */
-.lr-paper { position: relative; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; margin: 0 2px -12px; padding: 12px 0; border: 0 solid transparent; border-image: var(--paint-paper) 24 fill / 24px / 5px 5px 8px stretch; }
+.lr-paper { position: relative; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; margin: 0; padding: 10px 0; border: 0 solid transparent; border-image: var(--paint-paper) 24 fill / 24px / 5px 5px 8px stretch; }
 .lr-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px; }
 .lr-center { align-items: center; text-align: center; }
 .lr-split { justify-content: space-evenly; }
@@ -111,7 +109,7 @@
 
 /* Writing */
 .lr-asked { display: flex; align-items: center; gap: 12px; text-align: left; } .lr-asked > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
-.lr-write { --sq: min(100vw - 52px, 100dvh - 320px, 460px); display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+.lr-write { --sq: min(100vw - 92px, 100dvh - 384px, 420px); display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
 .lr-square { position: relative; width: max(190px, var(--sq)); aspect-ratio: 1; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; border-radius: 3px; background: #fdf9ef; }
 .lr-square > svg:first-child { display: block; width: 100%; height: 100%; }
 .lr-grid path, .lr-grid rect { fill: none; stroke: #c9644e; stroke-width: 3; opacity: .42; stroke-dasharray: 16 14; } .lr-grid rect { stroke-width: 6; stroke-dasharray: none; opacity: .6; } .lr-grid path + path { opacity: .24; }
@@ -142,7 +140,7 @@
 @keyframes lr-rise { from { transform: translateY(80px) scale(.3); opacity: 0; } 30% { opacity: 1; } to { transform: translate(calc(var(--dx) * .55), -420px) scale(1); opacity: 0; } }
 @keyframes lr-fall { from { transform: scale(.3); opacity: 0; } 30% { transform: translate(calc(var(--dx) * .7), -230px); opacity: 1; } to { transform: translate(var(--dx), 330px) rotate(var(--r)); opacity: 0; } }
 
-[data-kind='boss'] .lr-write:not(.is-air) { --sq: min(100vw - 52px, 100dvh - 366px, 460px); }
+[data-kind='boss'] .lr-write:not(.is-air) { --sq: min(100vw - 92px, 100dvh - 426px, 420px); }
 
 .lr .lr-tools { flex-wrap: nowrap; max-width: 100%; } .lr .lr-tools .hl-btn { min-width: 0; padding-inline: 12px; } .lr .lr-tools .is-quiet { font-size: 15px; padding-inline: 6px; }
 
@@ -219,15 +217,15 @@
 @keyframes lr-moon { from { transform: translateY(70vh); } }
 @keyframes lr-hit { 30% { transform: translateX(7px) rotate(3deg); } 60% { transform: translateX(-5px); } }
 
-@media (max-width: 360px) { .lr-pales { gap: 4px; padding-right: 0; justify-content: flex-end; } .lr-tools .hl-btn { padding-inline: 10px; font-size: 15px; } .lr-write:not(.is-air) { --sq: min(100vw - 52px, 100dvh - 350px); } }
+@media (max-width: 360px) { .lr-pales { gap: 4px; padding-right: 0; justify-content: flex-end; } .lr-tools .hl-btn { padding-inline: 10px; font-size: 15px; } .lr-write:not(.is-air) { --sq: min(100vw - 84px, 100dvh - 396px); } }
 @media (min-width: 700px) and (min-height: 940px) { .lr-col { align-content: center; grid-template-rows: auto auto minmax(0, 780px) auto; } }
-@media (min-width: 700px) { .lr-write:not(.is-air) { --sq: min(100dvh - 372px, 460px); } }
+@media (min-width: 700px) { .lr-write:not(.is-air) { --sq: min(100dvh - 420px, 420px); } }
 @media (min-width: 700px) { .lr-col { padding-bottom: 36px; } .lr-sheet { left: 22px; right: 22px; bottom: 40px; } .lr-body { padding: 24px; } }
 @media (max-height: 700px) { .lr-options:not(.is-chars) { gap: 8px; } .lr-options:not(.is-chars) .hl-option { min-height: 48px; padding-block: 7px 9px; } }
 /* After an answer the slip takes its own room at the foot. The answers that do not matter any more go, the question shrinks, so the one you chose and the right one stay in sight */
 .lr-col:has(.lr-options, .lr-slots) .lr-sheet { position: relative; left: auto; right: auto; bottom: auto; margin: 0 -4px max(6px, env(safe-area-inset-bottom)); }
 .lr-col:has(.lr-sheet):has(.lr-options, .lr-slots) .lr-paper { margin-bottom: -4px; }
-@media (max-height: 900px) { .lr-paper.is-done:has(.lr-options, .lr-slots) { :is(.is-dim, .lr-tray, .lr-ask .is-quiet) { display: none; } .lr-body { gap: 8px; padding-block: 8px; } .lr-ask { zoom: .68; } .lr-options.is-chars:not(:has(.is-bad)) { grid-template-columns: minmax(0, 160px); justify-content: center; } .lr-options.is-chars:has(.is-bad) { grid-template-columns: repeat(2, minmax(0, 160px)); justify-content: center; } .lr-options.is-chars .hl-option { min-height: 84px; padding: 4px; } .lr-options .hz svg { max-height: 74px; } } }
+@media (max-height: 900px) { .lr-paper.is-done:has(.lr-options, .lr-slots) { :is(.is-dim, .lr-tray, .lr-ask .is-quiet) { display: none; } .lr-body { gap: 8px; padding-block: 8px; } .lr-ask { zoom: .68; } .lr-ask .is-round { zoom: 1.48; } .lr-ask .lr-bigsay { zoom: 1; } .lr-options.is-chars:not(:has(.is-bad)) { grid-template-columns: minmax(0, 160px); justify-content: center; } .lr-options.is-chars:has(.is-bad) { grid-template-columns: repeat(2, minmax(0, 160px)); justify-content: center; } .lr-options.is-chars .hl-option { min-height: 84px; padding: 4px; } .lr-options .hz svg { max-height: 74px; } } }
 @media (min-width: 700px) { .lr-col:has(.lr-options, .lr-slots) .lr-sheet { margin-bottom: 0; } }
 /* Landscape phones: the prompt and the work sit side by side */
 @media (max-height: 480px) and (orientation: landscape) { .lr-col { max-width: none; grid-template: auto minmax(0, 1fr) auto / minmax(150px, .6fr) minmax(0, 1.6fr); } .lr-options:not(.is-chars) { grid-auto-flow: column; grid-auto-columns: 1fr; max-width: none; } .lr-body { gap: 6px; padding-block: 8px; } .lr-top { grid-column: 1 / -1; } .lr-paper { grid-column: 2; grid-row: 2 / 4; } .lr-guide, .lr-boss { align-self: start; grid-template-columns: 1fr; } .lr-finale { flex-flow: row wrap; justify-content: center; } .lr-finalehead { width: auto; max-width: 40vw; } .lr .lr-write:not(.is-air) { --sq: calc(100dvh - 182px); } .lr .lr-write.is-air :is(.lr-say, .is-quiet) { padding: 8px 12px; border-radius: 4px 7px 5px 8px; background: #0e1a2bc4; } .lr .lr-write.is-air .lr-say { min-height: 0; } .lr .lr-write:not(.is-air) .lr-square { width: var(--sq); } .lr[data-kind='boss'] .lr-write:not(.is-air) { --sq: calc(100dvh - 196px); } .lr-finale { padding-block: 8px; align-content: center; }
