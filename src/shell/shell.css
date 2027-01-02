@@ -174,15 +174,16 @@ small { font-size: var(--fs-xs); }
 .result-hero { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin-bottom: -22px; position: relative; z-index: 1; animation: hl-pop .5s var(--ease-pop) both; }
 /* The sheet lies on the same flat rock as the lessons */
 :is(.result, .recall) .hl-scene { z-index: 0; }
-.result::before, .recall-in::before { content: ''; position: absolute; z-index: 0; left: 50%; translate: -50% 0; width: 100vw; background: var(--paint-desk) 50% 0 / max(100%, 400px) max(100%, 560px) no-repeat #8b9f9d; } .result::before { top: min(38%, 200px); bottom: 0; } .recall-in { position: relative; isolation: isolate; } .recall-in::before { z-index: -1; top: 46px; bottom: -40px; }
-.result-scroll, .result-foot { z-index: 1; }
+:is(.result, .recall)::before { content: ''; position: absolute; z-index: 1; inset: min(38%, 200px) 0 0; background: var(--paint-desk) 50% 0 / max(100%, 400px) max(100%, 560px) no-repeat #8b9f9d; } .recall::before { top: 84px; }
+.result-scroll, .result-foot, .recall > .page-scroll { z-index: 1; }
+.result-scroll { -webkit-mask-image: linear-gradient(#000 calc(100% - 18px), #0000); mask-image: linear-gradient(#000 calc(100% - 18px), #0000); }
 .result-card { padding: 30px 18px 20px; display: grid; gap: 14px; text-align: center; }
 .big-stars { display: flex; justify-content: center; align-items: flex-end; gap: 6px; } .big-star { color: #e0d4b8; display: inline-flex; } .big-star:nth-child(2) { margin-bottom: 10px; }
 .big-star.on { color: #f6b32c; animation: star-in .5s var(--ease-pop) calc(var(--i) * .24s) both; }
 @keyframes star-in { from { transform: scale(0) rotate(-60deg); } }
 .result-foot { position: relative; display: flex; gap: 12px; justify-content: center; width: 100%; max-width: 472px; margin: 0 auto; padding: 10px 16px calc(var(--safe-b) + 18px); }
 .result-foot .hl-btn { flex: 1 1 auto; padding-inline: 16px; } .result-foot .is-primary, .result-foot .is-sun { flex-grow: 2; }
-.friends { display: grid; gap: 8px; } .friends ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .friends li { flex: 1 0 70px; max-width: 92px; } .friends .hl-hanzi { font-size: 26px; }
+.friends { display: grid; gap: 8px; } .friends ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 5px; } .friends li { flex: 1 0 70px; max-width: 92px; } .friends .meet-one { padding: 6px 1px 7px; } .friends .hl-hanzi { font-size: 26px; }
 .friends .hl-pinyin { font-size: var(--fs-md); }
 .can { display: grid; gap: 8px; text-align: left; } .can > .hl-label, .friends > .hl-label { text-align: center; } .can ul { display: grid; gap: 6px; }
 .can li { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 4px 7px 5px 8px; background: var(--good-bg); } .can-icon { color: var(--good); display: inline-flex; } .can-what { font: 800 var(--fs-md)/1.2 var(--font-body); min-width: 3.2em; }
