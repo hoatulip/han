@@ -1,5 +1,6 @@
 // Plays a level in a real browser, drawing strokes with touch events made from the medians plus hand wobble.
 // node src/learn/tools/play-level.mjs <levelId> [--out dir] [--size 375x629] [--lang vi] [--wrong 0.2] [--strokes bad]
+//   [--quiet] presses "I can't listen now" the first time it is offered.
 //   levelId `recall` makes 12 items due first and plays the daily recall.
 //   [--calm] [--mute] [--keys] [--seed 3] [--port 8120] [--shots all|kinds|none] [--max n] [--url address]
 import { mkdirSync } from 'node:fs';
@@ -63,9 +64,9 @@ async function check(name) {
     if (body && body.scrollWidth > body.clientWidth + 1) o.push('body scrolls sideways');
     for (const e of q('.lr button:not([disabled]), .lr input')) {
       const r = e.getBoundingClientRect();
-      if (!r.width) continue;
+      if (!r.width || e.closest('.is-done .lr-slots')) continue; // placed tiles do nothing after the answer
       if (r.width < 43.5 || r.height < 43.5) o.push(`small ${e.className} ${Math.round(r.width)}x${Math.round(r.height)}`);
-      if (r.left < -1 || r.right > innerWidth + 1) o.push(`cut ${e.className}`);
+      if (!e.classList.contains('lr-stone') && (r.left < -1 || r.right > innerWidth + 1)) o.push(`cut ${e.className}`);
     }
     for (const e of q('[data-primary],[data-next],[data-writer],[data-hint],[data-skip]')) {
       const r = e.getBoundingClientRect();
@@ -118,10 +119,11 @@ for (; n < max; n++) {
   }
   const c = await page.evaluate(() => { const x = window.__hanLearn?.current; return x && document.querySelector('.lr') ? { ...x } : null; });
   if (!c) break;
-  const S = c.step, name = S.kind + (S.ask ? '-' + S.ask : '') + (S.mode ? '-' + S.mode : '') + (S.peek ? '-peek' : '') + (S.pin ? '-final' : '');
+  const S = c.step, name = S.kind + (S.ask ? '-' + S.ask : '') + (S.mode ? '-' + S.mode : '') + (S.peek ? '-peek' : '') + (S.stones ? '-stones' : '') + (S.pin ? '-final' : '');
   const miss = S.kind !== 'meet' && S.kind !== 'tip' && rnd() < wrong;
-  await page.waitForTimeout(S.kind === 'meet' ? 220 : 120);
+  await page.waitForTimeout(n ? 290 : 620); // a tap in the first moment of a step is ignored on purpose
   if (await page.$('[data-note]')) { await shot('note'); await check('note'); log.push('note'); await page.click('[data-primary]'); await page.waitForTimeout(150); }
+  if (opt('quiet') && await page.$('[data-quiet]')) { await shot('before-quiet'); await page.click('[data-quiet]'); await page.waitForTimeout(60); log.push('quiet'); }
   await check(name); await shot(name); log.push(name + (S.retry ? '*' : ''));
   const wait = () => page.waitForFunction((id) => window.__hanLearn.current?.step?.id !== id || document.querySelector('[data-next]') || document.querySelector('[data-turn], .talk-box'), S.id, { timeout: 20000 }).catch(async (e) => { await page.screenshot({ path: `${out}/zz-stuck.png` }); console.log('stuck at', name, log.join(' '), errors); throw e; });
   if (S.kind === 'meet') {
@@ -167,11 +169,15 @@ for (; n < max; n++) {
     if (S.peek) { if (opt('calm')) await page.click('[data-hide]'); await page.waitForSelector('.lr-eyes.is-shut', { timeout: 6000 }); await shot('peek-shut'); await check('peek-shut'); }
     const o = miss ? S.options.map(String).find((x) => x !== c.answer) : c.answer;
     if (keys) await page.keyboard.press(await page.$eval(`[data-opt="${o}"]`, (e) => e.dataset.key));
-    else await page.click(`[data-opt="${o}"]`);
+    else if (S.stones && !opt('calm')) { // a rolling stone: aim where it is now
+      const at = () => page.$eval(`[data-opt="${o}"]`, (e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+      let p = await at(); for (let i = 0; i < 200 && (p[0] < 60 || p[0] > Math.min(W, 620) - 60); i++) { await page.waitForTimeout(50); p = await at(); }
+      await touch('touchStart', ...p); await touch('touchEnd');
+    } else await page.click(`[data-opt="${o}"]`);
     await wait();
   }
   if (await page.$('[data-next]')) {
-    await page.waitForTimeout(330);
+    await page.waitForTimeout(360);
     const k = await page.$eval('[data-feedback]', (e) => e.dataset.feedback);
     if (k !== 'good') log[log.length - 1] += `(${k})`;
     await shot(`fb-${k}-${S.kind}${S.ask ? '-' + S.ask : ''}`); await check('feedback ' + name);

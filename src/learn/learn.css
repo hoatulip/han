@@ -54,6 +54,22 @@
 .lr-toneopt span { font: 600 15px/1.25 var(--font-body, system-ui); color: inherit; }
 .lr-tonehead { display: flex; align-items: center; gap: 16px; }
 
+.lr-hanviet { display: inline-block; margin-left: 12px; font: 600 16px/1.3 var(--font-body, system-ui); color: var(--ink-2, #4a5b60); }
+@media (max-height: 900px) { .is-done .lr-toneopt .lr-contour { width: 62px; height: auto; } .is-done .lr-tonehead { zoom: 1.15; } } .lr-slots { position: relative; }
+.lr-stagebox.is-open { touch-action: none; cursor: grab; }
+
+/* The guardian's stones roll past in the open valley, two on each path, never on top of one another. The stone turns, the character stays upright */
+.lr-paper:has(.lr-slope) { border-image: none; padding: 0; margin: 0 -22px; } .lr-paper:has(.lr-slope) .lr-body { padding: 0; overflow: hidden; gap: 12px; }
+.lr-body:has(.lr-slope) .lr-ask { width: auto; align-self: center; padding: 8px 20px 4px; border: 0 solid transparent; border-image: var(--paint-paper) 24 fill / 24px / 5px 5px 8px stretch; } .lr-body:has(.lr-slope) .lr-sayrow { zoom: .82; }
+.lr-slope { --s: clamp(96px, 15.5dvh, 128px); position: relative; flex: none; width: 100%; height: calc(var(--s) * 2 + 26px); overflow: hidden; }
+.lr-stone { position: absolute; top: calc(var(--path) * (var(--s) + 10px)); left: 0; width: var(--s); height: var(--s); padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; animation: lr-roll var(--long) var(--late) linear infinite; }
+.lr-stone > * { grid-area: 1 / 1; } .lr-stone .hz { position: relative; }
+.lr-stone i { width: 100%; height: 96%; border-radius: 46% 54% 50% 50% / 52% 47% 53% 48%; background: radial-gradient(closest-side at 50% 50%, #fbf4e4 64%, #fbf4e400 67%), radial-gradient(38% 20% at 42% 6%, #7f9a4c 88%, #7f9a4c00), radial-gradient(20% 30% at 97% 62%, #93ab5c 84%, #93ab5c00), radial-gradient(24% 14% at 22% 93%, #6d8742 84%, #6d874200), var(--paint-wash) 0 0 / 100% 100% no-repeat #8f9489; box-shadow: inset 0 0 0 2px #3b4a4c; animation: lr-spin 3.4s linear infinite; }
+.lr-stone::after { content: ''; position: absolute; left: 12%; right: 12%; bottom: -5px; height: 10px; border-radius: 50%; background: #14232b45; z-index: -1; }
+.lr-stone:is(:hover, :focus-visible), .lr-stone:is(:hover, :focus-visible) i { animation-play-state: paused; }
+@keyframes lr-roll { from { translate: calc(var(--s) * -1.1) 0; } 25% { translate: calc((min(100vw, 620px) + var(--s) * .1) * .25 - var(--s) * .8) 6px; } 60% { translate: calc((min(100vw, 620px) + var(--s) * .1) * .6 - var(--s) * .4) 1px; } to { translate: min(100vw, 620px) 9px; } }
+@keyframes lr-spin { to { rotate: 360deg; } }
+
 /* Sound */
 .lr-sound { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .lr-sayrow { display: flex; align-items: center; gap: 14px; }
@@ -92,7 +108,9 @@
 .lr-partnote { display: grid; justify-items: center; gap: 6px; }
 
 /* Cards the Blank washed out, painted back one coat at a time */
-.lr-pales { flex: 1; min-width: 0; display: flex; justify-content: center; gap: 8px; padding-right: 54px; }
+.lr-way { flex: 1; min-width: 0; display: grid; gap: 7px; } .lr-pales { min-width: 0; display: flex; justify-content: center; gap: 8px; }
+.lr-bar { display: flex; align-items: center; gap: 10px; } .lr-left { flex: none; padding: 1px 9px 2px; border-radius: 8px 11px 9px 12px; background: #fbf4e4e0; font: 700 14px/1.3 var(--font-body, system-ui); color: var(--ink, #24343a); }
+.lr-pale.is-hidden { box-shadow: 1px 1.5px 0 #14232b2e; }
 .lr-pale { position: relative; flex: none; display: block; border-radius: 4px 7px 5px 8px; background: var(--paper, #fbf4e4); box-shadow: 1.5px 2.5px 0 #14232b3d; }
 .lr-pale svg { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; }
 .lr-pale.is-now { box-shadow: 0 0 0 3px var(--cinnabar-d, #b0341f); }
@@ -167,11 +185,14 @@
 .lr-gap { font: 800 24px/1 var(--font-display, system-ui); color: #80590a; } .lr-gap.is-good { border-color: var(--good, #3c6e2e); background: var(--good-bg, #e2f2d3); } .lr-gap.is-bad { border-color: var(--bad, #b0341f); background: var(--bad-bg, #fde3da); }
 .lr-comma { font: 800 26px/1 var(--font-hanzi, serif); margin-left: 2px; }
 .lr .lr-tile { min-height: 48px; min-width: 48px; padding: 5px 7px 7px; display: inline-grid; place-items: center; }
-.lr-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.lr-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .lr .lr-tile.is-used { opacity: .2; }
 .lr-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; }
 .lr-tip { align-items: center; text-align: center; gap: 10px; margin: auto 0; max-width: 460px; } .lr-pattern { padding: 6px 14px; border-radius: 4px 7px 5px 8px; background: var(--hint-bg, #f9ebc0); font-weight: 800; }
 .lr-example { display: grid; justify-items: center; gap: 4px; }
+
+/* A tone that changes in speech. The changed syllable is underlined and heavy, so colour is not needed to see it */
+.lr-why.lr-tones { display: grid; gap: 4px; } .lr-change { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; } .lr-change mark { background: none; color: inherit; font-weight: 800; text-decoration: underline wavy var(--cinnabar-d, #b0341f) 2px; text-underline-offset: 5px; }
 
 /* After an answer */
 .lr-live { min-width: 0; }
@@ -217,7 +238,7 @@
 @keyframes lr-moon { from { transform: translateY(70vh); } }
 @keyframes lr-hit { 30% { transform: translateX(7px) rotate(3deg); } 60% { transform: translateX(-5px); } }
 
-@media (max-width: 360px) { .lr-pales { gap: 4px; padding-right: 0; justify-content: flex-end; } .lr-tools .hl-btn { padding-inline: 10px; font-size: 15px; } .lr-write:not(.is-air) { --sq: min(100vw - 84px, 100dvh - 396px); } }
+@media (max-width: 360px) { .lr-pales { gap: 4px; } .lr-tools .hl-btn { padding-inline: 10px; font-size: 15px; } .lr-write:not(.is-air) { --sq: min(100vw - 84px, 100dvh - 396px); } }
 @media (min-width: 700px) and (min-height: 940px) { .lr-col { align-content: center; grid-template-rows: auto auto minmax(0, 780px) auto; } }
 @media (min-width: 700px) { .lr-write:not(.is-air) { --sq: min(100dvh - 420px, 420px); } }
 @media (min-width: 700px) { .lr-col { padding-bottom: 36px; } .lr-sheet { left: 22px; right: 22px; bottom: 40px; } .lr-body { padding: 24px; } }
@@ -233,6 +254,9 @@
   .lr-col:has(.lr-sheet):has(.lr-options, .lr-slots) { grid-template-columns: minmax(270px, 1fr) minmax(0, 1.1fr); :is(.lr-guide, .lr-boss) { display: none; } .lr-live { grid-column: 1; grid-row: 2 / 4; align-self: start; max-height: 100%; overflow-y: auto; } }
   /* Writing: the square on the left, what to do and the buttons beside it, so nothing falls below the fold */
   .lr .lr-write { display: grid; grid-template: minmax(0, 1fr) auto / auto minmax(118px, 200px); justify-content: center; gap: 8px 14px; } .lr .lr-write > .lr-square { grid-row: 1 / 3; } .lr .lr-say { align-self: end; } .lr .lr-tools { align-self: start; flex-direction: column; align-items: stretch; } }
+
+/* A tablet has room for answers that are easy to hit and to read */
+@media (min-width: 700px) and (min-height: 700px) { .lr-options, .lr-match { max-width: 540px; gap: 14px; } .lr-options:not(.is-chars) .hl-option { min-height: 78px; font-size: 24px; } .lr-options.is-chars .hl-option { min-height: 168px; } .lr-options.is-chars .lr-contour { width: 168px; height: auto; } .lr-options.is-chars .hz svg { width: 128px !important; height: 128px !important; } .lr-options.is-chars .hz:has(svg + svg) svg { width: 72px !important; height: 72px !important; } .lr-toneopt b { font-size: 22px; } .lr-toneopt span { font-size: 19px; } .lr-mean.is-ask { font-size: 42px; } .lr-mean.is-sentence { font-size: 32px; } .lr-match .hl-option { min-height: 92px; font-size: 22px; } .lr-slots { min-height: 110px; } .lr-story { font-size: 19px; } .lr .hl-pinyin.is-big { font-size: 32px; } }
 
 html[data-motion='less'] :is(.lr-splash, .lr-strike) { display: none; }
 @media (prefers-reduced-motion: reduce) { html:not([data-motion]) :is(.lr, .lr *) { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }

@@ -8,6 +8,8 @@ export const learn: Record<string, L10n> = {
   exitBody: s('This level starts again next time. Everything you learned before is safe.', 'Nếu thoát bây giờ, lần sau bạn sẽ học lại bài này từ đầu. Những gì bạn đã học trước đó vẫn còn nguyên.'),
   stay: s('Keep going', 'Học tiếp'),
   progress: s('Progress', 'Tiến độ'),
+  left: s('{n} left', 'Còn {n}'),
+  tiles: s("Today's characters", 'Các chữ hôm nay'),
   next: s('Continue', 'Tiếp tục'),
   check: s('Check', 'Kiểm tra'),
   listen: s('Listen', 'Nghe'),
@@ -25,6 +27,7 @@ export const learn: Record<string, L10n> = {
   // While the sound is off or "I can't listen now" is on: ask by the pinyin that is printed, never by ear.
   askSoundCharQuiet: s('Which one is {p}?', 'Chữ nào đọc là {p}?'),
   askSoundMeaningQuiet: s('What does {p} mean?', '{p} nghĩa là gì?'),
+  askStones: s('Catch the one you hear', 'Bắt lấy chữ bạn nghe thấy'),
   askTone: s('How does the voice move?', 'Chữ này mang thanh nào?'),
   askMatch: s('Match the pairs', 'Nối chữ với nghĩa'),
   askParts: s('Which two parts make it?', 'Hai phần nào ghép thành chữ này?'),
@@ -44,6 +47,7 @@ export const learn: Record<string, L10n> = {
   // sound off
   soundOff: s('Sound is off. It is written:', 'Đang tắt tiếng. Cách đọc là:'),
   cantListen: s("I can't listen now", 'Mình đang không tiện nghe'),
+  canListen: s('I can listen again', 'Mình nghe được rồi'),
   showPinyin: s('Show the sound', 'Xem cách đọc'),
   // meet
   meetTitle: s('A new character', 'Một chữ mới'),
@@ -86,7 +90,6 @@ export const learn: Record<string, L10n> = {
   toneWhy2: s('It climbs, like asking "Huh?"', 'Giọng đi lên, gần giống thanh sắc.'),
   toneWhy3: s('It stays low. The rise at the end is only for a slow, final word.', 'Giọng xuống thấp, gần giống thanh hỏi giọng Hà Nội. Chỉ vòng lên khi đọc chậm hoặc ở cuối câu.'),
   toneWhy4: s('It starts at the top and drops fast, like a firm "No!"', 'Bắt đầu rất cao rồi rơi nhanh, dứt khoát. Viết bằng dấu ` nhưng không phải thanh huyền.'),
-  spokenNote: s('Said together: {p}', 'Khi đọc liền: {p}'),
   // tip
   tipTitle: s('How it works', 'Cách ghép câu'),
   tipGot: s('Got it', 'Hiểu rồi'),
@@ -95,6 +98,7 @@ export const learn: Record<string, L10n> = {
   hint: s('Hint', 'Gợi ý'),
   strokeOf: s('Stroke {i} of {n}', 'Nét {i}/{n}'),
   skipWrite: s("I can't draw now", 'Để mình viết sau'),
+  writeAfterAll: s('Write it after all', 'Để mình viết luôn'),
   castPlain: s('Cast without writing', 'Dùng luôn, không viết'),
   skipped: s('No problem. Write it later at a brush level.', 'Không sao. Bạn có thể viết chữ này sau, ở màn Luyện viết.'),
   writeArea: s('Writing square for {c}. {s}. Arrow keys draw: press the way the stroke starts.', 'Ô viết chữ {c}. {s}. Dùng phím mũi tên: bấm theo hướng nét bắt đầu.'),
@@ -102,7 +106,6 @@ export const learn: Record<string, L10n> = {
   wTap: s('Press, then pull the brush along.', 'Nhấn xuống rồi kéo bút đi.'),
   wShort: s('Keep going to the end of the stroke.', 'Viết đến hết nét nhé.'),
   wCrossed: s('That went out through the side. Stop at the side.', 'Nét này xuyên qua cạnh khung rồi. Chạm cạnh thì dừng nhé.'),
-  wLong: s('Lift the brush after each stroke.', 'Nhấc bút sau mỗi nét nhé.'),
   // Two strokes pulled as one, as in 口 strokes 2 and 3. {n} is the stroke the learner should have stopped after.
   wTwoStrokes: s('That is two strokes in one. Lift the brush after stroke {n}.', 'Bạn viết liền hai nét rồi. Hết nét {n} thì nhấc bút nhé.'),
   wDirection: s('Other way round. This stroke goes {d}.', 'Ngược rồi. Nét này đi {d}.'),

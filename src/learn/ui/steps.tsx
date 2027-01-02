@@ -3,18 +3,18 @@ import type { ComponentChildren, JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Evolution, Icon } from '@/art';
 import { stagesOf } from '@/cards';
-import { say, sfx } from '@/audio';
+import { say, sfx, stopVoice } from '@/audio';
 import type { Glyph, ReviewEvent } from '@/contract/types';
-import { getGlyph, getGrammar, getSentence, getWord } from '@/content';
+import { getGlyph, getGrammar, getSentence, getWord, pinyinText } from '@/content';
 import { locale, t, tl } from '@/i18n';
 import { Hanzi } from '../Hanzi';
 import { calm } from '../probe';
 import { itemOf, orderOk, plain, skillOf, type Step, type StepOf } from '../session';
 import { WriteCast, type WriteCastResult } from '../strokes/WriteCast';
 import { PaleCard } from './PaleCard';
-import { canHear, Contour, info, patternText, Pinyin, Say, toneName, useSay } from './bits';
+import { canHear, Contour, info, mutedInSettings, noListen, patternText, Pinyin, Say, speak, toneName, useSay } from './bits';
 
-export interface Outcome { correct: boolean; hinted: boolean; /** what was chosen, for the explanation */ given?: string; reviews?: ReviewEvent[]; skipped?: boolean; ms?: number }
+export interface Outcome { correct: boolean; hinted: boolean; /** what was chosen, for the explanation */ given?: string; reviews?: ReviewEvent[]; skipped?: boolean; /** a listening question answered from the pinyin */ unheard?: boolean; ms?: number }
 export interface StepProps<S extends Step = Step> {
   step: S;
   /** True once answered: the step shows right and wrong, and stops taking input. */
@@ -48,7 +48,7 @@ function Meet({ step, onNext }: StepProps<StepOf<'meet'>>): JSX.Element {
   // Old shapes that exist are walked through in time. Without any, the character is simply painted back.
   const stages = stagesOf(g.id), time = step.morph && stages.some((x) => x === 'oracle' || x === 'seal'), join = !step.morph, last = time ? 3 : 1;
   const meetingPart = part < parts.length, full = at >= last - 0.02;
-  useEffect(() => { if (full && !seen && !meetingPart) { setSeen(true); sfx('unlock'); void say(g.id); } }, [full, meetingPart]);
+  useEffect(() => { if (full && !seen && !meetingPart) { setSeen(true); sfx('unlock'); speak(g.id); } }, [full, meetingPart]);
   useSay(meetingPart ? parts[part] : undefined, `part${part}`);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
   const grow = () => {
@@ -58,6 +58,14 @@ function Meet({ step, onNext }: StepProps<StepOf<'meet'>>): JSX.Element {
     const f = () => { const k = Math.min(1, (performance.now() - t0) / long); setAt(from + (last - from) * k); if (k < 1) raf.current = requestAnimationFrame(f); };
     f();
   };
+  // The brush works on the picture too: pulling across it paints it back, as far as the finger goes.
+  const hand = useRef<{ x: number; y: number } | null>(null), history = useRef<HTMLDivElement>(null);
+  const brush = {
+    onPointerDown: (e: PointerEvent) => { if (seen) return; cancelAnimationFrame(raf.current); hand.current = { x: e.clientX, y: e.clientY }; try { (e.currentTarget as Element).setPointerCapture(e.pointerId); } catch { /* synthetic events */ } },
+    onPointerMove: (e: PointerEvent) => { const h = hand.current; if (!h || seen) return; const d = Math.hypot(e.clientX - h.x, e.clientY - h.y); hand.current = { x: e.clientX, y: e.clientY }; setAt((v) => Math.min(last, v + (d / 420) * last)); },
+    onPointerUp: () => { hand.current = null; }, onPointerCancel: () => { hand.current = null; },
+  };
+  useEffect(() => { if (open) history.current?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); }, [open]);
   if (meetingPart) {
     const q = getGlyph(parts[part]);
     return <><Body class="lr-center lr-split" key={q.id}>
@@ -68,7 +76,7 @@ function Meet({ step, onNext }: StepProps<StepOf<'meet'>>): JSX.Element {
   }
   const near = stages.reduce((m, x) => (Math.abs(STAGE_AT[x] - at) < Math.abs(STAGE_AT[m] - at) ? x : m), stages[0] ?? 'modern');
   return <><Body class={`lr-meet ${seen ? 'is-seen' : ''}`}>
-    <div class="lr-stagebox" data-stage={near}>
+    <div class={`lr-stagebox ${seen ? '' : 'is-open'}`} data-stage={near} {...brush}>
       {join ? <Join g={g} k={at} /> : time && !full ? <Evolution id={g.id} progress={at} size={200} /> : <PaleCard id={g.id} coat={full ? 3 : at > 0.55 ? 2 : at > 0.15 ? 1 : 0} size={seen ? 150 : 200} label={false} />}
     </div>
     {time ? <div class="lr-time">
@@ -76,11 +84,11 @@ function Meet({ step, onNext }: StepProps<StepOf<'meet'>>): JSX.Element {
       <div class="lr-stages" aria-hidden="true">{stages.map((x) => <span key={x} class={near === x ? 'is-on' : ''} style={{ left: `${(STAGE_AT[x] / 3) * 100}%` }}>{t(`learn.stage${STAGE_AT[x]}`)}</span>)}</div>
     </div> : join ? <PartRoles g={g} /> : null}
     {seen ? <div class="lr-card hl-rise">
-      <div class="lr-meetrow"><div><Names g={g} /><p class="lr-mean is-big" aria-live="polite">{tl(g.meaning)}</p></div></div>
+      <div class="lr-meetrow"><div><Names g={g} /><p class="lr-mean is-big" aria-live="polite">{tl(g.meaning)}{locale.value === 'vi' && g.hanViet && <span class="lr-hanviet">{t('learn.hanViet', { h: g.hanViet })}</span>}</p></div></div>
       <p class="lr-story"><b>{t('learn.story')}:</b> {tl(g.story)}</p>
       {step.onBoard && <p class="hl-small">{t('learn.meetBoard')}</p>}
       <button class="lr-fold" aria-expanded={open} onClick={() => setOpen(!open)}><Icon name="book" size={18} /><span>{t('learn.history')}</span></button>
-      {open && <div class="lr-origin"><span class="hl-chip">{t(g.originConfidence === 'attested' ? 'learn.confAttested' : g.originConfidence === 'debated' ? 'learn.confDebated' : 'learn.confLater')}</span><p class="hl-small">{tl(g.origin)}</p>{g.hanViet && <p class="hl-small">{t('learn.hanViet', { h: g.hanViet })}</p>}</div>}
+      {open && <div class="lr-origin" ref={history}><span class="hl-chip">{t(g.originConfidence === 'attested' ? 'learn.confAttested' : g.originConfidence === 'debated' ? 'learn.confDebated' : 'learn.confLater')}</span><p class="hl-small">{tl(g.origin)}</p></div>}
     </div> : !join && <p class="lr-wait">{t('learn.meetPale')}</p>}
   </Body><Foot>{seen
     ? <button class="hl-btn is-primary is-wide" data-primary onClick={onNext}><Icon name="brush" size={22} /><span>{t('learn.meetWrite')}</span></button>
@@ -115,37 +123,44 @@ function Write({ step, onAnswer, onNext, done }: StepProps<StepOf<'write'> | Ste
 }
 
 // ---------- choosing ----------
-function Sound({ it, onPeek, toneless }: { it: { type: 'glyph' | 'word' | 'sentence'; id: string }; onPeek: () => void; toneless?: boolean }) {
-  const x = info(it), hear = canHear(), [peek, setPeek] = useState(false);
+function Sound({ it }: { it: { type: 'glyph' | 'word' | 'sentence'; id: string } }) {
+  const x = info(it), hear = canHear();
   useSay(hear ? it.id : undefined, it.id, 350);
-  if (!hear || peek) return <div class="lr-sound"><p class="hl-small">{hear ? '' : t('learn.soundOff')}</p><Pinyin big>{x.spoken ?? x.pinyin}</Pinyin></div>;
-  return <div class="lr-sound"><div class="lr-sayrow"><Say id={it.id} big /><Say id={it.id} slow /></div>
-    {!toneless && <button class="hl-btn is-quiet is-small" onClick={() => { setPeek(true); onPeek(); }}>{t('learn.cantListen')}</button>}</div>;
+  if (!hear) return <div class="lr-sound">{mutedInSettings() && <p class="hl-small">{t('learn.soundOff')}</p>}<Pinyin big>{x.pinyin}</Pinyin><ListenAgain /></div>;
+  return <div class="lr-sound"><div class="lr-sayrow"><Say id={it.id} big /><Say id={it.id} slow /></div><CantListen /></div>;
 }
+/** Asked once. It holds for every listening question until the learner takes it back. */
+const CantListen = () => <button class="hl-btn is-quiet is-small" data-quiet onClick={() => { noListen.value = true; stopVoice(); }}>{t('learn.cantListen')}</button>;
+const ListenAgain = () => (mutedInSettings() ? null : <button class="hl-btn is-quiet is-small" data-loud onClick={() => { noListen.value = false; }}><Icon name="sound" size={18} /><span>{t('learn.canListen')}</span></button>);
 const gridSize = (n: number) => (n <= 2 ? 104 : 84);
+
+/** The tick and the cross: right and wrong are never told by colour alone. */
+const Mark = ({ ok }: { ok: boolean }) => <span class={`lr-tick ${ok ? '' : 'is-no'}`}><Icon name={ok ? 'check' : 'close'} size={ok ? 18 : 16} /></span>;
 
 function Choose({ step, done, onAnswer, openPinyin }: StepProps<StepOf<'choose'>>): JSX.Element {
   const it = step.item, x = info(it), [peek, setPeek] = useState(false);
   // A peek: the character shows for a moment, then hides. Looking again is free and counts as help.
   const [hid, setHid] = useState(!step.peek), [again, setAgain] = useState(false);
   useEffect(() => { if (hid || calm()) return; const q = setTimeout(() => setHid(true), 1500); return () => clearTimeout(q); }, [hid]);
-  const pick = (o: string) => { if (!done && hid) onAnswer({ correct: o === it.id, hinted: peek || again, given: o }); };
+  // Someone quick may answer while the character still shows.
+  const pick = (o: string) => { if (!done) onAnswer({ correct: o === it.id, hinted: peek || again, given: o, unheard: step.ask === 'sound' && !canHear() }); };
   const cls = (o: string) => (done ? (o === it.id ? 'is-good' : o === done.given ? 'is-bad' : 'is-dim') : '');
   const chars = step.want === 'char', long = Math.max(...step.options.map((o) => [...o].length));
-  const oracle = step.ask === 'oracle' && hasOracle(it.id);
+  const oracle = step.ask === 'oracle' && hasOracle(it.id), rolling = !!step.stones && !done && !calm();
   return <Body class="lr-center lr-split">
     <div class="lr-ask">
-      {step.ask === 'sound' && <Sound it={it} onPeek={() => setPeek(true)} />}
+      {step.ask === 'sound' && <Sound it={it} />}
       {oracle && <span class="lr-oracle"><Evolution id={it.id} progress={1} size={150} /></span>}
       {(step.ask === 'meaning' || (step.ask === 'oracle' && !oracle)) && <p class="lr-mean is-ask">{x.meaning}</p>}
       {step.peek && !done ? <><span class={`lr-eyes ${hid ? 'is-shut' : ''}`}>{hid ? <span aria-hidden="true">{[0, 1].map((i) => <i key={i} />)}</span> : <Hanzi char={x.text} size={92} />}</span>
         {hid ? <button class="hl-btn is-quiet is-small" data-peek onClick={() => { setAgain(true); setHid(false); }}>{t('learn.lookAgain')}</button> : calm() ? <button class="hl-btn is-small" data-hide onClick={() => setHid(true)}>{t('learn.hideIt')}</button> : <span class="lr-gaphold" />}</> : step.ask === 'char' && <><Hanzi char={x.text} size={it.type === 'sentence' ? Math.min(48, 310 / [...x.text].length) : it.type === 'word' ? 84 : 128} />
-        {openPinyin || peek || done ? <Pinyin tone={x.tone} big>{x.spoken ?? x.pinyin}</Pinyin> : <button class="hl-btn is-quiet is-small" data-peek onClick={() => { setPeek(true); void say(it.id); }}>{t('learn.showPinyin')}</button>}</>}
+        {openPinyin || peek || done ? <Pinyin tone={x.tone} big>{x.pinyin}</Pinyin> : <button class="hl-btn is-quiet is-small" data-peek onClick={() => { setPeek(true); void say(it.id); }}>{t('learn.showPinyin')}</button>}</>}
     </div>
-    <div class={chars ? `lr-options is-chars n${step.options.length}` : 'lr-options'} role="group">
-      {step.options.map((o, i) => <button key={o} class={`hl-option ${cls(o)}`} data-opt={o} data-key={i + 1} aria-disabled={!!done || !hid} onClick={() => pick(o)}>
-        {chars ? <Hanzi char={o} size={it.type === 'glyph' ? gridSize(step.options.length) : Math.min(56, 130 / long)} /> : <span>{info({ type: it.type, id: o }).meaning}</span>}
-        {done && o === it.id && <span class="lr-tick"><Icon name="check" size={18} /></span>}{done && o === done.given && o !== it.id && <span class="lr-tick is-no"><Icon name="close" size={16} /></span>}
+    <div class={rolling ? 'lr-slope' : chars ? `lr-options is-chars n${step.options.length}` : 'lr-options'} role="group">
+      {step.options.map((o, i) => <button key={o} class={`${rolling ? 'lr-stone' : 'hl-option'} ${cls(o)}`} data-opt={o} data-key={i + 1} aria-disabled={!!done} style={rolling ? { '--path': i % 2, '--long': `${i % 2 ? 6.4 : 7.6}s`, '--late': `${-(i % 2 ? 6.4 : 7.6) * (i < 2 ? 0.3 + 0.12 * i : 0.8 + 0.12 * (i - 2))}s` } as any : undefined}
+        onPointerDown={rolling ? () => pick(o) : undefined} onClick={() => pick(o)}>
+        {rolling ? <><i aria-hidden="true" /><Hanzi char={o} size={62} /></> : chars ? <Hanzi char={o} size={it.type === 'glyph' ? gridSize(step.options.length) : Math.min(56, 130 / long)} /> : <span>{info({ type: it.type, id: o }).meaning}</span>}
+        {done && (o === it.id ? <Mark ok /> : o === done.given && <Mark ok={false} />)}
       </button>)}
     </div>
   </Body>;
@@ -162,14 +177,15 @@ function Tone(p: StepProps<StepOf<'tone'>>): JSX.Element {
   return <><Body class="lr-center"><div class="lr-card lr-tip" data-note="pinyin"><h2 class="hl-h2">{t('learn.pinyinNoteTitle')}</h2><p class="hl-body">{t('learn.pinyinNote')}</p></div></Body>
     <Foot><button class="hl-btn is-primary is-wide" data-primary onClick={ok}>{t('learn.tipGot')}</button></Foot></>;
 }
+const ToneSay = ({ id }: { id: string }) => { useSay(id, id, 350); return <div class="lr-sayrow"><Say id={id} big /><Say id={id} slow /></div>; };
 function ToneAsk({ step, done, onAnswer }: StepProps<StepOf<'tone'>>): JSX.Element {
   const t0 = useRef(performance.now());
   const g = getGlyph(step.glyph), bare = g.pinyin.normalize('NFD').replace(/[\u0300\u0301\u0304\u030c]/g, '').normalize('NFC');
   return <Body class="lr-center lr-split">
     <div class="lr-ask"><div class="lr-tonehead"><Hanzi char={g.id} size={72} /><Pinyin big tone={done ? g.tone : undefined}>{done || !canHear() ? g.pinyin : bare}</Pinyin></div>
-      {canHear() && <Sound it={{ type: 'glyph', id: g.id }} onPeek={() => {}} toneless />}</div>
-    <div class="lr-options is-chars n2" role="group">{step.options.map((o, i) => <button key={o} data-opt={o} data-key={i + 1} aria-disabled={!!done} class={`hl-option lr-toneopt ${done ? (o === g.tone ? 'is-good' : String(o) === done.given ? 'is-bad' : 'is-dim') : ''}`} onClick={() => !done && onAnswer({ correct: o === g.tone, hinted: !canHear(), given: String(o), ms: Math.round(performance.now() - t0.current) })}>
-      <Contour tone={o} w={104} /><b>{toneName(o)}</b><span>{t(`learn.tone${o}`)}</span></button>)}</div>
+      {done ? null : canHear() ? <div class="lr-sound"><ToneSay id={g.id} /><CantListen /></div> : <ListenAgain />}</div>
+    <div class="lr-options is-chars n2" role="group">{step.options.map((o, i) => <button key={o} data-opt={o} data-key={i + 1} aria-disabled={!!done} class={`hl-option lr-toneopt ${done ? (o === g.tone ? 'is-good' : String(o) === done.given ? 'is-bad' : 'is-dim') : ''}`} onClick={() => !done && onAnswer({ correct: o === g.tone, hinted: false, unheard: !canHear(), given: String(o), ms: Math.round(performance.now() - t0.current) })}>
+      <Contour tone={o} w={104} /><b>{toneName(o)}</b><span>{t(`learn.tone${o}`)}</span>{done && (o === g.tone ? <Mark ok /> : String(o) === done.given && <Mark ok={false} />)}</button>)}</div>
   </Body>;
 }
 
@@ -179,7 +195,7 @@ function Match({ step, done, onAnswer }: StepProps<StepOf<'match'>>): JSX.Elemen
   useEffect(() => () => clearTimeout(timer.current), []);
   const tap = (side: 0 | 1, id: string) => {
     if (done || ok.includes(id)) return;
-    if (side === 0) void say(id);
+    if (side === 0) speak(id);
     if (!pick || pick.side === side) { setPick({ side, id }); sfx('tap'); return; }
     const a = side === 0 ? id : pick.id; // the character of the pair being tried
     setPick(null);
@@ -190,8 +206,8 @@ function Match({ step, done, onAnswer }: StepProps<StepOf<'match'>>): JSX.Elemen
   };
   const cls = (side: 0 | 1, id: string) => `hl-option ${ok.includes(id) ? 'is-good' : pick?.id === id && pick.side === side ? 'is-picked' : ''} ${shake.includes(id + side) ? 'hl-wiggle is-bad' : ''}`;
   return <Body class="lr-center"><div class="lr-match">
-    <div>{step.glyphs.map((g, i) => <button key={g} class={cls(0, g)} data-left={g} data-key={i + 1} aria-pressed={pick?.id === g && pick.side === 0} aria-disabled={ok.includes(g)} onClick={() => tap(0, g)}><Hanzi char={g} size={46} /></button>)}</div>
-    <div>{step.order.map((g) => <button key={g} class={cls(1, g)} data-right={g} aria-pressed={pick?.id === g && pick.side === 1} aria-disabled={ok.includes(g)} onClick={() => tap(1, g)}><span>{tl(getGlyph(g).meaning)}</span></button>)}</div>
+    <div>{step.glyphs.map((g, i) => <button key={g} class={cls(0, g)} data-left={g} data-key={i + 1} aria-pressed={pick?.id === g && pick.side === 0} aria-disabled={ok.includes(g)} onClick={() => tap(0, g)}><Hanzi char={g} size={46} />{ok.includes(g) && <Mark ok />}</button>)}</div>
+    <div>{step.order.map((g) => <button key={g} class={cls(1, g)} data-right={g} aria-pressed={pick?.id === g && pick.side === 1} aria-disabled={ok.includes(g)} onClick={() => tap(1, g)}><span>{tl(getGlyph(g).meaning)}</span>{ok.includes(g) && <Mark ok />}</button>)}</div>
   </div></Body>;
 }
 
@@ -209,7 +225,7 @@ function Pair({ step, done, onAnswer }: StepProps<StepOf<'pair'>>): JSX.Element 
 /** Tap tiles into places, tap a place to take one back. Shared by parts, words and sentences. */
 function Builder({ tiles, slots, done, size, right, comma, onCheck, children }: { tiles: string[]; slots: number; done: Outcome | null; size: number; right: string[]; comma?: number; onCheck: (picked: string[]) => void; children?: ComponentChildren }) {
   const [used, setUsed] = useState<number[]>([]);
-  const put = (i: number) => { if (done || used.includes(i) || used.length >= slots) return; sfx('tap'); setUsed([...used, i]); const x = tiles[i]; if ([...x].length === 1) void say(x); };
+  const put = (i: number) => { if (done || used.includes(i) || used.length >= slots) return; sfx('tap'); setUsed([...used, i]); const x = tiles[i]; if ([...x].length === 1) speak(x); };
   const take = (k: number) => { if (done) return; sfx('tap'); setUsed(used.filter((_, j) => j !== k)); };
   const full = used.length === slots;
   return <><Body class="lr-center lr-split">
@@ -217,7 +233,7 @@ function Builder({ tiles, slots, done, size, right, comma, onCheck, children }: 
       <div class={`lr-slots ${done ? (done.correct ? 'is-good' : 'is-bad') : ''}`} data-slots={slots}>
         {Array.from({ length: slots }, (_, k) => { const i = used[k]; return <span key={k} class="lr-slotwrap">{i === undefined
           ? <span class="lr-slot" role="img" aria-label={t('learn.slotEmpty', { n: k + 1 })} style={{ minWidth: `${size + 14}px`, height: `${size + 16}px` }} />
-          : <button class="hl-option lr-tile hl-pop" data-placed={tiles[i]} aria-label={t('learn.takeBack', { c: tiles[i] })} onClick={() => take(k)}><Hanzi char={tiles[i]} size={size} decorative /></button>}{comma === k && <b class="lr-comma" aria-hidden="true">，</b>}</span>; })}
+          : <button class="hl-option lr-tile hl-pop" data-placed={tiles[i]} aria-label={t('learn.takeBack', { c: tiles[i] })} onClick={() => take(k)}><Hanzi char={tiles[i]} size={size} decorative /></button>}{comma === k && <b class="lr-comma" aria-hidden="true">，</b>}</span>; })}{done && <Mark ok={done.correct} />}
       </div>
     </div>
     <div class="lr-tray" role="group">{tiles.map((x, i) => <button key={i} class={`hl-option lr-tile ${used.includes(i) ? 'is-used' : ''}`} data-tile={x} data-key={i + 1} disabled={used.includes(i)} aria-label={x} onClick={() => put(i)}><Hanzi char={x} size={size} decorative /></button>)}</div>
@@ -232,27 +248,26 @@ function Parts({ step, done, onAnswer }: StepProps<StepOf<'parts'>>): JSX.Elemen
   </Builder>;
 }
 function WordBuild({ step, done, onAnswer }: StepProps<StepOf<'word'>>): JSX.Element {
-  const w = getWord(step.word), [peek, setPeek] = useState(false);
-  return <Builder tiles={step.options} slots={w.glyphs.length} size={60} right={w.glyphs} done={done} onCheck={(a) => onAnswer({ correct: a.join('') === w.glyphs.join(''), hinted: peek, given: a.join('') })}>
-    {step.ask === 'sound' && <Sound it={{ type: 'word', id: w.id }} onPeek={() => setPeek(true)} />}
+  const w = getWord(step.word), quiet = step.ask === 'sound' && !canHear();
+  return <Builder tiles={step.options} slots={w.glyphs.length} size={step.options.length > 3 ? 48 : 60} right={w.glyphs} done={done} onCheck={(a) => onAnswer({ correct: a.join('') === w.glyphs.join(''), hinted: quiet, given: a.join('') })}>
+    {step.ask === 'sound' && <Sound it={{ type: 'word', id: w.id }} />}
     {/* The pieces are spelled out, so the order has one answer and the word teaches how words are made. */}
-    {(step.ask === 'meaning' || peek) && <p class="lr-mean is-ask">{tl(w.meaning)}<small>{w.glyphs.map((x) => tl(getGlyph(x).meaning).split(',')[0]).join(' + ')}</small></p>}
+    {(step.ask === 'meaning' || quiet) && <p class="lr-mean is-ask">{tl(w.meaning)}<small>{w.glyphs.map((x) => tl(getGlyph(x).meaning).split(',')[0]).join(' + ')}</small></p>}
   </Builder>;
 }
 function Order({ step, done, onAnswer }: StepProps<StepOf<'order'>>): JSX.Element {
-  const s = getSentence(step.sentence), n = step.options.length, [peek, setPeek] = useState(false);
-  const most = Math.max(...step.options.map((x) => [...x].length)), size = n > 6 || most > 2 ? 32 : n > 4 ? 38 : 46;
-  const comma = s.tokens.findIndex((x) => /，/.test(x));
-  return <Builder tiles={step.options} slots={n} size={size} right={s.tokens.map(plain)} comma={comma >= 0 ? comma : undefined} done={done} onCheck={(a) => onAnswer({ correct: orderOk(s, a), hinted: peek, given: a.join('') })}>
-    {step.ask === 'sound' && <Sound it={{ type: 'sentence', id: s.id }} onPeek={() => setPeek(true)} />}
-    {(step.ask === 'meaning' || peek) && <p class="lr-mean is-ask is-sentence">{tl(s.meaning)}</p>}
+  const s = getSentence(step.sentence), n = step.options.length, quiet = step.ask === 'sound' && !canHear();
+  const comma = s.tokens.findIndex((x) => /，/.test(x)), most = Math.max(...step.options.map((x) => [...x].length)), size = n > 6 || most > 2 ? 32 : n > 4 || (n === 4 && comma >= 0) ? 38 : 46;
+  return <Builder tiles={step.options} slots={n} size={size} right={s.tokens.map(plain)} comma={comma >= 0 ? comma : undefined} done={done} onCheck={(a) => onAnswer({ correct: orderOk(s, a), hinted: quiet, given: a.join('') })}>
+    {step.ask === 'sound' && <Sound it={{ type: 'sentence', id: s.id }} />}
+    {(step.ask === 'meaning' || quiet) && <p class="lr-mean is-ask is-sentence">{tl(s.meaning)}</p>}
   </Builder>;
 }
 function Cloze({ step, done, onAnswer }: StepProps<StepOf<'cloze'>>): JSX.Element {
   const s = getSentence(step.sentence), answer = plain(s.tokens[step.gap]), n = s.tokens.join('').length, size = n > 7 ? 32 : 42;
   return <Body class="lr-center lr-split"><div class="lr-ask"><p class="lr-mean is-ask is-sentence">{tl(s.meaning)}</p>
     <div class="lr-line">{s.tokens.map((x, i) => i === step.gap ? <span key={i} class="lr-gapwrap"><span class={`lr-gap ${done ? (done.correct ? 'is-good' : 'is-bad') : ''}`} style={{ minWidth: `${size + 10}px`, height: `${size + 10}px` }}>{done ? <Hanzi char={answer} size={size} /> : '?'}</span>{x.replace(plain(x), '') && <Hanzi char={x.replace(plain(x), '')} size={size} decorative />}</span> : <Hanzi key={i} char={x} size={size} />)}<Hanzi char={s.end} size={size} decorative /></div></div>
-    <div class={`lr-options is-chars n${step.options.length}`} role="group">{step.options.map((o, i) => <button key={o} data-opt={o} data-key={i + 1} aria-disabled={!!done} class={`hl-option ${done ? (o === answer ? 'is-good' : o === done.given ? 'is-bad' : 'is-dim') : ''}`} onClick={() => !done && onAnswer({ correct: o === answer, hinted: false, given: o })}><Hanzi char={o} size={72} /></button>)}</div>
+    <div class={`lr-options is-chars n${step.options.length}`} role="group">{step.options.map((o, i) => <button key={o} data-opt={o} data-key={i + 1} aria-disabled={!!done} class={`hl-option ${done ? (o === answer ? 'is-good' : o === done.given ? 'is-bad' : 'is-dim') : ''}`} onClick={() => !done && onAnswer({ correct: o === answer, hinted: false, given: o })}><Hanzi char={o} size={72} />{done && (o === answer ? <Mark ok /> : o === done.given && <Mark ok={false} />)}</button>)}</div>
   </Body>;
 }
 
@@ -262,7 +277,7 @@ function Tip({ step, onNext }: StepProps<StepOf<'tip'>>): JSX.Element {
   return <><Body class="lr-center"><div class="lr-card lr-tip">
     <h2 class="hl-h2">{tl(g.title)}</h2>
     <p class="lr-pattern">{patternText(g.pattern)}</p>
-    <div class="lr-example"><Hanzi char={s.tokens.join('') + s.end} size={Math.min(46, 280 / (s.tokens.join('').length + 0.6))} /><Pinyin>{s.spoken ?? s.pinyin}</Pinyin><span class="lr-mean">{tl(s.meaning)}</span><Say id={s.id} label={t('learn.listen')} /></div>
+    <div class="lr-example"><Hanzi char={s.tokens.join('') + s.end} size={Math.min(46, 280 / (s.tokens.join('').length + 0.6))} /><Pinyin>{pinyinText(s)}</Pinyin><span class="lr-mean">{tl(s.meaning)}</span><Say id={s.id} label={t('learn.listen')} /></div>
     <p class="hl-body">{tl(g.explain)}</p>
   </div></Body><Foot><button class="hl-btn is-primary is-wide" data-primary onClick={onNext}>{t('learn.tipGot')}</button></Foot></>;
 }
@@ -283,6 +298,8 @@ export function promptOf(s: Step): string {
     case 'cloze': return t('learn.askCloze');
     case 'choose':
       if (s.peek) return t('learn.askPeek');
+      if (s.ask === 'sound' && !canHear()) return t(s.want === 'char' ? 'learn.askSoundCharQuiet' : 'learn.askSoundMeaningQuiet', { p: info(s.item).pinyin.replace(/[.,?!]$/, '') });
+      if (s.stones && !calm()) return t('learn.askStones');
       if (s.want === 'char') return t(s.ask === 'sound' ? 'learn.askSoundChar' : s.ask === 'oracle' && hasOracle(s.item.id) ? 'learn.askOracle' : s.item.type === 'word' ? 'learn.askMeaningWord' : 'learn.askMeaningChar');
       return t(s.ask === 'sound' ? 'learn.askSoundMeaning' : s.item.type === 'sentence' ? 'learn.askSentenceMeaning' : s.item.type === 'word' ? 'learn.askWordMeaning' : 'learn.askCharMeaning');
   }
@@ -309,7 +326,9 @@ export function reviewsOf(step: Step, o: Outcome, ms: number): ReviewEvent[] {
   const it = itemOf(step); if (!it) return [];
   // In recall the card that was due is the one that moves. One stroke out of a whole character is weaker proof of writing, so it counts as helped.
   const skill = (step.way?.key.split('|')[1] as ReviewEvent['skill'] | undefined) ?? skillOf(step), part = step.kind === 'missing' && !!step.way;
-  return [{ itemId: it.id, itemType: it.type, skill, correct: o.correct, ms: o.ms ?? ms, hinted: o.hinted || !!step.retry || part }];
+  // Finding a character by its pinyin is reading. Nothing that was not heard counts as hearing.
+  const seen = !!o.unheard && !step.way && step.kind === 'choose' && step.want === 'char';
+  return [{ itemId: it.id, itemType: it.type, skill: seen ? 'read' : skill, correct: o.correct, ms: o.ms ?? ms, hinted: o.hinted || !!step.retry || part || (!!o.unheard && !seen) }];
 }
 /** The right answer in a form the harness can act on. */
 export function solution(s: Step): unknown {

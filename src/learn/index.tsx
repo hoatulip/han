@@ -5,7 +5,8 @@ import { Icon, Scene } from '@/art';
 import type { BossLevel, BrushLevel, LessonLevel, LevelResult, ReviewEvent, ScreenProps, Skill } from '@/contract/types';
 import { allLevels } from '@/content';
 import { locale, t } from '@/i18n';
-import { buildBrush, buildRecall, buildSession, historyBefore, result, seedOf, waysUsed } from './session';
+import { save } from '@/shell/store';
+import { buildBrush, buildRecall, buildSession, historyBefore, neverAsked, RECALL_MAX, result, seedOf, waysUsed } from './session';
 import { BossScreen as Fight } from './ui/Boss';
 import { Session } from './ui/Session';
 import './learn.css';
@@ -46,7 +47,7 @@ export function RecallScreen(p: { items: { itemId: string; itemType: ReviewEvent
     // Everything in lessons up to the furthest due item counts as taught.
     const ids = new Set(p.items.map((x) => x.itemId)), last = allLevels.reduce((m, l, i) => (l.kind === 'lesson' && [...l.glyphs, ...l.words, ...l.sentences].some((x) => ids.has(x)) ? i : m), -1);
     const h = historyBefore(allLevels[Math.min(allLevels.length - 1, last + 1)] ?? allLevels[0], locale.peek());
-    return { steps: buildRecall(p.items, h, fixedSeed() ?? seedOf(`recall ${today()}`), lastWays()), place: last + 1 };
+    return { steps: buildRecall([...p.items, ...neverAsked(h, (k) => k in save.peek().cards, Math.min(4, RECALL_MAX - p.items.length))], h, fixedSeed() ?? seedOf(`recall ${today()}`), lastWays()), place: last + 1 };
   }, []);
   if (!steps.length) return <div class="lr hl"><Scene world="home" dim /><div class="lr-col lr-empty"><p class="hl-h3">{t('learn.recallEmpty')}</p><button class="hl-btn is-primary" data-primary onClick={() => p.onExit()}><Icon name="back" size={20} /><span>{t('learn.back')}</span></button></div></div>;
   return <Session kind="recall" place={place} steps={steps} world="w1" onExit={p.onExit} onFinish={(run) => { keepWays(waysUsed(steps)); p.onDone(result({ id: 'recall' }, run)); }} />;

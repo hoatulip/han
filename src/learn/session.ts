@@ -11,7 +11,7 @@ export type Step = Base & (
   | { kind: 'write'; glyph: string; mode: 'trace' | 'help' | 'memory'; last?: boolean }
   | { kind: 'missing'; glyph: string; stroke: number }
   | { kind: 'tip'; grammar: string; example: string }
-  | { kind: 'choose'; item: ItemRef; ask: 'oracle' | 'meaning' | 'char' | 'sound'; want: 'char' | 'meaning'; options: string[]; /** the character shows for a moment, then hides */ peek?: boolean }
+  | { kind: 'choose'; item: ItemRef; ask: 'oracle' | 'meaning' | 'char' | 'sound'; want: 'char' | 'meaning'; options: string[]; /** the character shows for a moment, then hides */ peek?: boolean; /** the answers roll past as stones, to be caught */ stones?: boolean }
   | { kind: 'pair'; glyphs: [string, string]; options: string[] }
   | { kind: 'tone'; glyph: string; options: (1 | 2 | 3 | 4)[] }
   | { kind: 'match'; glyphs: string[]; order: string[] }
@@ -145,7 +145,8 @@ export class Maker {
   }
   chooseWord(id: string, ask: 'meaning' | 'char' | 'sound', want: 'char' | 'meaning', among: string[]): Step | undefined {
     const w = getWord(id);
-    const wrong = shuffle(uniq(among).filter((x) => x !== id && !sharesMeaning(w, getWord(x)) && getWord(x).pinyin !== w.pinyin), this.r).slice(0, 3);
+    const wrong = shuffle(uniq(among).filter((x) => x !== id && !sharesMeaning(w, getWord(x)) && getWord(x).pinyin !== w.pinyin), this.r)
+      .sort((a, b) => Math.abs([...a].length - [...id].length) - Math.abs([...b].length - [...id].length)).slice(0, 3);
     return wrong.length ? { id: this.id('cw'), kind: 'choose', item: { type: 'word', id }, ask, want, options: shuffle([id, ...wrong], this.r) } : undefined;
   }
   understand(id: string, ask: 'char' | 'sound', among: string[]): Step | undefined {
@@ -408,6 +409,8 @@ export function buildBoss(level: BossLevel, h: History, seed: number, spec: Boss
   };
   const beat = (task: BossTask, phase: 0 | 1, by?: WorldId): Step => {
     const st = one(task) ?? one('hear-glyph') ?? mk.glyph(level.glyphs.find((g) => g !== finale) ?? level.glyphs[0], 'sound', 'char', 4)!;
+    // The first guardian rolls stones, and it is stones that are caught: his, and again when he helps at the end.
+    if (st.kind === 'choose' && task === 'hear-glyph' && st.ask === 'sound' && (by ?? level.world) === 'w1') st.stones = true;
     return { ...st, phase, task: st.kind === 'choose' && st.item.type === 'glyph' && !st.peek ? 'hear-glyph' : task, by };
   };
   const reunion = [['hear-glyph', 'w1'], ['build', 'w2'], ['peek', 'w4']] as const;
@@ -420,6 +423,15 @@ export function buildBoss(level: BossLevel, h: History, seed: number, spec: Boss
 
 export const RECALL_MAX = 12;
 /** How each due item was asked, to pass back as `last` next time. */
+/** Words and sentences of finished lessons that were never asked. Short lessons leave some out, and Recall is where they are met. */
+export function neverAsked(h: History, known: (key: string) => boolean, n: number): { itemId: string; itemType: ItemType; skill: Skill }[] {
+  const some = (['read', 'listen', 'build'] as const), fresh = (id: string) => !some.some((k) => known(`${id}|${k}`));
+  const w = h.words.filter((x) => getWord(x).glyphs.length > 1 && fresh(x)).map((itemId) => ({ itemId, itemType: 'word' as const, skill: 'read' as Skill }));
+  const s = h.sentences.filter((x) => getSentence(x).tokens.length > 1 && fresh(x)).map((itemId) => ({ itemId, itemType: 'sentence' as const, skill: 'read' as Skill }));
+  // Two words for every sentence, oldest first.
+  const out: typeof w | typeof s = []; for (let i = 0; out.length < n && (w.length || s.length); i++) { const x = i % 3 === 2 ? s.shift() ?? w.shift() : w.shift() ?? s.shift(); if (x) (out as { itemId: string; itemType: ItemType; skill: Skill }[]).push(x); }
+  return out;
+}
 export const waysUsed = (steps: Step[]): Record<string, string> => Object.fromEntries(steps.flatMap((s) => (s.way ? [[s.way.key, s.way.how]] : [])));
 export function buildRecall(all: { itemId: string; itemType: ItemType; skill: Skill }[], h: History, seed: number, last: Record<string, string> = {}): Step[] {
   // A saved card can outlive its item when content changes.
