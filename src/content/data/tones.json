@@ -1,0 +1,38 @@
+[
+ {
+  "id": "third",
+  "title": { "en": "Two low tones in a row", "vi": "Hai thanh 3 đi liền nhau" },
+  "line": { "en": "Before another ˇ tone, this one rises.", "vi": "Đứng trước một thanh 3 khác, chữ này đọc thành thanh 2." },
+  "explain": {
+   "en": "口 is kǒu and 水 is shuǐ, both low. Put together as 口水 (spit), the first one rises: kóushuǐ. Books still print kǒushuǐ, because only the voice changes.",
+   "vi": "口 là kǒu, 水 là shuǐ, cùng thanh 3. Đọc liền thành 口水 (nước miếng) thì chữ trước đi lên, gần giống thanh sắc: kóushuǐ. Sách vẫn in kǒushuǐ, vì chỉ có giọng đọc là đổi."
+  }
+ },
+ {
+  "id": "bu",
+  "title": { "en": "不 before a falling tone", "vi": "不 đứng trước thanh 4" },
+  "line": { "en": "不 is bù, but before a falling tone it is bú.", "vi": "不 là bù, nhưng đứng trước thanh 4 thì đọc là bú." },
+  "explain": {
+   "en": "On its own 不 is bù, and it falls. 是 falls too, and two hard drops are tiring to say, so the first one rises: bú shì. Before other tones it stays bù: 不好 is bù hǎo.",
+   "vi": "Đọc riêng, 不 là bù, rơi nhanh. Trước một chữ cũng thanh 4 thì 不 đi lên, gần giống thanh sắc: 不是 đọc là bú shì. Trước các thanh khác vẫn là bù: 不好 là bù hǎo."
+  }
+ },
+ {
+  "id": "yi",
+  "title": { "en": "The three voices of 一", "vi": "一 có ba cách đọc" },
+  "line": { "en": "一 is yī when you count, yí before a falling tone, yì before the others.", "vi": "一 đếm là yī, trước thanh 4 là yí, trước các thanh khác là yì." },
+  "explain": {
+   "en": "Counting, or in a date, 一 is yī: high and flat. Before a falling tone it rises: 一个 is yí gè. Before any other tone it falls: 一家人 is yì jiā rén.",
+   "vi": "Khi đếm hay nói ngày tháng, 一 là yī, cao và ngang. Trước thanh 4 thì đi lên, gần giống thanh sắc: 一个 là yí gè. Trước các thanh khác thì rơi nhanh: 一家人 là yì jiā rén."
+  }
+ },
+ {
+  "id": "light",
+  "title": { "en": "不 in the middle", "vi": "不 kẹp ở giữa" },
+  "line": { "en": "Between two copies of a word, 不 is light and short: bu.", "vi": "Kẹp giữa hai từ giống nhau, 不 đọc lướt, nhẹ và ngắn: bu." },
+  "explain": {
+   "en": "In 大不大 the big words carry the tune and 不 just slips through: dà bu dà. It is light, short, and has no tone of its own.",
+   "vi": "Trong 大不大, hai chữ 大 đọc rõ, còn 不 chỉ lướt qua: dà bu dà. Nó nhẹ, ngắn và không mang thanh nào. Tiếng Việt không có thanh nhẹ, nên hãy đọc thật khẽ."
+  }
+ }
+]

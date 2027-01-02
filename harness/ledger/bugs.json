@@ -192,7 +192,8 @@
   "title": "Leaving a level halfway loses the answers already given. Lessons fixed by lane/shell; boards still keep none",
   "foundBy": "learn lane",
   "cycle": 0,
-  "status": "fixing"
+  "status": "fixed",
+  "fix": "lane/puzzle 0eac3e6: boards pass the answers so far on leaving"
  },
  {
   "id": "B-021",
@@ -252,5 +253,167 @@
   "foundBy": "learn lane",
   "cycle": 0,
   "status": "open"
+ },
+ {
+  "id": "B-027",
+  "severity": "major",
+  "lane": "learn",
+  "title": "Lessons run 23 to 31 exercises for 4 characters, repeat, and show no progress",
+  "foundBy": "P1 P2 P3 P4",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-028",
+  "severity": "major",
+  "lane": "learn",
+  "title": "A straight diagonal is accepted and praised as the corner stroke of 日 and 月",
+  "foundBy": "P1",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-029",
+  "severity": "major",
+  "lane": "learn",
+  "title": "The choice 'I can't listen now' is forgotten after every task and missing on tone tasks",
+  "foundBy": "P3 P4 P1",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-030",
+  "severity": "major",
+  "lane": "learn",
+  "title": "Right and wrong tone answers differ by green and red alone",
+  "foundBy": "P12",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-031",
+  "severity": "major",
+  "lane": "content",
+  "title": "Memory line and picture tell different stories for 口 and 小",
+  "foundBy": "P2 P12 P4 P6 P1",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-032",
+  "severity": "major",
+  "lane": "shell",
+  "title": "Colour the player has won turns grey on the next screen",
+  "foundBy": "P2 P1 P12",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-033",
+  "severity": "major",
+  "lane": "content",
+  "title": "Bai has one line in three levels; the link to the Blank is unexplained",
+  "foundBy": "P12",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-034",
+  "severity": "major",
+  "lane": "content",
+  "title": "Tone changes are announced but not explained; the base form is never shown",
+  "foundBy": "P6",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-035",
+  "severity": "major",
+  "lane": "learn",
+  "title": "Hán Việt is hidden in lessons, and opening it shows nothing on some cards",
+  "foundBy": "P3",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-036",
+  "severity": "major",
+  "lane": "learn",
+  "title": "First guardian promises rolling stones and opens with an ordinary quiz",
+  "foundBy": "P1 P12 P2",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-037",
+  "severity": "major",
+  "lane": "learn",
+  "title": "'Perfect!' and three stars after misses; abilities listed that were not shown",
+  "foundBy": "P1 P2 P3 P12",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-038",
+  "severity": "minor",
+  "lane": "puzzle",
+  "title": "Board 1 tip asks for three 山 while the frame marks 日",
+  "foundBy": "P1 P3",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-039",
+  "severity": "minor",
+  "lane": "puzzle",
+  "title": "Board 1 tip covers the mountain goal",
+  "foundBy": "P1 P2 P3",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-040",
+  "severity": "minor",
+  "lane": "puzzle",
+  "title": "Board 1 has no tension: won with 11 of 18 moves left (older build)",
+  "foundBy": "P4",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-041",
+  "severity": "major",
+  "lane": "art",
+  "title": "Water and rain powers look like flat vector shapes beside the painted scenes",
+  "foundBy": "art round 4",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-042",
+  "severity": "major",
+  "lane": "art",
+  "title": "Dot looking up: an eye sits on the snout, also on the title",
+  "foundBy": "art round 4",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-043",
+  "severity": "minor",
+  "lane": "shell",
+  "title": "Star and settings counters cover a landmark on the map; the title's Begin button covers Mo's feet",
+  "foundBy": "art round 4",
+  "cycle": 1,
+  "status": "fixing"
+ },
+ {
+  "id": "B-044",
+  "severity": "minor",
+  "lane": "shell",
+  "title": "Guardian and its shadow float in the sky on the entry cards of worlds 4 and 5",
+  "foundBy": "art round 4",
+  "cycle": 1,
+  "status": "fixing"
  }
 ]

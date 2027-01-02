@@ -17,8 +17,8 @@
   },
   "originConfidence": "attested",
   "story": {
-   "en": "The sun fills a square window at dawn. One line of cloud crosses the middle.",
-   "vi": "Mặt trời choán trọn ô cửa sổ vuông lúc bình minh. Một vệt mây vắt ngang ở giữa."
+   "en": "The evening sun sinks into the clouds, its rim red as embers. One thin cloud drifts across the middle.",
+   "vi": "Mặt trời chiều chìm dần xuống biển mây, viền đỏ rực như than hồng. Một vệt mây mỏng trôi ngang ở giữa."
   },
   "world": "w1"
  },
@@ -40,8 +40,8 @@
   },
   "originConfidence": "attested",
   "story": {
-   "en": "A tall moon leans over the clouds, its left edge trailing down. Two thin bands of mist cross its face.",
-   "vi": "Vầng trăng cao nghiêng mình trên biển mây, mép trái buông dài. Hai dải sương mỏng vắt ngang mặt trăng."
+   "en": "A bright moon bends over the lake. Its left edge trails down like silk, and two thin clouds cross it.",
+   "vi": "Vầng trăng sáng nghiêng mình trên mặt hồ. Mép trái buông xuống như dải lụa, hai áng mây mỏng vắt ngang."
   },
   "world": "w1"
  },
@@ -86,8 +86,8 @@
   },
   "originConfidence": "attested",
   "story": {
-   "en": "A waterfall drops straight down the middle, and spray leaps off the rocks to the left and the right.",
-   "vi": "Thác nước đổ thẳng xuống ở giữa, bọt nước tung lên từ những tảng đá hai bên."
+   "en": "A mountain stream races straight down in the moonlight. Side streams leap in over the stones, left and right.",
+   "vi": "Dưới ánh trăng, dòng suối lao thẳng từ trên núi xuống. Hai bên, mấy nhánh nước nhỏ vượt qua đá đổ vào."
   },
   "world": "w1"
  },
@@ -132,8 +132,8 @@
   },
   "originConfidence": "attested",
   "story": {
-   "en": "A square cave mouth in the cliff. Call into it, and your own voice calls back.",
-   "vi": "Miệng hang vuông vức giữa vách đá. Gọi một tiếng, hang vọng lại đúng tiếng của bạn."
+   "en": "Mo calls across the valley at sunset, her mouth open as wide as it will go. Hear the echo?",
+   "vi": "Mặc gọi vang cả thung lũng lúc chiều tà, miệng há to hết cỡ. Bạn có nghe tiếng vọng lại không?"
   },
   "world": "w1"
  },
@@ -155,8 +155,8 @@
   },
   "originConfidence": "attested",
   "story": {
-   "en": "A fighter drops into a wide stance, feet planted, arms level from fingertip to fingertip. Try to push them over!",
-   "vi": "Một võ sĩ xuống tấn thật rộng, hai chân bám đất, hai tay dang ngang. Thử xô ngã xem!"
+   "en": "Arms out, legs wide: Mo is suddenly so big that the village roofs hardly reach her shoes.",
+   "vi": "Mặc bỗng hóa khổng lồ: tay dang ngang, chân xoạc rộng, mái nhà trong làng còn chưa cao tới giày."
   },
   "world": "w1"
  },
@@ -178,8 +178,8 @@
   },
   "originConfidence": "attested",
   "story": {
-   "en": "One thin bamboo shoot stands on the wide plain, with a single pebble on either side.",
-   "vi": "Một mầm tre mảnh mai đứng giữa cánh đồng mênh mông, mỗi bên chỉ có một viên sỏi."
+   "en": "No taller than a snail, she glides between the blades of grass with a leaf in each hand.",
+   "vi": "Bé xíu chỉ bằng con ốc sên, cô bé lướt giữa những ngọn cỏ, mỗi tay cầm một chiếc lá."
   },
   "world": "w1"
  },
@@ -201,8 +201,8 @@
   },
   "originConfidence": "attested",
   "story": {
-   "en": "Flames climb from two logs that lean together, and a spark flies off each side into the dark.",
-   "vi": "Ngọn lửa bốc cao từ hai khúc củi chống vào nhau, mỗi bên bắn ra một tia lửa giữa đêm tối."
+   "en": "A campfire at night. One tall flame stands over the logs on two feet, and a small one jumps up on each side.",
+   "vi": "Lửa trại giữa đêm. Ngọn lửa cao đứng trên đống củi bằng hai chân, hai bên bùng thêm hai ngọn lửa nhỏ."
   },
   "world": "w1"
  },
@@ -355,7 +355,7 @@
   "tone": 3,
   "meaning": {
    "en": "woman, female",
-   "vi": "nữ, phụ nữ"
+   "vi": "phụ nữ, con gái"
   },
   "hanViet": "nữ",
   "strokes": 3,
@@ -1062,8 +1062,8 @@
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "Oracle bones show an eye, later turned on its side. In speech today the word for eye is 眼睛.",
-   "vi": "Chữ giáp cốt vẽ con mắt, về sau xoay dựng đứng. Khi nói chuyện, người ta gọi mắt là 眼睛. Âm Hán Việt \"mục\" có trong \"mục tiêu\"."
+   "en": "Oracle bones show an eye, later turned on its side. In speech today the word for eye is 眼睛 (yǎnjing).",
+   "vi": "Chữ giáp cốt vẽ con mắt, về sau xoay dựng đứng. Khi nói chuyện, người ta gọi mắt là 眼睛 (yǎnjing). Âm Hán Việt \"mục\" có trong \"mục tiêu\"."
   },
   "originConfidence": "attested",
   "story": {
@@ -1085,8 +1085,8 @@
   "kind": "pictograph",
   "parts": [],
   "origin": {
-   "en": "Oracle bones show an ear.",
-   "vi": "Chữ giáp cốt vẽ một cái tai. Âm Hán Việt \"nhĩ\" có trong \"màng nhĩ\"."
+   "en": "Oracle bones show an ear. In speech today people call an ear 耳朵 (ěrduo).",
+   "vi": "Chữ giáp cốt vẽ một cái tai. Khi nói chuyện, người ta gọi tai là 耳朵 (ěrduo). Âm Hán Việt \"nhĩ\" có trong \"màng nhĩ\"."
   },
   "originConfidence": "attested",
   "story": {
@@ -1168,8 +1168,8 @@
    "shape"
   ],
   "origin": {
-   "en": "The measure word was written 隻: a hand holding one bird. 只 is a different, older word that lent its simple shape.",
-   "vi": "Lượng từ này vốn viết là 隻: bàn tay cầm một con chim. 只 là một chữ khác, được mượn hình cho gọn. \"Chiếc\" trong tiếng Việt là họ hàng của 隻."
+   "en": "The measure word was written 隻: a hand holding one bird. 只 was a different word, which lent its simple shape. That one is still used: said zhǐ, 只 means \"only\".",
+   "vi": "Lượng từ này vốn viết là 隻: bàn tay cầm một con chim (\"chiếc\" là họ hàng của nó). 只 vốn là một chữ khác, cho mượn hình. Chữ ấy nay vẫn dùng: đọc là zhǐ, nghĩa là \"chỉ\"."
   },
   "originConfidence": "later-form",
   "story": {
