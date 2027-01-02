@@ -32,4 +32,4 @@ Add `window.Draw.字 = async (K) => {...}` to a file in `tools/cards/draw/`, and
 `tools/cards/art.mjs` bundles the art lane's kit as `window.Art`: shapes (`form`, `rib`, `ink`), `Art.land` (clouds, ranges, mist, pines, houses, grass) and `Art.hero` (faces). `await K.svg(layer, svg)` paints such a drawing onto a card layer, and `K.sky([[offset, colour], ...])` fills the sky. People are flat two-tone forms lit from the top left, with no grain and no contour line.
 
 ## API
-`Card({ id, size, title })`, `hasCard(id)`, `stagesOf(id)`. `stagesOf` returns picture and modern only, until older forms are redrawn and checked.
+`Card({ id, size, title })`, `hasCard(id)`, `stagesOf(id)`. `stagesOf` adds the oracle bone and small seal stages for characters in `src/cards/old.ts`, which holds only forms the linguist has checked (`docs/research/OLD-FORMS.md`). `OldForm({ id, k, size })` draws them (k 0 oracle, 1 seal), `Evolve({ id, progress, size, modern })` walks from picture to today's character (0 to 3). Never ship or trace a reference font.
