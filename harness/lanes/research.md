@@ -57,4 +57,10 @@
   (2) Rounding a shape until it looks natural can erase the strokes: the oval sun had no corner, joint or feet, and read as a zero. (3) A hook must be the end of its stroke: nothing may continue below it.
 - **Blind round 2:** 日 read as a glowing frame, 小 and 口 failed on drawing. 日 was solved by turning the values round (bright round disc, darker strokes). Round 3: the linguist passes all 12; the blind panel decides.
 - **Old forms:** `docs/research/OLD-FORMS.md` and `old-forms.json`: oracle bone and small seal geometry for the 12, checked by eye against real reference shapes.
-- **Corrected:** our briefs described old 月 as two curves. The references show one almost straight line and one bow. Descriptions from memory are leads too: check them against shapes. The other worlds' oracle descriptions still need this check before anyone draws them.
+- **Corrected:** our briefs described old 月 as two curves. The references show one almost straight line and one bow. Descriptions from memory are leads too: check them against shapes.
+- **Worlds 2 to 6 checked the same way:** 34 oracle descriptions compared with the two glyph sets.
+  - Wrong: 子 (alone it is a head with hair and legs; the baby with arms is the form inside 好) and 今 (two level lines, not one).
+  - Made more exact: most others, for example 在, 耳, 心, 羊, 学, 雨. Basic picture confirmed.
+  - New: 会, and the relatives 或 (for 国) and 龢 (for 和), each labelled as what it is.
+  - 雪 rests on one glyph set. 手 是 回 看 两 想 了 have no oracle form in either set, as the briefs already said. 要 has one in only one set, so it stays empty.
+- **Blind round 3 (76%):** 日, 口, 小 get new ideas, agreed with the cards lane before painting: 日 strokes and inside as one low sun, no second disc; 口 pulled back to Mo yawning; 小 three goslings before their huge mother. Each has a second rough, and fresh eyes name the roughs first.
