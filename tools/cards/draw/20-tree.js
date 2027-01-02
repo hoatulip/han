@@ -1,6 +1,6 @@
 // 木 林 : one species of tree, trunk and bough dark, crown behind
 (() => {
-  const { rng, fbm, lerp, clamp, mix, ramp, line, catmull } = window.Brush;
+  const { rng, fbm, lerp, clamp, mix, ramp, line, catmull , css } = window.Brush;
   const BARK = ['#331d1a', '#533022', '#7d4b2c', '#ad7641'];
   /** one living body of wood: all strokes share one skin, the grain turns where they meet. ids = strokes, ds = outlines */
   const wood = (K, ids, ds, { seed = 1, bark = BARK, scale = 1 } = {}) => {
@@ -68,16 +68,22 @@ const DAY = ['#9dbcd0', '#cfdbe0', '#f6eedb', '#fffdf2'];
 
   // 林 : the same tree twice, the left one standing back in cooler green, its near root pulled in
   window.Draw.林 = async (K) => {
-    await daySky(K, 9); await K.svg(K.bg, window.Art.land.mist(510, 690, 700, 60, '#fff6da', 0.8) + window.Art.land.paint(window.Art.land.woods(5, () => 700, -60, 1120, 70, 84, ['#9cc9ac', '#b6d9b0', '#d6eab8'])));
+    const A = window.Art.land, EVE = ['#a79ab8', '#dcc0b4', '#f9e2ba', '#fffae6'];
+    K.sky([[0, '#79b2c4'], [0.3, '#b5d6cb'], [0.52, '#f2e6b8'], [0.66, '#fdd99a'], [1, '#fdd99a']]);
+    await K.svg(K.bg, A.halo(-20, 300, 700, '#fff5cc', 1) + A.paint(A.cumulus(1010, 660, 480, 270, 21, EVE, { n: 24, size: 1.2, lx: -1 }) + A.cumulus(20, 660, 360, 170, 40, EVE, { n: 20, size: 1.2, lx: -1 })) + A.paint(A.range(5, 680, 60, '#c9cfa4', { x0: -200, x1: 1300, foot: 120 }) + A.woods(5, () => 690, -60, 1120, 60, 80, ['#98bd90', '#bccf94', '#e6dc9c'])) + A.mist(510, 694, 760, 30, '#ffefc0', 0.9));
     const J = (i, o) => K.limb(i, o), P = (d) => window.Brush.poly(d);
     const L = [J(0, { grow: 5, a: 26, b: 8, bendA: 14, bendB: 6, ta: 0.6 }), J(1, { grow: 7, b: 8 }), J(2, { grow: 7, b: 26, tb: 0.5 }), J(3, { grow: 9, w: (t) => 1 + t * 0.15, b: 16, tb: 0.8 }), P('M244,112 C264,86 294,70 304,26 C318,70 346,108 362,150 C364,196 340,240 332,290 L270,290 C270,230 256,170 244,112 Z'), P('M284,760 C284,830 264,880 218,916 C226,928 250,920 270,918 C286,916 296,928 312,926 C328,922 342,928 364,924 C370,914 352,900 340,880 C326,850 322,810 322,760 Z')];
     const Rr = [J(4, { grow: 5, a: 6, b: 40, bendB: 18, tb: 0.6 }), J(5, { grow: 8, b: 8 }), J(6, { grow: 7, b: 26, tb: 0.5 }), J(7, { grow: 7, b: 40, tb: 0.5 }), P('M566,74 C592,52 622,34 634,-18 C650,32 676,74 692,116 C694,170 670,216 664,270 L606,270 C602,200 580,130 566,74 Z'), P('M592,790 C592,860 570,914 522,948 C530,962 560,952 582,952 C602,952 612,966 630,964 C650,958 672,966 704,960 C710,948 690,934 676,912 C660,880 658,840 658,790 Z')];
-    meadow(K, [...L, ...Rr].map((p) => p.map((q) => q)), { top: 640, bank: [[-80, 742], [60, 752], [180, 800], [290, 846], [400, 780], [520, 838], [640, 880], [760, 780], [900, 704], [1120, 704]] });
+    // one meadow that rises behind the trees, so that every root has ground; long shadows away from the low sun
+    K.on(K.bg, () => { K.hill([[-80, 690], [120, 680], [300, 690], [500, 682], [720, 668], [900, 660], [1120, 668]], '#d5dc92', '#86b45f', { y0: 670, y1: 1090, seed: 6 });
+      const sh = K.canvas(); K.on(sh, (c) => { c.filter = `blur(${Math.round(7 * K.k)}px)`; for (const q of [[[222, 912], [364, 916], [560, 962], [800, 1008], [780, 1032], [520, 990]], [[526, 952], [704, 952], [860, 990], [1120, 1030], [1120, 1070], [820, 1024]], [[40, 772], [130, 752], [250, 776], [240, 790]], [[384, 738], [452, 712], [560, 738], [540, 752]], [[800, 712], [1006, 708], [1130, 728], [1130, 746], [900, 730]]]) K.fill([q], '#3f7a56', { r: 6 }); for (const [x, y, w] of [[1010, 1010, 150], [860, 1060, 190], [700, 1080, 120]]) { c.fillStyle = css('#3f7a56'); c.beginPath(); c.ellipse(x, y, w, w * 0.16, 0.1, 0, 7); c.fill(); } }); K.stamp(sh, K.c, 0.5);
+      const r = rng(37); for (let k = 0; k < 120; k++) { const y = 730 + 340 * r() ** 0.7, x = -40 + r() * 1100, h = (6 + 20 * r()) * (0.4 + (y - 700) / 380); K.fill(`M${x - 3},${y} Q${x - 1},${y - h * 0.6} ${x + 6 - r() * 12},${y - h} Q${x + 2},${y - h * 0.5} ${x + 3},${y}Z`, r() > 0.5 ? '#6fa557' : '#eee9a8', { r: 0 }); } });
     K.on(K.fl, () => {
       const COOL = ['#3f8a78', '#58a67c', '#7fc083', '#b7dc9a'];
       leaves(K, crown(9, [[620, 80, 280, 80, 16], [860, 200, 120, 70, 9], [230, 130, 170, 80, 11], [420, 200, 90, 60, 5]], 78), TEAL, 4, { n: 0.8 });
       leaves(K, crown(15, [[230, 120, 170, 60, 14], [96, 320, 74, 74, 11], [180, 240, 90, 50, 7], [390, 250, 50, 50, 4]], 54), COOL, 9);
       leaves(K, crown(5, [[640, 70, 180, 50, 14], [520, 180, 70, 60, 6], [790, 150, 120, 50, 9], [900, 236, 70, 54, 7], [730, 214, 70, 30, 4]], 58), SPRING, 3);
+      leaves(K, crown(8, [[452, 566, 26, 18, 4]], 26), ['#8fb96f', '#a5c77b', '#bfd48c', '#dbe3a6'], 6);
       drift(K, 7, [[440, 470], [940, 440], [880, 540], [60, 560], [470, 900], [740, 470]]);
     });
     K.on(K.fig, () => { wood(K, [1, 0, 2, 3], L, { seed: 7, scale: 0.72, bark: ['#2c1c1e', '#473029', '#6a4733', '#98704a'] }); wood(K, [5, 4, 6, 7], Rr, { seed: 17, scale: 0.78 }); });
