@@ -76,7 +76,8 @@ export async function speak(id: string, slow: boolean): Promise<void> {
   duckMusic(true);
   try {
     const p = pick(id, slow);
-    if (p && (await resume()) && me === token) {
+    if (p) {
+      if (!(await resume()) || me !== token) return; // before the first tap nothing may sound, and the learner can press again
       const buf = await Promise.race([load(p.name), new Promise<null>((r) => setTimeout(() => r(null), 4000))]);
       if (me !== token) return;
       if (buf) return await playClip(buf, p.stretch);
