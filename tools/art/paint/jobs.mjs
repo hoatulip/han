@@ -6,18 +6,20 @@ import { scholar } from './scholar.mjs';
 import { guardians } from './guardians.mjs';
 import { guard, who } from './people.mjs';
 import { landmark } from './landmarks.mjs';
+import { figure } from './brushwork.mjs';
 import { mapLayers, maps } from './map.mjs';
 import * as title from './scene-title.mjs';
 import * as home from './scene-home.mjs';
 import * as w1 from './scene-w1.mjs';
-const scenes = { title, home, w1 };
+import * as w2 from './scene-w2.mjs';
+const scenes = { title, home, w1, w2 };
 /** A scene as layers from back to front. Those with `paint` go under the brush (brushwork.mjs); figures stay crisp. */
 export const sceneLayers = n => { const m = scenes[n]; return m.layers().map(([s, paint], i) => ({ svg: svg(1080, 1920, s + (i ? '' : finish(1080, 1920))), paint })); };
 /** A map, drawn on 800 x 1320 and painted at the size it is kept. */
 export const mapSvg = w => mapLayers(w).map(([s, paint]) => ({ svg: svg(800, 1320, s + finish(800, 1320)).replace('width="800" height="1320"', 'width="1040" height="1716"'), paint }));
 const KB = 1024, moods = ['idle', 'happy', 'wow', 'sad', 'sleepy'], otterMoods = [...moods, 'sly', 'cross'];
 export function jobs() {
-  const J = {}, add = (n, page, out, max, draw, o = {}) => { J[n] = { page, out, max: max * KB, draw, ...o }; };
+  const J = {}, add = (n, page, out, max, draw, o = {}) => { J[n] = { page, out, max: max * KB, draw, ...(o.solid ? {} : { fig: figure(page[0] / 900 * (n.startsWith('dot') ? 1.25 : 1)) }), ...o }; };
   for (const p of Object.keys(who)) for (const m of p === 'dot' ? otterMoods : moods) if (!(p === 'bai' && (m === 'sleepy' || m === 'happy'))) add(`face-${p}-${m}`, [300, 300], 224, 11, () => who[p](m), { solid: true });
   for (const w of ['w1', 'w2', 'w3', 'w4', 'w5']) for (const m of ['troubled', 'calm']) add(`face-${w}-${m}`, [300, 300], 224, 12, () => guard(w, m), { solid: true });
   // one box for every pose, so feet stay put when the pose changes

@@ -1,16 +1,19 @@
 // Places beside the road, 240 x 240, standing on the bottom edge at (120, 228). kind: lesson | puzzle | brush; state: open | done.
-import { at, hi, ink, lo, mix, path, rib, shape, form } from './kit.mjs';
+import { at, hi, ink, lit, lo, mix, path, rib, shape, form } from './kit.mjs';
 import { disc, edge, grass, halo, lantern, leaves } from './land.mjs';
 const stone = '#a7b5a8', wood = '#7a4a36';
-export const look = { w1: { leaf: ['#2a6a52', '#4f9a55', '#a3cf62'], roof: '#b8402c', cloth: '#cf4630', fl: ['#f6b0a8', '#ffe08a'] } };
+export const look = { w1: { leaf: ['#2a6a52', '#4f9a55', '#a3cf62'], roof: '#b8402c', cloth: '#cf4630', fl: ['#f6b0a8', '#ffe08a'] },
+  w2: { leaf: ['#18344c', '#2c5a60', '#8a9a68'], roof: '#4a5c98', cloth: '#cf4630', fl: ['#f0909a', '#ffd07a'], sh: '#141f4c', lamp: 1, light: { cast: '#a3a0d0', by: .55, rim: '#ffbf80' } },
+};
 const flower = (x, y, c, k = 1) => at([0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-8" rx="5" ry="8" fill="${c}" transform="rotate(${a})"/>`).join('') + disc(0, 0, 4, '#e8953a'), x, y, k);
 const base = L => shape('26,222 110,206 196,206 250,214 250,236 150,234 60,232', L.sh ?? '#173f42', 'opacity=".4"');
 const foot = (L, done, seed) => leaves(38, 216, 34, 18, L.leaf, seed, { n: 10 }) + leaves(206, 218, 30, 16, L.leaf, seed + 1, { n: 10 }) + grass(seed, 30, 20, 226, 220, 232, 20, L.leaf) + (done ? [[30, 204, 0], [52, 216, 1], [196, 210, 0], [218, 218, 1], [180, 224, 0]].map(([x, y, i]) => flower(x, y, L.fl[i], 1.05)).join('') : '');
+const lamps = done => [18, 222].map(x => lantern(x, 146, .62, done ? '#ffb347' : '#cf4630')).join('');
 /** A reading pavilion: an open roof, a scroll on a stand. */
 const lesson = (L, done) => form('24,226! 32,198! 208,198! 216,226!', stone, { dark: lo(stone, .32), sh: [-20, -10] }) + [44, 196].map(x => form(rib(`${x},200 ${x},104`, [15, 14], 0), wood, { dark: lo(wood, .4), sh: [-5, 0] })).join('') + [80, 160].map(x => form(rib(`${x},198 ${x},108`, [10, 10], 0), lo(wood, .25), { ln: 0, dark: lo(wood, .5), sh: [-3, 0] })).join('')
   + form(rib('92,122 120,118 148,122', [14, 13, 14], 0), '#8a5a3c', { dark: '#5b3a32', sh: [0, -5] }) + form('97,124 120,121 143,124 145,150 143,182 120,179 97,182 95,150', '#fbf3dd', { dark: '#dccbaa', sh: [-8, -5] }) + ink('108,138 107,152 108,168', '#2c3148', 5.5) + ink('108,138 122,136 134,138 133,154 134,168', '#2c3148', 5.5) + ink('110,153 121,152 131,153', '#2c3148', 4.5) + ink('109,167 121,166 133,167', '#2c3148', 4.5) + form(rib('92,182 120,179 148,182', [11, 10, 11], 0), '#8a5a3c', { dark: '#5b3a32', sh: [0, -4] })
   + form('2,110! 28,98 56,70 76,42! 164,42! 184,70 212,98 238,110! 180,104 120,102 60,104', L.roof, { dark: lo(L.roof, .36), sh: [-46, -6], ln: 3, in: [64, 90, 120, 150, 176].map(x => ink(`${120 + (x - 120) * .74},44 ${120 + (x - 120) * 1.1},74 ${120 + (x - 120) * 1.55},102`, lo(L.roof, .3), 4)).join('') }) + form(rib('66,42 120,36 174,42', [12, 14, 12], .2), lo(L.roof, .3), { dark: lo(L.roof, .55), sh: [0, -5] }) + form('112,36 120,14 128,36', '#e8b54a', { dark: '#a8742c', sh: [-3, 0] })
-  + lantern(18, 146, .62, done ? '#ffb347' : '#cf4630') + lantern(222, 146, .62, done ? '#ffb347' : '#cf4630');
+  + (L.lamp ? '' : lamps(done));
 /** A ring of standing stones with charms hung on a cord: the board in the landscape. */
 const puzzle = (L, done) => { const ch = (x, y, c, k) => at(form('-15,-17 15,-17 18,0 15,17 -15,17 -18,0', c, { dark: lo(c, .32), sh: [-6, -5] }) + k, x, y); return form('30,226! 34,150 40,92 58,50! 82,56 90,110 92,170 90,226!', stone, { dark: lo(stone, .36), sh: [-16, -8], ln: 3, in: ink('48,90 46,130 50,170', lo(stone, .3), 5) + ink('66,70 70,110 68,150', hi(stone, .4), 5) }) + form('150,226! 150,160 154,100 166,60! 190,44 206,100 210,160 212,226!', stone, { dark: lo(stone, .36), sh: [-16, -8], ln: 3, in: ink('172,90 170,140 174,180', hi(stone, .4), 5) })
   + form('36,66! 60,38 120,26 186,34 214,58! 196,74 120,58 54,78', mix(stone, '#8fa89a', .5), { dark: lo(stone, .4), sh: [-20, -12], ln: 3 }) + leaves(70, 40, 40, 15, L.leaf, 3, { n: 10 }) + leaves(180, 40, 36, 14, L.leaf, 5, { n: 9 })
@@ -19,4 +22,6 @@ const puzzle = (L, done) => { const ch = (x, y, c, k) => at(form('-15,-17 15,-17
 const brush = (L, done) => form('20,214 50,196 120,190 190,196 222,214 180,230 60,230', stone, { dark: lo(stone, .32), sh: [-14, -10], ln: 3 }) + `<ellipse cx="96" cy="207" rx="58" ry="12" fill="#25324a"/>` + ink('62,204 90,200 112,203', '#6f86a6', 5)
   + form(rib('150,214 146,150 138,92', [18, 17, 16], 0), '#9a6440', { dark: '#5f3a30', sh: [-7, 0], ln: 3, in: ink('146,206 142,150 135,98', hi('#9a6440', .35), 4) }) + form(rib('139,98 136,80', [25, 27], .1), L.cloth, { dark: lo(L.cloth, .36), sh: [-7, 0] }) + form('122,82 112,60 114,38 128,18 136,2! 146,22 158,42 158,64 150,82', '#f2e8d4', { dark: '#c8b9a6', sh: [-9, -4], ln: 3, in: shape('104,48 120,38 136,46 150,36 170,46 160,-10 110,-10', done ? '#f0a63c' : '#2c3148') + ink('128,76 124,56 128,30', '#b3a28e', 3) })
   + form('140,104 176,96 204,108 228,100! 220,118 230,134! 200,134 172,126 142,128', L.cloth, { dark: lo(L.cloth, .36), sh: [-4, -12] }) + form('40,206! 44,182 58,176 74,182 78,206!', stone, { dark: lo(stone, .34), sh: [-9, -6] });
-export const landmark = (kind, state, world = 'w1') => { const L = look[world], d = state === 'done'; return base(L) + edge({ lesson, puzzle, brush }[kind](L, d) + foot(L, d, { lesson: 3, puzzle: 7, brush: 12 }[kind])); };
+export const landmark = (kind, state, world = 'w1') => { const L = look[world], d = state === 'done'; const body = edge({ lesson, puzzle, brush }[kind](L, d) + foot(L, d, { lesson: 3, puzzle: 7, brush: 12 }[kind]));
+  // places of the night stand in its light; what burns is added after, so that it stays bright
+  return base(L) + (L.light ? lit(body, { dx: 4, dy: 4, wash: .25, ...L.light }) : body) + (L.lamp ? edge((L.glow?.(kind, d) ?? '') + (kind === 'lesson' ? [18, 222].map(x => halo(x, 146, 40, '#ffb450', .5)).join('') + lamps(1) : lantern(kind === 'puzzle' ? 120 : 205, kind === 'puzzle' ? 84 : 70, .5, '#ffb347'))) : ''); };
