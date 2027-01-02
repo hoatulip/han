@@ -151,7 +151,7 @@ button.hp-goal { cursor: pointer; border-image: var(--paint-slip) 20 fill / 18px
 .hp-stars { display: flex; align-items: center; color: #ffffff47; }
 .hp-stars span { animation: hp-born .5s both var(--ease-pop, ease); } .hp-stars .is-on { color: #f3c45e; }
 .hp-lost { width: 100%; max-width: 560px; max-height: 96%; overflow-y: auto; box-sizing: border-box; display: grid; gap: 10px; }
-.hp-lost-top { display: flex; align-items: center; gap: 12px; } .hp-lost h2, .hp-lost p { margin: 0; }
+.hp-lost-top { display: flex; align-items: center; gap: 12px; } .hp-lost-top > div { display: grid; gap: 5px; } .hp-lost h2, .hp-lost p { margin: 0; }
 .hp-need, .hp-learned { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .hp-learned button { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 6px; } .hp-learned button > span:nth-child(2) { display: grid; text-align: left; } .hp-learned .hl-pinyin { font-size: 15px; } .hp-learned small { font: 700 13px/1.1 var(--font-body, system-ui); }
 .hp .hp-lesson { font: 700 21px/1.2 var(--font-body, system-ui); }
@@ -190,7 +190,7 @@ button.hp-goal { cursor: pointer; border-image: var(--paint-slip) 20 fill / 18px
   .hp-foot.has-charms { position: relative; } .has-charms .hp-say { top: auto; left: 52px; right: 4px; bottom: calc(100% + 4px); }
 }
 html[data-text='large'] .hp-say { font-size: 17px; } html[data-text='largest'] .hp-say { font-size: 19px; }
-html:is([data-text='large'], [data-text='largest']) .has-charms .hp-say { right: 10px; font-size: 16px; }
+html:is([data-text='large'], [data-text='largest']) .has-charms .hp-say { left: 60px; right: 72px; font-size: 15px; line-height: 1.2; padding: 4px 4px 6px 20px; }
 
 /* calm */
 @keyframes hp-still { 0%, 100% { transform: translate(-50%, -50%); opacity: 0; } 20%, 80% { transform: translate(-50%, -50%); opacity: 1; } }
