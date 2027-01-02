@@ -12,8 +12,8 @@ sfx('cascade', chain); sfx('strokeOk', strokeIndex); sfx('star', i);
 fuseSfx('林'); castSfx('水', big);    // picks the element from the character
 music.play('w1'); music.stop();      // home, w1 to w6, boss, title, scholar, ending
 ```
-- **Voice.** `say` takes turns between a higher and a lower voice on glyphs and words (rule R-19). Sentences have one voice each. Slow
-  sentences are their own recording; slow words are stretched without changing the pitch, so the tone survives.
+- **Voice.** `say` takes turns between a higher and a lower voice (rule R-19). Slow speech is the same clip made 1.35 times longer
+  without changing the pitch, so the tone survives. Separate slow recordings were tried: about 7 in 10 failed the checks.
 - **No clip?** The device's own Mandarin voice reads it. A device without one stays silent, because another language's voice would teach
   the wrong sound. `hasVoice(id)` tells which case applies.
 - **Nothing throws.** Without audio support, when muted, or when the page is hidden, calls return at once and the game goes on.

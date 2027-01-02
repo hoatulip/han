@@ -7,7 +7,7 @@ import manifest from './voice/manifest.json';
 /** f: higher voice, m: lower voice. Each is a file name in src/audio/voice without the ending. */
 interface Entry { f?: string; m?: string }
 /** How much longer a slow reading lasts. */
-const SLOW = 1.5;
+const SLOW = 1.35;
 const entries = manifest.clips as Record<string, Entry>;
 
 // Separate files in the normal build, so a page loads only what it says; data URIs in the one-file build.
