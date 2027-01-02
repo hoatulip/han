@@ -588,9 +588,9 @@ export function finale(state: PuzzleState): Applied {
   return { state: s, events: ev.filter((e) => e.type !== 'goal') };
 }
 
-/** Stars come from moves to spare: a fifth of them for three, a twentieth for two. */
+/** Stars come from moves to spare. Three ask for about a third, which someone who knows the characters gets on roughly two games in three. */
 export function starsFor(s: PuzzleState, movesLeft = s.movesLeft): 0 | 1 | 2 | 3 {
   if (s.status !== 'won') return 0;
   const share = movesLeft / Math.max(1, movesLeft + s.movesUsed);
-  return share >= 0.2 ? 3 : share >= 0.05 ? 2 : 1;
+  return share >= 0.35 ? 3 : share >= 0.12 ? 2 : 1;
 }

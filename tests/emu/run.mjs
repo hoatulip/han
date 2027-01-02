@@ -53,7 +53,7 @@ const inspect = (lang) => {
     if (r.left < -1 || r.right > innerWidth + 1) { let p = e.parentElement, ok = false; for (; p; p = p.parentElement) if (/auto|scroll/.test(getComputedStyle(p).overflowX)) ok = true; if (!ok) out.push(`cut at the side ${name(e)}`); }
     if (!(e.getAttribute('aria-label') || e.textContent?.trim() || e.closest('label')?.textContent?.trim() || e.getAttribute('aria-labelledby') || e.title)) out.push(`no name ${name(e)}`);
   }
-  for (const e of top.querySelectorAll('button, h1, h2, h3, p, span')) if (e.children.length === 0 && e.textContent.trim() && e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 0 && getComputedStyle(e).overflow === 'hidden') out.push(`text cut ${name(e)}`);
+  for (const e of top.querySelectorAll('button, h1, h2, h3, p, span')) if (!e.classList.contains('sr') && e.children.length === 0 && e.textContent.trim() && e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 0 && getComputedStyle(e).overflow === 'hidden') out.push(`text cut ${name(e)}`);
   const text = top.innerText;
   const odd = text.match(/undefined|\bNaN\b|\[object|\{\w+\}|\[[a-z]+\.[\w.]+\]|\u2014/);
   if (odd) out.push(`bad text "${odd[0]}"`);
@@ -77,6 +77,20 @@ for (const s of SCREENS) if (s[1].level) { const id = s[1].level; if (!levels.in
 async function screens(size, lang) {
   let at = ''; const tag = `${size.join('x')}-${lang}`;
   const { ctx, page } = await open(size, lang, 'unlock=all&seed=3', () => `${tag} ${at}`);
+  // The arrival picture covers the map once per land. Look at it, then tap it away, so the map itself is checked too.
+  at = 'arrival';
+  await page.evaluate(() => window.__han.go({ at: 'map' })); await page.waitForTimeout(700);
+  for (const p of await page.evaluate(inspect, lang)) bad(`${tag} arrival`, p);
+  await page.screenshot({ path: join(shots, `arrival-${tag}.png`) });
+  await page.touchscreen.tap(size[0] / 2, size[1] * 0.45); await page.waitForTimeout(900);
+  at = 'story-scene';
+  const skip = page.getByRole('button', { name: /^(Skip|Bỏ qua)$/ });
+  if (await skip.count()) {
+    for (const p of await page.evaluate(inspect, lang)) bad(`${tag} story-scene`, p);
+    await page.screenshot({ path: join(shots, `story-scene-${tag}.png`) });
+    await skip.first().click(); await page.waitForTimeout(700);
+  } else bad(`${tag} story-scene`, 'the first story scene did not follow the arrival picture');
+  if (await skip.count()) bad(`${tag} story-scene`, 'Skip does not leave the story');
   for (const [name, route] of SCREENS) {
     at = name;
     await page.evaluate((r) => window.__han.go(r), route);

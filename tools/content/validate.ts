@@ -12,7 +12,7 @@ const LOCALES: Locale[] = ['en', 'vi'];
 const LIMIT = { meaning: 50, story: 130, origin: 210, title: 32, explain: 240, sentence: 60, name: 26, blurb: 95, guardian: 24, line: 90, effect: 50 };
 const LEVEL_ORDER = ['l1', 'p1', 'l2', 'p2', 'l3', 'b1', 'p3', 'boss'];
 /** Characters an explanation may mention before their lesson, always with their meaning next to them. */
-const PREVIEW: Record<string, string> = { 'you-have': '没', 'verb-verb': '爱' };
+const PREVIEW: Record<string, string> = { 'you-have': '没', 'verb-verb': '爱', 'shi': '您' };
 /** Word parts with no word of their own inside our list: met as parts, and glossed "in compounds". */
 const NO_WORD_NEEDED = new Set(['目']);
 /** What the player must have on the board, falling or made there, before a helper's power has anything to work on. */
@@ -35,6 +35,10 @@ const BANNED: [RegExp, string][] = [
   [/(.)不\1.*吗/, '吗 together with an A 不 A question'],
   [/[鸟狗猫羊马]们/, '们 is for people'],
 ];
+/** The one or two words a board tile shows: the first gloss. Keep in step with short() in src/puzzle/panels.tsx. */
+export const boardLabel = (m: string) => (m.startsWith('(') ? m.slice(1).split(')')[0]! : m.split(/[,;(]/)[0]!).trim().toLowerCase();
+/** Two taught characters may share a label only here: they really mean the same, and no board has both. */
+const SAME_LABEL = new Set(['二两']);
 /** R-16: a story must never sound like history. */
 const HISTORY = /origin|ancient|comes from|used to|oracle|bronze|nguồn gốc|ban đầu|thời xưa|ngày xưa|bắt nguồn|giáp cốt/i;
 
@@ -170,6 +174,16 @@ export function validateContent(): Report {
     }
   }
 
+  // Two characters under one label teach the wrong one: 国 and 水 were both "nước".
+  for (const l of LOCALES) {
+    const seen = new Map<string, string>();
+    for (const g of glyphs.filter((x) => x.world)) {
+      const k = boardLabel(g.meaning[l]), other = seen.get(k);
+      if (other && !SAME_LABEL.has(other + g.id)) err(`glyph ${g.id}`, `has the same ${l} label as ${other}: "${k}"`);
+      seen.set(k, g.id);
+    }
+  }
+
   // ---------- words ----------
   unique(words, 'words');
   for (const w of words) {
@@ -284,6 +298,14 @@ export function validateContent(): Report {
           if (HELPER_NEEDS[h] && !HELPER_NEEDS[h].some((t) => here.has(t))) err(at, `helper ${h} has nothing to work on`);
         }
         if (helpers.length === 1 && helpers[0] === '大') err(at, '大 only makes another helper bigger');
+        for (const loc of LOCALES) {
+          const labels = new Map<string, string>();
+          for (const id of new Set([...here, ...helpers])) {
+            const k = boardLabel(byId.get(id)?.meaning[loc] ?? id);
+            if (labels.has(k)) err(at, `${labels.get(k)} and ${id} both show "${k}" in ${loc}`);
+            labels.set(k, id);
+          }
+        }
         if (l.mist && l.mist.length !== l.size.cols * l.size.rows) err(at, 'mist does not cover the board');
         for (const t of l.tiles) {
           if (!byId.has(t)) err(at, `tile ${t} does not exist`);

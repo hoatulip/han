@@ -7,18 +7,23 @@ Everything in `src/art` is original and drawn in code. Importing anything from `
 - Light always comes from the top left. Shade is one clean shape at the lower right. No gloss, no bevels, no sticker outlines.
 - Faces only on people, animals and the mountain who is asleep. Never on tiles or objects.
 - Healed land is saturated. Blank land is the same picture as pale paper.
-- Broad brush wash belongs to backgrounds. Figures carry only a fine cloth grain.
+- One texture on everything, figures and world alike: a dry-brush edge where light turns to shade. Flat colour elsewhere. No grain.
+- Whatever glows lights the picture. `lit()` gives a figure the cast and rim of its place. Shadows start under the soles, grass overlaps them.
+- Fire, water, light and ink are one thing: `stroke()` in `kit.mjs`. It lands heavy, lifts, splits into bristles and flicks off drops. `fire`, `falls` and `current` in `land.mjs` are built on it, and `src/art/power.ts` is the same stroke moving.
+- Each pose is its own drawing with its own head. Never one head on many bodies.
+- Silhouettes that belong to one person: Mo has one sleeve far too long, soaked in ink, hanging to a point like a wet brush, and one ink streak on the near cheekbone. Bai has the long hat wings and a scraper that is Mo's brush with a blade for bristles. Dot has ink-wet paws that leave dots.
 
 ## Pictures
 | Component | Use |
 |---|---|
-| `Hero({pose, size})` | Mo: idle, walk, cast, hurt, cheer |
-| `Companion({mood, size, running})` | Dot the otter |
+| `Hero({pose, size})` | Mo: idle, walk, cast, hurt, cheer, write (seen from behind) |
+| `Companion({mood, size, running})` | Dot the otter. Moods: the usual five, and `sly` and `cross` |
 | `Traveller({pose, pale, size})` | Mo and Dot together: walk, ready, write, cheer |
 | `Villain({mood, size})` | Master Bai: calm, angry, hurt. He holds a paper scraper, never a weapon |
 | `Portrait({who, mood, size, world})` | mo, dot, jing, bai, weaver, `guardian` with `world`, or `guardian-w3`. An unknown name gives an empty box |
 | `Guardian({world, hp, mood, size})` | Colour returns as `hp` falls. 0 or `happy` is calm, `sleepy` is asleep (w1) |
 | `Scene({world, dim, faded})` | Fills its parent. `dim` darkens a little, so text on it stays cream |
+| `PowerFx({id, big, cells, cell, onEnd})` | A cast painted over the board, 620 or 700 ms. Put it beside the board in a box of the same size with visible overflow: paint spills up to 2 cells. `onEnd` is called once. Reduced motion shows one still for 420 ms |
 | `MapArt({world})`, `Landmark({kind, state, world})` | The land with its road, 800 x 1320 units as in `src/shell/levels.ts`; places beside it |
 | `TileArt({id, size})`, `tileColor(id)` | Matte charms |
 | `Icon({name, size})` | One ink, takes the text colour |
@@ -28,7 +33,8 @@ Pictures are decorative (`alt=""`): whoever places one supplies the words. Size 
 ## Repainting
 Figures are joint tables and point lists in `tools/art/paint`, so every pose is the same person. `tools/art/paint/jobs.mjs` lists every picture.
 `node tools/art/bake.mjs [name prefix]` paints what changed to `src/art/baked` and updates `baked.json`. Needs Chromium from Playwright. Icons: `node tools/art/icons.mjs`.
-Quick look at one painter: `node tools/art/paint/look.mjs out.png hero.mjs "hero('cast')" 900 900`; a scene: `scene-look.mjs out.png w1`.
+Quick look at one painter: `node tools/art/paint/look.mjs out.png mo.mjs "mo('cast')" 900 900`; a scene: `scene-look.mjs out.png w1`; pictures by name: `names-look.mjs out.png mo-,dot- 6 300`;
+a cast as a film strip: `node tools/art/power-look.mjs out.png`; all of it in the running game: `node tools/art/app-look.mjs folder`.
 To add a world: write `scene-wN.mjs`, a function in `map.mjs`, colours in `landmarks.mjs`, then add the scene to `jobs.mjs`.
 
 ## Using the tokens
