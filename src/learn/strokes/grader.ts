@@ -12,6 +12,7 @@ export type StrokeReason =
   | 'repeat'     // this stroke is already written
   | 'start'      // right movement, started in the wrong place
   | 'place'      // right movement, wrong place altogether
+  | 'corner'     // the stroke turns here and the line does not
   | 'shape';     // a different line, or a scribble
 export interface StrokeGrade {
   ok: boolean;
@@ -87,7 +88,7 @@ const tangents = (p: Pt[]): Pt[] => p.map((_, i) => unit(p[Math.max(0, i - 1)], 
 const centre = (p: Pt[]): Pt => [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length];
 
 /** Elastic match in order, so pausing or cutting a corner does not count as a different shape. */
-function align(a: Pt[], b: Pt[]): { mean: number; cos: number } {
+function align(a: Pt[], b: Pt[]): { mean: number; cos: number; /** for each point of b, the first and last point of a it was matched with */ at: [number, number][] } {
   const n = a.length, m = b.length, W = Math.ceil(n * 0.3);
   const cost = new Float64Array(n * m).fill(Infinity), from = new Uint8Array(n * m);
   for (let i = 0; i < n; i++) for (let j = Math.max(0, i - W); j <= Math.min(m - 1, i + W); j++) {
@@ -98,14 +99,16 @@ function align(a: Pt[], b: Pt[]): { mean: number; cos: number } {
     cost[i * m + j] = best + d; from[i * m + j] = best === dg ? 0 : best === up ? 1 : 2;
   }
   const ta = tangents(a), tb = tangents(b);
+  const at = b.map((): [number, number] => [n, -1]);
   let i = n - 1, j = m - 1, k = 0, sum = 0, cos = 0;
   for (;;) {
+    at[j] = [Math.min(at[j][0], i), Math.max(at[j][1], i)];
     sum += dist(a[i], b[j]); cos += ta[i][0] * tb[j][0] + ta[i][1] * tb[j][1]; k++;
     if (!i && !j) break;
     const f = from[i * m + j];
     if (f === 0) { i--; j--; } else if (f === 1) i--; else j--;
   }
-  return { mean: sum / k, cos: cos / k };
+  return { mean: sum / k, cos: cos / k, at };
 }
 
 /** Index in the median where a closing hook starts, or -1. */
@@ -131,6 +134,41 @@ export function hookStart(m: readonly Pt[]): number {
   const ang = deg(leg), far = m.slice(at).reduce((a, b) => (b[0] > a[0] ? b : a)), tip = deg(unit(far, m[m.length - 1]));
   // A short straight drop after a level line is the side of a flat box (the top of 中), not a hook.
   return ang > 118 || ang < -150 || (Math.abs(ang) < 30 && tip > 65 && tip < 121) ? -1 : at;
+}
+
+/** How far b lies to the side of the straight line from a to c. The sign says which side. */
+const aside = (a: Pt, b: Pt, c: Pt) => { const u = unit(a, c); return (b[0] - a[0]) * u[1] - (b[1] - a[1]) * u[0]; };
+export interface Turn { /** places along the stroke, 0 to 1: the end before, the turn itself, the end after */ from: number; at: number; to: number; /** how far the turn stands off the short cut, with its side */ bow: number }
+/** The places where a stroke turns sharply: the corner of 日, the bend of 心. A closing hook is not one of them, nor is the bow of a sweep. */
+export function turnsOf(median: readonly Pt[]): Turn[] {
+  const h = hookStart(median), total = pathLength(median) || 1, body = h > 0 ? median.slice(0, h + 1) : median, m = resample(body, 48), part = pathLength(body) / total;
+  const cuts = [0], need = Math.max(45, pathLength(body) * 0.11);
+  const split = (a: number, b: number) => {
+    let far = -1, d = 0;
+    for (let i = a + 1; i < b; i++) { const e = Math.abs(aside(m[a], m[i], m[b])); if (e > d) { d = e; far = i; } }
+    if (far > 0 && d > need) { split(a, far); cuts.push(far); split(far, b); }
+  };
+  split(0, 47); cuts.push(47);
+  return cuts.slice(1, -1).map((v, i) => ({ from: (cuts[i] / 47) * part, at: (v / 47) * part, to: (cuts[i + 2] / 47) * part, bow: aside(m[cuts[i]], m[v], m[cuts[i + 2]]), v, a: cuts[i], b: cuts[i + 2] }))
+    .filter(({ bow, v, a, b }) => {
+      if (Math.abs(bow) < 80) return false; // the curl of a dot is no corner
+      // A sweep that bows a little may be written straight. A corner may not, and neither may the bend of 心, which runs on to the right.
+      const p = unit(m[a], m[v]), q = unit(m[v], m[b]), turn = (Math.acos(Math.max(-1, Math.min(1, p[0] * q[0] + p[1] * q[1]))) * 180) / Math.PI;
+      return turn >= (m[47][0] > m[0][0] ? 50 : 60);
+    }).map(({ from, at, to, bow }) => ({ from, at, to, bow }));
+}
+/** A quarter of a circle stands off its short cut by 0.41 of what a sharp corner does. Round is fine, straight is not. */
+const TURNED = 0.34;
+/** True when the line goes straight where the stroke turns. Does not depend on leniency: a corner is part of the character. */
+function cutsCorner(user: Pt[], median: readonly Pt[]): boolean {
+  const turns = turnsOf(median); if (!turns.length) return false;
+  const m = resample(median), cu = centre(user), cm = centre(m), { at } = align(user.map((q) => [q[0] - cu[0] + cm[0], q[1] - cu[1] + cm[1]] as const), m);
+  const place = (t: number, last: boolean) => at[Math.round(t * (N - 1))][last ? 1 : 0];
+  return turns.some((t) => {
+    const a = t.from === 0 ? 0 : place(t.from, false), b = t.to > 0.999 ? N - 1 : place(t.to, true), side = Math.sign(t.bow);
+    let off = 0; for (let i = a + 1; i < b; i++) off = Math.max(off, aside(user[a], user[i], user[b]) * side);
+    return off < Math.abs(t.bow) * TURNED;
+  });
 }
 
 /** The sides around an inner horizontal, as x at the height of that stroke. */
@@ -238,6 +276,8 @@ export function gradeStroke(points: readonly Pt[], median: readonly Pt[], opts: 
     }
   }
   const score = Math.max(0, Math.min(1, 1.15 - mine.err * 0.65));
+  const straight = !rough && cutsCorner(user, median);
+  if (passes && straight) return no('corner', score * 0.5);
   const ratio = len / want;
 
   // Is it clearly another stroke of this character?
@@ -254,8 +294,16 @@ export function gradeStroke(points: readonly Pt[], median: readonly Pt[], opts: 
   if (clearlyOther) return no(other > index ? 'order' : 'repeat', score, other);
   if (passes) return { ok: true, reason: 'ok', score, missedHook: mine.noHook || undefined };
 
+  // The beginning of a later stroke counts as that stroke: the left peak of 山 drawn before the middle one.
+  if (mine.start > 0.9 || mine.pos > 1) for (let j = index + 1; j < all.length; j++) {
+    const t = turnsOf(all[j])[0]; if (!t) continue;
+    const leg = resample(all[j], 48).slice(0, Math.round(t.at * 47) + 1), r = len / pathLength(leg);
+    if (r > 0.6 && r < 1.5 && bestFit(user, leg, 1, 0.9).err <= 0.8) return no('order', score, j);
+  }
+
   const back = bestFit([...user].reverse(), median, leniency);
   if (back.err <= 1.1 && ratio >= 0.45 && ratio <= 1.8) return no('direction', score);
+  if (straight && mine.start <= 1 && ratio > 0.4 && mine.end <= 1.6) return no('corner', score * 0.5);
   if (ratio > 1.5 && mine.start <= 1) return no(joined(user, all, index) ? 'long' : 'shape', score);
   const moves = mine.shape <= 1.1 && mine.cos <= 1.1;
   if (moves && ratio < 0.5) return no('short', score);

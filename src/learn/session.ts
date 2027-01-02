@@ -191,9 +191,15 @@ export const itemOf = (s: Step): ItemRef | undefined =>
   s.kind === 'choose' ? s.item : s.kind === 'word' ? { type: 'word', id: s.word } : s.kind === 'order' || s.kind === 'cloze' ? { type: 'sentence', id: s.sentence }
     : s.kind === 'tone' || s.kind === 'parts' || s.kind === 'write' || s.kind === 'missing' ? { type: 'glyph', id: s.glyph } : undefined;
 
+/** Every character a step is about or is made of. */
+export const glyphsIn = (s: Step): string[] => {
+  const one = glyphOf(s); if (one) return [one];
+  const it = itemOf(s);
+  return s.kind === 'match' || s.kind === 'pair' ? [...s.glyphs] : it?.type === 'word' ? getWord(it.id).glyphs : it?.type === 'sentence' ? uniq(getSentence(it.id).tokens.flatMap(hanziOf)) : [];
+};
+
 const GAP = 3; // two other steps in between (R-02)
-/** `drop`: may be left out when the lesson gets long, highest first. */
-type Item = { step: Step | undefined; tier: number; after?: string[]; drop?: number };
+type Item = { step: Step | undefined; tier: number; after?: string[] };
 /** Seconds a step takes a beginner, feedback included. */
 const SECONDS: Record<StepKind, number> = { meet: 14, write: 9, tip: 9, choose: 6, tone: 6, match: 14, pair: 9, parts: 8, word: 8, order: 11, cloze: 8, missing: 6 };
 export const seconds = (steps: Step[]) => steps.reduce((n, s) => n + SECONDS[s.kind], 0);
@@ -258,100 +264,109 @@ function place(before: Step[], items: Item[], r: Rng, noise: number): Step[] {
 }
 
 // ---------- sessions ----------
-/** Sentence patterns that get a card in this lesson: new to the learner, belonging to this world, at most two (B-008).
- *  Those with most sentences here win. The others are learned from use, with a note after a miss. */
-export const cardsOf = (level: LessonLevel, h: History): string[] => {
-  const all = level.sentences.map((x) => getSentence(x).grammar), n = (g: string) => all.filter((x) => x === g).length;
-  return uniq(all).filter((g) => !h.grammar.includes(g) && getGrammar(g).world === level.world).sort((a, b) => n(b) - n(a)).slice(0, 2);
-};
+// ---------- the plan of a chapter ----------
+/** What a lesson has to carry so that nothing is lost when lessons are short. Worked out once, from the content alone.
+ *  cards: sentence patterns that get a card here. hearts: characters written from memory here, this lesson's or an earlier one's. */
+interface Plan { cards: string[]; hearts: string[] }
+let plans: Map<string, Plan> | undefined;
+const planOf = (level: LessonLevel): Plan => (plans ??= makePlans()).get(level.id) ?? { cards: [], hearts: level.glyphs.slice(0, 1) };
+function makePlans(): Map<string, Plan> {
+  const out = new Map<string, Plan>(), lessons = allLevels.filter((l): l is LessonLevel => l.kind === 'lesson'), carded = new Set<string>();
+  const uses = (l: LessonLevel, g: string) => l.sentences.filter((x) => getSentence(x).grammar === g).length;
+  lessons.forEach((l, i) => {
+    // One card a lesson, for the pattern with most sentences; between equals, the one that stays away longest. A second card only for a pattern with four sentences.
+    const back = (g: string) => { const k = lessons.slice(i + 1).findIndex((x) => uses(x, g)); return k < 0 ? 99 : k; };
+    const order = uniq(l.sentences.map((x) => getSentence(x).grammar)).filter((g) => !carded.has(g)).sort((a, b) => uses(l, b) - uses(l, a) || back(b) - back(a));
+    const cards = order.filter((g, k) => k === 0 || (k === 1 && uses(l, g) >= 4)); cards.forEach((g) => carded.add(g));
+    out.set(l.id, { cards, hearts: [] });
+  });
+  // Every character is written from memory once in its chapter: most on the brush level, one by the guardian, the rest here, two a lesson.
+  // One that waits for the next lesson is better remembered for it.
+  for (const world of uniq(lessons.map((l) => l.world))) {
+    const mine = lessons.filter((l) => l.world === world), taken = new Set(allLevels.flatMap((l) => (l.kind === 'brush' && l.world === world ? l.glyphs : [])));
+    if (allLevels.some((l) => l.kind === 'boss' && l.world === world)) taken.add(bossSpec(world).finale.glyph);
+    let wait: string[] = [];
+    mine.forEach((l, i) => { wait.push(...l.glyphs.filter((g) => !taken.has(g))); const n = i === mine.length - 1 ? wait.length : 2; out.get(l.id)!.hearts = wait.slice(0, n); wait = wait.slice(n); });
+  }
+  return out;
+}
+/** Sentence patterns that get a card in this lesson (B-008). The others are understood from use, with a note after a miss. */
+export const cardsOf = (level: LessonLevel, _h?: History): string[] => planOf(level).cards;
+/** Characters written from memory in this lesson. */
+export const heartsOf = (level: LessonLevel): string[] => planOf(level).hearts;
 
+/** A lesson of three to four minutes (P1 to P4, cycle 1): four characters met and traced, each asked twice, one pattern, one word.
+ *  Anything more is practice for a later day and lives in later lessons, on the boards, at the brush level and in Recall. */
 export function buildSession(level: LessonLevel, h: History, seed: number): Step[] {
-  const r = rng(seed), G = level.glyphs, mk = new Maker(r, level, h, h.glyphs);
+  const r = rng(seed), G = level.glyphs, everyone = uniq([...h.glyphs, ...G]), mk = new Maker(r, level, h, everyone);
   const firstLesson = h.lessons === 0;
-  const warm = shuffle(h.glyphs.slice(-16), r).slice(0, h.glyphs.length >= 4 ? 2 : 0);
-  // Prefer an old character that looks like one of today's: this is where the contrast starts.
-  const head: Step[] = [];
-  warm.forEach((g, i) => { const s = i ? mk.glyph(g, 'sound', 'char', 3) : mk.glyph(g, 'char', 'meaning', 3); if (s) head.push(s); });
+  const items: Item[] = [], covered = new Set<string>();
+  const add = (step: Step | undefined, tier: number, after: (Step | undefined)[] = []) => { if (step) { items.push({ step, tier, after: after.filter((x): x is Step => !!x).map((x) => x.id) }); if (isRetrieval(step)) glyphsIn(step).forEach((g) => covered.add(g)); } return step; };
+  const fresh = (text: string) => G.filter((g) => text.includes(g)).length;
 
-  // First pair, their first retrieval, second pair (R-10).
-  const pool = [...h.glyphs];
-  const intro = (g: string) => { pool.push(g); mk.setPool([...pool]); head.push(mk.meet(g), mk.write(g, 'trace')); };
-  const A = G.slice(0, 2), B = G.slice(2);
-  A.forEach(intro);
+  // From memory: what this chapter still owes, older characters first.
+  const hearts = planOf(level).hearts;
+  const written = hearts.map((g) => add(mk.write(g, 'memory'), G.includes(g) ? 4.3 : 1.8));
+
+  // Sentences: one understood, the card with a second example, then one built (R-24, R-26).
+  const S = level.sentences.map(getSentence), among = [...h.sentences, ...level.sentences], cards = planOf(level).cards;
+  const build = (list: Sentence[], not: string | undefined, tier: number, after: (Step | undefined)[]) => {
+    for (const s of [...list].sort((a, b) => +(a.id === not) - +(b.id === not) || fresh(b.tokens.join('')) - fresh(a.tokens.join('')))) { const o = mk.order(s.id, 'meaning'); if (o) return add(o, tier, after); }
+    return undefined;
+  };
+  cards.forEach((gr, i) => {
+    const list = S.filter((s) => s.grammar === gr), one = add(mk.understand(list[0].id, i ? 'sound' : 'char', among), 3 + i * 0.3);
+    const tip = add(mk.tip(gr, (list[1] ?? list[0]).id), 3.5 + i * 0.3, [one]);
+    build(list, list[0].id, 4.6 + i * 0.4, [tip]);
+  });
+  // With no new pattern the lesson still understands and builds one line.
+  const other = shuffle(S, r).sort((a, b) => fresh(b.tokens.join('')) - fresh(a.tokens.join('')))[0];
+  if (other && !cards.length) build([other], undefined, 4.6, [add(mk.understand(other.id, 'sound', among), 3.2)]);
+
+  // Who still needs a second question? Parts, a word and a tone each give one, and teach something of their own.
+  const open = () => G.filter((g) => !covered.has(g)), has = (k: StepKind) => items.some((x) => x.step?.kind === k);
+  const joins = (g: string) => getGlyph(g).parts.length === 2 && getGlyph(g).parts.every((p) => everyone.includes(p) || getGlyph(p).world === null);
+  const words = level.words.filter((w) => getWord(w).glyphs.length > 1 && fresh(w) > 0), gain = (w: string) => open().filter((g) => w.includes(g)).length;
+  const word = () => { const w = shuffle(words, r).sort((a, b) => gain(b) - gain(a) || fresh(b) - fresh(a))[0]; if (w) { words.splice(words.indexOf(w), 1); add(mk.word(w, 'meaning'), 3.6); } };
+  const want = FIRST_TONES[h.locale], tone = (list: string[]) => { const g = shuffle(list.filter((x) => getGlyph(x).tone > 0), r).sort((a, b) => +want.includes(getGlyph(b).tone) - +want.includes(getGlyph(a).tone))[0]; if (g) add(mk.tone(g), 2.4); };
+  const pieces = open().find(joins); if (pieces) add(mk.parts(pieces), 3.2);
+  if (words.some((w) => gain(w) > 0)) word();
+  if (open().length) tone(open());
+  if (words.some((w) => gain(w) > 1)) word();
+  if (open().length > 2) add(mk.match(G), 3);
+  for (const g of open()) add(mk.glyph(g, 'sound', 'char', 4), 2.2);
+  // What a full lesson leaves out comes back later: a tone, a word, a warm-up, in this order, while there is room.
+  const room = () => G.length * 3 + items.length < (firstLesson ? 15 : G.length * 3 + 7);
+  if (room() && !has('tone')) tone(G);
+  if (room() && !has('word')) word();
+
+  // First questions. Enough of them by ear for a quarter of all questions to start from sound alone (R-22).
+  const byEar = new Set(G.filter((g) => hearts.includes(g))), warm = room() && h.glyphs.length >= 4 && !hearts.some((g) => !G.includes(g));
+  const asked = items.length + G.length + +warm, heard = () => items.filter((x) => x.step && fromSoundAlone(x.step)).length + byEar.size;
+  for (const g of shuffle(G, r)) if (heard() / asked < 0.25) byEar.add(g);
+  const head: Step[] = [], pool = [...h.glyphs]; mk.setPool([...pool]);
+  if (warm) { const s = mk.glyph(shuffle(h.glyphs.slice(-16), r)[0], 'char', 'meaning', 3); if (s) head.push(s); }
+  const intro = (g: string) => { const m = mk.meet(g); pool.push(g); mk.setPool([...pool]); head.push(m, mk.write(g, 'trace')); };
   let pictures = 0;
   const first = (g: string) => {
+    if (byEar.has(g)) return mk.glyph(g, 'sound', 'char', firstLesson && pool.length < 4 ? 2 : 3);
     // The old shape is a fair question only where an old shape is on record and really was a picture.
     const pic = pictures < 2 && getGlyph(g).originConfidence === 'attested' && ['pictograph', 'ideograph'].includes(getGlyph(g).kind);
     if (pic) pictures++;
     return mk.glyph(g, pic ? 'oracle' : 'meaning', 'char', firstLesson && pool.length < 4 ? 2 : 3);
   };
+  // First pair, their first question, second pair (R-10).
+  const A = G.slice(0, 2), B = G.slice(2);
+  A.forEach(intro);
   shuffle(A, r).forEach((g) => { const s = first(g); if (s) head.push(s); });
   B.forEach(intro);
+  for (const g of B) { const s = first(g); if (!s) continue; items.push({ step: s, tier: 1 }); for (const x of items) if (x.step !== s && x.step && isRetrieval(x.step) && glyphsIn(x.step).includes(g)) x.after = [...(x.after ?? []), s.id]; }
 
-  const items: Item[] = [];
-  const add = (step: Step | undefined, tier: number, after: (Step | undefined)[] = [], drop?: number) => { items.push({ step, tier, drop, after: after.filter((x): x is Step => !!x).map((x) => x.id) }); return step; };
-  const seenFirst = new Map<string, Step | undefined>();
-  B.forEach((g) => seenFirst.set(g, add(first(g), 1)));
-  // Second retrieval by ear, third harder: parts, or from the character alone. One glyph is written from memory.
-  const memory = [...G].sort((a, b) => getGlyph(a).strokes - getGlyph(b).strokes || (a < b ? -1 : 1)).slice(0, 2);
-  const byHeart = memory[Math.floor(r() * memory.length)];
-  const second = new Map(G.map((g) => [g, add(mk.glyph(g, 'sound', 'char', 4), 2, [seenFirst.get(g)])]));
-  let glimpse = 0;
-  G.forEach((g) => {
-    const canJoin = getGlyph(g).parts.length === 2 && getGlyph(g).parts.every((p) => pool.includes(p) || getGlyph(p).world === null);
-    const plainly = mk.glyph(g, 'char', 'meaning', 4);
-    // Every other one is a glimpse: the same question, with a little more game in it.
-    add((canJoin && mk.parts(g)) || (plainly?.kind === 'choose' && !firstLesson && glimpse++ % 2 === 0 ? { ...plainly, peek: true } : plainly), 3.2, [second.get(g)]);
-  });
-  const gapGlyph = shuffle(G.filter((g) => g !== byHeart && getGlyph(g).strokes > 2), r)[0];
-  if (gapGlyph) add(mk.missing(gapGlyph), 2.9, [second.get(gapGlyph)], 1);
-  const heart = add(mk.write(byHeart, 'memory'), 4.3);
-  // One direct contrast with a look-alike from an earlier lesson.
-  const twin = G.map((g) => [g, shuffle(h.glyphs.filter((o) => look(g, o)), r)[0]]).find(([, o]) => o);
-  if (twin) { const s = mk.glyph(twin[1], 'meaning', 'char', 3); if (s?.kind === 'choose' && !s.options.includes(twin[0])) s.options[s.options.findIndex((o) => o !== twin[1])] = twin[0]; add(s, 3.4, [], 2); }
-
-  // Tones: the contrasts this learner confuses come first.
-  const want = FIRST_TONES[h.locale];
-  const toned = shuffle(G.filter((g) => getGlyph(g).tone > 0), r).sort((a, b) => +want.includes(getGlyph(b).tone) - +want.includes(getGlyph(a).tone));
-  toned.slice(0, 1).forEach((g) => add(mk.tone(g), 2.4));
-
-  // Words: understood first, then built.
-  const knownWords = [...h.words, ...level.words];
-  level.words.slice(0, 3).forEach((w, i) => {
-    const u = add(mk.chooseWord(w, i % 2 ? 'sound' : 'char', 'meaning', knownWords), 2.8, [], i === 2 ? 6 : undefined);
-    if (i < 2) add(mk.word(w, i % 2 ? 'sound' : 'meaning'), 3.8, [u], i ? 5 : undefined);
-  });
-
-  // Sentences: two understood examples of a new pattern, the tip, then building (R-24, R-26).
-  const S = level.sentences.map(getSentence), among = [...h.sentences, ...level.sentences];
-  const builds: string[] = [], cards = cardsOf(level, h), fresh: string[] = [];
-  for (const gr of uniq(S.map((s) => s.grammar))) {
-    const list = S.filter((s) => s.grammar === gr);
-    if (!cards.includes(gr)) { if (h.grammar.includes(gr)) builds.push(...list.map((s) => s.id)); else fresh.push(...list.slice(0, 1).map((s) => s.id)); continue; }
-    const one = add(mk.understand(list[0].id, 'char', among), 3), two = add(mk.understand((list[1] ?? list[0]).id, 'sound', among), 3.1, [one]);
-    const tip = add(mk.tip(gr, list[0].id), 3.6, [one, two]);
-    const todo = (list.length > 2 ? [list[2], list[0]] : [list[1] ?? list[0], list[0]]).filter((x, i, a) => a.indexOf(x) === i);
-    todo.forEach((s, i) => add(mk.order(s.id, i ? 'sound' : 'meaning'), 4.4 + i * 0.6, [tip], i ? 1 : undefined));
-    const gapIn = list[list.length - 1]; if (list.length > 1) add(mk.cloze(gapIn.id), 4.1, [tip], 3.5);
-  }
-  // A new pattern without a card is understood before it is built, like any other.
-  [...fresh, ...builds].slice(0, 3).forEach((id, i) => { const u = i === 0 || i < fresh.length ? add(mk.understand(id, 'sound', among), 3) : undefined; add(mk.order(id, i % 2 ? 'sound' : 'meaning'), 4.4 + i * 0.4, [u], i ? 3 + i : undefined); });
-  add(mk.match(G), 3.6, [...seenFirst.values()], 2);
-
-  // Ends on something made by the learner: a sentence, or a character from memory.
-  const end = items.filter((x) => x.step?.kind === 'order').sort((a, b) => b.tier - a.tier)[0]?.step ?? heart;
-  // At least 70% retrieval (R-01): a lesson without sentences gets more listening instead of more showing.
-  const share = () => { const all = [...head, ...items.flatMap((x) => x.step ?? [])]; return all.filter(isRetrieval).length / all.length; };
-  const count = (g: string) => items.filter((x) => x.step && glyphOf(x.step) === g).length + head.filter((s) => isRetrieval(s) && glyphOf(s) === g).length;
-  for (const g of toned.slice(1)) if (share() < 0.72 && count(g) < 5) add(mk.tone(g), 3, [second.get(g)]);
-  // Three to five minutes: optional rounds go first when a lesson has many words and sentences.
-  const all = () => [...head, ...items.flatMap((x) => x.step ?? [])];
-  for (const x of [...items].filter((y) => y.drop && y.step && y.step !== end).sort((a, b) => b.drop! - a.drop!)) { if (seconds(all()) <= 315) break; const was = x.step; x.step = undefined; if (share() < 0.7) x.step = was; }
-  const steps = arrange(head, items, r, end);
-  return steps;
+  // Ends on something the learner makes, with one of today's characters in it: that is the last colour on the last tile.
+  const end = items.filter((x) => x.step?.kind === 'order' && glyphsIn(x.step).some((g) => G.includes(g))).sort((a, b) => b.tier - a.tier)[0]?.step ?? [...written].reverse().find((s) => s && G.includes(glyphOf(s)!)) ?? items.find((x) => x.step?.kind === 'word')?.step;
+  return arrange(head, items, r, end);
 }
 
-/** Trace, then with help, then from memory, for each character. Characters are interleaved in pairs so memory has to work (R-05). */
 export function buildBrush(level: BrushLevel, h: History, seed: number): Step[] {
   const mk = new Maker(rng(seed), level, h, h.glyphs), out: Step[] = [];
   for (let i = 0; i < level.glyphs.length; i += 2) {
@@ -442,22 +457,27 @@ export function buildRecall(all: { itemId: string; itemType: ItemType; skill: Sk
 }
 
 // ---------- running ----------
-export interface Answer { step: Step; correct: boolean; ms: number; hinted: boolean; reviews: ReviewEvent[] }
+export interface Answer { step: Step; correct: boolean; ms: number; hinted: boolean; /** passed over: not wrong, but not done either */ skipped?: boolean; reviews: ReviewEvent[] }
 export interface Run { queue: Step[]; at: number; planned: number; answers: Answer[] }
 export const startRun = (steps: Step[]): Run => ({ queue: steps, at: 0, planned: steps.length, answers: [] });
 export const currentStep = (run: Run): Step | undefined => run.queue[run.at];
-const RETRIES = 2;
+const RETRIES = 1;
 
-/** Records an answer and moves on. A miss comes back three to six steps later, at most twice (R-09). */
+/** Where a missed step comes back: four steps on, or a little later if that spot would split a first meeting from its writing
+ *  or ask the same thing twice in a row. Never sooner than after two other steps, so near the end it is left to Recall. */
+function comeBack(queue: Step[], at: number, step: Step): number {
+  const pin = queue.findIndex((s, i) => i > at && s.pin), last = pin < 0 ? queue.length : pin, mine = itemOf(step)?.id ?? step.id;
+  const fits = (p: number) => queue[p - 1]?.kind !== 'meet' && queue[p - 1]?.kind !== 'tip' && [queue[p - 2], queue[p - 1], queue[p]].every((s, i) => !s || (p - 2 + i <= at) || (itemOf(s)?.id !== mine && !glyphsIn(s).includes(mine)));
+  // The closing step stays the closing step while there is room before it.
+  for (let p = at + 4; p <= Math.min(last - 1, at + 7); p++) if (fits(p)) return p;
+  for (let p = Math.min(last, at + 7); p >= at + 3; p--) if (queue[p - 1]?.kind !== 'meet') return p;
+  return -1;
+}
+/** Records an answer and moves on. A miss comes back once in the same sitting (R-09). Recall takes care of the rest. */
 export function answer(run: Run, a: Omit<Answer, 'step'>): Run {
   const step = run.queue[run.at]; if (!step) return run;
   const queue = [...run.queue];
-  if (!a.correct && isRetrieval(step) && !step.pin && (step.retry ?? 0) < RETRIES) {
-    const again = again_(step);
-    // The finishing move of a boss stays last.
-    const pin = queue.findIndex((s, i) => i > run.at && s.pin);
-    queue.splice(Math.min(queue.length, run.at + 5, pin < 0 ? Infinity : pin), 0, again);
-  }
+  if (!a.correct && isRetrieval(step) && !step.pin && (step.retry ?? 0) < RETRIES) { const p = comeBack(queue, run.at, step); if (p > 0) queue.splice(p, 0, again_(step)); }
   return { ...run, queue, at: run.at + 1, answers: [...run.answers, { ...a, step }] };
 }
 const again_ = (s: Step): Step => {
@@ -470,13 +490,22 @@ const again_ = (s: Step): Step => {
   return { ...s, id, retry } as Step;
 };
 
-/** Never goes backwards: planned steps finished, over planned steps. */
-export const progress = (run: Run) => { const done = run.queue.slice(0, run.at).filter((s) => !s.retry).length; const left = run.queue.length - run.at; return left === 0 ? 1 : Math.min(0.97, done / run.planned); };
+const root = (s: Step) => s.id.replace(/r\d+$/, '');
+/** The planned steps that are over and done with: answered, and not waiting to come back. `done` is the answer on screen now. */
+const settled = (run: Run, done?: { step: Step; correct: boolean } | null) => {
+  const wait = new Set(run.queue.slice(run.at).map(root)); if (done?.correct) wait.delete(root(done.step));
+  return run.queue.filter((s) => !s.retry).map((s) => ({ s, over: !wait.has(root(s)) }));
+};
+/** Share of the planned steps that are settled. Honest both ways: it never goes back, and it is full only when nothing is left. */
+export const progress = (run: Run, done?: { step: Step; correct: boolean } | null) => { const all = settled(run, done); return all.length ? all.filter((x) => x.over).length / all.length : 1; };
+/** Steps still to come, this one included. */
+export const stepsLeft = (run: Run) => run.queue.length - run.at;
 
-/** How much of a character has been painted back: 0 line only, 1 wash, 2 half colour, 3 alive. One coat per right answer (CR-08). */
+/** How much of a character has been painted back: 0 line only, 1 wash, 2 half colour, 3 alive (CR-08).
+ *  Its own share of this lesson: writing it over the model is the first coat, and the last thing asked with it is the last. */
 export const coats = (run: Run, glyph: string, done?: { step: Step; correct: boolean } | null): 0 | 1 | 2 | 3 => {
-  const all: { step: Step; correct: boolean }[] = done ? [...run.answers, done] : run.answers;
-  return Math.min(3, all.filter((a) => a.correct && isRetrieval(a.step) && glyphOf(a.step) === glyph).length) as 0 | 1 | 2 | 3;
+  const mine = settled(run, done).filter(({ s }) => (isRetrieval(s) || s.kind === 'write') && glyphsIn(s).includes(glyph)), n = mine.filter((x) => x.over).length;
+  return !n ? 0 : n === mine.length ? 3 : n / mine.length < 0.6 ? 1 : 2;
 };
 
 /** Keeps most answers right without making it empty (R-11). Uses the last ten first tries: fewer choices when it is hard,
@@ -486,7 +515,7 @@ export function adapt(step: Step, run: Run): Step {
   if (last.length < 5 || step.kind !== 'choose' || step.options.length <= 2) return step;
   const rate = last.filter((a) => a.correct).length / last.length;
   if (rate === 1 && last.length === 10 && step.ask === 'meaning' && step.item.type === 'glyph' && !step.retry && getGlyph(step.item.id).strokes <= 6
-    && run.answers.filter((a) => a.step.kind === 'write' && a.step.mode === 'memory').length < 1) return { id: step.id, kind: 'write', glyph: step.item.id, mode: 'memory' };
+    && !run.queue.some((s) => s.kind === 'write' && s.mode === 'memory')) return { id: step.id, kind: 'write', glyph: step.item.id, mode: 'memory' };
   if (rate >= 0.7) return step;
   const keep = step.options.filter((o) => o !== step.item.id).slice(0, rate < 0.5 ? 1 : 2);
   return { ...step, options: step.options.filter((o) => o === step.item.id || keep.includes(o)) };
@@ -494,10 +523,10 @@ export function adapt(step: Step, run: Run): Step {
 
 export function result(level: { id: string; glyphs?: string[] }, run: Run, learned: string[] = []) {
   const firsts = run.answers.filter((a) => isRetrieval(a.step) && !a.step.retry);
-  // Three stars in a fight need the finishing character written without help.
-  const helped = run.answers.some((a) => a.step.pin && (a.hinted || !a.correct));
   const acc = firsts.length ? firsts.filter((a) => a.correct).length / firsts.length : 1;
-  return { levelId: level.id, stars: (acc >= 0.9 && !helped ? 3 : acc >= 0.7 ? 2 : 1) as 1 | 2 | 3, passed: true, score: Math.round(acc * 100), reviews: run.answers.flatMap((a) => a.reviews), learned };
+  // Three stars say "perfect", so they are only for that: nothing missed, nothing passed over, no help with writing.
+  const clean = run.answers.every((a) => !isRetrieval(a.step) ? !a.skipped : a.correct && !a.skipped && !(a.hinted && a.step.kind === 'write' && a.step.mode === 'memory'));
+  return { levelId: level.id, stars: (clean ? 3 : acc >= 0.7 ? 2 : 1) as 1 | 2 | 3, passed: true, score: Math.round(acc * 100), reviews: run.answers.flatMap((a) => a.reviews), learned };
 }
 export type { Word };
 export { getGrammar };

@@ -10,6 +10,7 @@ export function strokeMessage(g: StrokeGrade, points: readonly Pt[], median: rea
     case 'ok': return { key: g.missedHook ? 'wHook' : 'wNice' };
     case 'short': return { key: 'wShort' };
     case 'long': return { key: g.crossed ? 'wCrossed' : 'wLong' };
+    case 'corner': return { key: 'wCorner', dirs };
     case 'direction': return { key: 'wDirection', dirs };
     case 'order': return { key: 'wOrder', dirs, m: (g.matched ?? 0) + 1, n };
     case 'repeat': return { key: 'wRepeat', dirs, m: (g.matched ?? 0) + 1, n };

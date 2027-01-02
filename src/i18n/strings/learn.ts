@@ -103,6 +103,7 @@ export const learn: Record<string, L10n> = {
   wDirection: s('Other way round. This stroke goes {d}.', 'Ngược rồi. Nét này đi {d}.'),
   wOrder: s('That is stroke {m}. Stroke {n} comes first: {d}.', 'Đó là nét {m}. Nét {n} viết trước: {d}.'),
   wRepeat: s('Stroke {m} is already there. Now stroke {n}: {d}.', 'Nét {m} đã có rồi. Giờ đến nét {n}: {d}.'),
+  wCorner: s('This stroke turns a corner: {d}.', 'Nét này có chỗ gập: {d}.'),
   wShape: s('Not that shape. This stroke goes {d}.', 'Chưa đúng dáng nét. Nét này đi {d}.'),
   wHigher: s('Good line. Write it higher.', 'Nét đẹp rồi. Viết cao hơn một chút.'),
   wLower: s('Good line. Write it lower.', 'Nét đẹp rồi. Viết thấp hơn một chút.'),

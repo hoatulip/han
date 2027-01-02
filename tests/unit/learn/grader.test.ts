@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { describeStroke, frameOf, gradeStroke, hookStart, type Pt } from '@/learn/strokes/grader';
+import { describeStroke, frameOf, gradeStroke, hookStart, resample, turnsOf, type Pt } from '@/learn/strokes/grader';
 import { strokeChars, strokeData } from '@/learn/strokes/data';
 import { glyphs } from '@/content';
-import { draw, FINGER, junk, reversed, rng, sideToSide, withoutHook, WOBBLY } from '@/learn/tools/synth';
+import { rounded, shortCut, slash, draw, FINGER, junk, reversed, rng, sideToSide, withoutHook, WOBBLY } from '@/learn/tools/synth';
 import { strokeMessage } from '@/learn/strokes/message';
 
 const every = strokeChars.flatMap((c) => strokeData(c)!.m.map((m, i) => ({ c, i, m, all: strokeData(c)!.m })));
@@ -121,5 +121,42 @@ describe('inner horizontals of a box may touch both sides', { timeout: 60_000 },
       const all = strokeData(c)!.m, m = all[n - 1], a = m[0], long = m.map((p) => [a[0] + (p[0] - a[0]) * 1.7, a[1] + (p[1] - a[1]) * 1.7] as Pt);
       expect(gradeStroke(long, m, { all, index: n - 1, leniency: 1.3 }).ok, c + n).toBe(false);
     }
+  });
+});
+
+describe('a stroke that turns has to turn', { timeout: 60_000 }, () => {
+  const turning = every.filter((x) => turnsOf(x.m).length);
+  const PAD = 1.1, LENIENT = [1, PAD, 1.15, 1.3];
+  it('knows which strokes turn: corners and big bends, not sweeps, dots or closing hooks', () => {
+    const t = (c: string, n: number) => turnsOf(strokeData(c)!.m[n - 1]).length;
+    for (const [c, n] of [['日', 2], ['月', 2], ['口', 2], ['山', 2], ['女', 1], ['子', 1], ['心', 2], ['回', 2], ['国', 2]] as const) expect(t(c, n), c + n).toBe(1);
+    expect(t('马', 2)).toBe(2);
+    for (const [c, n] of [['人', 1], ['人', 2], ['大', 2], ['月', 1], ['小', 1], ['水', 1], ['一', 1], ['火', 1]] as const) expect(t(c, n), c + n).toBe(0);
+  });
+  it('a straight slash is never the corner stroke of 日, 月, 口 or 山, with or without help', () => {
+    for (const [c, n] of [['日', 2], ['月', 2], ['口', 2], ['山', 2], ['明', 2], ['目', 2], ['国', 2]] as const) for (const leniency of LENIENT) for (const k of [0, 0.25, 0.5, 0.75, 1]) {
+      const { m } = strokeData(c)!, q = m[n - 1], a = q[0], h = hookStart(q), b = q[h > 0 && k < 0.5 ? h : q.length - 1];
+      const g = gradeStroke([[a[0] + 30 * k, a[1]], [b[0], b[1] - 40 * k]], q, { all: m, index: n - 1, leniency });
+      expect(g.ok, `${c}${n} at ${leniency}`).toBe(false); if (k === 0) expect(g.reason).toBe('corner');
+    }
+  });
+  it('the two slashes from the first playtest are refused, and the reason is the corner', () => {
+    const at = (c: string, n: number, sq: number, x0: number, y0: number, l: number[]) => gradeStroke([0, 1, 2, 3, 4, 5, 6].map((i): Pt => [((l[0] + ((l[2] - l[0]) * i) / 6 - x0) / sq) * 1024, ((l[1] + ((l[3] - l[1]) * i) / 6 - y0) / sq) * 1024]), strokeData(c)!.m[n - 1], { all: strokeData(c)!.m, index: n - 1, leniency: 1.3 });
+    expect(at('日', 2, 340, 25, 390, [142, 470, 245, 640]).ok).toBe(false); expect(at('月', 2, 340, 25, 390, [180, 430, 260, 640]).ok).toBe(false);
+  });
+  it('over every turning stroke: slashes pass less than 1 time in 200, even wobbly ones less than 1 in 50', () => {
+    for (const leniency of LENIENT) { const r = rng(21); let n = 0, clean = 0, wobbly = 0, cut = 0;
+      for (const { m, i, all } of turning) for (let k = 0; k < 6; k++) { n++; const o = { all, index: i, leniency };
+        if (gradeStroke(draw(slash(m), FINGER, r), m, o).ok) clean++; if (gradeStroke(draw(slash(m, true), WOBBLY, r), m, o).ok) wobbly++; if (gradeStroke(draw(shortCut(m), FINGER, r), m, o).ok) cut++; }
+      expect(clean / n).toBeLessThan(0.005); expect(wobbly / n).toBeLessThan(0.02); expect(cut / n).toBeLessThan(0.03); }
+  });
+  it('real corners pass, sharp or round', () => {
+    const r = rng(22); let n = 0, sharp = 0, round = 0;
+    for (const { m, i, all } of turning) for (let k = 0; k < 8; k++) { n++; if (!gradeStroke(draw(m, FINGER, r), m, { all, index: i, leniency: PAD }).ok) sharp++; if (!gradeStroke(draw(rounded(m), FINGER, r), m, { all, index: i, leniency: PAD }).ok) round++; }
+    expect(sharp / n).toBeLessThan(0.01); expect(round / n).toBeLessThan(0.02);
+  });
+  it('the left peak of 山 drawn first is a matter of order, not of place', () => {
+    const { m } = strokeData('山')!, peak = resample(m[1], 41).slice(0, Math.round(turnsOf(m[1])[0].at * 40));
+    expect(gradeStroke(peak, m[0], { all: m, index: 0, leniency: 1.3 })).toMatchObject({ ok: false, reason: 'order', matched: 1 });
   });
 });

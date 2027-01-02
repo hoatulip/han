@@ -1,5 +1,5 @@
 // Synthetic handwriting for tests and for the browser harness. Seeded, so every run draws the same strokes.
-import { hookStart, pathLength, resample, type Frame, type Pt } from '../strokes/grader';
+import { hookStart, pathLength, resample, turnsOf, type Frame, type Pt } from '../strokes/grader';
 
 export type Rng = () => number;
 export const rng = (seed: number): Rng => () => {
@@ -40,6 +40,21 @@ export const reversed = (m: readonly Pt[]): Pt[] => [...m].reverse();
 export const sideToSide = (m: readonly Pt[], f: Frame, over = 0, from = 0): Pt[] => {
   const a = m[0][0], b = m[m.length - 1][0], s = f.left + (a - f.left) * from, e = f.right + over;
   return m.map((p) => [s + ((p[0] - a) * (e - s)) / (b - a), p[1]] as const);
+};
+
+/** The stroke with its corners cut: 1 is a straight slash from end to end of each pair of legs, 0 the stroke itself. */
+export const shortCut = (m: readonly Pt[], by = 1): Pt[] => {
+  const n = 96, p = resample(m, n), out = [...p];
+  for (const t of turnsOf(m)) { const a = Math.round(t.from * (n - 1)), b = Math.round(t.to * (n - 1)); for (let i = a; i <= b; i++) { const k = (i - a) / (b - a || 1); out[i] = [p[i][0] * (1 - by) + (p[a][0] + (p[b][0] - p[a][0]) * k) * by, p[i][1] * (1 - by) + (p[a][1] + (p[b][1] - p[a][1]) * k) * by]; } }
+  return out;
+};
+/** One straight line from where the stroke starts to where it ends. `hookless` ends where the hook would begin. */
+export const slash = (m: readonly Pt[], hookless = false): Pt[] => { const h = hookless ? hookStart(m) : -1; return [m[0], h > 0 ? m[h] : m[m.length - 1]]; };
+/** The corners rounded off, the way a quick hand does. */
+export const rounded = (m: readonly Pt[]): Pt[] => {
+  let p = resample(m, 60); const r = 9;
+  p = p.map((_, i) => { const k = Math.min(r, i, 59 - i); let x = 0, y = 0; for (let j = i - k; j <= i + k; j++) { x += p[j][0]; y += p[j][1]; } return [x / (2 * k + 1), y / (2 * k + 1)] as const; });
+  return p;
 };
 
 /** Things that must never pass. */

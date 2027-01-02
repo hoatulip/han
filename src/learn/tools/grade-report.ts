@@ -1,7 +1,7 @@
 // npx tsx src/learn/tools/grade-report.ts : false reject and false accept rates of the stroke grader over every character.
 import raw from '../strokes/data.json';
-import { frameOf, gradeStroke, pathLength, resample, type Pt } from '../strokes/grader';
-import { draw, FINGER, junk, reversed, rng, sideToSide, withoutHook, WOBBLY } from './synth';
+import { frameOf, gradeStroke, pathLength, resample, turnsOf, type Pt } from '../strokes/grader';
+import { draw, FINGER, junk, reversed, rng, rounded, shortCut, sideToSide, slash, withoutHook, WOBBLY } from './synth';
 const data = raw as unknown as Record<string, { m: Pt[][] }>;
 const verbose = process.argv.includes('-v');
 export function report(repeats = 20, seed = 1) {
@@ -25,6 +25,12 @@ export function report(repeats = 20, seed = 1) {
       const nh = withoutHook(m); if (nh) { x = g(draw(nh, FINGER, r)); count('good: hook left out', !x.ok, x.reason + (x.missedHook ? '+hook' : ''), c + (i + 1)); }
       for (const l of [1, 1.3]) { x = g(draw(reversed(m), FINGER, r), l); count('bad: reversed' + (l > 1 ? ', memory' : ''), x.ok, x.reason, c + (i + 1)); }
       for (const [name, f] of Object.entries(junk)) { x = g(f(m, r), 1.3); count('bad: ' + name, x.ok, x.reason, c + (i + 1)); }
+    }
+    // Strokes that turn: straight slashes and cut corners are refused, in every way of writing. Round corners are fine.
+    if (turnsOf(m).length) for (let k = 0; k < repeats; k++) for (const [l, hand] of [[1.1, 'guided'], [1.15, 'missing'], [1.3, 'memory']] as const) {
+      const say = (name: string, line: Pt[], bad: boolean, h = FINGER) => { const x = g(draw(line, h, r), l); count(`${name}, ${hand}`, x.ok === bad, x.reason, c + (i + 1)); };
+      say('corner bad: slash', slash(m), true); say('corner bad: slash, no hook', slash(m, true), true); say('corner bad: wobbly slash', slash(m), true, WOBBLY); say('corner bad: corners cut', shortCut(m), true); say('corner bad: 80% cut', shortCut(m, 0.8), true);
+      say('corner good: itself', [...m], false); say('corner good: rounded', rounded(m), false); say('corner good: very wobbly', [...m], false, WOBBLY);
     }
     // Inner horizontals of a box, written from side to side, and clearly through the side.
     const f = frameOf(d.m, i);
