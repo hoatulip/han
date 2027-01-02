@@ -16,7 +16,7 @@ How Hanling 汉灵 teaches, and where each part lives. Rule numbers refer to `do
 - Outlines and centre lines come from the public stroke data set, cut down by `tools/build-strokes.mjs`. Run it after adding a character to `glyphs.json`. Box 0 to 1024, y down.
 - `strokes/grader.ts` is pure. It resamples the line to 32 points, aligns it with the expected stroke, and checks heading, start, end, place and shape. It also compares with the other strokes, which is how it can say "that is stroke 3, stroke 2 comes first".
 - It is kind about wobble, size and place, and strict about order and direction (R-07). A missing hook passes with a remark.
-- Level strokes inside a box or frame (日 目 月 国 雪) may end anywhere from the model's end to the far side, and start anywhere from the near side. `frameOf` finds those strokes from the outlines. More than 85 units past the middle of the side counts as through it.
+- Level strokes that belong to a box (日 目 月, the grid of 田, the open side of 雪) may end anywhere from the model's end to the far side, and start anywhere from the near side. `frameOf` finds those strokes from the outlines. More than 85 units past the middle of the side counts as through it. Parts standing free in a frame (玉 in 国, the small box in 回) keep the normal length limit.
 - Hints: wrong order or direction shows the stroke at once, two misses show the start and the path, three show the stroke itself.
 - Keyboard: the arrow key for the way a stroke starts writes it. There is always a skip, and skipping creates no review.
 
@@ -24,12 +24,12 @@ Measured with synthetic handwriting over all 96 characters, 10,500 strokes per r
 
 | Good strokes refused | | Bad strokes accepted | |
 |---|---|---|---|
-| Finger, guided / memory | 0.01% / 0% | Reversed | 0% |
-| Very wobbly, guided / memory | 3.1% / 0.6% | Scribble, circle, zigzag, tap, half | 0% |
-| Small / off centre | 1.3% / 2.2% | A later stroke, guided / memory | 0.05% / 0.32% |
-| Box, side to side, guided / memory | 0.4% / 0% | An earlier stroke, guided / memory | 0.07% / 0.36% |
-| The same, very wobbly | 6.0% / 3.5% | Two strokes joined | 1.4% |
-| | | Box, through the side by 180 / 250 units | 3.9 to 4.5% / 0.1% |
+| Finger, guided / memory | 0.02% / 0% | Reversed | 0% |
+| Very wobbly, guided / memory | 2.9% / 0.6% | Scribble, circle, zigzag, tap, half | 0% |
+| Small / off centre | 1.4% / 2.1% | A later stroke, guided / memory | 0.05% / 0.16% |
+| Box, side to side, guided / memory | 0.3% / 0.1% | An earlier stroke, guided / memory | 0.05% / 0.29% |
+| The same, very wobbly | 7.6% / 2.8% | Two strokes joined | 1.4% |
+| | | Box, through the side by 180 / 250 units | 3.2 to 3.6% / 0% |
 
 These are not real hands. Record real strokes in the beta before tuning further.
 
