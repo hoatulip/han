@@ -57,8 +57,8 @@ function Tell(p: { world: WorldId; title: string; tell: string; how: string; onN
 }
 
 /** Who it is and how much of the colour is back. */
-const Life = ({ name, hp }: { name: string; hp: number }) => <div class="lr-life"><span class="lr-bossname">{name}</span>
-  <div class="hl-progress is-sun" role="progressbar" aria-label={t('learn.bossColour')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((1 - hp) * 100)}><i style={{ width: `${Math.max(4, (1 - hp) * 100)}%` }} /></div></div>;
+const Life = ({ name, hp }: { name: string; hp: number }) => <div class="lr-life"><span class="lr-bossname">{t('learn.bossMemory', { who: name })}</span>
+  <div class="hl-progress is-sun" role="progressbar" aria-label={t('learn.bossMemory', { who: name })} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((1 - hp) * 100)}><i style={{ width: `${Math.max(4, (1 - hp) * 100)}%` }} /></div></div>;
 
 /** The guardian above the question. Mounted fresh for each beat, so it moves once before each attack. */
 function Foe(p: { world: WorldId; by?: WorldId; hp: number; prompt: string; done: Outcome | null; small: boolean }) {

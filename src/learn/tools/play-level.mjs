@@ -48,7 +48,7 @@ if (level === 'recall') {
 }
 await page.waitForFunction(() => window.__hanLearn?.current || document.querySelector('[data-turn], .talk-box'), null, { timeout: 15000 });
 
-let n = 0, strokes = 0, bad = 0;
+let idle = 0, n = 0, strokes = 0, bad = 0;
 async function shot(name) {
   if (shots === 'none') return;
   seen[name] = (seen[name] ?? 0) + 1;
@@ -118,7 +118,7 @@ for (; n < max; n++) {
     continue;
   }
   const c = await page.evaluate(() => { const x = window.__hanLearn?.current; return x && document.querySelector('.lr') ? { ...x } : null; });
-  if (!c) break;
+  if (!c) { if (log.length || idle++ > 25) break; await page.waitForTimeout(200); n--; continue; } // the page may still be settling
   const S = c.step, name = S.kind + (S.ask ? '-' + S.ask : '') + (S.mode ? '-' + S.mode : '') + (S.peek ? '-peek' : '') + (S.stones ? '-stones' : '') + (S.pin ? '-final' : '');
   const miss = S.kind !== 'meet' && S.kind !== 'tip' && rnd() < wrong;
   await page.waitForTimeout(n ? 290 : 620); // a tap in the first moment of a step is ignored on purpose
@@ -166,13 +166,12 @@ for (; n < max; n++) {
     for (const x of miss ? [...c.answer].reverse() : c.answer) await page.locator(`[data-tile="${x}"]:not([disabled])`).first().click();
     await shot('filled-' + S.kind); await page.click('[data-primary]'); await wait();
   } else {
-    if (S.peek) { if (opt('calm')) await page.click('[data-hide]'); await page.waitForSelector('.lr-eyes.is-shut', { timeout: 6000 }); await shot('peek-shut'); await check('peek-shut'); }
+    if (S.peek) { if (opt('calm')) await page.click('[data-hide]'); await page.waitForSelector('.lr-eyes.is-shut', { timeout: 6000 }).catch(async (e) => { await page.screenshot({ path: `${out}/zz-stuck.png` }); console.log('stuck', await page.evaluate(() => JSON.stringify(window.__hanLearn.current) + document.querySelector('.lr-paper')?.outerHTML.slice(0, 600)), errors); throw e; }); await shot('peek-shut'); await check('peek-shut'); }
     const o = miss ? S.options.map(String).find((x) => x !== c.answer) : c.answer;
     if (keys) await page.keyboard.press(await page.$eval(`[data-opt="${o}"]`, (e) => e.dataset.key));
     else if (S.stones && !opt('calm')) { // a rolling stone: aim where it is now
       const at = () => page.$eval(`[data-opt="${o}"]`, (e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
-      let p = await at(); for (let i = 0; i < 200 && (p[0] < 60 || p[0] > Math.min(W, 620) - 60); i++) { await page.waitForTimeout(50); p = await at(); }
-      await touch('touchStart', ...p); await touch('touchEnd');
+      for (let go = 0; go < 6 && !(await page.$('[data-next]')); go++) { let p = await at(); for (let i = 0; i < 200 && (p[0] < 80 || p[0] > W - 80); i++) { await page.waitForTimeout(50); p = await at(); } await touch('touchStart', ...p); await touch('touchEnd'); await page.waitForTimeout(150); }
     } else await page.click(`[data-opt="${o}"]`);
     await wait();
   }

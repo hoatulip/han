@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { BossLevel, BrushLevel, LessonLevel, Locale } from '@/contract/types';
 import { allLevels, bossSpec, storyBeats, getGrammar, getGlyph, getSentence, getWord, glyphs } from '@/content';
-import { adapt, answer, buildBoss, buildBrush, buildRecall, buildSession, cardsOf, coats, currentStep, fromSoundAlone, glyphOf, glyphsIn, heartsOf, historyBefore, isRetrieval, itemOf, LOOKALIKES, orderOk, plain, progress, result, seconds, seedOf, showsPicture, startRun, waysUsed, type History, type Step, type StepOf } from '@/learn/session';
+import { adapt, answer, buildBoss, buildBrush, buildRecall, buildSession, cardsOf, coats, currentStep, fromSoundAlone, glyphOf, glyphsIn, heartsOf, historyBefore, isRetrieval, itemOf, neverAsked, LOOKALIKES, orderOk, plain, progress, result, seconds, seedOf, showsPicture, startRun, waysUsed, type History, type Step, type StepOf } from '@/learn/session';
 import { momentOf } from '@/learn/moments';
 
 const CURR = ['日月山水', '人口大小', '火木林明', '你好女子', '我是妈爸', '不很家们', '一二三两个', '吃喝米茶', '鱼有要吗', '马羊鸟狗', '手目耳心', '猫只爱看', '门车上下', '来去在中', '国学文回', '今天年生', '雨雪风的', '了会想和'].map((x) => [...x].filter((c) => glyphs.some((g) => g.id === c)));
@@ -133,6 +133,15 @@ describe('boss, brush and recall', { timeout: 60_000 }, () => {
   it('brush goes trace, help, memory for every character, with one missing stroke along the way', () => {
     for (const l of allLevels.filter((x): x is BrushLevel => x.kind === 'brush')) { const s = buildBrush(l, historyBefore(l, 'en'), 1) as StepOf<'write'>[]; expect(s.filter((x) => (x.kind as string) === 'missing')).toHaveLength(1); for (const g of l.glyphs) expect(s.filter((x) => x.kind === 'write' && x.glyph === g).map((x) => x.mode)).toEqual(['trace', 'help', 'memory']); }
   });
+  it('the first guardian rolls stones from the first question on', () => {
+    const l = allLevels.find((x): x is BossLevel => x.id === 'w1-boss')!;
+    for (let seed = 1; seed < 20; seed++) buildBoss(l, historyBefore(l, 'en'), seed).slice(0, 4).forEach((x) => expect(x).toMatchObject({ kind: 'choose', ask: 'sound', want: 'char', stones: true }));
+  });
+  it('what a short lesson never asked is offered to Recall, words first, and only once', () => {
+    const l = allLevels.find((x) => x.id === 'w2-l1')!, h = historyBefore(l, 'en'), all = neverAsked(h, () => false, 99), some = neverAsked(h, (k) => k === '山水|build', 4);
+    expect(new Set(all.map((x) => x.itemId)).size).toBe(all.length); expect(all.every((x) => h.words.includes(x.itemId) || h.sentences.includes(x.itemId))).toBe(true);
+    expect(some).toHaveLength(4); expect(some.map((x) => x.itemId)).not.toContain('山水'); expect(buildRecall(some, h, 1)).toHaveLength(4);
+  });
   it('thirty recalls over the same 12 items: no two lists alike, and no item asked the same way twice running', () => {
     const l = allLevels.find((x) => x.id === 'w2-l3')!, h = historyBefore(l, 'en'), skills = ['read', 'listen', 'build', 'write'] as const;
     const due = [...h.glyphs.slice(0, 7).map((itemId, i) => ({ itemId, itemType: 'glyph' as const, skill: getGlyph(itemId).parts.length === 2 ? skills[2] : skills[(i * 3) % 4] === 'build' ? skills[0] : skills[(i * 3) % 4] })), ...h.words.slice(0, 2).map((itemId, i) => ({ itemId, itemType: 'word' as const, skill: skills[i] })), ...h.sentences.slice(0, 3).map((itemId, i) => ({ itemId, itemType: 'sentence' as const, skill: skills[i] }))];
@@ -170,6 +179,13 @@ describe('running a session', () => {
     let first = true; const { seen } = play((s) => { if (isRetrieval(s) && first) { first = false; return false; } return true; });
     const i = seen.findIndex(isRetrieval), j = seen.findIndex((s) => s.id === seen[i].id + 'r1'); expect(j - i).toBeGreaterThanOrEqual(3); expect(j - i).toBeLessThanOrEqual(6);
     const bad = play((s) => !isRetrieval(s)); expect(bad.seen.length).toBeLessThan(100); expect(result(level, bad.run).stars).toBe(1); for (let k = 1; k < bad.p.length; k++) expect(bad.p[k]).toBeGreaterThanOrEqual(bad.p[k - 1]);
+  });
+  it('日 written in the opening is recalled, not taught again', () => {
+    for (let seed = 1; seed < 40; seed++) {
+      const s = buildSession(level, h, seed, ['日']), sun = s.filter((x) => glyphOf(x) === '日');
+      expect(s).toHaveLength(14); expect(s[0]).toMatchObject({ kind: 'missing', glyph: '日' }); expect(sun.every(isRetrieval)).toBe(true); expect(s.filter((x) => x.kind === 'meet').map(glyphOf)).toEqual(['月', '山', '水']);
+      const at = s.flatMap((x, i) => (isRetrieval(x) && glyphOf(x) === '日' ? [i] : [])); at.forEach((v, i) => { if (i) expect(v - at[i - 1]).toBeGreaterThanOrEqual(3); });
+    }
   });
   it('a miss never lands between meeting a character and writing it, nor comes straight back', () => {
     each((steps, c, _h, seed) => { if (seed > 8) return; for (let bad = 0; bad < steps.length; bad++) { if (!isRetrieval(steps[bad])) continue; let run = startRun(steps); for (let i = 0; i <= bad; i++) run = answer(run, { correct: i !== bad, ms: 1, hinted: false, reviews: [] });

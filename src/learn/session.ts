@@ -298,7 +298,9 @@ export const heartsOf = (level: LessonLevel): string[] => planOf(level).hearts;
 
 /** A lesson of three to four minutes (P1 to P4, cycle 1): four characters met and traced, each asked twice, one pattern, one word.
  *  Anything more is practice for a later day and lives in later lessons, on the boards, at the brush level and in Recall. */
-export function buildSession(level: LessonLevel, h: History, seed: number): Step[] {
+/** `written`: characters the player has already met and written by hand in the opening. They are not taught again: the lesson opens with
+ *  one stroke of them gone, and the hand remembers the rest. */
+export function buildSession(level: LessonLevel, h: History, seed: number, written: readonly string[] = []): Step[] {
   const r = rng(seed), G = level.glyphs, everyone = uniq([...h.glyphs, ...G]), mk = new Maker(r, level, h, everyone);
   const firstLesson = h.lessons === 0;
   const items: Item[] = [], covered = new Set<string>();
@@ -307,7 +309,7 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
 
   // From memory: what this chapter still owes, older characters first.
   const hearts = planOf(level).hearts;
-  const written = hearts.map((g) => add(mk.write(g, 'memory'), G.includes(g) ? 4.3 : 1.8));
+  const byHeart = hearts.map((g) => add(mk.write(g, 'memory'), G.includes(g) ? 4.3 : 1.8));
 
   // Sentences: one understood, the card with a second example, then one built (R-24, R-26).
   const S = level.sentences.map(getSentence), among = [...h.sentences, ...level.sentences], cards = planOf(level).cards;
@@ -345,9 +347,10 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
   const byEar = new Set(G.filter((g) => hearts.includes(g))), warm = room() && h.glyphs.length >= 4 && !hearts.some((g) => !G.includes(g));
   const asked = items.length + G.length + +warm, heard = () => items.filter((x) => x.step && fromSoundAlone(x.step)).length + byEar.size;
   for (const g of shuffle(G, r)) if (heard() / asked < 0.25) byEar.add(g);
-  const head: Step[] = [], pool = [...h.glyphs]; mk.setPool([...pool]);
+  const known = G.filter((g) => written.includes(g)), head: Step[] = [], pool = [...h.glyphs, ...known]; mk.setPool([...pool]);
   if (warm) { const s = mk.glyph(shuffle(h.glyphs.slice(-16), r)[0], 'char', 'meaning', 3); if (s) head.push(s); }
-  const intro = (g: string) => { const m = mk.meet(g); pool.push(g); mk.setPool([...pool]); head.push(m, mk.write(g, 'trace')); };
+  for (const g of known) head.push(mk.missing(g) ?? mk.write(g, 'help'));
+  const intro = (g: string) => { if (known.includes(g)) return; const m = mk.meet(g); pool.push(g); mk.setPool([...pool]); head.push(m, mk.write(g, 'trace')); };
   let pictures = 0;
   const first = (g: string) => {
     if (byEar.has(g)) return mk.glyph(g, 'sound', 'char', firstLesson && pool.length < 4 ? 2 : 3);
@@ -359,12 +362,13 @@ export function buildSession(level: LessonLevel, h: History, seed: number): Step
   // First pair, their first question, second pair (R-10).
   const A = G.slice(0, 2), B = G.slice(2);
   A.forEach(intro);
-  shuffle(A, r).forEach((g) => { const s = first(g); if (s) head.push(s); });
+  // A character written a moment ago waits a little longer for its question.
+  shuffle(A, r).sort((a, b) => +known.includes(a) - +known.includes(b)).forEach((g) => { const s = first(g); if (s) head.push(s); });
   B.forEach(intro);
   for (const g of B) { const s = first(g); if (!s) continue; items.push({ step: s, tier: 1 }); for (const x of items) if (x.step !== s && x.step && isRetrieval(x.step) && glyphsIn(x.step).includes(g)) x.after = [...(x.after ?? []), s.id]; }
 
   // Ends on something the learner makes, with one of today's characters in it: that is the last colour on the last tile.
-  const end = items.filter((x) => x.step?.kind === 'order' && glyphsIn(x.step).some((g) => G.includes(g))).sort((a, b) => b.tier - a.tier)[0]?.step ?? [...written].reverse().find((s) => s && G.includes(glyphOf(s)!)) ?? items.find((x) => x.step?.kind === 'word')?.step;
+  const end = items.filter((x) => x.step?.kind === 'order' && glyphsIn(x.step).some((g) => G.includes(g))).sort((a, b) => b.tier - a.tier)[0]?.step ?? [...byHeart].reverse().find((s) => s && G.includes(glyphOf(s)!)) ?? items.find((x) => x.step?.kind === 'word')?.step;
   return arrange(head, items, r, end);
 }
 

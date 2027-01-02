@@ -146,7 +146,7 @@ export const learn: Record<string, L10n> = {
   slotEmpty: s('Empty place {n}', 'Ô trống {n}'),
   takeBack: s('Take back {c}', 'Bỏ {c} ra'),
   // guardians
-  bossColour: s('Colour restored', 'Màu sắc trở lại'),
+  bossMemory: s('{who}: memory coming back', '{who}: trí nhớ đang trở lại'),
   bossReady: s('Ready', 'Sẵn sàng'),
   bossWrite: s('Write it in the sky, from memory', 'Viết lên bầu trời, theo trí nhớ'),
   howHear: s('Listen, then catch the right character.', 'Nghe rồi bắt lấy chữ đúng.'),
