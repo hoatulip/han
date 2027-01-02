@@ -12,7 +12,7 @@ export const VERSION = 1;
 export type Motion = 'device' | 'less' | 'full';
 export type TextSize = 'normal' | 'large' | 'largest';
 export interface LevelSave { stars: 0 | 1 | 2 | 3; passed: boolean; best: number; plays: number }
-export interface Settings { sfx: number; music: number; voice: number; muted: boolean; motion: Motion; text: TextSize }
+export interface Settings { sfx: number; music: number; voice: number; muted: boolean; motion: Motion; text: TextSize; lines: 'letters' | 'whole' }
 export interface Save {
   v: number;
   locale: Locale | null;              // null until the learner has chosen or confirmed it
@@ -22,14 +22,15 @@ export interface Save {
   cards: Record<string, SkillCard>;
   days: string[];                     // local dates practised, "2027-01-31", oldest first
   recalls: string[];                  // local dates on which a recall was finished
+  written: string[];                  // glyph ids already written by hand in the opening, so lesson one need not begin from zero
   arrived: string[];                  // worlds whose title card has been shown
   story: string[];                    // story beats already seen
   settings: Settings;
 }
 
 export const blankSave = (): Save => ({
-  v: VERSION, locale: null, welcomed: false, levels: {}, met: {}, cards: {}, days: [], recalls: [], arrived: [], story: [],
-  settings: { sfx: 0.7, music: 0.35, voice: 1, muted: false, motion: 'device', text: 'normal' },
+  v: VERSION, locale: null, welcomed: false, levels: {}, met: {}, cards: {}, days: [], recalls: [], written: [], arrived: [], story: [],
+  settings: { sfx: 0.7, music: 0.35, voice: 1, muted: false, motion: 'device', text: 'normal', lines: 'letters' },
 });
 
 // ---------- reading what may be old, damaged or edited by hand ----------
@@ -73,11 +74,11 @@ export function readSave(raw: unknown): Save | null {
   return {
     v: VERSION, locale: oneOf<Locale | null>(s.locale, ['en', 'vi'], null), welcomed: s.welcomed === true,
     levels, met, cards, days: dates(s.days), recalls: dates(s.recalls),
-    arrived: ids(s.arrived), story: ids(s.story),
+    written: ids(s.written), arrived: ids(s.arrived), story: ids(s.story),
     settings: {
       sfx: num(set.sfx, 0, 1, d.settings.sfx), music: num(set.music, 0, 1, d.settings.music), voice: num(set.voice, 0, 1, d.settings.voice),
       muted: set.muted === true, motion: oneOf(set.motion, ['device', 'less', 'full'] as const, 'device'),
-      text: oneOf(set.text, ['normal', 'large', 'largest'] as const, 'normal'),
+      text: oneOf(set.text, ['normal', 'large', 'largest'] as const, 'normal'), lines: oneOf(set.lines, ['letters', 'whole'] as const, 'letters'),
     },
   };
 }
@@ -97,7 +98,7 @@ export function mergeSaves(a: Save, b: Save): Save {
   return {
     v: VERSION, locale: b.locale ?? a.locale, welcomed: a.welcomed || b.welcomed, levels, met, cards,
     days: dates([...a.days, ...b.days]), recalls: dates([...a.recalls, ...b.recalls]),
-    arrived: ids([...a.arrived, ...b.arrived]), story: ids([...a.story, ...b.story]), settings: b.settings,
+    written: ids([...a.written, ...b.written]), arrived: ids([...a.arrived, ...b.arrived]), story: ids([...a.story, ...b.story]), settings: b.settings,
   };
 }
 
@@ -189,6 +190,11 @@ export function recordResult(r: LevelResult, kind: 'level' | 'practice' | 'recal
   return { newSpirits, bestStars: r.stars > (old?.stars ?? 0), firstPass: r.passed && !old?.passed };
 }
 
+/** A level was left halfway. What was answered still counts for recall. The level is not played, nothing is met, the day is not marked. */
+export function recordLeft(soFar: ReviewEvent[] | undefined, now = Date.now()): void {
+  if (Array.isArray(soFar) && soFar.length) update((s) => ({ cards: applyAll(s, soFar, now).cards }));
+}
+
 /** A board was lost and the player may try again on the spot. Counted at once, so closing the page cannot undo it. */
 export const recordLoss = (id: string) => update((s) => {
   const old = s.levels[id] ?? { stars: 0 as const, passed: false, best: 0, plays: 0 };
@@ -215,9 +221,14 @@ export const currentIndex = (s: Save, levels: Level[]): number => {
 };
 export const totalStars = computed(() => Object.values(save.value.levels).reduce((n, l) => n + l.stars, 0));
 
-/** A world regains its colour as its levels are passed, and only so: practice colours the cards. 0 is full colour, 1 is ink-faded. */
-export const fadedness = (s: Save, levels: Level[]): number =>
-  levels.length ? Math.round((1 - levels.filter((l) => isPassed(s, l.id)).length / levels.length) * 100) / 100 : 0;
+/** How much of a land still lies under the Blank: 0 is full colour, 1 is all pale. Only passed levels change it, and it never goes back up.
+ *  The first land starts half lit: that light was made in the opening. A land whose guardian is awake is whole. `but` leaves one level out. */
+export const fadedness = (s: Save, levels: Level[], but?: string): number => {
+  const won = levels.filter((l) => l.id !== but && isPassed(s, l.id));
+  if (!levels.length || won.some((l) => l.kind === 'boss')) return 0;
+  const start = s.welcomed && levels[0]!.world === 'w1' ? 0.5 : 0;
+  return Math.round((1 - start) * (1 - won.length / levels.length) * 1000) / 1000;
+};
 
 export const RECALL_SIZE = 12;
 export const dueNow = (s: Save, now = Date.now()) => dueItems(s.cards, now, RECALL_SIZE);

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Level, LevelResult, ReviewEvent } from '@/contract/types';
-import { blankSave, currentIndex, isOpen, mergeSaves, readSave, type Save } from '@/shell/store';
+import { blankSave, currentIndex, fadedness, isOpen, mergeSaves, readSave, type Save } from '@/shell/store';
 
 const ev = (itemId: string, over: Partial<ReviewEvent> = {}): ReviewEvent => ({ itemId, itemType: 'glyph', skill: 'read', correct: true, ms: 4000, hinted: false, ...over });
 const result = (levelId: string, over: Partial<LevelResult> = {}): LevelResult => ({ levelId, stars: 2, passed: true, score: 10, reviews: [], learned: [], ...over });
@@ -76,6 +76,35 @@ describe('colour', () => {
     expect(a.fadedness(a.save.value, ls)).toBe(1);           // practice colours cards, never the land
     a.recordResult(result('a'), 'level');
     expect(a.fadedness(a.save.value, ls)).toBe(0);
+  });
+});
+
+describe('colour that was won', () => {
+  it('only ever grows, starts with the light of the opening, and is whole when the guardian wakes', () => {
+    const land = Array.from({ length: 8 }, (_, i) => ({ kind: i === 7 ? 'boss' : 'brush', id: `x${i}`, world: 'w1', glyphs: [] })) as unknown as Level[];
+    const withPassed = (...got: string[]): Save => ({ ...blankSave(), levels: Object.fromEntries(got.map((id) => [id, { stars: 1, passed: true, best: 0, plays: 1 }])) });
+    const at = (n: number): Save => ({ ...withPassed(...land.slice(0, n).map((l) => l.id)), welcomed: true });
+    const pale = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => fadedness(at(n), land));
+    expect(pale[0]).toBe(0.5);
+    for (let i = 1; i < 9; i++) expect(pale[i]!).toBeLessThan(pale[i - 1]!);
+    expect(pale[8]).toBe(0);
+    expect(fadedness(at(3), land, 'x2')).toBe(pale[2]);
+    expect(fadedness({ ...withPassed('x7'), welcomed: true }, land)).toBe(0);
+    expect(fadedness(at(0), land.map((l) => ({ ...l, world: 'w2' })) as Level[])).toBe(1);
+  });
+});
+
+describe('leaving halfway', () => {
+  it('keeps the answers once, and nothing else', async () => {
+    const a = await fresh(), before = a.save.value, some = [ev('日'), ev('月', { skill: 'listen', correct: false })];
+    a.recordLeft(some); a.recordLeft([...some]); a.recordLeft(undefined); a.recordLeft([]);
+    const s = a.save.value;
+    expect(Object.values(s.cards).map((c) => [c.itemId, c.skill]).sort()).toEqual([['日', 'read'], ['月', 'listen']].sort());
+    expect({ ...s, cards: 0 }).toEqual({ ...before, cards: 0 });                          // no level, no day, nobody met
+    const once = s.cards;
+    a.recordResult(result('w1-l1', { learned: ['日'], reviews: some }), 'level');           // the same answers inside a later result
+    expect(a.save.value.cards).toEqual(once);
+    expect(Object.keys(a.save.value.met)).toEqual(['日']);
   });
 });
 

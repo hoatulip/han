@@ -5,9 +5,9 @@ import { writeFileSync } from 'node:fs';
 import { mix, rng } from './paint/kit.mjs';
 const f = n => Math.round(n * 10) / 10;
 /** A box walked in small steps, its edge pushed in and out. r: corner radius. Corners are cut with the brush, not with a compass. */
-export function rough(x, y, w, h, r, amp, seed, step = 9) {
+export function rough(x, y, w, h, r, amp, seed, step = 9, tall = step) {
   const R = rng(seed), p = [], put = (a, b, nx, ny) => { const v = (R() * 2 - 1) * amp; p.push([a + nx * v, b + ny * v]); };
-  const side = (x0, y0, x1, y1, nx, ny) => { const n = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / step)); for (let i = 0; i <= n; i++) put(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, nx, ny); };
+  const side = (x0, y0, x1, y1, nx, ny) => { const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / (nx ? tall : step))); for (let i = 0; i <= n; i++) put(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, nx, ny); };
   const arc = (cx, cy, a) => { if (r > 5) for (const d of [30, 62]) put(cx + Math.cos((a + d) * Math.PI / 180) * r, cy + Math.sin((a + d) * Math.PI / 180) * r, .7, .7); };
   side(x + r, y, x + w - r, y, 0, 1); arc(x + w - r, y + r, 270); side(x + w, y + r, x + w, y + h - r, 1, 0); arc(x + w - r, y + h - r, 0);
   side(x + w - r, y + h, x + r, y + h, 0, 1); arc(x + r, y + h - r, 90); side(x, y + h - r, x, y + r, 1, 0); arc(x + r, y + r, 180);
@@ -18,7 +18,7 @@ const shift = (p, x, y) => p.map(q => [q[0] + x, q[1] + y]);
 const svg = (w, h, body, x = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"${x}>${body}</svg>`;
 const uri = s => `url("data:image/svg+xml,${s.replace(/"/g, "'").replace(/%/g, '%25').replace(/#/g, '%23').replace(/</g, '%3C').replace(/>/g, '%3E')}")`;
 /** An inked line around a box: thick and thin like a brush that turns the corner. */
-const line = (x, y, w, h, r, t, c, seed) => fill(d(rough(x, y, w, h, r, .8, seed)) + d(rough(x + t, y + t, w - 2 * t, h - 2 * t, Math.max(2, r - t), t * .42, seed + 9)), c, ` fill-rule="evenodd"`);
+const line = (x, y, w, h, r, t, c, seed) => fill(d(rough(x, y, w, h, r, .8, seed, 9, 60)) + d(rough(x + t, y + t, w - 2 * t, h - 2 * t, Math.max(2, r - t), t * .42, seed + 9, 9, 60)), c, ` fill-rule="evenodd"`);
 
 const out = {};
 /* Rice paper: torn edge, one cooler tone along the foot and the right, a flat shadow on whatever it lies on */
@@ -26,7 +26,7 @@ const paper = (c, c2, seed = 4) => { const p = rough(6, 5, 106, 106, 5, 1.5, see
 out['paper'] = paper('#fbf4e4', '#e3d3ae');
 out['paper-good'] = paper('#e6efcf', '#b9ce93', 14); out['paper-bad'] = paper('#f8e0d2', '#deb09b', 24); out['paper-hint'] = paper('#f9ebc0', '#dfc588', 34);
 /* Answers and word slips: a cut of paper with a line of ink around it */
-const slip = (c, l, t, seed) => svg(80, 80, fill(rough(5, 4, 70, 70, 9, 1.3, seed, 7), c) + line(5, 4, 70, 70, 9, t, l, seed + 4));
+const slip = (c, l, t, seed) => svg(80, 80, fill(rough(5, 4, 70, 70, 9, .8, seed, 7, 60), c) + line(5, 4, 70, 70, 9, t, l, seed + 4));
 out['slip'] = slip('#fdf8ec', '#9b8a66', 1.9, 3); out['slip-pick'] = slip('#dcebe4', '#1f5f54', 3.6, 13); out['slip-good'] = slip('#e1edc6', '#3c6e2e', 3.6, 23); out['slip-bad'] = slip('#f9ddd0', '#a93a26', 3.6, 33);
 /* A handscroll laid open: paper between two wooden rollers */
 const roller = (x, c, c2, s) => fill(rough(x, 3, 11, 74, 3, .8, s, 9), c) + fill(rough(x + 6.5, 4, 4, 72, 1, .8, s + 1, 9), c2) + fill(rough(x + 1.5, 0, 8, 6, 2, .5, s + 2, 5), '#b23c2b') + fill(rough(x + 1.5, 74, 8, 6, 2, .5, s + 3, 5), '#8f2d22');
@@ -51,13 +51,29 @@ out['trough'] = svg(90, 30, fill(rough(1, 3, 88, 25, 9, .9, 5, 8), '#1d2f38', ' 
   const sweep = (y, h, s) => { let a = `M-4 ${y}`, b = ''; for (let x = 0; x <= W; x += 20) { a += `L${x} ${f(y - x * .09 + (R() - .5) * 7)}`; b = `L${x} ${f(y + h - x * .05 + (R() - .5) * 12)}` + b; } return `<path d="${a}${b}Z" fill="${s}"/>`; };
   const crack = (x, y, l, k) => `<path d="M${x} ${y}l${f(l * .4)} ${f(l * .2 * k)} ${f(l * .25)} ${f(-l * .06)} ${f(l * .35)} ${f(l * .22 * k)} ${f(-l * .36)} ${f(-l * .15 * k)} ${f(-l * .26)} ${f(l * .07)}z" fill="#5d7378"/>`;
   out['desk'] = svg(W, H, `<path d="${top}" fill="#8b9f9d"/>` + `<path d="M0 ${f(27)}${t.slice(0, 0)}${'L0 13' + t}${lip}Z" fill="#a9b9b1"/>` + sweep(190, 120, '#82979702'.slice(0, 7)) + sweep(430, 150, '#7f9495') + sweep(640, 120, '#768c8f') + crack(20, 120, 70, 1) + crack(300, 330, 90, -1) + crack(40, 560, 80, 1) + m, ' preserveAspectRatio="none"'); }
-/* A wash of night ink laid over a picture, so that light text on it can be read. Dry at both ends */
-{ const R = rng(33), W = 400, H = 200, top = [], foot = []; for (let x = 4; x <= W - 4; x += 12) { const e = Math.min(1, Math.min(x, W - x) / 46), k = Math.sqrt(e); top.push([x, 92 - 84 * k + (R() - .5) * 7]); foot.unshift([x, 104 + 88 * k + (R() - .5) * 7]); }
-  const dry = [...Array(9)].map((_, i) => { const y = 24 + i * 19 + R() * 6, l = 16 + R() * 26; return `<path d="M${f(R() * 5)} ${f(y)}l${f(l)} -2v${f(5 + R() * 4)}zM${f(W - R() * 5)} ${f(y + 5)}l${f(-l)} -3v${f(6 + R() * 4)}z" fill="#15263a" opacity=".62"/>`; }).join('');
-  out['inkwash'] = svg(W, H, fill([...top, ...foot], '#15263a', ' opacity=".8"') + dry, ' preserveAspectRatio="none"'); }
+/* One wide stroke of night ink laid over a picture, so that light text on it can be read.
+   It lands wet and round on the left, runs full, then dries: the bristles part and each one ends where its own ink ends */
+{ const R = rng(71), W = 400, H = 200, n = 23, rows = []; let y = 9; for (let i = 0; i < n; i++) { const h = (182 / n) * (.55 + R() * .9); rows.push([y, h]); y += h; }
+  const k = 182 / (y - 9); for (const r of rows) { r[0] = 9 + (r[0] - 9) * k; r[1] *= k; }
+  const sag = x => Math.sin(x / 400 * Math.PI) * 4 - x / 100, top = [], foot = []; for (let x = 24; x <= 320; x += 24) { top.push([x, 11 + sag(x) + (R() - .5) * 2.6]); foot.unshift([x, 188 + sag(x) * 1.6 + (R() - .5) * 3.4]); }
+  const land = [[14, 180], [7, 163], [5, 141], [8, 120], [4, 96], [6, 70], [5, 47], [9, 27], [16, 16]];
+  const body = `M${[...top, [331, 14], [331, 186], ...foot, ...land].map(q => q.map(f).join(' ')).join('L')}Z`;
+  // Bristles hold together in clumps of uneven width. Clumps part early or late, each ends where its ink ends, and only the tip of a clump splits into hairs
+  let hair = '', dry = '', i = 0; const sizes = [2, 4, 1, 3, 1, 5, 1, 2, 4], ends = [352, 396, 366, 384, 344, 399, 372, 356, 340];
+  for (const [c, count] of sizes.entries()) { const set = rows.slice(i, i + count); i += count; if (!set.length) break; const t0 = set[0][0], t1 = set.at(-1)[0] + set.at(-1)[1], e = ends[c] + R() * 4, part = 330 + R() * 26, lift = (c - 4) * .7;
+    const tip = set.flatMap(([t, h], j) => { const x = e - (count > 1 ? Math.abs(j / (count - 1) - .6) * 17 : 0) - R() * 7; return [[x, t + lift + h * .35], [x - 2, t + lift + h * .62], [x - 9 - R() * 15, t + lift + h * .98]]; }).slice(0, -1);
+    hair += `M322 ${f(t0 + 3)}L330 ${f(t0 + .6)}L${f(part)} ${f(t0 + .2)}L${f((part + e) / 2)} ${f(t0 + lift * .5 + 1.2)}L${tip.map(q => q.map(f).join(' ')).join('L')}L${f((part + e) / 2)} ${f(t1 + lift * .5 - 1.4)}L${f(part)} ${f(t1 - .2)}L330 ${f(t1 - .6)}L322 ${f(t1 - 3)}Z`;
+    if (count < 3) { const x = e + 3; hair += `M${f(x)} ${f((t0 + t1) / 2 + lift - 1)}l${f(7 + R() * 12)} -.6l${f(-4 - R() * 4)} 2.2z`; } }
+  rows.forEach(([t, h], i) => { const rim = i < 2 || i > n - 3; if (rim || R() < .34) { const x = 392 - R() * 30, l = rim ? 60 + R() * 130 : Math.min(x - 336, 20 + R() * 36); dry += `M${f(x)} ${f(t + h * R())}q${f(-l * .5)} ${f(.6 - R() * 1.4)} ${f(-l)} ${f(R() * 1.2)}q${f(l * .5)} ${f(.8 + R() * .8)} ${f(l)} ${f(.7 + R() * .5)}z`; } });
+  const pool = `M16 18C60 12 128 16 150 24C112 30 84 42 74 66C66 88 92 104 78 128C66 150 88 166 60 184C34 190 18 186 13 176C6 150 10 126 8 104C4 74 8 40 16 18Z`;
+  out['inkwash'] = svg(W, H, `<mask id="m"><path d="M0 0H400V200H0Z" fill="#fff"/><path d="${dry}" fill="#000"/></mask><g mask="url(#m)"><path d="${body}${hair}" fill="#15263a" opacity=".82"/><path d="${pool}" fill="#0f1c2c" opacity=".34"/></g>`, ' preserveAspectRatio="none"'); }
 /* Moss and silver grass that has grown over the rail */
 for (const [k, a, b, c] of [['moss', '#6f9a4a', '#4f7a3e', '#3b6136'], ['silver', '#dfe5ec', '#b7c2d6', '#8d9bb8']]) { const R = rng(k.length * 7), P = []; const lump = (x, y, r) => { const p = []; for (let i = 0; i < 11; i++) { const t = i / 11 * Math.PI * 2, q = r * (.86 + R() * .28); p.push([x + Math.cos(t) * q * 1.25, y + Math.sin(t) * q]); } return p; };
   const L = [[14, 23, 6], [27, 18, 8.5], [44, 15, 10], [61, 20, 7.5], [74, 24, 5]]; out['tuft-' + k] = svg(90, 32, L.map(([x, y, r]) => fill(lump(x, y + 2, r), c)).join('') + L.map(([x, y, r]) => fill(lump(x - 1, y, r * .9), b)).join('') + L.map(([x, y, r]) => fill(lump(x - 2.5, y - 2.5, r * .5), a)).join('')); void P; }
+/* One plank of driftwood */
+{ const R = rng(44), W = 400, H = 72; let t = ''; for (let x = 0; x <= W; x += 16) t += `L${x} ${f(4 + (R() - .5) * 3)}`; let l = ''; for (let x = W; x >= 0; x -= 16) l += `L${x} ${f(11 + (R() - .5) * 3)}`;
+  const grain = [...Array(9)].map(() => { const x = R() * 330, y = 18 + R() * 48, n = 40 + R() * 90; return `<path d="M${f(x)} ${f(y)}q${f(n * .5)} ${f(R() * 3 - 1.5)} ${f(n)} .6l${f(-n * .3)} 1.5q${f(-n * .4)} -.6 ${f(-n * .7)} -.5z" fill="#5a3f24"/>`; }).join('');
+  out['plank'] = svg(W, H, `<path d="M0 72${t}V72Z" fill="#70502f"/><path d="M0 4${t}${l}Z" fill="#96703f"/>` + grain, ' preserveAspectRatio="none"'); }
 /** Outlines for clip-path: a button as one cut of the brush. Corners in px, edges in percent. */
 const cut = (r, amp, seed) => { const R = rng(seed), j = () => (R() * amp).toFixed(1), c = [[0, 1], [.12, .58], [.5, .16], [1, 0]].map(([a, b]) => [a * r, b * r]), P = [];
   const far = v => `calc(100% - ${v.toFixed(1)}px)`, px = v => `${v.toFixed(1)}px`, n = () => R() * amp;

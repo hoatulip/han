@@ -8,7 +8,7 @@ Status: 73 of 73 characters.
 - **Strokes** are numbered in writing order, and the descriptions were checked against the stroke shapes we ship (hanzi-writer-data). Left and right mean the viewer's left and right.
 - **Historical**: the picture shows what the oldest known form shows. It does *not* mean each modern stroke was that part in the old form. **Memory**: our own picture for today's shape. The card must say so, for example "Picture to remember", and never "origin".
 - **Flourish**: what may grow out of which stroke, and what would read as a false stroke (layer 2 of the three layers in `harness/panel/ART-LOOP.md`).
-- **Oracle form** is only filled in where we are confident. Where it says none, do not draw an old form on the card. Each description is a typical shape: real inscriptions vary. They come from reference works and general knowledge of the script, not from rubbings seen by us; a paleographer should check them before public launch.
+- **Oracle form** describes one typical old shape; real inscriptions vary. Each was compared with real glyph shapes from two reference sets (the jgw-1203 data set and the font Oracular, see `OLD-FORMS.md`). The number in brackets says how many of the two show it. Where it says none, neither set has one or we never claimed one: do not draw an old form. Both sets are modern drawings, not rubbings, so a paleographer should still look before public launch. Exact lines to draw exist only for world 1 (`old-forms.json`).
 - **Confidence** uses the values of `ETYMOLOGY-AUDIT.md`: attested, debated, later-form.
 - **Blind**: for clear pictures, any of the listed words counts. For the rest, offer the four options; the right one is in bold.
 - **Backup**: use only after the first idea fails its rounds.
@@ -20,19 +20,20 @@ Status: 73 of 73 characters.
 4. A part keeps its picture everywhere: 日 is always the golden sun, 月 the crescent, 女 the woman with level sleeves, 子 the baby, 口 the open mouth, 木 the tree with roots, 马 the galloping horse, 目 the upright eye, 心 the beating heart, 门 the open gate, 亻 a person in side view, 犭 an animal reared up in side view.
    Exceptions, because the shape there is *not* that thing: 月 in 有 is meat; the box in 中 国 回 只 is not a mouth.
 5. Faces only on people and animals.
+6. Scenery must not write a stroke: water under 日 makes 旦, a bright sash on 大 makes 天. Check every rough with `CARD-SCENERY-RULE.md`.
 
 ## World 1
 
 ### 日 (4 strokes, historical)
 - **Oldest form:** Oracle bone. The sun, a round shape with a dot or short line inside. *(attested)*
-- **Picture:** The sun itself, rounded at the corners, its rim a thick band of gold fire with one bright bar across its face.
+- **Picture:** A great round pale-gold sun sinking into lit cloud. The strokes are its burning limb, deep red to orange, and one dark cloud bank crosses its face.
 - **Strokes:**
   1. left edge of the sun's burning rim
   2. top edge and right edge of the same rim, turning in one sweep
-  3. the bright bar across the sun's face (the old mark inside the sun)
+  3. the dark cloud bank across the sun's face (where the old form has its mark)
   4. bottom edge of the rim, closing the sun
-- **Flourish:** Soft light and small flame licks breathing outward from strokes 1, 2 and 4, all round the outside. False stroke risk: any ray as thick as a stroke, and any second bar inside (that makes 目).
-- **Oracle form:** A rounded, slightly uneven ring, as round as you can draw it, with one dot or one short level line in the centre.
+- **Flourish:** Soft glow round the disc, thin cloud wisps running on from stroke 3 at the left only. Bright disc, darker strokes: the other way round it reads as a picture frame. False stroke risk: hard spikes, a sharp disc edge, any second bar inside (makes 目).
+- **Oracle form (2 of 2):** A closed ring with one short level line or dot in the centre that touches nothing. Meant as round, usually carved as a soft-cornered square.
 - **Avoid:** No face on the sun. No window, box or lantern. Do not explain the mark as a sunspot or a bird. Stroke 3 stops short of the right edge: keep the gap.
 - **Blind:** says sun
 - **Look-alikes:** 目 口 回
@@ -46,7 +47,7 @@ Status: 73 of 73 characters.
   3. upper thin cloud across the dim part
   4. lower thin cloud across the dim part
 - **Flourish:** Moon glow off the outer side of stroke 2; cloud mist trailing away left from the foot of stroke 1 and from the free ends of 3 and 4. False stroke risk: mist closing the open foot (makes 日 or 目), or a third cloud bar.
-- **Oracle form:** A leaning crescent: two curved lines that meet in points at top and bottom. Some forms have one short line inside, some have none.
+- **Oracle form (2 of 2):** A crescent of two lines: one almost straight upright and one bow beside it, the ends of the bow running a little past the upright. Some forms have one short line inside, some have none.
 - **Avoid:** No full moon. Do not lay the character over a separate crescent: stroke 2 must be the crescent. No face in the moon. Keep the foot open.
 - **Blind:** says moon / crescent moon
 - **Look-alikes:** 日 目 有
@@ -59,7 +60,7 @@ Status: 73 of 73 characters.
   2. the left peak, then the long foothill running right along the ground
   3. the right peak
 - **Flourish:** Snow dust blowing off the three tips, pines along the top of the foothill, mist pooling pale in the two valleys. False stroke risk: a tree as tall as a side peak (a fourth upright), or a mist band that reads as a level line.
-- **Oracle form:** Three pointed peaks in a row on one flat base line, the middle one highest.
+- **Oracle form (2 of 2):** Three pointed peaks in a row on one flat base line, the middle one highest.
 - **Avoid:** No fire or volcano: old 山 and old 火 look alike, so keep it cool and snowy. Do not fill the valleys with solid rock, or the strokes vanish.
 - **Blind:** says mountain / mountains / peaks
 - **Look-alikes:** 上 小 火
@@ -73,7 +74,7 @@ Status: 73 of 73 characters.
   3. the upper right stream, flowing down into the main current
   4. the lower right stream, leaving the main current and spreading
 - **Flourish:** Spray and ripples spilling outward from the lower ends of 2 and 4 and from the hook of 1. False stroke risk: a splash filling the gap between 1 and 2, or a level ripple through the middle (makes 木).
-- **Oracle form:** One long winding line from top to bottom, with two or three short dashes or drops on each side of it.
+- **Oracle form (2 of 2):** One long winding line from top to bottom, with two or three short dashes or drops on each side of it.
 - **Avoid:** No tap, bottle or single drop. No leaves or bark: 木 has nearly the same skeleton. Strokes 1 and 2 do not touch: keep clear ground between them.
 - **Blind:** says water / river / stream
 - **Look-alikes:** 木 小 火
@@ -85,7 +86,7 @@ Status: 73 of 73 characters.
   1. head at the top, then body and trailing leg in one long sweep to the lower left
   2. the forward leg and foot, stepping out to the lower right from just under the chest
 - **Flourish:** Coat hem and dust streaming back to the left from stroke 1, low and close to it. False stroke risk: a level scarf, staff or arm crossing the body (makes 大), or a stick straight down between the legs (makes 个).
-- **Oracle form:** A figure facing left: one long line for head, back and leg, gently bent at the knee, and one shorter line for the arm, slanting down in front from the shoulder.
+- **Oracle form (2 of 2):** A figure facing left: one long line for head, back and leg, gently bent at the knee, and one shorter line for the arm, slanting down in front from the shoulder.
 - **Avoid:** The meaning is old, this pose is not: in the old form the two strokes were an arm and a body, not two legs. No two people leaning on each other.
 - **Blind:** says person / walking person / traveller
 - **Look-alikes:** 大 个 天
@@ -98,7 +99,7 @@ Status: 73 of 73 characters.
   2. upper lip, then the right corner and side
   3. lower lip
 - **Flourish:** Breath or song as a pale ribbon of ink curling out of the opening and away to the upper right. False stroke risk: teeth or tongue forming a bar across the middle (makes 日), a ribbon running straight down through it (makes 中).
-- **Oracle form:** A wide U shape whose two sides stick up a little above one level line drawn across near the top.
+- **Oracle form (2 of 2):** A wide U shape whose two sides stick up a little above one level line drawn across near the top.
 - **Avoid:** No whole face, no box, no window.
 - **Blind:** says mouth / open mouth
 - **Look-alikes:** 日 回 中
@@ -111,24 +112,24 @@ Status: 73 of 73 characters.
   2. head at the top, then the body and the left leg (our left) in one sweep
   3. the right leg, planted wide
 - **Flourish:** Sash and sleeves flying from stroke 1, dust and wind rolling out from both feet. False stroke risk: a hat brim, hair bar or cloud above the head (makes 天), a sash end or hill between the legs or beside them as a dot (makes 太 or 犬).
-- **Oracle form:** A front view stick figure: short upright for head and neck, two arms sloping down to either side, then two legs spread apart.
+- **Oracle form (2 of 2):** A front view stick figure: short upright for head and neck, two arms sloping down to either side, then two legs spread apart.
 - **Avoid:** Do not caption it as stretching the arms to show size: the old form does not show that.
 - **Blind:** small · sky · **big** · person
 - **Look-alikes:** 天 人 文
 
-### 小 (3 strokes, historical)
+### 小 (3 strokes, memory)
 - **Oldest form:** Oracle bone. Three small dots or grains, perhaps sand. *(attested)*
-- **Picture:** A thin trickle of sand falling, one loose grain on each side; an ant shows how tiny they are.
+- **Picture:** A thumb-high child gliding down between giant grass stems, holding a green leaf in each hand, a snail close by.
 - **Strokes:**
-  1. the thin falling trickle of sand, its hook the small spill curling where it lands
-  2. one loose grain on the left
-  3. one loose grain on the right
-- **Flourish:** Fine dust drifting off the trickle and round its foot, never bigger than a tenth of a grain. False stroke risk: any extra grain near the size of 2 or 3, or dust joining the three parts.
-- **Oracle form:** Three short separate marks close together, often one above and two below, like three grains.
-- **Avoid:** Not something being split in two: that comes from a later form. Not water drops, sparks or a seedling. The three parts must not touch.
+  1. the child: head, narrow robe and both legs together, the hook is the feet trailing left at the very bottom
+  2. the left leaf, dark and whole
+  3. the right leaf, dark and whole
+- **Flourish:** Pale sleeves joining shoulder and leaf in the quiet layer, without outline; giant grass, a dew drop and a snail at the edges. False stroke risk: sleeves dark enough to join the three parts, anything below the hook, a fourth dark mark near the leaves.
+- **Oracle form (2 of 2):** Three short separate upright marks that touch nothing, often one above and two below, sometimes side by side.
+- **Avoid:** Caption it as a picture to remember: the old form was three marks, not a child. Not something being split in two either. The three strokes must look separate at 40 px.
 - **Blind:** big · water · fire · **small**
 - **Look-alikes:** 水 火 了
-- **Backup:** A very small child standing with arms held close to the sides, next to one tall grass stem: 1 is head, body and tucked foot, 2 and 3 are the small arms. This would be a memory picture.
+- **Backup:** The same child with arms tucked in; the two side strokes are seeds or petals drifting down beside it.
 
 ### 火 (4 strokes, historical)
 - **Oldest form:** Oracle bone. Fire, rising flames. *(attested)*
@@ -139,7 +140,7 @@ Status: 73 of 73 characters.
   3. the tall central flame, sweeping down to the left ember
   4. the right flame, spreading low to the lower right
 - **Flourish:** Thin flame tongues and embers licking upward off every stroke, heat glow behind. False stroke risk: a level flame between 1 and 2 (makes 大 or a person with arms), glow so bright that 1 joins 3.
-- **Oracle form:** Flames on a curved base: a rounded bottom line like a shallow bowl, with three points rising, the middle one tallest. Like old 山 but with a round base.
+- **Oracle form (2 of 2):** Flames on a curved base: a rounded bottom line like a shallow bowl, with three points rising, the middle one tallest. Like old 山 but with a round base.
 - **Avoid:** Not a person with sparks: no head, no limbs. The left flame must not touch the centre flame. Logs, if any, stay small and below.
 - **Blind:** says fire / flame / campfire
 - **Look-alikes:** 大 小 人
@@ -153,7 +154,7 @@ Status: 73 of 73 characters.
   3. the left root, curving down and out
   4. the right root, curving down and out
 - **Flourish:** A crown of leaves spilling up and outward from the bough and trunk tip, passing behind the strokes; a pale low mound, moss and fine rootlets at the foot; thin twigs that curve upward echo the old form. False stroke risk: a second level branch above the bough (makes 来 or 禾), leaves hanging as two big dots above the bough (makes 米), a dark ground line.
-- **Oracle form:** One upright line; near the top two arms curve upward from it like branches; near the foot two lines curve downward like roots.
+- **Oracle form (2 of 2):** One upright line; near the top two arms curve upward from it like branches; near the foot two lines curve downward like roots.
 - **Avoid:** Strokes 3 and 4 are roots, not branches: no leaves on them. No hook at the foot.
 - **Blind:** says tree
 - **Look-alikes:** 米 林 来
@@ -171,7 +172,7 @@ Status: 73 of 73 characters.
   7. right tree: its left root, reaching toward the first tree
   8. right tree: its long right root
 - **Flourish:** Two crowns of leaves that meet above and behind, light falling between the trunks. False stroke risk: a third trunk in the background, a vine joining the two boughs into one long line.
-- **Oracle form:** Two of the old tree signs side by side, each with branches curving up and roots curving down.
+- **Oracle form (2 of 2):** Two of the old tree signs side by side, each with branches curving up and roots curving down.
 - **Avoid:** Use exactly the 木 picture twice, in two close greens, so the two groups of strokes can be told apart.
 - **Blind:** one tree · rice · **woods, forest** · mountain
 - **Look-alikes:** 木 米 想
@@ -189,7 +190,7 @@ Status: 73 of 73 characters.
   7. moon: upper thin cloud
   8. moon: lower thin cloud
 - **Flourish:** Warm light streaming from the sun toward the moon, turning cool as it passes, kept behind the strokes. False stroke risk: a beam that joins stroke 2 to stroke 5, mist closing the foot of the moon.
-- **Oracle form:** A small round sun with a dot inside, next to a leaning crescent. Left and right are not fixed in the old forms.
+- **Oracle form (2 of 2):** A small square or round sun with a short mark inside, next to a crescent (one upright, one bow, one short line inside). Left and right are not fixed in the old forms.
 - **Avoid:** Do not present sun and moon as the only history: the window version existed too. Use the same sun and moon as on the 日 and 月 cards.
 - **Blind:** dark · month · eye · **bright**
 - **Look-alikes:** 日 月 的
@@ -224,7 +225,7 @@ Status: 73 of 73 characters.
   5. baby: body and wrapped legs, the hook is the tucked-up feet
   6. baby: both arms, stretched out, one toward the mother
 - **Flourish:** Mother's sleeve cloth curling behind the baby without covering it, soft shared glow. False stroke risk: a sleeve that joins stroke 3 to stroke 6 into one long arm line.
-- **Oracle form:** A kneeling woman in side view with a small baby beside her: big head, raised arms. The baby may stand on either side.
+- **Oracle form (2 of 2):** A kneeling woman with crossed arms, and beside her a baby: square head, one slanting line for both arms, one line for the body. The baby may stand on either side.
 - **Avoid:** No claim that a son is what makes things good. Use the same woman and baby as on the 女 and 子 cards.
 - **Blind:** child · **good** · woman · family
 - **Look-alikes:** 女 子 妈
@@ -237,20 +238,20 @@ Status: 73 of 73 characters.
   2. the front of her robe, curving from the shoulder down to the hem at the lower left
   3. both arms and wide sleeves, held level across the chest
 - **Flourish:** Sleeve cloth falling and lifting from both ends of stroke 3, hair flowing back from the head, hem rippling from stroke 2. False stroke risk: a sleeve hanging straight down like an upright, cloth filling the diamond gap in the middle.
-- **Oracle form:** A figure in side view, kneeling with the lower legs folded under, two curved arms crossing in front of the chest.
+- **Oracle form (2 of 2):** A figure in side view, kneeling: one line for head, back and folded leg, and two arms crossing in front of the chest so that they close a small diamond.
 - **Avoid:** No message about obedience or housework. Strong and calm, not submissive.
 - **Blind:** says woman / girl / dancer
 - **Look-alikes:** 好 要 文
 
 ### 子 (3 strokes, historical)
-- **Oldest form:** Oracle bone. A baby with a big head, arms out and legs wrapped together. *(attested)*
+- **Oldest form:** Oracle bone. A small child. Written alone: big head, hair and two legs. Inside other old characters such as 好: a baby with arms out and wrapped legs. *(attested)*
 - **Picture:** A swaddled baby with a big round head, both arms thrown out for a hug, legs wrapped in one bundle.
 - **Strokes:**
   1. the big head: crown across the top, then the cheek folding back to the neck
   2. the body and wrapped legs in one bundle, the hook is the tucked-up feet
   3. both arms, stretched out to the sides
 - **Flourish:** A pale round face behind stroke 1, a tuft of hair on top, wrapping cloth trailing from the hook. False stroke risk: a dark outline closing the head into a ball, hair as a level bar above the head.
-- **Oracle form:** A large round or squarish head on one line for the body, two arms raised to the sides, and a single line, slightly bent at the foot, for the wrapped legs.
+- **Oracle form (2 of 2):** Two different old forms. Written alone, the references show a big square head with hair standing up on top and two short legs, no arms. The baby with a square head, one line across for the arms and one line for the body appears inside old 好. For the morph use the second one and say so: "as seen inside old 好".
 - **Avoid:** Arms must be long and clear: without them it is 了. Do not separate the legs.
 - **Blind:** says baby / child
 - **Look-alikes:** 了 好 学
@@ -267,7 +268,7 @@ Status: 73 of 73 characters.
   6. the hero: front leg, crossing under
   7. the hero's hair tuft, flying free at the upper right
 - **Flourish:** Scarf and banner cloth streaming left from 1 and 2, ink swirl rising from the lifted heel. False stroke risk: a scarf as thick as stroke 2, a shadow or ground line under the feet, a second dot near 7.
-- **Oracle form:** A tall upright shaft with a blade on one side near the top, the blade cut into three teeth or prongs.
+- **Oracle form (2 of 2):** A tall upright shaft, and joined to one side of it a blade cut into three teeth.
 - **Avoid:** Never caption it as a hand (手) holding a spear (戈): that is folk etymology. No fighting pose aimed at someone. If the old form is shown, say: a toothed weapon, borrowed for its sound.
 - **Blind:** **I, me** · you · to go · hand
 - **Look-alikes:** 你 爱 手
@@ -336,7 +337,7 @@ Status: 73 of 73 characters.
   3. the straight body, feet together
   4. the right arm, shorter, palm pushed out to the lower right
 - **Flourish:** Sleeve cloth swinging from 2 and 4, a rope and tassels hanging short from the bar. False stroke risk: a foot or leg sweeping out at the bottom, cloth that links 4 to the body, tassels as thick as dots.
-- **Oracle form:** A level line or small triangle at the top, with three lines hanging from it: the middle one straight, the outer two curving outward.
+- **Oracle form (2 of 2):** A level line at the top, a small triangle pointing down from it, and three lines falling from the triangle's tip: the middle one nearly straight, the outer two bending outward.
 - **Avoid:** No crossed-out sign or red cross. No bird flying away as history. The head sits small just under the bar, where 2 and 3 begin.
 - **Blind:** **not, no** · down · big · to go
 - **Look-alikes:** 下 木 小
@@ -376,7 +377,7 @@ Status: 73 of 73 characters.
   9. pig: a tuft of bristles on the right
   10. pig: the round haunch, stretched out to the lower right
 - **Flourish:** Smoke or blossom drifting from the ridge, a pale pink pig body wash behind strokes 4 to 10, lamplight under the roof. False stroke risk: walls drawn down from the eaves, a floor line, a hard outline round the pig.
-- **Oracle form:** A house seen from the front as a pointed roof with two walls, and inside it a pig in side view with a round belly, short legs and a hanging tail.
+- **Oracle form (2 of 2):** A pointed roof with two walls, no floor, and under it a pig drawn upright: head at the top, one line for the back, short lines for belly and legs.
 - **Avoid:** Say: the pig part probably also gave the sound. No claim that the reason is settled. Keep the three left strokes of the pig (5, 7, 8) clearly apart.
 - **Blind:** school · rain · **home, family** · pig
 - **Look-alikes:** 学 爱 国
@@ -405,7 +406,7 @@ Status: 73 of 73 characters.
 - **Strokes:**
   1. the one dough stick, left end to right end
 - **Flourish:** One curl of steam rising from the middle, a few crumbs. False stroke risk: the edge of the tray or a table line (makes 二): fade the tray out to nothing.
-- **Oracle form:** One level line.
+- **Oracle form (2 of 2):** One level line.
 - **Avoid:** No second long object anywhere. No talk of heaven and earth. Keep the gentle rise to the right.
 - **Blind:** **one** · two · three · long
 - **Look-alikes:** 二 三 上
@@ -418,7 +419,7 @@ Status: 73 of 73 characters.
   1. the short upper dough stick
   2. the long lower dough stick
 - **Flourish:** Two curls of steam, one from each, passing behind. False stroke risk: steam linking the two sticks as an upright (makes 上 or 工), a tray edge as a third line.
-- **Oracle form:** Two level lines of equal length, one above the other.
+- **Oracle form (2 of 2):** Two level lines of equal length, one above the other.
 - **Avoid:** Not a pair of chopsticks: they would touch and match in length. Keep the lower one clearly longer.
 - **Blind:** one · **two** · three · long
 - **Look-alikes:** 一 三 上
@@ -448,7 +449,7 @@ Status: 73 of 73 characters.
   2. the middle dough stick, the shortest
   3. the bottom dough stick, the longest
 - **Flourish:** Three faint curls of steam drifting to one side. False stroke risk: one steam column through all three (makes 王 or 丰), a tray edge as a fourth line.
-- **Oracle form:** Three level lines of equal length, one above the other.
+- **Oracle form (2 of 2):** Three level lines of about equal length, one above the other.
 - **Avoid:** Heaven, earth and human is later philosophy. The middle one is the shortest: do not draw a neat staircase.
 - **Blind:** two · one · many · **three**
 - **Look-alikes:** 二 一 羊
@@ -516,7 +517,7 @@ Status: 73 of 73 characters.
   5. a stream of grains spilling to the lower left
   6. a stream of grains spilling to the lower right
 - **Flourish:** Small loose grains and rice dust scattering outward from the ends of the strokes, a pale bowl low behind. False stroke risk: loose grains lining up as a seventh ray, a dark bowl rim under the feet.
-- **Oracle form:** One level line with three small grains above it and three below it.
+- **Oracle form (2 of 2):** One long line, often slanting up to the right, with three short upright grains above it and three below it. Nothing touches the line.
 - **Avoid:** No tree, leaves or roots (that is 木). No star or snowflake look: show grain shapes. Eight, ten, eight is later wordplay.
 - **Blind:** says rice / grains / grain
 - **Look-alikes:** 木 来 茶
@@ -553,7 +554,7 @@ Status: 73 of 73 characters.
   7. the lower edge of the body, where the tail begins
   8. the tail fin, spread wide and flat
 - **Flourish:** Small side fins from 3 and 4, water spray flung off both ends of the tail. False stroke risk: a level water line under the tail (a second bottom stroke), dark scale rows besides 5.
-- **Oracle form:** A fish standing on its tail, head up: pointed head, oval body crossed by a few scale lines, one small fin on each side, a forked tail at the foot.
+- **Oracle form (2 of 2):** A fish standing on its tail, head up: pointed head, oval body crossed by scale lines, one small fin on each side, a forked tail at the foot.
 - **Avoid:** The bottom stroke is the tail, not water and not a plate. No window inside: strokes 5 and 6 are scales. No fish lying on its side.
 - **Blind:** says fish
 - **Look-alikes:** 鸟 马 两
@@ -569,7 +570,7 @@ Status: 73 of 73 characters.
   5. a rib across the meat
   6. a second rib across the meat
 - **Flourish:** Sleeve cloth falling from the arm, drops of glaze and a little smoke from the ribs. False stroke risk: a third rib (makes 目), a butcher's hook above stroke 1, string hanging from the foot.
-- **Oracle form:** Just a right hand in side view: three fingers spread to the left from one curving line for the wrist and forearm.
+- **Oracle form (2 of 2):** Just a right hand: one curving line for a finger, wrist and forearm, crossed by one short line, so that three finger ends point to the left.
 - **Avoid:** It is not the moon: red-brown meat with pale ribs, no glow, no clouds. Mention that the meat is a later addition.
 - **Blind:** moon · hand · **to have** · to eat
 - **Look-alikes:** 月 手 看
@@ -619,7 +620,7 @@ Status: 73 of 73 characters.
   2. the face and chest down the left, the long back to the rump, then the hind leg, its hook the kicked-up hoof
   3. the foreleg and belly stretched low and level in the gallop
 - **Flourish:** Mane and tail streaming to the right from 1 and from the rump of 2, dust from the hoof. False stroke risk: a tail as thick as a stroke, a tuft above the top left (that is the crest of 鸟), an eye as a large dot.
-- **Oracle form:** A horse in side view turned upright, head at the top facing left with a large eye, three short mane lines along the back of the neck, two legs to the left, a tail splitting at the foot.
+- **Oracle form (2 of 2):** A horse in side view turned upright, head at the top facing left with a large eye, three short mane lines on the right of the neck, two legs to the left, a tail that splits at the foot.
 - **Avoid:** Do not give it four dots for legs or say there were four. Stroke 3 is not the ground.
 - **Blind:** says horse
 - **Look-alikes:** 鸟 吗 妈
@@ -635,7 +636,7 @@ Status: 73 of 73 characters.
   5. the wide woolly cheeks
   6. the long nose, running down to the tip of the beard
 - **Flourish:** Soft pale wool curling out from the ends of 3, 4 and 5, grass wisps at the beard, horn tips may curl thinly outward. False stroke risk: dark wool edges adding a fourth bar, big curls that turn the horns into loops, the nose line poking up between the horns.
-- **Oracle form:** A front view: two horns curving out and down from the top of an upright line, with short slanting strokes below them for ears or eyes.
+- **Oracle form (2 of 2):** A front view of the head: two horns bent like an M on top of one upright line, and a V of two short lines lower down for the ears.
 - **Avoid:** No body, no four legs. Nose line starts at stroke 3, below the horns.
 - **Blind:** says sheep / ram / goat
 - **Look-alikes:** 生 年 来
@@ -650,7 +651,7 @@ Status: 73 of 73 characters.
   4. the breast down the left, the folded wing across, then the tail down the right with its tip flicked in
   5. the twig it sits on
 - **Flourish:** Fine feathers lifting from the wing and tail of stroke 4, two or three leaves at the twig ends, a small pale beak. False stroke risk: a big dark beak (an extra stroke at the left), legs drawn as uprights between 4 and 5.
-- **Oracle form:** A bird in side view facing left: small head with a beak, round body, a few lines for wing and tail feathers, a short leg with a claw.
+- **Oracle form (2 of 2):** A bird in side view facing left: small head with a beak, a slim body and tail falling to the right, one or two legs. Some forms add feather lines.
 - **Avoid:** The eye dot must be a clear separate mark: without it this is another character. The bottom stroke is a twig here, not feet or fire.
 - **Blind:** says bird
 - **Look-alikes:** 马 鱼 风
@@ -697,7 +698,7 @@ Status: 73 of 73 characters.
   4. the lower edge of the iris
   5. the other corner of the eye, closing the shape at the bottom
 - **Flourish:** Fine lashes fanning outward from strokes 1 and 2, a tear-bright gleam, the iris colour glowing behind 3 and 4. False stroke risk: a lash as thick as a stroke, a pupil so dark it joins 3 and 4, a third inner bar.
-- **Oracle form:** A human eye lying level: an outline pointed at both corners with a round pupil in the middle.
+- **Oracle form (2 of 2):** A human eye lying level or slightly tilted: an outline pointed at the corners, with the pupil as a box or curve in the middle.
 - **Avoid:** No ladder, shelf or cabinet look: curve the lids a little. Two inner bars, not one (日).
 - **Blind:** says eye
 - **Look-alikes:** 日 月 耳
@@ -714,7 +715,7 @@ Status: 73 of 73 characters.
   5. lower inner ridge
   6. the base of the ear, where it joins the cheek and jaw
 - **Flourish:** Strands of hair tucked behind and flowing left from strokes 1 and 2, pale sound ripples arriving from the right. False stroke risk: ripples drawn as solid arcs beside stroke 3, a dark ear canal that becomes a dot.
-- **Oracle form:** The outline of an ear: one large curved rim, open toward the head, with a small inner fold joined to it.
+- **Oracle form (2 of 2):** One large curved rim, open to the right, a small curved fold inside it, and a tiny cross mark where the fold meets the open side.
 - **Avoid:** No pupil or lashes (that is 目). Do not curve the folds so far that the strokes bend. No animal ear.
 - **Blind:** says ear
 - **Look-alikes:** 目 月 年
@@ -729,7 +730,7 @@ Status: 73 of 73 characters.
   3. the pulse in the middle, rising from the opening
   4. the pulse on the right side
 - **Flourish:** A pale red wash completing the whole heart behind the strokes, rings of warm light spreading outward. False stroke risk: a hard outline closing the heart above stroke 2, sparks the size of the three pulses.
-- **Oracle form:** The outline of a heart as an organ: a rounded body narrowing to a point below, two lobes at the top, sometimes a short line inside.
+- **Oracle form (2 of 2):** The outline of a heart: pointed at the foot, two lobes at the top that curl inward and do not meet, and two short lines inside near the foot.
 - **Avoid:** Do not claim the modern valentine shape as the source. No boat, bowl of soup or smile. The three pulses must stay clear of the cup.
 - **Blind:** says heart
 - **Look-alikes:** 小 火 水
@@ -765,7 +766,7 @@ Status: 73 of 73 characters.
   4. the left leg, stepping out
   5. the right leg, stepping out
 - **Flourish:** Yellow down puffing out past the frame, two tiny pale wings, seeds on the ground. False stroke risk: wings as side strokes, a beak big enough to be a dot, an eye line across the body (makes 日 with legs).
-- **Oracle form:** For 隻 only: a bird in side view sitting on, or held by, a right hand with three fingers. Label it as the old word, not as this shape.
+- **Oracle form (2 of 2):** For 隻 only: a bird in side view above a right hand that holds it. Label it as the old word, not as this shape.
 - **Avoid:** Not a mouth with a moustache. Exactly one chick. The legs do not touch the body: keep the gap small and clean.
 - **Blind:** mouth · two · **one (counting word for animals)** · person
 - **Look-alikes:** 口 个 鸟
@@ -819,7 +820,7 @@ Status: 73 of 73 characters.
   2. the left post with its door leaf folded back
   3. the lintel across the top, then the right post, its hook the door stone at the foot
 - **Flourish:** Vines or banners hanging outside the posts, sunlight pouring through the opening along the ground. False stroke risk: a roof above the lintel, a figure or sign in the opening, a doorstep line closing the foot.
-- **Oracle form:** Two upright posts facing each other, each with a narrow door leaf on its inner side; some forms have a beam across the top.
+- **Oracle form (2 of 2):** Two tall posts, each with a narrow door leaf on its inner side, drawn as a small ladder of two boxes. The two halves do not touch.
 - **Avoid:** No closed doors filling the opening. Keep the gap at the top left between 2 and 3: the lantern hangs there.
 - **Blind:** says gate / door / doorway
 - **Look-alikes:** 们 月 风
@@ -833,7 +834,7 @@ Status: 73 of 73 characters.
   3. the long axle, a wheel rim at each end
   4. the shaft, running straight down the middle of the cart
 - **Flourish:** Dust and wheel tracks trailing away behind, straw or cloth spilling from the cart box, pale box floor behind the strokes. False stroke risk: wheels drawn as thick uprights at the ends of 3, tracks as dark as the shaft.
-- **Oracle form:** Seen from above: two round wheels with crossing spokes, an axle joining them, a box between, and one long shaft ending in a yoke bar.
+- **Oracle form (2 of 2):** Seen from above: two round wheels with crossing spokes, one axle through both, one long shaft from the axle to a yoke bar. Some forms add the box in the middle.
 - **Avoid:** Do not say each modern stroke was a cart part in the old form: today's shape comes from fast handwriting. No train.
 - **Blind:** says cart / chariot / wagon
 - **Look-alikes:** 年 生 来
@@ -847,7 +848,7 @@ Status: 73 of 73 characters.
   2. the climber's arm and body, leaning out to the right above the ground
   3. the long line of the ground
 - **Flourish:** The climber's scarf lifting upward from stroke 2, grass along stroke 3, updraft of small leaves. False stroke risk: a scarf or leg on the left of the pole at the same height (makes a cross), leaves on the pole (makes 生).
-- **Oracle form:** One long level line, sometimes curved up at the ends, with one short line above it.
+- **Oracle form (2 of 2):** A long line curving up at both ends like a shallow bowl, with one short level line above it.
 - **Avoid:** Pair it with 下: same climber, same colours, opposite direction.
 - **Blind:** down, below · earth · middle · **up, above**
 - **Look-alikes:** 下 山 生
@@ -860,7 +861,7 @@ Status: 73 of 73 characters.
   2. the rope, hanging straight down from the ledge
   3. the climber's body, leaning out to the right below the ledge
 - **Flourish:** Roots and grass hanging short from the ledge, pebbles and dust falling beside the rope, scarf trailing up. False stroke risk: a limb or root sweeping down left from the rope (makes 不), any ground line at the foot.
-- **Oracle form:** One long level line, sometimes curved down at the ends, with one short line below it.
+- **Oracle form (2 of 2):** A long line curving down at both ends like a lid, with one short level line below it.
 - **Avoid:** Keep the climber clearly under the ledge, on the right side only.
 - **Blind:** **down, below** · up, above · not · rain
 - **Look-alikes:** 上 不 小
@@ -877,7 +878,7 @@ Status: 73 of 73 characters.
   6. the left leg, flying out
   7. the right leg, flying out
 - **Flourish:** Wheat awns fine as hair from 2 and 3, sleeves streaming back, dust behind the feet. False stroke risk: a third wheat ear on top, coat tails as extra legs, a ground line.
-- **Oracle form:** A wheat plant: one upright stem, a drooping ear or leaf bending down on each side near the top, short roots spreading at the foot.
+- **Oracle form (2 of 2):** A wheat plant: one upright stem, one leaf on each side rising from the stem and bending down, two roots spreading at the foot.
 - **Avoid:** Not rice coming. If the old form is shown, say: wheat, borrowed for its sound. Ears of wheat must not touch the arms or the brim.
 - **Blind:** to go · **to come** · rice · tree
 - **Look-alikes:** 米 木 年
@@ -893,7 +894,7 @@ Status: 73 of 73 characters.
   4. the path: slanting down to the left, then turning sharply back to the right
   5. a milestone beside the path
 - **Flourish:** Cloak lifting in the wind, grass leaning along the path, birds flying the same way. False stroke risk: path edges drawn as two dark lines, footprints the size of 5, a sun on the horizon.
-- **Oracle form:** A front view person, arms and legs spread, standing directly above an open mouth or pit shape, a U with a line across.
+- **Oracle form (2 of 2):** A front view person, arms and legs spread, with a small open mouth or pit shape, a U with a line across, set between the legs.
 - **Avoid:** No claim that the top is earth (土): it was a person. The figure faces away: no face.
 - **Blind:** to come · to sit · **to go** · up
 - **Look-alikes:** 会 在 来
@@ -909,7 +910,7 @@ Status: 73 of 73 characters.
   5. the sitter's straight back and head
   6. the ground mat they sit on
 - **Flourish:** Pale canvas falling between 2 and 3, campfire smoke, grass round the mat. False stroke risk: canvas edges as new lines, a fire or kettle as a dot, legs drawn in front of the mat.
-- **Oracle form:** For 才: one upright line with a short level line across its upper part, and a small solid or open triangle where they cross.
+- **Oracle form (2 of 2):** Written as 才: one upright line, one level line across its upper part, and a small open triangle under that line pointing down.
 - **Avoid:** Not a sprout in the soil, so to exist: 土 here is a later slip. Keep the sitter clear of the canvas.
 - **Blind:** to go · up · big · **to be at, in a place**
 - **Look-alikes:** 去 有 生
@@ -923,13 +924,13 @@ Status: 73 of 73 characters.
   3. bottom edge of the drum
   4. the pole, running straight through the exact middle
 - **Flourish:** Thin pale streamers flying to one side from the pole, above the drum and again below it: a true echo of the old form. False stroke risk: a streamer as thick or as level as a stroke (adds a bar), a bar across the drum (makes 申).
-- **Oracle form:** An upright pole through the centre of a rounded or boxy frame, with two or three streamers flying to one side above the frame and again below it.
+- **Oracle form (2 of 2):** An upright pole through the centre of a small box. Some forms add streamers flying to one side, above the box and again below it; some have none.
 - **Avoid:** No arrow in a target. The pole must cut the drum exactly in half. Say usually read as, not is.
 - **Blind:** **middle, centre** · up · mouth · country
 - **Look-alikes:** 口 国 回
 
 ### 国 (8 strokes, memory)
-- **Oldest form:** Early Western Zhou bronze, as 國. A border plus 或, which gave the sound and was itself an old form. 玉 inside is modern. *(later-form)*
+- **Oldest form:** Oracle bone, written as 或; 國 with the border from early Western Zhou bronze. A border plus 或, which gave the sound and was itself an old form. 玉 inside is modern. *(later-form)*
 - **Picture:** A walled city seen from the front, a three-tiered tower inside, one small lamp lit at its side.
 - **Strokes:**
   1. the city wall: left side
@@ -941,7 +942,7 @@ Status: 73 of 73 characters.
   7. the lamp, hanging by the lower tier
   8. the city wall: bottom, closing the city
 - **Flourish:** Banners on the outside of the wall, clouds drifting behind, green hills beyond. False stroke risk: a gate drawn in the bottom wall, battlements that break the smooth wall, more lamps.
-- **Oracle form:** none to draw
+- **Oracle form (2 of 2):** For 或 only, the oldest way to write this word: a small box or loop beside a tall bladed pole, with a level line at the foot. Label it as 或.
 - **Avoid:** Not jade treasure as ancient history. The tower never touches the wall. If tiers look like a face or a window, add roof tiles.
 - **Blind:** house · **country** · mouth · middle
 - **Look-alikes:** 回 中 口
@@ -959,7 +960,7 @@ Status: 73 of 73 characters.
   7. child: body and legs, the hook is the tucked-up feet
   8. child: both arms, stretched wide
 - **Flourish:** Ink trails curling behind the drops into little written shapes, paper sheets fluttering, lamplight under the roof. False stroke risk: a fourth drop, paper edges as bars, walls or a desk line.
-- **Oracle form:** Two hands reaching down from the left and right toward two crossed marks (like an X, sometimes two), above a simple roof.
+- **Oracle form (2 of 2):** Simplest form: one X above a pointed roof. Fuller forms have two hands reaching down on either side of the X marks. One of our two references shows the hands.
 - **Avoid:** Do not give the three top strokes an old meaning: today they only shorten the old hands. Same baby pose as 子, a little older.
 - **Blind:** child · home · **to learn, to study** · snow
 - **Look-alikes:** 子 家 爱
@@ -973,13 +974,13 @@ Status: 73 of 73 characters.
   3. the robe panel sweeping down to the lower left
   4. the robe panel crossing over it to the lower right
 - **Flourish:** The robe's painted pattern lifting off the ends of 3 and 4 and turning into swirls of ink in the air. False stroke risk: a solid swirl under an arm, a belt line across the panels, a neck that joins 1 to 2.
-- **Oracle form:** A person seen from the front with a broad open chest, arms to the sides and legs apart, and a small mark (a cross, a V or a heart) on the chest.
+- **Oracle form (2 of 2):** A person seen from the front: short neck, two arms sloping down, two lines that cross and become the legs, leaving a broad open chest. Some forms have a small mark on the chest, some have none.
 - **Avoid:** Not a hat on crossed legs. Put the painted pattern along strokes 3 and 4 and at their crossing.
 - **Blind:** big · person · sky · **writing, pattern**
 - **Look-alikes:** 大 天 女
 
 ### 回 (6 strokes, historical)
-- **Oldest form:** Early script (earliest date not confirmed). A spiral, something turning round. *(attested)* Early form: one line winding inward as a spiral, one or two turns.
+- **Oldest form:** Early script (earliest date not confirmed). A spiral, something turning round. *(attested)* Early form: one line winding inward as a spiral, one or two turns (from reference works, no glyph shape seen by us). The seal form is already two closed rings.
 - **Picture:** A whirlpool pulling round and back to its centre, a tiny leaf boat riding it.
 - **Strokes:**
   1. outer current, running down the left side
@@ -1006,7 +1007,7 @@ Status: 73 of 73 characters.
   3. the single drop, caught in mid-air
   4. the arm: the level upper arm, then bending sharply down to the cupped hand
 - **Flourish:** Sleeve cloth hanging behind 4, a tiny ring of light round the drop, moonlit silver grass beyond. False stroke risk: a second drop, a pillar under the roof (makes 个), a sleeve edge that closes the arm into a box.
-- **Oracle form:** A peaked roof shape, like an upside-down V, with one short level line under it.
+- **Oracle form (2 of 2):** A peak like an upside-down V closed by a level line, so that it looks like a letter A, and one short level line below it.
 - **Avoid:** Not people under a roof as history. Just one drop: it is the moment.
 - **Blind:** house · **now, today** · rain · to eat
 - **Look-alikes:** 会 个 人
@@ -1020,7 +1021,7 @@ Status: 73 of 73 characters.
   3. head and body, then the left leg (our left) in one sweep
   4. the right leg, planted wide
 - **Flourish:** Tall lit cloud towering up from stroke 1, birds far off, sleeves streaming from 2. False stroke risk: cloud drifting below stroke 1 as another bar, a topknot poking above the cloud (makes 夫).
-- **Oracle form:** A front view person like old 大 but with a large round or square head, arms sloping down, legs apart.
+- **Oracle form (2 of 2):** A front view person like old 大 with a large square head. Other forms have one or two level lines in place of the head.
 - **Avoid:** Caption must not say the top line was the sky in the old form: it was the head.
 - **Blind:** big · earth · **sky, day** · down
 - **Look-alikes:** 大 人 年
@@ -1036,7 +1037,7 @@ Status: 73 of 73 characters.
   5. the carrying pole across the shoulders
   6. the grain stalk running down into the farmer's straight body and leg
 - **Flourish:** Ears of grain nodding outward from the ends of 2 and 3, chaff blowing on the wind, a pale robe behind the lower part of 6. False stroke risk: legs drawn as two sweeps under the pole, a second drooping ear on the right.
-- **Oracle form:** A grain plant with a drooping head, branches and roots, set directly on top of a person in side view facing left.
+- **Oracle form (2 of 2):** A grain plant with a drooping ear, leaves and roots, set directly on top of a person in side view facing left.
 - **Avoid:** Do not claim each modern stroke matches an old part: the shape changed a great deal. No New Year monster as the origin.
 - **Blind:** rain · tree · cart · **year**
 - **Look-alikes:** 生 车 手
@@ -1051,7 +1052,7 @@ Status: 73 of 73 characters.
   4. the stem, pushing straight up from the soil
   5. the line of the earth
 - **Flourish:** Leaf tips curling thinly upward, dew and light motes, small grass along stroke 5, crumbs of soil. False stroke risk: a leaf curling down on the right to match stroke 1, roots below the ground line.
-- **Oracle form:** A small plant, an upright stem with two leaves curving up in a V, standing on one level line for the ground.
+- **Oracle form (2 of 2):** A small plant: an upright stem with two straight leaves opening in a V, standing on one level line for the ground.
 - **Avoid:** Not an ox on a line. The stem stops at the ground. No flower.
 - **Blind:** **to be born, to grow** · year · up · tree
 - **Look-alikes:** 年 羊 上
@@ -1069,7 +1070,7 @@ Status: 73 of 73 characters.
   7. upper right drop
   8. lower right drop
 - **Flourish:** Cloud billowing up and outward from 1, 2 and 3; fine pale rain threads below the frame; splash rings low down. False stroke risk: extra drops inside the frame near the size of 5 to 8, a puddle line closing the foot.
-- **Oracle form:** Rows of short upright drops hanging under one level line.
+- **Oracle form (2 of 2):** One level line at the top, three lines hanging from it, and below them a row of short separate drops. Some forms have a second line on top.
 - **Avoid:** No window with rain behind it, no umbrella. All four drops separate and slanting as the strokes do.
 - **Blind:** says rain / rain cloud
 - **Look-alikes:** 雪 两 门
@@ -1090,7 +1091,7 @@ Status: 73 of 73 characters.
   10. broom: the middle row of bristles
   11. broom: the bottom row of bristles
 - **Flourish:** Powder snow flying left off the bristle ends of 9, 10 and 11, cloud billowing up from 1. False stroke risk: a broom handle drawn dark (an extra line), a fourth row of bristles, a snow bank line at the foot.
-- **Oracle form:** Falling drops or flakes above two feathery brooms standing side by side.
+- **Oracle form (1 of 2):** The old rain sign above two feathery shapes side by side, usually read as brooms.
 - **Avoid:** Not snow you can hold in a hand as history. Flakes are soft dabs, not six-pointed stars. The bristle rows point left and stay open on the left.
 - **Blind:** rain · tea · **snow** · wind
 - **Look-alikes:** 雨 学 要
@@ -1104,7 +1105,7 @@ Status: 73 of 73 characters.
   3. one wing of the bird, sweeping down to the left
   4. the other wing and tail, crossing over it to the lower right
 - **Flourish:** Loose long tail plumes, leaves and silver grass seeds streaming along the outside of stroke 2. False stroke risk: a third line crossing the wings, a closed foot, plumes as thick as the wings.
-- **Oracle form:** A tall bird with a crest on its head and long tail feathers ending in eye shapes.
+- **Oracle form (2 of 2):** For 鳳: a tall bird with a crown-like crest and long tail plumes that branch or end in loops. Some forms add a second sign beside it for the sound.
 - **Avoid:** Not wind brings insects. If the old form is shown, say: a phoenix, borrowed for its sound. Small crested head at the crossing, pale.
 - **Blind:** gate · rain · moon · **wind**
 - **Look-alikes:** 门 月 文
@@ -1140,7 +1141,7 @@ Status: 73 of 73 characters.
 - **Look-alikes:** 子 不 小
 
 ### 会 (6 strokes, memory)
-- **Oldest form:** Bronze or earlier, as 會. 合 meet, with a part read as a steamer or as the sound. Today's shape comes from fast handwriting. *(later-form)*
+- **Oldest form:** Oracle bone, as 會. A stack of three parts, usually read as a lidded container; others see 合 meet plus a sound part. Today's shape comes from fast handwriting. *(later-form)*
 - **Picture:** An acrobat under a peaked tent, squatting on one bent leg, balancing a long plank and a tray on the head: I can do it!
 - **Strokes:**
   1. the left slope of the tent
@@ -1150,7 +1151,7 @@ Status: 73 of 73 characters.
   5. the acrobat: back slanting down to the hip, then the thigh pushed forward
   6. the acrobat: the lower leg and foot, held out to the right
 - **Flourish:** Sash ribbons curling from the hip, lanterns glowing faintly outside the tent, sparkles of applause. False stroke risk: cups on the tray as dots, arms drawn dark up to the plank, a tent pole down the middle.
-- **Oracle form:** none to draw
+- **Oracle form (2 of 2):** Three parts stacked: a pointed lid with a level line under it, a box with marks inside, a second open box at the foot. Usually read as a lidded container; the reading is debated.
 - **Avoid:** Not people speaking under a roof as history. The head is small, just under the plank at the start of 5. 3 is clearly shorter than 4 and they do not touch.
 - **Blind:** to go · now · **can, know how to** · home
 - **Look-alikes:** 今 去 个
@@ -1180,7 +1181,7 @@ Status: 73 of 73 characters.
 - **Look-alikes:** 林 看 心
 
 ### 和 (8 strokes, memory)
-- **Oldest form:** Bronze; 龢 may be older. 口 mouth for meaning plus 禾 for the sound. *(attested)*
+- **Oldest form:** Bronze; its relative 龢 already in oracle bone. 口 mouth for meaning plus 禾 for the sound. *(attested)*
 - **Picture:** A tall stalk of ripe rice nodding toward an open singing mouth: the field and the song together.
 - **Strokes:**
   1. the heavy ear of rice, nodding to the left
@@ -1192,7 +1193,7 @@ Status: 73 of 73 characters.
   7. mouth: upper lip and right corner
   8. mouth: lower lip
 - **Flourish:** Rice grains fine along stroke 1, a pale ribbon of song from the mouth winding behind the stalk, joining the two. False stroke risk: a ribbon that reads as a bar, a second drooping ear, grains falling as dots beside 5.
-- **Oracle form:** none to draw
+- **Oracle form (2 of 2):** For 龢 only, an older relative: a bundle of pipes with a pointed top, beside a grain plant. Label it as 龢.
 - **Avoid:** Not grain in the mouth brings peace as history. The ear and leaves must set it apart from the tree of 木. Caption: 禾 hé is here for its sound.
 - **Blind:** **and, with** · to eat · rice field · to drink
 - **Look-alikes:** 米 吗 吃

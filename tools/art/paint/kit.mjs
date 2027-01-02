@@ -17,7 +17,7 @@ export const defs = defs0.replace('</defs>', `
 <filter id="edge" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3.2" xChannelSelector="R" yChannelSelector="G"/></filter>
 <filter id="b2"><feGaussianBlur stdDeviation="2"/></filter><filter id="b7" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
 <filter id="figgrain" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
-<filter id="drybrush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035 .16" numOctaves="3" seed="14"/><feDisplacementMap in="SourceGraphic" scale="15" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`);
+<filter id="drybrush" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".03 .15" numOctaves="3" seed="14"/><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".009" numOctaves="2" seed="31"/><feColorMatrix values="7 0 0 0 -3.5  7 0 0 0 -3.5  7 0 0 0 -3.5  0 0 0 0 1" result="m"/><feComposite in="d" in2="m" operator="arithmetic" k1="1" k2="0" k3="-.5" k4=".5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter></defs>`);
 
 const f1 = n => Math.round(n * 10) / 10;
 export const P = s => typeof s !== 'string' ? s : s.trim().split(/\s+/).map(t => { const c = t.endsWith('!'), [x, y] = (c ? t.slice(0, -1) : t).split(',').map(Number); return { x, y, c }; });
@@ -50,7 +50,7 @@ let uid = 0; export const id = (k = 'i') => k + (uid++).toString(36);
 /** Flat cloth or skin: one tone, one clean shadow on the side away from the light, and a coloured line that is only there on the shaded edge.
  *  o.sh [dx,dy] size of the shade, o.in extra marks clipped inside, o.ln line weight, o.line, o.dark colours. */
 export function form(p, c, o = {}) {
-  const q = P(p), d = curve(q), k = id('f'), [sx, sy] = o.sh ?? [-9, -11], dark = o.dark ?? lo(c, .3), ln = o.line ?? lo(c, .62), w = o.ln ?? 2;
+  const q = P(p), d = curve(q), k = id('f'), [sx, sy] = o.sh ?? [-9, -11], dark = o.dark ?? lo(c, .3), ln = mix(o.line ?? lo(c, .62), dark, .34), w = o.ln ?? 2;
   const X = q.map(v => v.x), Y = q.map(v => v.y), x0 = Math.min(...X) - 30, x1 = Math.max(...X) + 30, y0 = Math.min(...Y) - 30, y1 = Math.max(...Y) + 30, big = Math.min(x1 - x0, y1 - y0) > 95 && !o.flat;
   return `<clipPath id="${k}"><path d="${d}"/></clipPath>` + (w ? `<path d="${d}" fill="${ln}" stroke="${ln}" stroke-width="${w * .55}" stroke-linejoin="round" transform="translate(${w * .55} ${w * .75})"/>` : '') + `<path d="${d}" fill="${c}"/><g clip-path="url(#${k})">`
     + (sx || sy ? `<path d="M${f1(x0)} ${f1(y0)}H${f1(x1)}V${f1(y1)}H${f1(x0)}Z${curve(move(q, sx, sy))}" fill-rule="evenodd" fill="${dark}"${big ? ' filter="url(#drybrush)"' : ''}/>` : '') + (o.in ?? '') + '</g>';
@@ -94,12 +94,24 @@ export function stroke(pts, w, c, o = {}) {
   for (let i = 0; i < (o.drops ?? 5); i++) { const d = (8 + 62 * r()) * K * (o.fling ?? 1), b = a + (r() - .5) * 1.1, z = (4 + 9 * r() * r()) * K * (o.drop ?? .6); out.push(at(shape('-1.9,0! -.2,-.55 .8,-.5 1.1,0 .8,.5 -.2,.55', r() < .4 ? lt : md), f1(ex + Math.cos(b) * d), f1(ey + Math.sin(b) * d), f1(z), Math.round(b * 57.3))); }
   return out.join('');
 }
-/** Puts a figure into the light of its place: a cast over all of it, then a rim on the side of the glow.
- *  cast: '#rrggbb' multiplied in, by how much; rim: colour; dx, dy: where the glow is, in pixels of rim. Returns [filter definition, id]. */
+/** Marks a part that stays finely drawn when the figure goes under the brush. k: how far beyond its middle that reaches. */
+export const face = (s, k = 1) => `<g data-face="${k}">${s}</g>`;
+/** Puts a figure into the light of its place: a cast over all of it, then light only where the form turns to the glow: a broad broken plane, and along it an edge that swells and dies.
+ *  cast: '#rrggbb' multiplied in, by how much; rim: colour; dx, dy: toward the glow, in pixels of rim; wash: strength of the broad plane. */
 export function lit(s, { cast = '#8f9cc8', by = .6, rim = '#ffd27a', dx = 7, dy = -7, soft = .6, wash: w = 0 } = {}) {
-  const k = id('lit'), c = hx(cast).map(v => (1 - by + by * v / 255).toFixed(3));
-  return `<filter id="${k}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feColorMatrix in="SourceGraphic" values="${c[0]} 0 0 0 0  0 ${c[1]} 0 0 0  0 0 ${c[2]} 0 0  0 0 0 1 0" result="d"/>`
-    + `<feOffset in="SourceAlpha" dx="${-dx}" dy="${-dy}" result="o"/><feGaussianBlur in="o" stdDeviation="${soft}" result="o1"/><feComposite in="SourceAlpha" in2="o1" operator="out" result="e"/><feFlood flood-color="${rim}"/><feComposite in2="e" operator="in" result="r"/>`
-    + (w ? `<feOffset in="SourceAlpha" dx="${-dx * 5}" dy="${-dy * 5}" result="p"/><feGaussianBlur in="p" stdDeviation="${Math.abs(dx) * 2.4}" result="p1"/><feComposite in="SourceAlpha" in2="p1" operator="out" result="e2"/><feFlood flood-color="${rim}" flood-opacity="${w}"/><feComposite in2="e2" operator="in" result="g"/>` : '')
+  const k = id('lit'), c = hx(cast).map(v => (1 - by + by * v / 255).toFixed(3)), plane = (n, f, blur, rag, a) => `<feOffset in="SourceAlpha" dx="${f1(-dx * f)}" dy="${f1(-dy * f)}" result="${n}o"/><feGaussianBlur in="${n}o" stdDeviation="${blur}" result="${n}p"/><feDisplacementMap in="${n}p" in2="n" scale="${rag}" xChannelSelector="R" yChannelSelector="G" result="${n}q"/><feComposite in="SourceAlpha" in2="${n}q" operator="out" result="${n}r"/><feFlood flood-color="${rim}" flood-opacity="${a}"/><feComposite in2="${n}r" operator="in" result="${n}"/>`;
+  return `<filter id="${k}" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".014 .022" numOctaves="3" seed="8" result="n"/><feColorMatrix in="SourceGraphic" values="${c[0]} 0 0 0 0  0 ${c[1]} 0 0 0  0 0 ${c[2]} 0 0  0 0 0 1 0" result="d"/>`
+    + (w ? plane('g', 2.3, soft * 2, Math.max(Math.abs(dx), Math.abs(dy)) * 4, w) : '') + plane('r', 1, soft, Math.max(Math.abs(dx), Math.abs(dy)) * 2, .92)
     + `<feMerge><feMergeNode in="d"/>${w ? '<feMergeNode in="g"/>' : ''}<feMergeNode in="r"/></feMerge></filter><g filter="url(#${k})">${s}</g>`;
 }
+/** Writing scraped off: the blade went over the figure in long dry passes. Bare paper lies in the tracks, a ghost of the drawing is left in them, and colour still stands between them. ang: the way the blade was drawn. */
+export const lose = (fig, patches, c = '#ece3cf', ang = -24) => {
+  const k = id('lose'), r = rng(patches.length * 7 + 3), ca = Math.cos(ang / 57.3), sa = Math.sin(ang / 57.3);
+  const tracks = patches.map(p => { const q = P(p), X = q.map(v => v.x), Y = q.map(v => v.y), cx = (Math.min(...X) + Math.max(...X)) / 2, cy = (Math.min(...Y) + Math.max(...Y)) / 2, U = q.map(v => (v.x - cx) * ca + (v.y - cy) * sa), V = q.map(v => -(v.x - cx) * sa + (v.y - cy) * ca), v0 = Math.min(...V), v1 = Math.max(...V); let out = '';
+    for (let v = v0 + 6; v < v1;) { const w = 16 + 30 * r(), cut = U.flatMap((u, i) => { const n = (i + 1) % U.length; return (V[i] - v) * (V[n] - v) < 0 ? [u + (U[n] - u) * (v - V[i]) / (V[n] - V[i])] : []; }).sort((a, b) => a - b); if (cut.length > 1) { const a = cut[0] - 10 + 46 * r(), b = cut.at(-1) + 14 - 60 * r(), m = (a + b) / 2, z = (r() - .5) * 8, at2 = (u, h) => `${f1(cx + u * ca - (v + h) * sa)},${f1(cy + u * sa + (v + h) * ca)}`; if (b - a > 30) out += shape(rib(`${at2(a, 0)} ${at2(a + (m - a) * .5, z)} ${at2(m, -z)} ${at2(b - (b - m) * .4, z)} ${at2(b, 0)}`, [w * .9, w, w * .92, w * .7, 2], 0), '#fff'); } v += w * (.86 + .34 * r()); }
+    return out; }).join('');
+  const body = `<filter id="${k}w" x="-5%" y="-5%" width="110%" height="110%"><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 3 0"/></filter><mask id="${k}a" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1500" height="1500"><g filter="url(#${k}w)">${fig}</g></mask><mask id="${k}b" maskUnits="userSpaceOnUse" x="-200" y="-200" width="1500" height="1500"><g filter="url(#drybrush)">${tracks}</g></mask><filter id="${k}g"><feColorMatrix type="saturate" values=".15"/></filter>`;
+  return `${fig}${body}<g mask="url(#${k}a)"><g mask="url(#${k}b)"><rect x="-200" y="-200" width="1500" height="1500" fill="${c}"/><g filter="url(#${k}g)" opacity=".26">${fig}</g></g></g>`;
+};
+/** What all guardians share: a cinnabar cord with a strip of paper, and on it the word that is their own. In trouble the strip is bare. cord: the line it hangs from, '' for none. */
+export const tag = (cord, x, y, k, r, ch) => (cord ? form(rib(cord, [11, 13, 11], .4), '#cf4630', { dark: '#8a2430', line: '#5a1620', sh: [-2, -4], ln: 1.8, flat: 1 }) : '') + at(form('-8,-10 8,-10 12,6 0,14 -12,6', '#cf4630', { dark: '#8a2430', line: '#5a1620', sh: [-3, -3], ln: 1.6, flat: 1 }) + form('-30,10! 30,8! 33,60 30,104! 6,100 -12,106 -31,102! -33,56', '#f6ecd6', { dark: '#cdb99c', line: '#6b5648', sh: [-7, -4], ln: 2, flat: 1 }) + (ch ? `<g transform="translate(-25 30) scale(.098)">${st(ch, null, '#1c2236', 44)}</g>` : ink('-14,40 2,46 14,38', '#c9bda6', 6) + ink('-12,72 4,78 12,72', '#d2c7b2', 5)), x, y, k, r);

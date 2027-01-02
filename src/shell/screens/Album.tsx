@@ -3,8 +3,8 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Glyph } from '@/contract/types';
 import { Evolution, Icon } from '@/art';
 import { stagesOf } from '@/cards';
-import { music, say, sfx } from '@/audio';
-import { glyphs, words, worlds } from '@/content';
+import { say, sfx } from '@/audio';
+import { glyphs, pinyinText, words, worlds } from '@/content';
 import { locale, t, tl } from '@/i18n';
 import { cardFade, glyphGrowth, madeWith, playerLevel, skillGrowth, skills } from '../growth';
 import { gloss } from '../levels';
@@ -15,6 +15,7 @@ import { isPassed, save } from '../store';
 import { Pinyin, SayButton, toast, ToneLine, Zh } from '../ui/bits';
 import { Gear, GrowthMark } from '../ui/Plant';
 import { giftOf } from './Story';
+import { playHere } from '../tune';
 import { Sheet } from '../ui/Sheet';
 
 export function AlbumScreen() {
@@ -25,7 +26,7 @@ export function AlbumScreen() {
   // The guardians' gifts stand at the top of the page. There is nothing to manage.
   const tools = worlds.filter((w) => w.levels.some((l) => l.kind === 'boss' && isPassed(s, l.id))).flatMap((w) => giftOf(w.id) ?? []);
   const one = r.at === 'scroll' && r.glyph ? glyphs.find((g) => g.id === r.glyph) : undefined;
-  useEffect(() => { music.play('home'); }, []);
+  useEffect(() => { playHere('home'); }, []);
   return (
     <main class="screen album">
       <Scene world="home" />
@@ -127,7 +128,7 @@ export function GlyphSheet({ g, onClose }: { g: Glyph; onClose: () => void }) {
         {made.length > 0 && <section><h3 class="hl-label">{t('shell.partOf')}</h3>
           <p class="sum">{made.map((m) => (m.id in s.met ? <Zh key={m.id}>{m.id}</Zh> : <span key={m.id} class="hidden-one" role="img" aria-label={t('shell.unmet')}>?</span>))}</p></section>}
         {uses.length > 0 && <section><h3 class="hl-label">{t('shell.words')}</h3>
-          <ul class="uses">{uses.map((w) => <li key={w.id}><button class="hl-option" onClick={() => void say(w.id)}><Icon name="sound" size={20} /><Zh>{w.id}</Zh><Pinyin>{w.pinyin}</Pinyin><span>{tl(w.meaning)}{locale.value === 'vi' && w.hanViet ? ` (${w.hanViet})` : ''}</span></button></li>)}</ul></section>}
+          <ul class="uses">{uses.map((w) => <li key={w.id}><button class="hl-option" onClick={() => void say(w.id)}><Icon name="sound" size={20} /><Zh>{w.id}</Zh><Pinyin>{pinyinText(w)}</Pinyin><span>{tl(w.meaning)}{locale.value === 'vi' && w.hanViet ? ` (${w.hanViet})` : ''}</span></button></li>)}</ul></section>}
       </article>
     </Sheet>
   );

@@ -90,7 +90,14 @@ export interface LevelResult {
 }
 
 /** Every playable screen takes exactly these props. Leaving early hands over the answers given so far, so no practice is lost. */
-export interface ScreenProps<L extends Level = Level> { level: L; onDone: (r: LevelResult) => void; onExit: (soFar?: ReviewEvent[]) => void }
+export interface ScreenProps<L extends Level = Level> {
+  level: L;
+  onDone: (r: LevelResult) => void;
+  onExit: (soFar?: ReviewEvent[]) => void;
+  onLost?: () => void;        // boards only: once per loss, also when the learner tries again without leaving. Two losses open the road
+  party?: string[];           // boards only: the charms the learner chose for this board, as glyph ids
+  written?: string[];         // lessons only: glyph ids already written by hand in the opening, so the lesson can recall them briefly
+}
 
 export type SfxName =
   | 'tap' | 'swap' | 'badSwap' | 'match' | 'cascade' | 'fuse' | 'special' | 'correct' | 'wrong'

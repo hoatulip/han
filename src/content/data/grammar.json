@@ -4,8 +4,8 @@
   "tier": "entry",
   "world": "w1",
   "title": {
-   "en": "Describing a thing",
-   "vi": "Tính từ đứng trước"
+   "en": "Big mountain, small mountain",
+   "vi": "\"Lớn\" trước, \"núi\" sau"
   },
   "pattern": "Adjective + Noun",
   "explain": {
@@ -18,13 +18,13 @@
   "tier": "entry",
   "world": "w1",
   "title": {
-   "en": "Thing + quality, in pairs",
+   "en": "This is big, that is small",
    "vi": "Núi thì to, người thì nhỏ"
   },
   "pattern": "Noun + Adjective, Noun + Adjective",
   "explain": {
-   "en": "No \"is\" here. 山大 already says \"the mountain is big\". Bare like this it sounds like a comparison, so it often comes in pairs: 山大，人小。",
-   "vi": "Giống tiếng Việt, không cần \"là\". Nhưng tính từ đứng một mình nghe như đang so sánh, nên thường đi thành cặp: 山大，人小。 Chú ý trật tự: 大山 là \"núi lớn\", còn 山大 là \"núi thì lớn\"."
+   "en": "No \"is\" here: 山大 already says \"the mountain is big\". Bare like this it sounds like a comparison, so it often comes in pairs: 山大，人小。 About two people, 大 and 小 usually mean older and younger.",
+   "vi": "Giống tiếng Việt, không cần \"là\", và thường đi thành cặp: 山大，人小。 Trật tự rất quan trọng: 大山 là \"núi lớn\", 山大 là \"núi thì lớn\". Nói về hai người, 大 và 小 thường là lớn tuổi, nhỏ tuổi."
   }
  },
  {
@@ -37,8 +37,8 @@
   },
   "pattern": "Someone + 好",
   "explain": {
-   "en": "Name the person, then add 好 (good): 你好, 妈妈好, 大家好. It is a wish, not a description, so there is no 很 and no \"is\".",
-   "vi": "Muốn chào ai, gọi người đó rồi thêm 好: 你好, 妈妈好, 大家好. Khác tiếng Việt, lời chào không cần từ \"chào\" và không cần nói mình là ai."
+   "en": "Name the person, then add 好 (good): 你好. Later also 妈妈好 (māma hǎo, hi Mum) and 大家好 (dàjiā hǎo, hello everyone). It is a wish, not a description, so there is no \"is\".",
+   "vi": "Muốn chào ai, gọi người đó rồi thêm 好: 你好. Sau này còn có 妈妈好 (māma hǎo, chào mẹ), 大家好 (dàjiā hǎo, chào mọi người). Khác tiếng Việt, không cần từ \"chào\" và không cần nói mình là ai."
   }
  },
  {
@@ -51,8 +51,8 @@
   },
   "pattern": "A + 是 + B",
   "explain": {
-   "en": "是 links two nouns: 你是好人。 It never changes: am, is and are are all 是. Do not use it before an adjective: \"I am fine\" is 我很好. For close family, \"my\" needs no extra word: 我妈妈.",
-   "vi": "是 giống \"là\", nối hai danh từ. Tiếng Trung không đổi cách xưng hô như \"mẹ, con, anh, em\": trong nhà chỉ cần 我 và 你, nên mẹ nói với con: 我是你妈妈。 Với người cần kính trọng có chữ 您, bạn sẽ gặp sau. 我妈妈 là \"mẹ tôi\"."
+   "en": "是 links two nouns: 你是好人。 It never changes: am, is and are are all 是. Do not use it before an adjective: \"I am fine\" is 我很好 (wǒ hěn hǎo). For close family, \"my\" needs no extra word: 我妈妈.",
+   "vi": "是 giống \"là\", nối hai danh từ. Tiếng Trung không đổi cách xưng hô như \"mẹ, con, anh, em\": trong nhà chỉ cần 我 và 你, nên mẹ nói với con: 我是你妈妈。 Với người cần kính trọng còn có chữ 您 (nín). 我妈妈 là \"mẹ tôi\"."
   }
  },
  {
@@ -61,7 +61,7 @@
   "world": "w2",
   "title": {
    "en": "Saying what something is like",
-   "vi": "Tả tính chất với 很"
+   "vi": "Tả người, tả vật với 很"
   },
   "pattern": "Subject + 很 + Adjective",
   "explain": {
@@ -75,7 +75,7 @@
   "world": "w2",
   "title": {
    "en": "Saying no with 不",
-   "vi": "Phủ định với 不"
+   "vi": "Nói \"không\" với 不"
   },
   "pattern": "不 + Verb / Adjective",
   "explain": {
@@ -149,8 +149,8 @@
   },
   "pattern": "Someone + 有 + Thing",
   "explain": {
-   "en": "有 is \"have\": 我家有三口人。 (口 counts the people in a household.) With nobody in front it is \"there is\": 有人吗？ For \"not have\", 有 takes 没, never 不. You will meet 没 later.",
-   "vi": "有 giống \"có\", cả sở hữu (我家有三口人) lẫn tồn tại (有人吗？). 口 là lượng từ đếm người trong nhà. Nhưng \"có\" trong \"Bạn có uống trà không?\" không dịch là 有. Phủ định của 有 dùng 没, không dùng 不."
+   "en": "有 is \"have\": 我家有三口人。 (口 counts the people in a household.) With nobody in front it is \"there is\": 有人吗？ For \"not have\", say 没有 (méiyǒu). 不 never goes with 有.",
+   "vi": "有 giống \"có\", cả sở hữu (我家有三口人) lẫn tồn tại (有人吗？). 口 là lượng từ đếm người trong nhà. Nhưng \"có\" trong \"Bạn có uống trà không?\" không dịch là 有. \"Không có\" là 没有 (méiyǒu), không bao giờ là 不有."
   }
  },
  {
@@ -163,8 +163,8 @@
   },
   "pattern": "Subject + 要 / 爱 + Verb",
   "explain": {
-   "en": "Put 要 (want) straight before another verb. English needs \"to\", Chinese does not: 我要喝茶。 爱 (love) works the same way: 我爱喝茶。 要 is direct, closer to \"I want\" than \"I would like\".",
-   "vi": "Giống tiếng Việt: ghép thẳng hai động từ. 我要喝茶 là \"Tôi muốn uống trà\". 爱 (yêu) trước động từ nghĩa là \"rất thích\": 我爱喝茶 là \"Tôi rất thích uống trà\". 要 nghe khá dứt khoát."
+   "en": "Put 要 (want) straight before another verb. English needs \"to\", Chinese does not: 我要喝茶。 爱 (love) works the same way: 我爱喝茶 (wǒ ài hē chá). 要 is direct, closer to \"I want\" than \"I would like\".",
+   "vi": "Giống tiếng Việt: ghép thẳng hai động từ. 我要喝茶 là \"Tôi muốn uống trà\". 爱 (yêu) trước động từ nghĩa là \"rất thích\": 我爱喝茶 (wǒ ài hē chá) là \"Tôi rất thích uống trà\". 要 nghe khá dứt khoát."
   }
  },
  {
@@ -177,7 +177,7 @@
   },
   "pattern": "Number + 只 + Animal",
   "explain": {
-   "en": "Cats, dogs, birds and sheep are counted with 只, not 个: 一只猫, 两只鸟. English \"a cat\" often becomes 一只猫. Horses and fish have their own measure words, which come later.",
+   "en": "Cats, dogs, birds and sheep are counted with 只, not 个: 一只猫, 两只鸟. English \"a cat\" often becomes 一只猫. Not every animal: horses and fish are counted with other words.",
    "vi": "只 giống \"con\" trong \"một con mèo\": 一只猫. Nhưng 只 không dùng cho mọi loài: cá và ngựa có lượng từ riêng. Khi không đếm, tiếng Việt vẫn nói \"con mèo\", còn tiếng Trung chỉ nói 猫."
   }
  },
@@ -191,8 +191,8 @@
   },
   "pattern": "Place + 有 + Thing",
   "explain": {
-   "en": "Start with the place: 门口有一只猫。 \"There is a cat at the door.\" No \"there\", no \"at\". This introduces something new. If you both know which cat, say 猫在门口。",
-   "vi": "Giống tiếng Việt, nơi chốn đứng đầu: 门口有一只猫。 Nhưng 上 đứng sau danh từ: \"trên núi\" là 山上 (núi + trên). Câu này giới thiệu điều mới. Khi đã biết con mèo nào thì nói 猫在门口。"
+   "en": "Start with the place: 门口有一只猫。 \"There is a cat at the door.\" No \"there\", no \"at\". This introduces something new. If you both know which cat, say 猫在门口 (māo zài ménkǒu).",
+   "vi": "Giống tiếng Việt, nơi chốn đứng đầu: 门口有一只猫。 Nhưng 上 đứng sau danh từ: \"trên núi\" là 山上 (núi + trên). Câu này giới thiệu điều mới. Khi đã biết con mèo nào thì nói 猫在门口 (māo zài ménkǒu)."
   }
  },
  {
@@ -200,13 +200,13 @@
   "tier": "intermediate",
   "world": "w5",
   "title": {
-   "en": "Being and doing somewhere",
+   "en": "Where you are, what you do",
    "vi": "Ở đâu, làm gì ở đâu"
   },
   "pattern": "Subject + 在 + Place (+ Verb)",
   "explain": {
-   "en": "在 already means \"be at\", so no 是: 妈妈在家。 When there is an action too, the place goes before the verb, the opposite of English: 我在家学中文。 \"I study Chinese at home.\"",
-   "vi": "在 giống \"ở\": 妈妈在家。 Chỗ dễ sai: khi có hành động, nơi chốn phải đứng trước động từ. \"Tôi học tiếng Trung ở nhà\" là 我在家学中文。 Đừng để 在家 sau động từ: không nói 我学中文在家."
+   "en": "在 already means \"be at\", so no 是: 妈妈在家。 When there is an action too, the place goes before the verb, the opposite of English: 我在家喝茶。 \"I drink tea at home.\"",
+   "vi": "在 giống \"ở\": 妈妈在家。 Chỗ dễ sai: khi có hành động, nơi chốn phải đứng trước động từ. \"Tôi uống trà ở nhà\" là 我在家喝茶。 Đừng để 在家 sau động từ: không nói 我喝茶在家."
   }
  },
  {
@@ -219,8 +219,8 @@
   },
   "pattern": "去 / 回 / 上 / 下 + Place (+ Verb)",
   "explain": {
-   "en": "These verbs take the place directly, with no \"to\": 去中国, 回家, 上山. Add a second verb to say why: 我去中国学中文。 Say things in the order they happen: first go, then study.",
-   "vi": "Giống tiếng Việt: 去中国 \"đi Trung Quốc\", 回家 \"về nhà\", 上车 \"lên xe\". Muốn nêu mục đích thì thêm động từ phía sau: 我去中国学中文。 Không cần từ nào cho \"để\"."
+   "en": "These verbs take the place directly, with no \"to\": 上山 (up the mountain), 下车 (out of the car), 去中国 (qù Zhōngguó, go to China). Add a second verb to say why you go: 我们去喝茶 (wǒmen qù hē chá), \"we are going to drink tea.\"",
+   "vi": "Giống tiếng Việt, nơi chốn theo ngay sau động từ: 上山 \"lên núi\", 下车 \"xuống xe\", 去中国 (qù Zhōngguó) \"đi Trung Quốc\". Muốn nói đi để làm gì, thêm động từ phía sau: 我们去喝茶 (wǒmen qù hē chá), \"chúng mình đi uống trà\"."
   }
  },
  {
@@ -228,13 +228,13 @@
   "tier": "intermediate",
   "world": "w6",
   "title": {
-   "en": "When comes early",
+   "en": "Say when it happens first",
    "vi": "Khi nào? Nói trước"
   },
   "pattern": "今天 + Subject + Verb / Subject + 今天 + Verb",
   "explain": {
-   "en": "Words for when go before the verb: \"I'm going tomorrow\" is 明天我去 or 我明天去. Words for how long go after it: 我学了一年中文。 Dates run from big to small: 二月一日 is month, then day.",
-   "vi": "Tiếng Việt nói được cả \"Mai tôi đi\" lẫn \"Tôi đi ngày mai\". Tiếng Trung luôn đặt từ chỉ lúc nào trước động từ: 明天我去 hoặc 我明天去. Từ chỉ bao lâu thì đứng sau: 我学了一年中文。 Ngày tháng nói từ lớn đến nhỏ: 二月一日."
+   "en": "Words for when go before the verb: \"I'm going tomorrow\" is 明天我去 or 我明天去. Words for how long go after it: 我学了一年中文 (wǒ xué le yì nián Zhōngwén). Dates run from big to small: 二月一日 is month, then day.",
+   "vi": "Tiếng Việt nói được cả \"Mai tôi đi\" lẫn \"Tôi đi ngày mai\". Tiếng Trung luôn đặt từ chỉ lúc nào trước động từ: 明天我去 hoặc 我明天去. Từ chỉ bao lâu thì đứng sau: 我学了一年中文 (wǒ xué le yì nián Zhōngwén). Ngày tháng nói từ lớn đến nhỏ: 二月一日."
   }
  },
  {

@@ -1,29 +1,30 @@
 // Mo, about ten, the ink maker's apprentice. Each pose is its own drawing: one line of action, its own head, its own cloth.
-// Mo's odd feature, and nobody else's: one sleeve far too long and soaked in ink, so that it hangs to a point like a wet brush.
+// Mo's odd feature, and nobody else's: one sleeve far too long and soaked in ink, a player's water sleeve whose square end has been
+// dipped so often that the ink climbs the weave. The arm comes out of a slit at the shoulder, in a pale undersleeve.
 // Page 900 x 900, ground y = 840, facing right.
-import { at, dryShape, form, g, hi, ink, line, lo, mix, P, paper, rib, shape } from './kit.mjs';
-export const C = { skin: '#eebd93', skinD: '#c98463', hair: '#2a2b3d', hairD: '#171826', hairL: '#4b5674', coat: '#35808a', coatD: '#1f5566', cream: '#f2e4c4', creamD: '#cdb288', sash: '#d9a04a', pants: '#465069', pantsD: '#2b3149', red: '#cb4a31', redD: '#8f2a2b', shoe: '#5b3a32', wood: '#8a5a38', ink: '#1c2236', inkL: '#46557a' };
+import { at, dryShape, face, flow, form, g, hi, ink, line, lo, mix, P, paper, rib, shape } from './kit.mjs';
+export const C = { skin: '#eebd93', skinD: '#c98463', hair: '#2a2b3d', hairD: '#171826', hairL: '#4b5674', coat: '#3f8f92', coatD: '#1f5566', great: '#2a6277', greatD: '#173f58', cream: '#f2e4c4', creamD: '#cdb288', sash: '#d9a04a', pants: '#465069', pantsD: '#2b3149', red: '#cb4a31', redD: '#8f2a2b', shoe: '#5b3a32', wood: '#8a5a38', ink: '#1c2236', inkL: '#46557a' };
 const n1 = v => Math.round(v * 10) / 10, pt = (...a) => a.map(q => `${n1(q[0])},${n1(q[1])}`).join(' '), mid = (a, b, t = .5) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-const lk = (p, w0, w1, c = C.hair) => shape(rib(p, [w0, w1, 1.5], 0), c);
+export const lk = (p, w0, w1, c = C.hair) => shape(rib(p, [w0, w1, 1.5], 0), c);
 
 // ---------- face parts ----------
 /** An eye with a lid that has weight. open 0 to 1.2, look [dx, dy]; k squeezes it as the face turns away. */
-function eye(x, y, k = 1, { open = 1, look = [1, 0], tilt = 0, dir = 1, iris = ['#3b2630', '#8c5636'] } = {}) {
+export function eye(x, y, k = 1, { open = 1, look = [1, 0], tilt = 0, dir = 1, iris = ['#3b2630', '#8c5636'] } = {}) {
   const h = 9.6 * open, w = 11 * k, [a, b] = iris, id = `e${Math.round(x * 31 + y * 7 + h * 3 + w)}${Math.abs(Math.round(tilt))}`;
   const lens = `M${-w} ${h * .18}C${-w * .8} ${-h * .95} ${w * .35} ${-h * 1.15} ${w} ${-h * .1}C${w * .8} ${h * .75} ${-w * .4} ${h * .95} ${-w} ${h * .18}Z`;
   return `<g transform="translate(${x} ${y}) rotate(${tilt}) scale(${dir} 1)"><clipPath id="${id}"><path d="${lens}"/></clipPath><path d="${lens}" fill="#fbf3e6"/><g clip-path="url(#${id})"><path d="M-20 -20H20V${-h * .36}Q0 ${-h * .7} -20 ${-h * .1}Z" fill="#c9a9a0" opacity=".6"/><ellipse cx="${look[0] * 2.4 * k}" cy="${look[1] * 2.5}" rx="${6.8 * k}" ry="8.6" fill="${a}"/><ellipse cx="${look[0] * 2.4 * k}" cy="${look[1] * 2.5 + 4}" rx="${4.4 * k}" ry="4" fill="${b}"/></g>`
     + `<circle cx="${look[0] * 2.4 * k - 2.2 * k}" cy="${look[1] * 2.5 - 3}" r="${2.2 * Math.min(1, open)}" fill="#fffdf6"/>` + shape(`${-w - 3},${h * .4}! ${-w * .75},${-h * .5 - 2.2} ${-w * .17},${-h * .78 - 3.6} ${w * .45},${-h * .66 - 3.2} ${w + 2.5},${-h * .05}! ${w * .44},${-h * .64} ${-w * .17},${-h * .76} ${-w * .7},${-h * .47}`, C.hairD) + ink(`${-w * .5},${-h * .72 - 5.6} ${w * .15},${-h * .82 - 6.6} ${w * .75},${-h * .5 - 6}`, '#b87358', 1.3) + ink(`${-w * .3},${h * .98} ${w * .2},${h * 1.02} ${w * .7},${h * .7}`, '#8a4a40', 1.5) + '</g>';
 }
-const shut = (x, y, k, up, tilt = 0) => at(ink(up ? `${-11 * k},4 0,-6 ${11 * k},3` : `${-11 * k},-2 0,5 ${11 * k},-1`, C.hairD, 4.6) + (up ? '' : ink(`${-9 * k},1 ${-12 * k},6`, C.hairD, 2)), x, y, 1, tilt);
-const brow = (p, w = 4.4) => ink(p, C.hairD, w);
+export const shut = (x, y, k, up, tilt = 0) => at(ink(up ? `${-11 * k},4 0,-6 ${11 * k},3` : `${-11 * k},-2 0,5 ${11 * k},-1`, C.hairD, 4.6) + (up ? '' : ink(`${-9 * k},1 ${-12 * k},6`, C.hairD, 2)), x, y, 1, tilt);
+export const brow = (p, w = 4.4) => ink(p, C.hairD, w);
 /** One streak of ink over the cheekbone, always the near cheek, always the same slant. */
-const streak = (x, y, k = 1, r = 0) => at(shape('-13,1 -6,-4 4,-5 15,-7! 9,-3 13,-2! 5,1 -3,4 -10,5', C.ink), x, y, k, r - 10);
-const blush = (x, y, k = 1) => `<ellipse cx="${x}" cy="${y}" rx="${9 * k}" ry="5" fill="#e0714e" opacity=".3"/>`;
-const skinO = { dark: C.skinD, line: '#7d4234', sh: [0, 0], flat: 1 };
-const fringe = list => list.map(([p, a, b]) => lk(p, a, b)).join('') ;
-const tie = (x, y, r) => at(form('-10,-9 8,-11 12,2 9,12 -9,10', C.red, { dark: C.redD, sh: [-3, -5], flat: 1 }) + line('-3,-10 -2,10', C.redD, 2), x, y, 1, r);
+export const streak = (x, y, k = 1, r = 0) => at(shape('-13,1 -6,-4 4,-5 15,-7! 9,-3 13,-2! 5,1 -3,4 -10,5', C.ink), x, y, k, r - 10);
+export const blush = (x, y, k = 1) => `<ellipse cx="${x}" cy="${y}" rx="${9 * k}" ry="5" fill="#e0714e" opacity=".3"/>`;
+export const skinO = { dark: C.skinD, line: '#7d4234', sh: [0, 0], flat: 1 };
+export const fringe = list => list.map(([p, a, b]) => lk(p, a, b)).join('') ;
+export const tie = (x, y, r) => at(form('-10,-9 8,-11 12,2 9,12 -9,10', C.red, { dark: C.redD, sh: [-3, -5], flat: 1 }) + line('-3,-10 -2,10', C.redD, 2), x, y, 1, r);
 /** Tail of hair in separate locks, thrown by the movement: list of lock paths. */
-const tailOf = list => list.map(([p, a, b], i) => lk(p, a, b, i % 2 ? C.hairD : C.hair)).join('');
+export const tailOf = list => list.map(([p, a, b], i) => lk(p, a, b, i % 2 ? C.hairD : C.hair)).join('');
 
 // ---------- six heads, skull centre at 0,0, about 118 tall ----------
 export const heads = {
@@ -31,19 +32,19 @@ export const heads = {
   level: (o = {}) => tailOf([['-26,-44 -52,-62 -78,-50 -104,-58', 20, 24], ['-28,-42 -58,-48 -84,-28 -98,-4', 18, 22], ['-30,-38 -56,-34 -70,-12 -72,16', 14, 16]]) + form('-38,20 -50,-8 -42,-44 -10,-64 22,-60 44,-40 48,-14 30,0 -10,10 -20,34', C.hair, { dark: C.hairD, sh: [-5, -8], flat: 1 })
     + form('-30,-26 -8,-42 24,-44 42,-30 45,-12 41,-2 45,12 42,28 33,41 20,51 8,50 -10,38 -23,20 -27,4', C.skin, { ...skinO, in: dryShape('-36,-50 50,-50 50,-20 26,-16 2,-18 -14,-4 -18,16 -40,24', mix(C.skin, C.skinD, .85)) + shape('-26,10 -14,30 6,44 20,46 30,42 20,60 -10,54 -36,30', mix(C.skin, C.skinD, .8)) + blush(38, 19, .6) })
     + form('-26,4 -36,-4 -40,6 -35,18 -26,18', C.skin, { ...skinO, in: ink('-28,4 -35,4 -32,13', C.skinD, 2.6) })
-    + (o.shut ? shut(3, 6, 1, false, 4) + shut(33, 5, .7, false, 0) : eye(3, 3, 1, o.eye) + eye(33, 2, .7, o.eye)) + brow('-10,-15 2,-20 14,-17') + brow('27,-17 35,-20 42,-16', 3.8) + line('27,8 31,15 26,17', '#a8604a', 2.2) + (o.open ? shape('16,28 26,27 31,30 25,37 18,34', '#7d2f30') : ink('13,30 22,33 32,28', '#7d3a34', 3)) + streak(-4, 22)
+    + (o.wince ? ink('-8,-2 3,2 13,9', C.hairD, 5) + ink('-5,13 4,11 13,9', C.hairD, 3.6) + ink('42,-2 35,2 28,8', C.hairD, 4.4) + ink('41,11 35,10 28,8', C.hairD, 3.2) : o.shut ? shut(3, 6, 1, false, 4) + shut(33, 5, .7, false, 0) : eye(3, 3, 1, o.eye) + eye(33, 2, .7, o.eye)) + (o.wince ? brow('-10,-15 4,-10 15,-3') + brow('43,-14 35,-9 27,-3', 3.8) : brow('-10,-15 2,-20 14,-17') + brow('27,-17 35,-20 42,-16', 3.8)) + line('27,8 31,15 26,17', '#a8604a', 2.2) + (o.wince ? shape('12,30 22,27 33,28 31,35 20,37', '#7d2f30') + line('14,32 31,31', '#fff6e6', 2.6) : o.open ? shape('16,28 26,27 31,30 25,37 18,34', '#7d2f30') : ink('13,30 22,33 32,28', '#7d3a34', 3)) + streak(-4, 22)
     + fringe([['-26,-46 -36,-20 -32,10 -37,34', 20, 15], ['-20,-50 -24,-26 -16,-8', 22, 15], ['-6,-56 -6,-32 4,-10', 24, 16], ['10,-58 16,-36 15,-16', 24, 15], ['24,-56 34,-38 31,-20', 22, 13], ['34,-48 46,-32 45,-14', 18, 10], ['4,-58 24,-50 28,-30', 16, 10]]) + ink('-24,-40 -6,-55 20,-54', C.hairL, 6) + lk('-4,-62 4,-76 20,-80', 12, 8) + tie(-27, -44, -24),
   /** Three-quarter seen from below, looking up along the brush: jaw and throat lead, the brow tips away. */
   up: (o = {}) => tailOf([['-30,-26 -62,-34 -88,-14 -122,-20', 22, 24], ['-32,-22 -62,-14 -82,10 -110,18', 18, 21], ['-34,-16 -56,2 -64,24 -84,38', 14, 15]]) + form('-40,30 -54,2 -46,-32 -18,-54 14,-54 34,-40 36,-26 10,-16 -14,10 -22,36', C.hair, { dark: C.hairD, sh: [-4, -8], flat: 1 })
-    + form('-30,-14 -12,-34 18,-42 36,-36 42,-22 40,-12 50,0 50,16 48,30 38,42 22,45 4,46 -14,40 -25,24', C.skin, { ...skinO, in: dryShape('-36,-44 44,-50 38,-30 16,-30 -6,-22 -16,-2 -20,20 -40,20', mix(C.skin, C.skinD, .85)) + shape('-26,14 -12,30 10,36 30,37 44,36 50,32 44,60 -10,60 -36,34', mix(C.skin, C.skinD, .9)) + blush(43, 9, .5) })
+    + form('-30,-14 -12,-34 18,-42 36,-36 42,-22 40,-12 49,-1 48,12 45,25 36,36 21,41 4,42 -14,37 -25,22', C.skin, { ...skinO, in: dryShape('-36,-44 44,-50 38,-30 16,-30 -6,-22 -16,-2 -20,20 -40,20', mix(C.skin, C.skinD, .85)) + shape('-26,14 -12,30 10,36 30,37 44,36 50,32 44,60 -10,60 -36,34', mix(C.skin, C.skinD, .9)) + blush(43, 9, .5) })
     + form('-26,8 -37,2 -40,12 -34,24 -24,22', C.skin, { ...skinO, in: ink('-27,9 -35,10 -31,19', C.skinD, 2.6) })
     + eye(7, -8, 1, { look: [1, -1.2], open: .95, tilt: -8, ...o.eye }) + eye(34, -14, .66, { look: [1, -1.2], open: .9, tilt: -10, ...o.eye }) + brow('-9,-23 4,-31 17,-31', 5) + brow('26,-33 34,-34 40,-29', 4) + line('32,-6 41,-3 35,3', '#a8604a', 2.3) + (o.open ? shape('25,16 36,12 43,15 40,25 30,27', '#7d2f30') + shape('27,16 36,13 42,15 36,18', '#fff6e6') : ink('22,19 32,19 42,14', '#7d3a34', 3.2)) + streak(0, 13, 1, -12)
     + fringe([['-28,-36 -40,-10 -36,20 -44,42', 20, 15], ['-22,-42 -30,-20 -22,-2', 20, 14], ['-10,-48 -14,-30 -6,-16', 22, 14], ['4,-50 6,-38 12,-26', 20, 12], ['18,-48 24,-42 27,-30', 16, 10], ['-4,-52 -20,-62 -40,-62', 14, 9], ['10,-52 0,-66 -16,-74', 12, 8]]) + ink('-30,-30 -16,-44 8,-48', C.hairL, 5) + tie(-32, -24, -36),
   /** Profile, on the move. */
   side: (o = {}) => tailOf([['-26,-40 -56,-52 -84,-36 -120,-46', 21, 24], ['-28,-36 -58,-36 -86,-14 -112,-12', 18, 21], ['-30,-32 -54,-22 -70,4 -92,14', 14, 15]]) + form('-28,34 -44,8 -46,-28 -26,-58 6,-69 34,-58 47,-34 40,-22 20,-20 -2,-16 -8,6 -12,34', C.hair, { dark: C.hairD, sh: [-5, -8], flat: 1 })
-    + form('-14,-22 6,-42 30,-42 42,-28 44,-12 41,-4 45,4 51,11! 48,16 43,17! 46,22 43,26 45,31 41,35! 41,44 33,51 20,51 3,42 -10,26 -14,6', C.skin, { ...skinO, in: dryShape('-22,-50 50,-50 44,-26 26,-24 10,-18 2,0 -2,18 -26,24', mix(C.skin, C.skinD, .85)) + shape('-14,18 0,32 20,40 34,42 44,42 36,62 0,60 -22,36', mix(C.skin, C.skinD, .8)) + blush(30, 19, .6) })
+    + form('-14,-22 6,-42 30,-42 42,-28 44,-12 41,-5 42,3 48,9! 45,14 41,15 43,20 41,24 42,29 39,34 39,42 32,50 18,52 2,45 -10,28 -14,6', C.skin, { ...skinO, in: dryShape('-22,-50 50,-50 44,-26 26,-24 10,-18 2,0 -2,18 -26,24', mix(C.skin, C.skinD, .85)) + shape('-14,18 0,32 20,40 34,42 44,42 36,62 0,60 -22,36', mix(C.skin, C.skinD, .8)) + blush(30, 19, .6) })
     + form('-8,4 -19,-2 -22,8 -17,19 -7,18', C.skin, { ...skinO, in: ink('-10,5 -17,7 -13,14', C.skinD, 2.6) })
-    + eye(30, 0, .62, { look: [1.4, 0], ...o.eye }) + brow('15,-15 28,-21 39,-17', 4.6) + (o.open ? shape('32,25 44,24 43,31 35,33', '#7d2f30') : ink('32,29 38,29 45,26', '#7d3a34', 3)) + streak(17, 20, .95)
+    + eye(30, 0, .62, { look: [1.4, 0], ...o.eye }) + brow('15,-15 28,-21 39,-17', 4.6) + (o.open ? shape('30,25 41,24 40,31 33,33', '#7d2f30') : ink('28,28 35,29 42,25', '#7d3a34', 3)) + streak(17, 20, .95)
     + fringe([['-10,-44 -18,-18 -12,8 -20,30', 20, 14], ['-2,-50 -2,-28 6,-10', 22, 14], ['12,-56 20,-36 19,-18', 24, 14], ['26,-54 42,-40 42,-18', 22, 13], ['6,-62 20,-78 36,-82', 13, 8]]) + ink('-20,-34 -2,-52 20,-54', C.hairL, 5.5) + tie(-28, -38, -20),
   /** Head bowed: the crown comes forward, lashes down, chin tucked away. */
   down: (o = {}) => tailOf([['-26,-34 -44,-54 -70,-54 -92,-36', 19, 22], ['-28,-30 -52,-40 -74,-26 -84,0', 17, 19], ['-28,-26 -48,-22 -58,0 -56,20', 13, 14]]) + form('-40,24 -50,-4 -40,-40 -10,-60 26,-56 50,-32 54,-2 46,14 0,20 -20,36', C.hair, { dark: C.hairD, sh: [-6, -10], flat: 1 })
@@ -62,10 +63,11 @@ export const heads = {
     + form('24,4 34,-2 38,8 33,20 24,18', C.skin, { ...skinO, in: ink('26,6 33,6 30,14', C.skinD, 2.4) }) + [['-30,24 -36,42 -32,56', 14, 10], ['-12,38 -14,52 -8,62', 15, 10], ['10,36 12,50 20,58', 14, 9]].map(a => lk(...a)).join('')
     + tailOf([['2,-20 -20,-34 -48,-20 -78,-34', 21, 24], ['0,-16 -24,-12 -48,10 -76,10', 19, 21], ['2,-14 -12,6 -26,34 -50,44', 15, 16]]) + tie(3, -18, -12),
 };
+for (const k of Object.keys(heads)) { const f = heads[k]; heads[k] = o => face(f(o), .8); }
 export const MO_EYE = { iris: ['#3b2630', '#8c5636'] };
 
 // ---------- body parts ----------
-const coatO = { dark: C.coatD, line: '#14323f', ln: 2.6 };
+export const coatO = { dark: C.coatD, line: '#14323f', ln: 2.6 };
 /** The brush: as tall as Mo, bamboo with joints, a cord, a full wet head. From butt a to tip b. */
 export function brush(a, b, tip = C.ink) {
   const l = Math.hypot(b[0] - a[0], b[1] - a[1]), r = Math.atan2(b[0] - a[0], a[1] - b[1]) * 180 / Math.PI, L = l - 120, hot = tip !== C.ink;
@@ -73,53 +75,65 @@ export function brush(a, b, tip = C.ink) {
     + line(`-9,6 -14,20 -8,34`, C.red, 3.5) + form(`-12,${-L - 10} -25,${-L - 36} -23,${-L - 66} -8,${-L - 92} 3,${-l}! 9,${-L - 90} 24,${-L - 62} 24,${-L - 34} 12,${-L - 10}`, hot ? '#f3e3c0' : '#e8dcc4', { dark: hot ? '#e0a860' : '#b9a68a', sh: [-9, 0], ln: 2.4, flat: 1, in: dryShape(`-40,${-L - 30} -10,${-L - 22} 6,${-L - 36} 40,${-L - 24} 40,${-l - 20} -40,${-l - 20}`, tip) + ink(`-12,${-L - 44} -11,${-L - 68} 0,${-l + 14}`, hot ? '#fff6d0' : C.inkL, 5) }), a[0], a[1], 1, r);
 }
 /** A closed hand round a shaft lying along angle r (0 = upright). */
-const grip = (x, y, r = 0, f = 1) => at(form('-15,-15 -2,-19 13,-16 18,-4 16,10 6,17 -9,15 -17,4', C.skin, { ...skinO, sh: [-3, -5], in: [-8, 0, 8].map(v => line(`2,${v} 15,${v + 1}`, C.skinD, 2)).join('') }) + form('-16,-4 -6,-12 8,-9 10,-3 -2,1 -12,6', C.skin, { ...skinO, sh: [-2, -3] }), x, y, 1.12, r, f);
+export const grip = (x, y, r = 0, f = 1) => at(form('-15,-15 -2,-19 13,-16 18,-4 16,10 6,17 -9,15 -17,4', C.skin, { ...skinO, sh: [-3, -5], in: [-8, 0, 8].map(v => line(`2,${v} 15,${v + 1}`, C.skinD, 2)).join('') }) + form('-16,-4 -6,-12 8,-9 10,-3 -2,1 -12,6', C.skin, { ...skinO, sh: [-2, -3] }), x, y, 1.12, r, f);
 /** The working arm: sleeve rolled above the elbow and tied, then a real forearm with a wrapped wrist. */
-function workArm(S, E, W, o = {}) {
+export function workArm(S, E, W, o = {}) {
   const [ux, uy] = [(W[0] - E[0]), (W[1] - E[1])], l = Math.hypot(ux, uy), nx = -uy / l, ny = ux / l, b = o.bulge ?? 1, m = mid(E, W, .32);
   return form(rib(pt(E, [m[0] + nx * 4 * b, m[1] + ny * 4 * b], mid(E, W, .72), W), [33, 38, 27, 22], .5), C.skin, { ...skinO, sh: [-6, -7] }) + form(rib(pt(mid(E, W, .66), mid(E, W, .95)), [29, 25], .1), C.cream, { dark: C.creamD, sh: [-5, -5], flat: 1, in: line(pt(mid(E, W, .76), [mid(E, W, .76)[0] + nx * 14, mid(E, W, .76)[1] + ny * 14]), C.creamD, 2) })
     + form(rib(pt(S, [mid(S, E, .45)[0] + (o.cap ?? [0, 0])[0], mid(S, E, .45)[1] + (o.cap ?? [0, 0])[1]], E), [o.w ?? 62, 60, 46], .6), C.coat, { ...coatO, sh: [-9, -12], in: ink(pt(mid(S, E, .4), mid(S, E, .75), E), C.coatD, 7) }) + form(rib(pt(mid(S, E, .84), mid(S, E, 1.06)), [56, 54], .25), hi(C.coat, .16), { ...coatO, sh: [-6, -9], flat: 1 }) + line(pt([mid(S, E, .8)[0] - 20 * nx, mid(S, E, .8)[1] - 20 * ny], [mid(S, E, .8)[0] + 22 * nx, mid(S, E, .8)[1] + 22 * ny]), C.red, 4);
 }
-/** The long sleeve: outline to its wet point, where the ink starts, drops it has thrown. */
-function great(p, wet, folds, drops = [], sheen = '') {
-  return form(p, C.coat, { ...coatO, sh: [-16, -16], in: folds.map(([q, w]) => ink(q, C.coatD, w)).join('') + dryShape(wet, C.ink) + (sheen ? ink(sheen, C.inkL, 9) : '') }) + drops.map(([x, y, r, a = 0]) => at(shape('0,-1.7! .8,-.3 .9,.5 0,1.1 -.9,.5 -.8,-.3', C.ink), x, y, r, a)).join('');
+/** The long sleeve, slit open along its whole length so that it flies as a sheet: narrow at the shoulder, wide at the hem, one edge turned over to show the pale lining.
+ *  The hem has been dipped and torn for years: it hangs in wet tatters of different length. p: middle line, w: widths along it, ink: how much of it has drunk ink,
+ *  turn: which edge folds over (1 or -1), from where. */
+export function great(p, w, inkAt, folds, drops = [], turn = 1, from = .34) {
+  const c = flow(p, 60), W = t => { const u = Math.min(1, t) * (w.length - 1), i = Math.min(w.length - 2, Math.floor(u)); return (w[i] + (w[i + 1] - w[i]) * (u - i)) / 2; }, nor = i => { const A = c[Math.max(0, i - 1)], B = c[Math.min(59, i + 1)], l = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1; return [-(B[1] - A[1]) / l, (B[0] - A[0]) / l]; }, on = (t, u) => { const i = Math.min(59, Math.max(0, Math.round(t * 59))), [nx, ny] = nor(i), h = W(t) * u, over = Math.max(0, t - 1) * 300, [fx, fy] = [ny, -nx]; return [c[i][0] + nx * h + fx * over, c[i][1] + ny * h + fy * over]; };
+  const wave = (t, s) => 1 + .09 * Math.sin(t * 11 + s * 2 + w[2]), s = [0, .14, .28, .42, .56, .7, .84, .95].map(t => on(t, wave(t, 1))), q = [.95, .84, .7, .56, .42, .28, .14, 0].map(t => on(t, -wave(t, -1)));
+  // tatters, across the hem from one edge to the other: [middle, half width, how far it hangs]
+  const T = [[.84, .16, .12], [.5, .17, .24], [.17, .13, .09], [-.14, .15, .3], [-.47, .15, .15], [-.81, .18, .22]], hem = T.flatMap(([u, h, d], i) => [pt(on(1 + d * .45, u + h * .9)), pt(on(1 + d, u - h * .25)) + '!', pt(on(1 + d * .5, u - h * .85)), ...(i < 5 ? [pt(on(1 - [.03, .12, .02, .15, .05][i], u - h - .015)) + '!'] : [])]).join(' ');
+  const wick = Array.from({ length: 9 }, (_, i) => { const u = -.9 + i * .225, k = inkAt * (1.1 + .55 * Math.abs(Math.sin(i * 2.3 + w[1]))); return shape(rib(pt(on(1, u), on(1 - k * .55, u * .97), on(1 - k, u * .92)), [W(1) * .36, W(1) * .22, 1], 0), C.ink); }).join('');
+  const lin = '#a5cbbd', linD = '#5f938f', fw = t => t < from ? 0 : .78 * Math.pow((t - from) / (1 - from), .7), ts = [from, .5, .64, .78, .9, 1].filter(t => t >= from), lap = form(`${pt(...ts.map(t => on(t, turn * wave(t, turn))))} ${pt(on(1.12, turn * .84))}! ${pt(on(1.02, turn * .6))} ${pt(...ts.slice().reverse().map(t => on(t, turn * (1 - fw(t)))))}`, lin, { dark: linD, line: '#2a5560', sh: [-9, -10], ln: 2.2, in: ink(pt(on(.55, turn * .86), on(.75, turn * .74), on(.98, turn * .6)), linD, 8) + shape(pt(on(1 - inkAt * .62, turn * 1.3), on(1 - inkAt * .5, turn * .7), on(1 - inkAt * .74, turn * .2), on(1.3, 0), on(1.3, turn * 1.5)), mix(C.ink, '#3c4f78', .55)) + ink(pt(on(1 - inkAt * .95, turn * .8), on(1 - inkAt * .4, turn * .7)), mix(C.ink, '#3c4f78', .55), 12) });
+  return form(`${pt(...s)} ${hem} ${pt(...q)}`, C.great, { ...coatO, dark: C.greatD, sh: [-16, -18], in: folds.map(u => ink(pt(on(.06, u * .5), on(.35, u * .9), on(.66, u * .8), on(.97, u)), C.greatD, 12)).join('') + dryShape(`${pt(on(1 - inkAt, 1.5), on(1 - inkAt * .9, .3), on(1 - inkAt * 1.08, -.4), on(1 - inkAt * .9, -1.5), on(1.6, -1.8), on(1.6, 1.8))}`, C.ink) + wick + folds.map(u => ink(pt(on(1 - inkAt * .9, u * .9), on(1 - inkAt * .4, u * 1.02), on(1.04, u)), C.inkL, 7)).join('') })
+    + lap + drops.map(([x, y, r, t = 0]) => at(shape('0,-1.7! .8,-.3 .9,.5 0,1.1 -.9,.5 -.8,-.3', C.ink), x, y, r, t)).join('');
 }
-function leg(H, K, A, foot, back) {
+/** The other arm, out of the slit: pale undersleeve, then the hand. hold: true for a fist, 'open' for fingers spread. */
+export const slit = (S, E, H, r, hold = true, f = 1) => form(rib(pt(S, E, mid(E, H, .8)), [46, 42, 28], .4), C.cream, { dark: C.creamD, line: '#7d6a52', sh: [-7, -9], flat: 1, in: ink(pt(mid(S, E, .6), E, mid(E, H, .5)), C.creamD, 6) }) + line(pt([mid(E, H, .7)[0] - 9, mid(E, H, .7)[1] - 9], [mid(E, H, .7)[0] + 9, mid(E, H, .7)[1] + 9]), C.red, 5)
+  + (hold === 'open' ? at([['6,-10 16,-26 22,-38', 9], ['11,-5 28,-16 38,-24', 9], ['13,2 32,0 42,-2', 8.5], ['10,8 26,14 34,18', 8]].map(([p, w]) => form(rib(p, [w, w, w * .55]), C.skin, { ...skinO, sh: [-2, -2], ln: 1.6 })).join('') + form('-14,-10 2,-15 15,-8 16,7 4,15 -12,12', C.skin, { ...skinO, sh: [-4, -5] }) + form(rib('-4,-10 -4,-24 4,-32', [10, 9, 5]), C.skin, { ...skinO, sh: [-2, -2], ln: 1.6 }), H[0], H[1], 1.1, r, f) : grip(H[0], H[1], r, f));
+export function leg(H, K, A, foot, back) {
   const c = back ? mix(C.pants, C.pantsD, .6) : C.pants, k1 = mid(H, K, .5), dx = K[0] - (H[0] + A[0]) / 2, s = Math.sign(dx) || 1;
   return form(rib(pt(mid(K, A, .1), [mid(K, A, .4)[0] - s * 4, mid(K, A, .4)[1]], A), [42, 42, 27], .2), back ? C.creamD : C.cream, { dark: back ? lo(C.creamD, .2) : C.creamD, sh: [-9, 0], ln: 2, flat: 1, in: [.34, .52, .7, .88].map(t => { const q = mid(K, A, t); return line(pt([q[0] - 24, q[1] + 6], [q[0] + 24, q[1] - 5]), lo(C.creamD, .18), 2.4); }).join('') })
     + form(rib(pt(H, [k1[0] + s * 5, k1[1]], K, mid(K, A, .16)), [76, 72, 60, 52], .3), c, { dark: back ? lo(c, .35) : C.pantsD, sh: [-15, -6], ln: 2.4, in: ink(pt(mid(H, K, .55), mid(H, K, .85), K), C.pantsD, 7) })
     + at(form('-22,-20 -24,-2 -20,14 12,15 44,14 50,6 38,-5 16,-10 8,-22', back ? lo(C.shoe, .2) : C.shoe, { dark: lo(C.shoe, .5), sh: [-3, -7], ln: 2, flat: 1 }) + shape('-21,11 14,13 49,10 48,17 12,19 -20,18', C.cream), A[0] + foot[1], A[1] + foot[2], 1, foot[0], foot[3] ?? 1);
 }
-const scarfWrap = (p, w = [32, 44, 40, 30]) => form(rib(p, w), C.red, { dark: C.redD, line: '#571a22', sh: [-6, -13], ln: 2.4, flat: 1, in: ink(p, C.redD, 5) });
-const scarfTail = (p, w, o) => paper(p, w, { face: C.red, back: C.redD, shade: mix(C.red, C.redD, .5), edgeC: '#571a22', turns: 1.6, phase: .3, n: 70, ...o });
-const coat = (p, folds, hem, sash, collar) => form(p, C.coat, { ...coatO, sh: [-22, -10], in: folds.map(([q, w]) => ink(q, C.coatD, w)).join('') + line(hem, C.sash, 8) + form(rib(collar, [17, 19, 17], 0), C.cream, { dark: C.creamD, sh: [-5, -4], flat: 1, ln: 1.4 }) }) + form(rib(sash[0], [26, 31, 26], .2), C.sash, { dark: lo(C.sash, .32), sh: [-10, -9], ln: 2.2, flat: 1, in: ink(sash[0], lo(C.sash, .4), 4) }) + sash.slice(1).map(p2 => form(rib(p2, [13, 18, 10], 0), C.sash, { dark: lo(C.sash, .32), sh: [-5, -3], flat: 1 })).join('');
+export const scarfWrap = (p, w = [32, 44, 40, 30]) => form(rib(p, w), C.red, { dark: C.redD, line: '#571a22', sh: [-6, -13], ln: 2.4, flat: 1, in: ink(p, C.redD, 5) });
+export const scarfTail = (p, w, o) => paper(p, w, { face: C.red, back: C.redD, shade: mix(C.red, C.redD, .5), edgeC: '#571a22', turns: 1.6, phase: .3, n: 70, ...o });
+export const coat = (p, folds, hem, sash, collar) => form(p, C.coat, { ...coatO, sh: [-22, -10], in: folds.map(([q, w]) => ink(q, C.coatD, w)).join('') + line(hem, C.sash, 8) + form(rib(collar, [17, 19, 17], 0), C.cream, { dark: C.creamD, sh: [-5, -4], flat: 1, ln: 1.4 }) }) + form(rib(sash[0], [26, 31, 26], .2), C.sash, { dark: lo(C.sash, .32), sh: [-10, -9], ln: 2.2, flat: 1, in: ink(sash[0], lo(C.sash, .4), 4) }) + sash.slice(1).map(p2 => form(rib(p2, [13, 18, 10], 0), C.sash, { dark: lo(C.sash, .32), sh: [-5, -3], flat: 1 })).join('');
 
 // ---------- poses ----------
 export const poses = {
   idle: ({ tip } = {}) => scarfTail('430,344 372,330 320,362 268,350 214,388', 44, { turns: 1.3 }) + leg([466, 548], [500, 668], [520, 798], [0, 0, 26]) + brush([604, 838], [628, 128], tip)
     + leg([424, 548], [414, 672], [414, 798], [0, 0, 26]) + coat('442,330 412,338 398,372 402,430 400,478 372,552 350,612! 392,628 436,614 478,634 540,612! 522,556 500,484 508,430 522,380 514,344 486,328', [['430,500 408,560 394,620', 9], ['476,500 486,560 480,626', 9], ['448,396 440,440 446,474', 6]], '350,612 392,630 436,615 478,635 540,612', ['396,482 446,496 504,480', '410,490 394,540 400,586', '414,490 424,528 418,560'], '494,340 474,410 440,488')
-    + workArm([506, 368], [566, 446], [610, 384], { cap: [10, -6] }) + grip(614, 372, 2) + great('428,346 396,344 366,376 342,436 318,520 300,606 296,690 306,752 318,806! 340,750 362,690 380,612 398,528 420,452 436,392', '280,640 312,626 340,642 366,622 392,636 400,830 280,830', [['396,400 364,490 346,600', 10], ['414,430 392,510 372,590', 7]], [[318, 830, 7]], '316,676 318,730 322,774')
+    + workArm([506, 368], [566, 446], [610, 384], { cap: [10, -6] }) + grip(614, 372, 2) + great('410,370 392,430 352,500 326,580 322,660 290,730', [56, 84, 112, 136, 156, 172], .32, [-.4, .28], [[262, 808, 6], [330, 826, 4]], 1, .3) + slit([412, 396], [388, 474], [440, 496], 74)
     + scarfWrap('424,338 448,362 488,358 512,332') + at(heads.level(), 470, 260, 1.24, -2),
   walk: ({ tip } = {}) => scarfTail('476,350 410,322 348,342 284,304 214,326', 46, { turns: 1.9 }) + leg([466, 552], [556, 644], [590, 786], [-14, 2, 26]) + brush([672, 478], [218, 122], tip)
     + leg([436, 552], [418, 690], [320, 780], [38, 4, 22]) + coat('478,340 452,368 434,430 414,492 366,572 316,628! 372,646 430,632 492,654 562,622! 528,566 498,500 518,440 534,384 516,346', [['430,520 400,580 372,634', 9], ['474,516 490,580 490,646', 9], ['484,400 462,450 454,486', 6]], '316,628 372,648 430,633 492,655 562,622', ['414,486 456,504 500,496', '424,498 378,536 340,540', '420,502 386,560 360,580'], '520,352 508,420 470,494')
-    + workArm([502, 384], [540, 476], [582, 420], { cap: [-10, 2], bulge: -1 }) + grip(590, 412, -52) + great('490,356 452,366 402,412 340,452 268,466 196,492 138,536 92,592! 160,578 236,580 316,566 396,534 458,478 496,412', '270,440 244,480 268,520 246,560 262,600 60,620 60,480', [['456,404 390,470 300,506', 10], ['478,430 410,500 320,540', 7]], [[74, 612, 7, 60], [50, 590, 5, 70], [110, 640, 4, 40]], '220,508 170,538 122,570')
-    + scarfWrap('462,352 488,372 520,362 532,336') + at(heads.side(), 512, 254, 1.24, 6),
+    + workArm([502, 384], [540, 476], [582, 420], { cap: [-10, 2], bulge: -1 }) + grip(590, 412, -52) + great('480,380 428,436 350,458 262,500 190,568 104,578', [56, 88, 118, 142, 164, 186], .3, [-.34, .3], [[40, 612, 7, 60], [22, 560, 5, 70], [64, 664, 4, 40]], 1, .36)
+    + scarfWrap('462,352 488,372 520,362 532,336') + at(heads.level({ eye: { look: [1.5, 0] } }), 508, 254, 1.24, 5),
   cast: ({ tip = '#ef8a35' } = {}) => scarfTail('476,352 410,300 340,294 280,236 196,240', 52, { turns: 2, phase: .2 }) + leg([418, 566], [306, 672], [196, 800], [6, 0, 24, 1], true) + brush([566, 424], [794, 82], tip)
     + leg([462, 572], [598, 636], [590, 798], [0, 2, 26]) + coat('484,346 456,376 438,440 418,506 346,586 284,636! 352,660 418,642 486,674 560,654 626,606! 580,562 524,506 536,450 560,398 548,354', [['420,540 378,590 344,644', 10], ['464,534 476,600 482,664', 9], ['504,524 548,576 590,612', 8], ['500,400 474,450 460,490', 7]], '284,636 352,662 418,643 486,675 560,655 626,606', ['412,494 464,518 526,508', '418,508 360,520 306,500', '420,514 366,552 320,558'], '552,356 530,430 476,506')
-    + great('496,352 452,354 392,380 320,374 246,338 176,308 112,312 48,352! 116,366 176,408 246,462 330,486 412,466 474,428', '250,310 236,360 262,392 240,430 262,480 30,440 20,290', [['460,392 380,428 290,410', 11], ['440,430 360,458 280,436', 8]], [[24, 372, 8, 70], [-4, 396, 5, 60], [62, 400, 5, 50], [18, 332, 4, 90]], '224,350 170,336 116,336')
-    + workArm([530, 376], [614, 348], [660, 270], { cap: [-2, -12], w: 66 }) + grip(668, 264, 34) + scarfWrap('470,352 500,378 540,366 556,338', [34, 46, 42, 32]) + at(heads.up(), 524, 268, 1.24, -12),
+    + great('484,388 428,428 344,424 262,376 178,360 88,410', [58, 92, 118, 138, 160, 190], .3, [-.36, .3], [[16, 470, 8, 70], [-10, 410, 5, 60], [30, 512, 5, 50], [-6, 360, 4, 90]], 1, .36)
+    + workArm([530, 376], [614, 348], [660, 270], { cap: [-2, -12], w: 66 }) + grip(668, 264, 34) + slit([500, 396], [556, 448], [606, 366], 34) + scarfWrap('470,352 500,378 540,366 556,338', [34, 46, 42, 32]) + at(heads.up(), 524, 268, 1.24, -12),
   hurt: ({ tip } = {}) => scarfTail('410,366 470,318 540,338 600,290 676,312', 46, { turns: 1.8, phase: .6 }) + leg([470, 582], [580, 612], [668, 706], [-44, 4, 20]) + brush([526, 420], [820, 218], tip)
     + leg([428, 580], [424, 704], [338, 800], [-4, 2, 24]) + coat('396,352 356,356 336,394 346,460 366,528 372,590 354,662! 420,676 484,662 560,668! 548,610 506,548 478,480 462,412 440,366', [['400,560 404,610 396,668', 9], ['452,552 490,600 508,664', 9], ['400,410 416,460 440,500', 7]], '354,662 420,678 484,663 560,668', ['360,540 420,538 496,518', '480,530 530,548 570,536', '480,534 524,574 556,590'], '440,366 446,440 486,520')
-    + workArm([438, 392], [512, 430], [578, 388], { cap: [0, 12], bulge: -1 }) + grip(590, 378, 55) + great('384,352 344,352 314,392 318,452 360,500 430,520 510,512 590,486 664,486 742,440! 722,506 660,552 580,574 490,586 400,576 330,540 284,480 280,412 312,360', '606,450 626,490 604,520 624,556 606,600 780,600 780,420', [['344,420 370,480 450,530', 11], ['330,470 390,540 500,552', 8]], [[764, 424, 8, 200], [792, 440, 5, 210], [752, 470, 5, 190]], '650,520 700,494 724,466')
-    + scarfWrap('362,346 382,372 420,376 446,352') + at(heads.down({ wince: 1 }), 394, 288, 1.24, 16),
+    + workArm([438, 392], [512, 430], [578, 388], { cap: [0, 12], bulge: -1 }) + grip(590, 378, 55) + great('378,384 346,448 392,524 490,548 590,508 690,448', [56, 92, 118, 132, 156, 184], .3, [-.36, .3], [[770, 404, 8, 200], [798, 440, 5, 210], [760, 490, 5, 190]], 1, .44)
+    + slit([366, 388], [300, 430], [236, 392], -64, 'open') + scarfWrap('362,346 382,372 420,376 446,352') + at(heads.level({ wince: 1 }), 398, 268, 1.24, 20),
   cheer: ({ tip = '#f5b83c' } = {}) => leg([470, 560], [566, 624], [520, 734], [64, 6, 18], true) + brush([556, 398], [612, -12], tip)
     + leg([432, 560], [424, 688], [430, 798], [0, 0, 26]) + scarfTail('424,356 372,430 306,456 262,530 196,548', 46, { turns: 1.7 }) + coat('436,340 404,346 392,392 404,452 400,500 366,576 324,640! 388,660 448,640 520,660 596,612! 554,562 514,496 518,432 524,380 508,346 476,336', [['424,520 396,590 370,644', 9], ['472,520 500,590 512,650', 9], ['446,400 456,440 450,480', 6]], '324,640 388,662 448,641 520,661 596,612', ['396,498 452,508 518,494', '410,510 370,556 380,606', '414,512 404,560 424,594'], '496,346 478,420 440,498')
-    + great('436,352 396,346 346,320 302,270 272,210 262,142 288,64! 226,112 190,186 190,268 226,346 288,402 356,432 420,426', '180,250 214,234 244,250 268,226 300,236 320,40 160,40', [['404,384 330,350 280,290', 10], ['390,412 300,380 244,312', 8]], [[300, 38, 8, 10], [324, 14, 5, 30], [270, 30, 4]], '238,222 232,170 254,112')
+    + great('426,380 352,372 282,318 246,240 216,168 232,96', [58, 90, 112, 130, 154, 180], .3, [-.36, .3], [[290, 2, 8, 10], [326, -14, 5, 30], [196, 6, 4]], -1, .36) + slit([428, 404], [352, 448], [404, 500], 60)
     + workArm([502, 374], [566, 330], [574, 240], { cap: [-4, -10] }) + grip(580, 226, 8) + scarfWrap('412,346 438,370 482,366 508,338') + at(heads.laugh(), 448, 256, 1.24, -10),
   /** From behind, writing on the sky. */
   write: ({ tip = '#ef8a35' } = {}) => brush([588, 352], [716, 2], tip) + workArm([508, 366], [592, 314], [636, 214], { cap: [0, -12], w: 64 }) + grip(640, 206, 20, -1) + leg([470, 552], [486, 676], [500, 786], [18, 4, 30])
     + leg([420, 552], [404, 680], [392, 798], [0, -2, 26, -1]) + coat('430,340 396,346 380,386 392,440 394,486 362,560 336,622! 392,640 446,624 502,644 560,612! 528,552 502,484 512,430 526,384 512,350 478,338', [['440,520 430,580 440,628', 9], ['484,516 506,570 512,636', 8], ['404,510 384,566 374,628', 8], ['450,400 458,440 448,474', 7]], '336,622 392,642 446,625 502,645 560,612', ['390,486 448,498 508,482', '452,494 440,550 448,600', '456,494 472,540 468,580'], '470,338 452,342 434,338')
-    + great('414,346 378,350 348,386 320,446 290,520 262,598 232,670 196,742! 266,708 318,640 356,566 388,488 412,418', '320,560 292,566 276,592 250,590 226,620 170,780 320,720 360,620', [['384,400 346,480 312,560', 10], ['400,420 370,500 336,570', 7]], [[178, 766, 8, 30], [158, 790, 5, 35]], '276,636 248,682 222,716')
+    + great('404,380 376,446 320,508 288,586 240,640 190,720', [56, 88, 114, 136, 156, 178], .32, [-.36, .3], [[140, 790, 8, 30], [118, 760, 5, 35]], 1, .34)
     + scarfTail('446,352 410,430 352,452 322,530 262,552', 46, { turns: 1.6, phase: .9 }) + scarfWrap('414,344 440,362 478,360 504,338') + at(heads.back(), 454, 266, 1.24, 8),
 };
 export const mo = (pose = 'idle', o) => poses[pose](o);

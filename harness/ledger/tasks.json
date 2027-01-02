@@ -1,0 +1,665 @@
+[
+ {
+  "id": "T-01",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "Sources, licences, library types, importer and validator",
+  "needs": [],
+  "status": "doing",
+  "step": 1
+ },
+ {
+  "id": "T-02",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "The 250 most used parts: names, meanings, jobs, variants",
+  "needs": [
+   "T-01"
+  ],
+  "status": "todo",
+  "step": 1
+ },
+ {
+  "id": "T-03",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "Characters of level 1 (246) and level 2 (125)",
+  "needs": [
+   "T-02"
+  ],
+  "status": "todo",
+  "step": 1
+ },
+ {
+  "id": "T-04",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "Characters of level 3 (284)",
+  "needs": [
+   "T-03"
+  ],
+  "status": "todo",
+  "step": 1
+ },
+ {
+  "id": "T-05",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "Characters of level 4 (441)",
+  "needs": [
+   "T-03"
+  ],
+  "status": "todo",
+  "step": 1
+ },
+ {
+  "id": "T-06",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "Characters of level 5 (431) and those only in the old lists (232)",
+  "needs": [
+   "T-03"
+  ],
+  "status": "todo",
+  "step": 1
+ },
+ {
+  "id": "T-07",
+  "feature": "F-21",
+  "lane": "research",
+  "title": "Linguist reviews roles and origins, batch by batch",
+  "needs": [
+   "T-02"
+  ],
+  "status": "todo",
+  "step": 1
+ },
+ {
+  "id": "T-08",
+  "feature": "F-21",
+  "lane": "hanzi",
+  "title": "Look-alikes and common miswritings for every character",
+  "needs": [
+   "T-03"
+  ],
+  "status": "todo",
+  "step": 1
+ },
+ {
+  "id": "T-09",
+  "feature": "F-22",
+  "lane": "radicals",
+  "title": "Roughs for the 40 most useful parts, named blind by fresh viewers",
+  "needs": [],
+  "status": "doing",
+  "step": 1
+ },
+ {
+  "id": "T-10",
+  "feature": "F-22",
+  "lane": "radicals",
+  "title": "Paint the parts that pass; cards composed from parts",
+  "needs": [
+   "T-09"
+  ],
+  "status": "todo",
+  "step": 1
+ },
+ {
+  "id": "T-21",
+  "feature": "F-31",
+  "lane": "shell",
+  "title": "Load course data by chapter; keep the first start fast",
+  "needs": [
+   "T-01"
+  ],
+  "status": "todo",
+  "step": 1
+ },
+ {
+  "id": "T-22",
+  "feature": "F-21",
+  "lane": "audio",
+  "title": "Voices for new characters and words, level by level",
+  "needs": [
+   "T-03",
+   "T-11"
+  ],
+  "status": "todo",
+  "step": 1
+ },
+ {
+  "id": "T-11",
+  "feature": "F-23",
+  "lane": "lexicon",
+  "title": "Words of levels 1 to 3 with English and Vietnamese",
+  "needs": [
+   "T-01"
+  ],
+  "status": "doing",
+  "step": 2
+ },
+ {
+  "id": "T-12",
+  "feature": "F-23",
+  "lane": "lexicon",
+  "title": "Words of levels 4 and 5, and those only in the old lists",
+  "needs": [
+   "T-11"
+  ],
+  "status": "todo",
+  "step": 2
+ },
+ {
+  "id": "T-13",
+  "feature": "F-24",
+  "lane": "lexicon",
+  "title": "Themed sets, overview and order: what belongs in each, checked for gaps",
+  "needs": [],
+  "status": "doing",
+  "step": 2
+ },
+ {
+  "id": "T-23",
+  "feature": "F-24",
+  "lane": "lexicon",
+  "title": "Numbers: 0 to 10, 11 to 20, tens from 30 to 100, hundreds, thousands, 10,000 (万) and beyond, 两 and 二, order, prices, phone numbers, dates",
+  "needs": [
+   "T-13"
+  ],
+  "status": "todo",
+  "step": 2
+ },
+ {
+  "id": "T-24",
+  "feature": "F-24",
+  "lane": "lexicon",
+  "title": "Colours: the full set, light and dark, and what colours mean in Chinese culture",
+  "needs": [
+   "T-13"
+  ],
+  "status": "todo",
+  "step": 2
+ },
+ {
+  "id": "T-25",
+  "feature": "F-24",
+  "lane": "lexicon",
+  "title": "Fruit: the common ones and regional ones, with measure words",
+  "needs": [
+   "T-13"
+  ],
+  "status": "todo",
+  "step": 2
+ },
+ {
+  "id": "T-26",
+  "feature": "F-24",
+  "lane": "lexicon",
+  "title": "Drinks: teas, coffee, milk tea with sugar and ice, juices, how to order",
+  "needs": [
+   "T-13"
+  ],
+  "status": "todo",
+  "step": 2
+ },
+ {
+  "id": "T-27",
+  "feature": "F-24",
+  "lane": "lexicon",
+  "title": "Travel phrases: airport, train, hotel, taxi, asking the way, trouble and help",
+  "needs": [
+   "T-13"
+  ],
+  "status": "todo",
+  "step": 2
+ },
+ {
+  "id": "T-28",
+  "feature": "F-24",
+  "lane": "lexicon",
+  "title": "Further sets from HSK 1 to 5: family, body, food and cooking, time, weather, clothes, home, school, work, health, money, feelings, nature, media",
+  "needs": [
+   "T-13"
+  ],
+  "status": "todo",
+  "step": 2
+ },
+ {
+  "id": "T-14",
+  "feature": "F-25",
+  "lane": "lexicon",
+  "title": "Syllabus: books, chapters, order, grammar, coverage report",
+  "needs": [
+   "T-13",
+   "T-03"
+  ],
+  "status": "todo",
+  "step": 3
+ },
+ {
+  "id": "T-29",
+  "feature": "F-25",
+  "lane": "lexicon",
+  "title": "Coverage report: every HSK 1 to 5 word and character has a chapter, checked by machine",
+  "needs": [
+   "T-14"
+  ],
+  "status": "todo",
+  "step": 3
+ },
+ {
+  "id": "T-30",
+  "feature": "F-25",
+  "lane": "lexicon",
+  "title": "Grammar of HSK 1 to 5 placed in chapters, entry to intermediate",
+  "needs": [
+   "T-14"
+  ],
+  "status": "todo",
+  "step": 3
+ },
+ {
+  "id": "T-31",
+  "feature": "F-25",
+  "lane": "content",
+  "title": "Example sentences for each chapter, English and Vietnamese",
+  "needs": [
+   "T-14"
+  ],
+  "status": "todo",
+  "step": 3
+ },
+ {
+  "id": "T-55",
+  "feature": "F-38",
+  "lane": "modes",
+  "title": "Chapter plan format: goal, characters, words, scene, mode, boss, guests, on one page",
+  "needs": [
+   "T-14",
+   "T-15",
+   "T-19"
+  ],
+  "status": "todo",
+  "step": 3
+ },
+ {
+  "id": "T-15",
+  "feature": "F-26",
+  "lane": "modes",
+  "title": "Study of language quizzes and casual games; shortlist that fits our pillars",
+  "needs": [],
+  "status": "doing",
+  "step": 4
+ },
+ {
+  "id": "T-16",
+  "feature": "F-26",
+  "lane": "modes",
+  "title": "Two prototypes, played by the panel",
+  "needs": [
+   "T-15"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
+  "id": "T-17",
+  "feature": "F-27",
+  "lane": "modes",
+  "title": "Look-alike game design, using the list from T-08",
+  "needs": [
+   "T-15"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
+  "id": "T-32",
+  "feature": "F-26",
+  "lane": "modes",
+  "title": "Fill the gap, as play",
+  "needs": [
+   "T-15"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
+  "id": "T-33",
+  "feature": "F-26",
+  "lane": "modes",
+  "title": "Word order, as play",
+  "needs": [
+   "T-15"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
+  "id": "T-34",
+  "feature": "F-26",
+  "lane": "modes",
+  "title": "Cooking game idea: follow a recipe read or heard in Chinese",
+  "needs": [
+   "T-15"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
+  "id": "T-35",
+  "feature": "F-26",
+  "lane": "modes",
+  "title": "Two or three more casual game ideas, each tied to one skill",
+  "needs": [
+   "T-15"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
+  "id": "T-36",
+  "feature": "F-26",
+  "lane": "modes",
+  "title": "Simplicity check: one new rule at a time, tested by the youngest and oldest players",
+  "needs": [
+   "T-16"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
+  "id": "T-57",
+  "feature": "F-39",
+  "lane": "adventure",
+  "title": "Study of gentle action games; form chosen (side view, top view or 3D) with reasons",
+  "needs": [],
+  "status": "doing",
+  "step": 4
+ },
+ {
+  "id": "T-58",
+  "feature": "F-39",
+  "lane": "adventure",
+  "title": "Design: writing is casting in a living world, stage structure, growth, failure, accessibility",
+  "needs": [
+   "T-57"
+  ],
+  "status": "doing",
+  "step": 4
+ },
+ {
+  "id": "T-59",
+  "feature": "F-39",
+  "lane": "adventure",
+  "title": "Playable prototype of one stage in the Valley of First Light, with the match board as a mini-game",
+  "needs": [
+   "T-58"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
+  "id": "T-60",
+  "feature": "F-39",
+  "lane": "adventure",
+  "title": "Panel plays the prototype; owner decides how far it goes",
+  "needs": [
+   "T-59"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
+  "id": "T-61",
+  "feature": "F-39",
+  "lane": "adventure",
+  "title": "Art, sound and animation list for one finished stage, then six worlds",
+  "needs": [
+   "T-60"
+  ],
+  "status": "todo",
+  "step": 4
+ },
+ {
+  "id": "T-18",
+  "feature": "F-29",
+  "lane": "saga",
+  "title": "Register of sayings, each with a source and a rights mark",
+  "needs": [],
+  "status": "doing",
+  "step": 5
+ },
+ {
+  "id": "T-19",
+  "feature": "F-28",
+  "lane": "saga",
+  "title": "Arc of the next books and new guests, fitted to the syllabus",
+  "needs": [
+   "T-18"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-37",
+  "feature": "F-33",
+  "lane": "saga",
+  "title": "Confucius: sayings from the Analects, with chapter",
+  "needs": [
+   "T-18"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-38",
+  "feature": "F-33",
+  "lane": "saga",
+  "title": "Mencius: sayings with chapter",
+  "needs": [
+   "T-18"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-39",
+  "feature": "F-33",
+  "lane": "saga",
+  "title": "Laozi: sayings with chapter",
+  "needs": [
+   "T-18"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-40",
+  "feature": "F-32",
+  "lane": "saga",
+  "title": "Journey to the West: guests and episodes",
+  "needs": [
+   "T-19"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-41",
+  "feature": "F-32",
+  "lane": "saga",
+  "title": "Romance of the Three Kingdoms: guests and episodes",
+  "needs": [
+   "T-19"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-42",
+  "feature": "F-32",
+  "lane": "saga",
+  "title": "Water Margin: guests and episodes",
+  "needs": [
+   "T-19"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-43",
+  "feature": "F-32",
+  "lane": "saga",
+  "title": "Dream of the Red Chamber: guests and episodes",
+  "needs": [
+   "T-19"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-44",
+  "feature": "F-34",
+  "lane": "saga",
+  "title": "Jin Yong and Gu Long: who they were, and the vocabulary of the genre, in an original martial arts chapter",
+  "needs": [
+   "T-19"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-45",
+  "feature": "F-28",
+  "lane": "saga",
+  "title": "New recurring characters: only those the story needs, with designs by the art lane",
+  "needs": [
+   "T-19"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-56",
+  "feature": "F-38",
+  "lane": "modes",
+  "title": "First new chapter planned in that format and played on paper by the panel",
+  "needs": [
+   "T-55"
+  ],
+  "status": "todo",
+  "step": 5
+ },
+ {
+  "id": "T-20",
+  "feature": "F-30",
+  "lane": "saga",
+  "title": "Culture shelf: list of films, dramas and songs with what each teaches",
+  "needs": [
+   "T-18"
+  ],
+  "status": "todo",
+  "step": 6
+ },
+ {
+  "id": "T-46",
+  "feature": "F-35",
+  "lane": "saga",
+  "title": "Bruce Lee, Jack Ma, Stephen Chow, Jet Li, Fan Bingbing, Zhang Yimou: quotations on record, with source and date",
+  "needs": [
+   "T-18"
+  ],
+  "status": "todo",
+  "step": 6
+ },
+ {
+  "id": "T-47",
+  "feature": "F-35",
+  "lane": "saga",
+  "title": "Other well-known modern people: shortlist for the owner",
+  "needs": [
+   "T-18"
+  ],
+  "status": "todo",
+  "step": 6
+ },
+ {
+  "id": "T-48",
+  "feature": "F-36",
+  "lane": "saga",
+  "title": "Infernal Affairs, Protégé, Ip Man, Kung Fu Hustle and the films of Chow Yun-fat: one sourced line or theme each",
+  "needs": [
+   "T-18"
+  ],
+  "status": "todo",
+  "step": 6
+ },
+ {
+  "id": "T-49",
+  "feature": "F-36",
+  "lane": "saga",
+  "title": "Further famous films and dramas from Hong Kong and Taiwan",
+  "needs": [
+   "T-18"
+  ],
+  "status": "todo",
+  "step": 6
+ },
+ {
+  "id": "T-50",
+  "feature": "F-37",
+  "lane": "saga",
+  "title": "Mandarin songs of the 1990s, 2000s, 2010s and 2020s: title, singer, year, words to learn",
+  "needs": [
+   "T-20"
+  ],
+  "status": "todo",
+  "step": 6
+ },
+ {
+  "id": "T-51",
+  "feature": "F-37",
+  "lane": "saga",
+  "title": "Cantonese songs, with the Cantonese reading of the title",
+  "needs": [
+   "T-20"
+  ],
+  "status": "todo",
+  "step": 6
+ },
+ {
+  "id": "T-52",
+  "feature": "F-37",
+  "lane": "saga",
+  "title": "Hokkien songs, with the Hokkien reading of the title",
+  "needs": [
+   "T-20"
+  ],
+  "status": "todo",
+  "step": 6
+ },
+ {
+  "id": "T-53",
+  "feature": "F-37",
+  "lane": "audio",
+  "title": "Original verses and tunes of our own in the mood of each decade",
+  "needs": [
+   "T-20"
+  ],
+  "status": "todo",
+  "step": 6
+ },
+ {
+  "id": "T-54",
+  "feature": "F-30",
+  "lane": "saga",
+  "title": "Owner decides on anything beyond the short famous lines (D-038)",
+  "needs": [
+   "T-20"
+  ],
+  "status": "todo",
+  "step": 6
+ }
+]

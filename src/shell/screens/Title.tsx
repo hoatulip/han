@@ -2,28 +2,30 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Locale } from '@/contract/types';
 import { Companion, Icon } from '@/art';
-import { music, say, sfx } from '@/audio';
+import { fuseSfx, say, sfx } from '@/audio';
 import { allLevels, getGlyph } from '@/content';
 import { locale, t, tl } from '@/i18n';
 import { useModule } from '../lazy';
 import { calm } from '../prefs';
-import { CharCard, Hero, Scene, titleHasHero } from '../parts';
+import { CharCard, Hero, reach, Scene, titleHasHero } from '../parts';
 import { WritePadPlaceholder } from '../parts/placeholder';
 import { swap } from '../router';
+import { settle } from '../settle';
+import { playHere } from '../tune';
 import { save, update } from '../store';
 import { Pinyin, ToneLine, Zh } from '../ui/bits';
 import { Waiting } from './Play';
 
 /** The first character anyone writes. Its meaning is what the world does next. */
 const FIRST = '日';
-const languages: { id: Locale; name: string; note?: string }[] = [{ id: 'en', name: 'English' }, { id: 'vi', name: 'Tiếng Việt', note: 'Preview' }];
+const languages: { id: Locale; name: string; note?: string }[] = [{ id: 'en', name: 'English' }, { id: 'vi', name: 'Tiếng Việt', note: 'shell.preview' }];
 
 export function LanguagePicker({ onPick }: { onPick: (l: Locale) => void }) {
   return (
     <div class="langs" role="group" aria-label={t('shell.iSpeak')}>
       {languages.map((l) => (
         <button key={l.id} lang={l.id} class="lang" aria-pressed={locale.value === l.id} onClick={() => onPick(l.id)}>
-          {locale.value === l.id && <Icon name="check" size={18} />}{l.name}{l.note && <small>{l.note}</small>}
+          {locale.value === l.id && <Icon name="check" size={18} />}{l.name}{l.note && <small>{t(l.note)}</small>}
         </button>
       ))}
     </div>
@@ -32,6 +34,7 @@ export function LanguagePicker({ onPick }: { onPick: (l: Locale) => void }) {
 
 export function TitleScreen() {
   const [begun, setBegun] = useState(false);
+  useEffect(() => playHere('title'), []);          // and on through the first strokes, until the sun rises
   if (begun) return <FirstCast />;
   return (
     <main class="screen title">
@@ -64,14 +67,14 @@ function FirstCast() {
   const world = allLevels[0]!.world, g = getGlyph(phase === 'bright' ? '明' : FIRST);
   const size = Math.round(Math.max(240, Math.min(innerWidth * 0.86, innerHeight * 0.56, 420)));
   const on = useRef<HTMLButtonElement>(null);
-  const sunUp = (how: string) => { if (phase !== 'write') return; setWrote(how !== 'skipped'); setPhase('sun'); sfx('unlock'); music.play(world); setTimeout(() => void say(FIRST), 600); };
-  const bright = () => { setPhase('bright'); sfx('fuse'); setTimeout(() => void say('明'), 400); };
+  const sunUp = (how: string) => { if (phase !== 'write') return; setWrote(how !== 'skipped'); setPhase('sun'); sfx('unlock'); playHere(world); setTimeout(() => void say(FIRST), 600); };
+  const bright = () => { setPhase('bright'); fuseSfx('明'); setTimeout(() => void say('明'), 400); };
   useEffect(() => { on.current?.focus({ preventScroll: true }); }, [phase]);
-  const start = () => { sfx('page'); update(() => ({ welcomed: true })); swap({ at: 'map' }); };
+  const start = () => { sfx('page'); settle(); update(() => ({ welcomed: true, written: wrote ? [FIRST] : [] })); swap({ at: 'map' }); };
   return (
     <main class="screen first" data-phase={phase} data-world={world}>
       <Scene world={world} faded={1} />
-      <div class="first-colour" aria-hidden="true"><Scene world={world} faded={0} /></div>
+      <div class="sunlit" aria-hidden="true" style={{ '--lit': phase === 'write' ? '0%' : phase === 'bright' ? reach(0.5) : '62%' } as never}><Scene world={world} faded={0} /></div>
       {phase === 'write' && <>
         <p class="first-ask plate" aria-live="polite"><b>{t('shell.firstBlank')}</b><span>{t('shell.firstAsk')}</span></p>
         <div class="first-write" style={{ width: `${size}px`, height: `${size}px` }}>{mod ? <Write char={FIRST} help="trace" look="paper" size={size} skipLabel={t('shell.firstSkip')} onDone={(o) => sunUp(o.how)} /> : <Waiting failed={failed} retry={retry} />}</div>
@@ -88,6 +91,7 @@ function FirstCast() {
             <button class="hl-btn is-round is-sun" aria-label={t('shell.hear', { x: g.id })} onClick={() => void say(g.id)}><Icon name="sound" /></button>
           </div>
           <p>{t(phase === 'bright' ? 'shell.brightTold' : wrote ? 'shell.firstTold' : 'shell.firstShown')}</p>
+          {phase === 'bright' && <p class="hl-small">{t('shell.brightStays')}</p>}
           <button class="hl-btn is-primary is-wide" ref={on} onClick={phase === 'sun' ? () => { sfx('page'); setPhase('join'); } : start}>{t(phase === 'sun' ? 'shell.firstMoon' : 'shell.firstNext')}</button>
         </section>
       </>}

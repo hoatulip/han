@@ -1,8 +1,10 @@
-// Look at baked pictures by name before baking: node tools/art/paint/names-look.mjs out.png mo-,dot- columns cell [background]
-import { writeFileSync } from 'node:fs'; import { createRequire } from 'node:module';
-import { at, svg, g } from './kit.mjs'; import { jobs } from './jobs.mjs';
-const [,,out,pre,cols,cell,bg='#f3e9d2'] = process.argv, J = jobs(), N = Object.keys(J).filter(n => pre.split(',').some(p => n.startsWith(p))), c=+cols, W=+cell;
-const H = Math.max(...N.map(n => { const b=J[n].box ?? [0,0,...J[n].page]; return W*b[3]/b[2]; }));
-const body = N.map((n,i)=>{ const b=J[n].box ?? [0,0,...J[n].page], k=W/b[2]; return `<svg x="${i%c*W}" y="${Math.floor(i/c)*H}" width="${W}" height="${H}" viewBox="${b.join(' ')}" preserveAspectRatio="xMinYMin" overflow="hidden">${g(J[n].draw(),'','filter="url(#figgrain)"')}</svg>`; }).join('');
-const { chromium } = createRequire(import.meta.url)('playwright'); const b = await chromium.launch(), p = await b.newPage({ viewport: { width: c*W, height: Math.ceil(Math.ceil(N.length/c)*H) } });
-await p.setContent(`<body style="margin:0;background:${bg}">${svg(c*W, Math.ceil(N.length/c)*H, body)}</body>`); await p.screenshot({ path: out }); await b.close();
+// node tools/art/paint/names-look.mjs out.png mo-,dot-sad [columns] [cell] [background]: pictures by name, painted as they are baked.
+import { createRequire } from 'node:module';
+import { writeFileSync } from 'node:fs';
+import { paintFigure, paintLayers } from './brushwork.mjs';
+import { jobs } from './jobs.mjs';
+import { finish, svg } from './kit.mjs';
+const [out, want, cols = 4, cell = 320, bg = '#8fb0a4'] = process.argv.slice(2), { chromium } = createRequire(import.meta.url)('playwright'), b = await chromium.launch(), p = await b.newPage(), C = +cols, Z = +cell, pics = [];
+for (const [n, j] of Object.entries(jobs())) if (want.split(',').some(w => n.startsWith(w))) { const [W, H] = j.page, [x, y, w, h] = j.box ?? [0, 0, W, H], body = j.draw(), z = j.fig?.zoom ?? 1, html = `<body style="margin:0;background:transparent;overflow:hidden"><div style="position:absolute;left:${-x}px;top:${-y}px;transform-origin:${x}px ${y}px;transform:scale(${z})">${svg(W, H, body + (j.solid ? finish(W, H) : '')).replace('<svg ', '<svg style="overflow:visible;display:block" ')}</div></body>`; pics.push([j.layers ? await paintLayers(p, j.layers(), W, H) : await paintFigure(p, html, w * z, h * z, j.fig ?? j.paint), w, h]); }
+await p.setViewportSize({ width: C * Z, height: Math.ceil(pics.length / C) * Z }); await p.setContent(`<body style="margin:0;background:${bg};display:grid;grid-template-columns:repeat(${C},${Z}px);grid-auto-rows:${Z}px">${pics.map(([u]) => `<img src="${u}" style="width:${Z}px;height:${Z}px;object-fit:contain">`).join('')}</body>`); await p.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
+writeFileSync(out, await p.screenshot()); await b.close();

@@ -1,6 +1,6 @@
 // Characters as magic: what each one does when it is cast, and how it looks. Data only, no board logic (that is `reach` in engine.ts).
 // A power acts out the meaning of its character. Function words (是 很 的 吗) have none: inventing one would teach a wrong meaning.
-import type { WorldId } from '@/contract/types';
+import type { PuzzleLevel, WorldId } from '@/contract/types';
 import type { Effect } from './engine';
 
 export type Element = 'wood' | 'fire' | 'earth' | 'metal' | 'water' | 'light';
@@ -43,3 +43,15 @@ export const powers: Record<string, Power> = {
   雨: { aim: 'none', does: { kind: 'rain', drops: 1 }, big: { kind: 'rain', drops: 2 } },      // falls everywhere
   雪: { aim: 'none', does: { kind: 'ground', rows: 2 }, big: { kind: 'ground', rows: 3 } },    // settles on the ground
 };
+/** The characters whose power does something on this board (CR-11). 大 is among them when there is ink for it and something it can make big. */
+export function powersFor(level: Pick<PuzzleLevel, 'tiles' | 'world'>): string[] {
+  const works = Object.keys(powers).filter((id) => { const p = powers[id]!, need = p.targets ?? (p.does.kind === 'tiles' ? p.does.ids : null); return !need || need.some((x) => level.tiles.includes(x)); });
+  return GEAR[level.world][0] >= 2 * BRUSHFUL ? [...works, BIG] : works;
+}
+/** The learner's own choice of charms, if the board can use it. Charms that are made on this board stay, asleep as they were. */
+export function withParty(level: PuzzleLevel, party?: string[]): PuzzleLevel {
+  if (!party?.length || !level.helpers?.length) return level;
+  const usable = powersFor(level), stay = level.helpers.filter((id) => level.fusions.includes(id));
+  const helpers = [...new Set([...stay, ...party.filter((id) => usable.includes(id))])].slice(0, 3);
+  return helpers.length && (!helpers.includes(BIG) || helpers.some((id) => powers[id]?.big)) ? { ...level, helpers } : level;
+}

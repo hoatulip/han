@@ -1,0 +1,35 @@
+{
+ "roughs4": {
+  "what": "Blind first look at round 4 roughs, two fresh AI viewers told nothing about Chinese",
+  "limit": "Both said afterwards that they recognised some characters in the shapes; real non-readers must confirm",
+  "chosen": {
+   "日": "low sun over the sea",
+   "口": "baby bird with open beak",
+   "小": "tiny Mo in a huge forest"
+  },
+  "rejected": {
+   "日": "sun in a cloud: reads as a door",
+   "口": "Mo's yawn: reads as happy or shouting",
+   "小": "goslings: reads as long duck"
+  },
+  "open": {
+   "大": "reads as reach or stretch; new roughs asked",
+   "人": "reads as walking; arm hidden by the cloak"
+  }
+ },
+ "roughs5": {
+  "viewers": "two other fresh AI viewers",
+  "paint": {
+   "大": "Mo as a laughing giant over villages",
+   "口": "nestling with open beak",
+   "人": "Mo striding"
+  },
+  "again": {
+   "日": "the dark hard frame reads as a window; go back towards roughs 4",
+   "小": "Mo's body does not fit the strokes: broken puppet; find another thing"
+  },
+  "dropped": {
+   "大 hill giant": "clearest, but recalls Castle in the Sky and Shadow of the Colossus"
+  }
+ }
+}

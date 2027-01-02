@@ -88,3 +88,35 @@ off): any limit where novices win half is one that knowledge beats. Replaced by 
 
 **D-027 Art round 2: 68 percent (181 of 268).** Mo passes at 96. Clouds, edges, powers and the sleeping otter do not. Resemblances found by single reviewers (Moon
 Weaver, striped water, pointed ink tip) are all changed: one reviewer seeing it is enough.
+
+**D-028 Cards round 2: 72 percent (373 of 520).** Fire and mountain pass everything and become the standard. The sun lost its strokes when round and lost the sun when
+exact, so linguist and creative director agree each concept in writing before painting, instead of passing finished cards back and forth. The other 61 cards wait for world 1.
+
+**D-029 Art round 3: 71 percent on the same subjects, 66 with guardians and screens added.** Painted scenes lead (title 92, valley 89); figures are the gap (S2 25). Figures go
+through the same stroke painter before worlds 2 to 6 are painted. The coordinator's "square open sleeve" made Mo worse (96 to 81) and is withdrawn: name the fault, leave the solution to the artist.
+
+**D-030 Panel cycle 1 stops after six players.** All six agree on the same faults (long lessons, hidden progress, pictures that changed without their text). The other six would report
+them again, so they play the repaired build in cycle 2. The gate still needs all twelve on one build. Means: see harness/cycles/cycle-1/summary.json.
+
+**D-031 Art round 4: 77 percent (303 of 394).** Title and Mo pass every check from every reviewer; painted light and backgrounds pass everywhere. Powers fall to 33: they will be built from the
+strokes of the character the player has just written, an idea from the panel (Jade) that belongs to this game alone.
+
+**D-032 Cards round 3: 76 percent (396 of 522). People in the cards become Mo.** Nature cards score 84 to 98, cards with people 38 to 75, while Mo passes every check in the art rounds. One hero, one drawing method.
+Also: asking a reviewer "which character is this?" is weak evidence, because the model behind every reviewer reads Chinese whatever role it plays. The first-sight answers (what object do you see?) count for more,
+and real people who read no Chinese must confirm the cards in the beta.
+
+**D-033 Roughs before paint.** Every new card idea is drawn as a flat rough first, checked against the strokes by the linguist, and named by fresh viewers who are told nothing about Chinese. Only ideas that are named at a glance
+and recall no known work are painted. In the first two goes this dropped seven ideas in minutes that would have cost painting rounds.
+
+**D-034 Sayings, films, songs and people.** The repository and the site are public. Classics are quoted freely with their chapter. Modern works are named and described, with at most one short, sourced line from a film; song lyrics are never copied;
+living or recent people are quoted only from the record, never drawn, voiced or made into characters. Everything modern waits for the owner's decision before it ships. Table in docs/EXPANSION.md.
+
+**D-035 HSK 1 to 5 means both lists.** The exam changed on 13 December 2026. We cover the new syllabus and HSK 2.0 together: 1,759 characters and 3,999 words. The new list leads the order.
+
+**D-036 One picture per part.** Frequent parts are painted once and reused in every character that contains them. Full paintings stay for pictographs and a few favourites.
+
+**D-037 Adventure stages are tried as a prototype first.** One lane designs the form and builds one stage beside the beta. Mo takes up characters met in the world and uses what they mean; the boards become places inside a stage. Our own names, look and moves:
+we learn from how gentle action games feel, and take nothing from any of them. The owner decides after playing it how much of the game becomes adventure.
+
+**D-038 Short famous lines are allowed.** The owner decided that snippets of lyrics and film lines are fine, because we quote famous lines and do not copy works. This changes D-034. The limits: one short line per song, two per film or drama, one per
+modern book, always with title, year and author, exact wording confirmed, and used to teach. The rules for real people stay.

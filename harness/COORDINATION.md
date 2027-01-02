@@ -8,6 +8,7 @@ Each entry: what went wrong or slowly, what changed, and whether it helped. Revi
 4. Design change requests are reviewed by the coordinator before any lane sees them.
 5. The rubric is frozen during a cycle.
 6. The ledger is regenerated at each merge, gate run and panel. A "verified" feature or a "fixed" bug must carry its proof or the tool fails.
+7. Every push carries its own record: lane log, research with sources, plans and decisions. The merge script warns when a lane's log did not change.
 
 ## Log
 | Cycle | Observation | Change | Did it help |
@@ -24,3 +25,5 @@ Each entry: what went wrong or slowly, what changed, and whether it helped. Revi
 | 0 | The coordinator gave drawing notes before the panel had seen anything, and one of them (cloth grain on figures) made the work worse. | The coordinator checks facts, rules and gaps. Taste notes come from the panel | Yes, from art round 2 |
 | 0 | The content lane scored its own Vietnamese at 94. An outside reader found 3 blockers and 8 major faults. | No lane scores its own work for a gate. Language, art and play are judged by fresh reviewers | Yes |
 | 0 | A reviewer cleaned up with a wildcard in the shared scratch folder and could have removed another agent's files. | Every reviewer gets a private folder and deletes only what it listed | Yes, from the next round |
+| 1 | The audio lane twice pushed clips while its generator was still running, so the list and the files did not match. | Generated sets move in together with their list, and every push comes after npm run check | Yes, from now on |
+| 1 | The coordinator pushed a merge to main although two gates were red, because the push did not wait for the result. Nothing was deployed. | tools/integrate.sh merges, runs every gate and pushes only on green; otherwise it takes the merge back | Yes, from now on |

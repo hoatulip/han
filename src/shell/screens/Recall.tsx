@@ -1,13 +1,14 @@
 // Daily recall: "fresh ink for characters met before". Nothing here can be lost, broken or owed.
 import { useEffect, useState } from 'preact/hooks';
 import { Companion, Icon } from '@/art';
-import { music, sfx } from '@/audio';
+import { sfx } from '@/audio';
 import { locale, t } from '@/i18n';
 import { glyphs, worlds } from '@/content';
 import { LANTERNS, lanterns, months } from '../growth';
 import { CharCard, Hero, Scene } from '../parts';
 import { back, go, route } from '../router';
 import { dayOf, dueNow, recordResult, save } from '../store';
+import { playHere } from '../tune';
 import { Says } from '../ui/bits';
 import { Lanterns, Plant } from '../ui/Plant';
 import { RecallGo } from './Play';
@@ -20,7 +21,7 @@ const monthName = (m: string, style: 'long' | 'short') => new Date(`${m}-15T12:0
 export function RecallHome() {
   const r = route.value, s = save.value;
   const [done, setDone] = useState<LevelResult | null>(null);
-  useEffect(() => { music.play('home'); }, []);
+  useEffect(() => { playHere('home'); }, []);
   if (r.at === 'recall' && r.go && !done) return <RecallGo onDone={(x) => { recordResult({ ...x, learned: [] }, 'recall'); setDone(x); sfx('win'); back({ at: 'recall' }); }} />;
   if (done) return <RecallDone result={done} onClose={() => setDone(null)} />;
 

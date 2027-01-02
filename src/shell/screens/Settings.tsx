@@ -6,6 +6,7 @@ import { exportText, flush, importText, resetAll, save, setSettings, storageWork
 import { back, start } from '../router';
 import { toast } from '../ui/bits';
 import { Sheet } from '../ui/Sheet';
+import { calm, wholeLines } from '../prefs';
 import { LanguagePicker } from './Title';
 
 function Choice<T extends string>({ label, name, value, options, onPick }: { label: string; name: string; value: T; options: [T, string][]; onPick: (v: T) => void }) {
@@ -54,7 +55,8 @@ export function SettingsSheet() {
           {volume('voice')}{volume('sfx')}{volume('music')}</section>
         <section><h3 class="hl-h3">{t('shell.comfort')}</h3>
           <Choice<TextSize> label={t('shell.textSize')} name="text" value={s.text} onPick={(text) => setSettings({ text })} options={[['normal', t('shell.text.normal')], ['large', t('shell.text.large')], ['largest', t('shell.text.largest')]]} />
-          <Choice<Motion> label={t('shell.motion')} name="motion" value={s.motion} onPick={(motion) => setSettings({ motion })} options={[['device', t('shell.motions.device')], ['less', t('shell.motions.less')], ['full', t('shell.motions.full')]]} /></section>
+          <Choice<Motion> label={t('shell.motion')} name="motion" value={s.motion} onPick={(motion) => setSettings({ motion })} options={[['device', t('shell.motions.device')], ['less', t('shell.motions.less')], ['full', t('shell.motions.full')]]} />
+          <label class="switch"><span>{t('shell.wholeLines')}</span><input type="checkbox" role="switch" checked={wholeLines()} disabled={calm()} onChange={(e) => { setSettings({ lines: e.currentTarget.checked ? 'whole' : 'letters' }); sfx('tap'); }} /><i aria-hidden="true" /></label></section>
         <section><h3 class="hl-h3">{t('shell.progress')}</h3>
           {!storageWorks.value && <p class="hl-card is-flat is-hint">{t('shell.noStorage')}</p>}
           <p class="hl-small">{t('shell.progressNote')}</p>
@@ -68,7 +70,7 @@ export function SettingsSheet() {
         <section><h3 class="hl-h3">{t('shell.parents')}</h3><p class="hl-body">{t('shell.parentsNote')}</p></section>
         <section><h3 class="hl-h3">{t('shell.about')}</h3><p class="hl-body">{t('shell.aboutNote')}</p>
           <details><summary>{t('shell.licences')}</summary><ul class="licences">
-            <li>Make Me a Hanzi, hanzi-writer-data: Arphic Public License</li><li>hanzi-writer: MIT</li><li>Baloo 2, Nunito: SIL Open Font License 1.1</li><li>Preact, ts-fsrs: MIT</li></ul></details></section>
+            <li>Make Me a Hanzi, hanzi-writer-data: Arphic Public License</li><li>hanzi-writer: MIT</li><li>Alegreya, Nunito: SIL Open Font License 1.1</li><li>Preact, ts-fsrs: MIT</li></ul></details></section>
       </div>
     </Sheet>
   );

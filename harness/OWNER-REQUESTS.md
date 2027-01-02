@@ -26,3 +26,10 @@ Every visible design choice traces to a line here. Intent is paraphrased.
 | O-21 | The anime and painted-film style must itself pass. | In progress (checks F1 to F7, harness/panel/ART-LOOP.md) |
 | O-22 | Imagery may spill over the background, with the character grounded in the foreground. Linguist and creative director design it together as a squad. | In progress (three layers, card squad, harness/panel/ART-LOOP.md) |
 | O-23 | Work on its own up to the usage limits, save before they hit, and continue when they reset. | Done: snapshots, hourly check, harness/RESUME.md |
+| O-24 | Radicals and characters first, enough to cover the words of HSK 1 to 5. Keep the current work going and run the expansion beside it, in the ledger, split into tasks. | In progress (docs/EXPANSION.md, T-01 to T-12) |
+| O-25 | Complete themed sets: numbers from 1 to 20, the tens to 100, hundreds to 10,000 and beyond, colours, fruit, drinks, travel phrases. A syllabus that covers all of it. | In progress (T-13, T-14) |
+| O-26 | Match-three is a start, not the model. Study other language exercises (fill the gap, word order, look-alike characters) and casual games such as cooking games, and bring in what fits without making the game complicated. | In progress (T-15 to T-17) |
+| O-27 | Stories that weave in sayings of the classics, modern figures, film lines, the four great novels, martial arts fiction, and pop songs in Mandarin, Cantonese and Hokkien. New characters where needed, one coherent story. | In progress within the rights rules of D-034 (T-18 to T-20) |
+| O-28 | Every lane keeps its research, plans, decisions and audit trail in the repository with each push, so that no progress is lost. | Standing rule (harness/EXPANSION-BRIEF.md, harness/COORDINATION.md) |
+| O-29 | A special mode for some stages: third-person action in the spirit of the Kirby games, so that it becomes a true action RPG. The puzzles can be the mini-games. | In progress: design and a playable prototype (T-57 to T-61) |
+| O-30 | Short snippets of lyrics and film lines are fine: famous quotes and lines, not whole works. | Done: D-038, docs/EXPANSION.md |

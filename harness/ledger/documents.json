@@ -88,5 +88,30 @@
   "path": "docs/NATIVE.md",
   "lane": "shell",
   "what": "App store wrap"
+ },
+ {
+  "path": "docs/EXPANSION.md",
+  "lane": "design",
+  "what": "Expansion plan, sizes and rules"
+ },
+ {
+  "path": "docs/SYLLABUS.md",
+  "lane": "lexicon",
+  "what": "Syllabus, HSK 1 to 5"
+ },
+ {
+  "path": "docs/design/MODES.md",
+  "lane": "modes",
+  "what": "New ways to play"
+ },
+ {
+  "path": "docs/SAGA.md",
+  "lane": "saga",
+  "what": "Story beyond world 6"
+ },
+ {
+  "path": "docs/design/ADVENTURE.md",
+  "lane": "adventure",
+  "what": "Adventure stages"
  }
 ]

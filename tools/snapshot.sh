@@ -16,5 +16,5 @@ Claude-Session: https://claude.ai/code/session_01ARDH1VGwgMUsfsTrx5beaz"); fi
     if git push -q -f origin "$c:refs/heads/wip/$l" 2>/tmp/snap.err; then git update-ref "refs/snap/$l" "$c"; echo "$(date -u +%H:%M) $l saved"; else echo "$l push failed: $(tail -1 /tmp/snap.err)"; fi
     sleep 1
   done
-  ((n < rounds)) && sleep $((every * 60))
+  if ((n < rounds)); then sleep $((every * 60)); fi
 done

@@ -54,5 +54,5 @@ export function canDo(r: Pick<LevelResult, 'reviews'>): Record<Skill, string[]> 
   return out;
 }
 
-/** The first sense only, for tight places: "sun, day" becomes "sun". */
-export const gloss = (meaning: string): string => meaning.split(/[,;]/)[0]!.trim();
+/** The first sense only, for tight places: "sun, day" becomes "sun". Notes in brackets go, unless the note is all there is. */
+export const gloss = (meaning: string): string => meaning.replace(/\s*\([^)]*\)/g, '').split(/[,;]/)[0]!.trim() || meaning.trim();

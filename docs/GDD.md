@@ -92,18 +92,19 @@ it shows you and asks again a few steps later. 3 to 4 minutes. *Why it is a game
 **Recall, "Campfire".** Three minutes, up to 12 due items, never the same question for an item twice running. Miss one and, if it lives in a story beat, you see and hear that moment again.
 
 ## The difficulty wave
-First-try win rates from the simulator. `novice` misses most moves and 6 in 10 characters. `knows` sees as much as `ignores`, but knows the characters. Tolerance 7 points. From w1-p2 on, `knows` beats `ignores` by 25 points or more.
-| Level | novice | knows | Role | | Level | novice | knows | Role |
-|---|---|---|---|---|---|---|---|---|
-| w1-p1 | 95 | 99 | Toy: first fusion, first cast | | w4-p1 | 80 | 96 | Breather |
-| w1-p2 | 85 | 98 | Practice. 水, first aim | | w4-p2 | 60 | 90 | Climb |
-| w1-p3 | 70 | 95 | Small peak: three charms | | w4-p3 | 50 | 87 | Peak |
-| w2-p1 | 85 | 97 | Breather. Inkstone and 大 | | w5-p1 | 75 | 95 | Breather |
-| w2-p2 | 65 | 93 | Climb | | w5-p2 | 55 | 88 | Climb. 去 |
-| w2-p3 | 55 | 90 | Peak | | w5-p3 | 45 | 85 | Hardest in the beta |
-| w3-p1 | 80 | 96 | Breather | | w6-p1 | 70 | 94 | Breather. 明 returns |
-| w3-p2 | 70 | 93 | New toy: 喝 | | w6-p2 | 50 | 86 | Last peak. 雨, 雪 |
-| w3-p3 | 50 | 88 | Peak: 吃 or 喝? | | w6-p3 | 65 | 95 | Victory lap before Bai |
+`novice` misses most moves and 6 in 10 characters; its first-try win rate sets the wave, tolerance 7 points. `knows` sees as much as `ignores`, but knows the characters. It wins nearly always, and that is right: knowing is worth a lot (D-026).
+Its target is to **use 55 to 70% of the moves** (50% is the floor, first board included), and the tension is in the stars: three ask for 35% of the moves to spare. From w1-p2 on, `knows` beats `ignores` by 25 points or more. Measured on 300 games the boards were not tuned on.
+| Level | novice wanted | novice | knows uses % | Role | | Level | novice wanted | novice | knows uses % | Role |
+|---|---|---|---|---|---|---|---|---|---|---|
+| w1-p1 | 95 | 93 | 50 | Toy: first fusion, first cast | | w4-p1 | 80 | 79 | 56 | Breather |
+| w1-p2 | 85 | 86 | 55 | Practice. 水, first aim | | w4-p2 | 60 | 62 | 54 | Climb |
+| w1-p3 | 70 | 67 | 53 | Small peak: three charms | | w4-p3 | 50 | 57 | 56 | Peak |
+| w2-p1 | 85 | 89 | 58 | Breather. Inkstone and 大 | | w5-p1 | 75 | 74 | 57 | Breather |
+| w2-p2 | 65 | 64 | 67 | Climb | | w5-p2 | 55 | 61 | 60 | Climb. 去 |
+| w2-p3 | 55 | 53 | 61 | Peak | | w5-p3 | 45 | 50 | 61 | Hardest in the beta |
+| w3-p1 | 80 | 77 | 58 | Breather | | w6-p1 | 70 | 72 | 56 | Breather. 明 returns |
+| w3-p2 | 70 | 68 | 61 | New toy: 喝 | | w6-p2 | 50 | 52 | 70 | Last peak. 雨, 雪 |
+| w3-p3 | 50 | 56 | 58 | Peak: 吃 or 喝? | | w6-p3 | 65 | 69 | 61 | Victory lap before Bai |
 
 Peaks come from more kinds of tile and a barer recipe card, not from a cruel move count.
 

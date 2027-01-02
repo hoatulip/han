@@ -1,7 +1,9 @@
 // A cast, painted over the board. Put it in a box the size of the board whose overflow is visible: the paint spills past the cells (see REACH).
 import type { JSX } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
-import { boxOf, lasts, paintPower, REACH, type Blast } from './power';
+import { boxOf, lasts, paintPower, REACH, tooth, type Blast } from './power';
+
+if (typeof requestIdleCallback === 'function') requestIdleCallback(() => tooth()); else if (typeof window !== 'undefined' && import.meta.env.MODE !== 'test') setTimeout(tooth, 2500);
 
 const still = (): boolean => { const m = document.documentElement.dataset.motion; return m === 'less' || (m !== 'full' && typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches); };
 

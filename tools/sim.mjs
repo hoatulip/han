@@ -1,4 +1,5 @@
-// npm run sim [-- --games 300 --level w1-p1 --data <folder with glyphs.json and worlds.json> --tune --json out.json]
+// Simulated players on every board. --from starts at another game, to check a result on games it was not tuned on.
+// npm run sim [-- --games 300 --level w1-p1 --from 9000 --data <folder with glyphs.json and worlds.json> --json out.json]
 import { writeFileSync } from 'node:fs';
 import { loadContent, levelProblems, PLAYERS, trial } from './sim-lib.mjs';
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? d : process.argv[i + 1]; };
@@ -12,7 +13,7 @@ let bad = 0;
 for (const level of list) {
   const problems = levelProblems(level, recipes);
   if (problems.length) { console.log(`${level.id.padEnd(8)}PROBLEM: ${problems.join('; ')}`); bad++; continue; }
-  const r = Object.fromEntries(names.map((n) => [n, trial(level, recipes, PLAYERS[n], games)]));
+  const r = Object.fromEntries(names.map((n) => [n, trial(level, recipes, PLAYERS[n], games, { from: Number(arg('from', 0)) })]));
   // Fusion goals cannot be met without fusing, so also compare with those goals taken away.
   const rest = level.goals.filter((g) => g.kind !== 'fuse');
   const open = rest.length ? { ...level, goals: rest } : { ...level, goals: [{ kind: 'score', count: level.moves * 70 }] };

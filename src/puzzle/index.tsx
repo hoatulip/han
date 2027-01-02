@@ -11,7 +11,7 @@ import { CastPad, Charm, CharmCard, InkDrops } from './casting';
 import { Fx } from './fx';
 import { GoalChip, Line, LostSheet, MadeCard, RecipeCard, RecipeMini, short, soundPart, WonFlourish, type Celebration } from './panels';
 import { bestCast, bestMove, type Legal } from './players';
-import { BIG, BRUSHFUL, powers } from './powers';
+import { BIG, BRUSHFUL, powers, withParty } from './powers';
 import { clueOf, isDiscovery, made, retryRecall, reveal, reviewsOf, startRecall, uncover, type Recall } from './recall';
 import { Stage } from './stage';
 import { paintOf } from './tile';
@@ -31,7 +31,9 @@ const pause = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
 type Tip = { k: string; zh?: Record<string, string>; vars?: Record<string, string> };
 type Guide = 'fuse' | 'cast' | 'match' | null;
 
-export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>): JSX.Element {
+export { powersFor } from './powers';
+export function PuzzleScreen({ level: given, onDone, onExit, onLost, party: chosen }: ScreenProps<PuzzleLevel>): JSX.Element {
+  const level = useRef(withParty(given, chosen)).current;
   const attempt = useRef(0);
   const recipes = () => level.fusions.map((id) => ({ id, parts: getGlyph(id).parts as [string, string] }));
   const deal = () => createGame(level, recipes(), { seed: level.seed + attempt.current * 7907 });
@@ -151,7 +153,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
       return;
     }
     if (was === id) return;                                 // a second tap puts it back
-    const large = big && !!p?.big, c: Cast = { id, at: null, big: large, written: 'skipped' }, what = { k: `puzzle.power${id}`, zh: { c: id } };
+    const large = big && !!p?.big, c: Cast = { id, at: null, big: large, written: 'skipped' }, what = { k: `puzzle.${large ? 'big' : 'power'}${id}`, zh: { c: large ? BIG + id : id } };
     if (s.ink < BRUSHFUL) { flash(what); return; }
     if (p?.aim === 'none') { if (castProblem(s, c)) flash(what); else setPad({ id, at: null, big: large }); return; }
     const best = bestCast(s, (x) => x.id === id && x.big === large)?.cast.at;
@@ -187,7 +189,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
     await settled(done);
     void pump();
   };
-  const inkSeen = useRef(0);
+  const inkSeen = useRef(0), painted = useRef<HTMLDivElement>(null);
   const wanted = useRef<string | null>(null);
   const pump = async () => {
     if (busy.current) return;
@@ -222,6 +224,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
     const s = game.current;
     if (s.status === 'lost') {
       losing.set(level.id, (losing.get(level.id) ?? 0) + 1);
+      onLost?.();
       await pause(350);
       if (!alive.current) return;
       sfx('lose'); setOver('lost');
@@ -267,7 +270,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
       setTimeout(() => { if (alive.current) st.hush(false); go(); }, long);
       setTimeout(() => setParty((p) => (p?.done === mine ? null : p)), 700);
     };
-    const s: Stage = (stage.current = new Stage(host.current!, level.size.cols, level.size.rows, f, calm, {
+    const s: Stage = (stage.current = new Stage(host.current!, painted.current!, level.size.cols, level.size.rows, f, calm, {
       fuse: async (e) => {
         const id = e.id, discovery = isDiscovery(allLevels, level.id, id) && !recall.current.tally[id], first = !firstMade.current.has(id), voice = soundPart(id);
         firstMade.current.add(id);
@@ -419,19 +422,21 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
       <Scene world={level.world} dim />
       <div class="hp-col" inert={over === 'lost' || !!pad || !!lore || party?.way === 'discovery'}>
         <header class="hp-top">
-          <button class="hl-btn is-round" onClick={() => onExit()} aria-label={t('puzzle.back')}><Icon name="back" size={24} /></button>
+          <button class="hl-btn is-round" data-exit onClick={() => onExit([...reviewsOf(recall.current, game.current, true), ...noted.current])} aria-label={t('puzzle.back')}><Icon name="back" size={24} /></button>
           <div class="hp-goals">{chips.map(({ g, i }) => <GoalChip key={i} g={g} bump={bumps.current[i] ?? 0} covered={!!g.id && !!r.wordOnly[g.id]} onPeek={() => { sfx('tap'); setRecall(uncover(recall.current, g.id!)); }} />)}</div>
           <div class={`hp-moves${few ? ' is-few' : ''}`} role="img" aria-label={t('puzzle.movesLeft', { n: s.movesLeft })}><b key={s.movesLeft}>{s.movesLeft}</b><small>{t('puzzle.moves')}</small></div>
         </header>
         {main && <section class="hp-strip">
-          <RecipeCard s={s} r={r} recipe={main} tight={rest.length > 1} onPeek={() => { sfx('tap'); setRecall(reveal(recall.current, main.id)); }} />
+          <RecipeCard s={s} r={r} recipe={main} tight={rest.length > 1} small={rest.length > 0 && innerWidth < 480} onPeek={() => { sfx('tap'); setRecall(reveal(recall.current, main.id)); }} />
           {rest.length > 0 && <div class="hp-minis">{rest.map((x) => <RecipeMini key={x.id} s={s} r={r} recipe={x} onOpen={() => { sfx('tap'); setFocus(x.id); if (clueOf(r, x.id) === 'sound') void say(x.id); }} />)}</div>}
         </section>}
+        {!main && <i />}
         <div class="hp-box" ref={box}>
           <div class="hp-frame">
             <i class="hp-knot" aria-hidden="true" /><i class="hp-knot is-r" aria-hidden="true" />
             <div class="hp-board" ref={host} role="application" tabIndex={0} aria-label={t('puzzle.boardLabel', { r: level.size.rows, c: level.size.cols })}
               onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={letGo} onKeyDown={key} onFocus={() => { if (host.current?.matches(':focus-visible')) setCursor((c) => c ?? 0); }} onBlur={() => setCursor(null)} />
+            <div class="hp-paint" ref={painted} aria-hidden="true" />
             {cursor !== null && <i class="hp-cursor" aria-hidden="true" style={{ left: `calc(12px + ${cursor % level.size.cols} * var(--cell))`, top: `calc(12px + ${Math.floor(cursor / level.size.cols)} * var(--cell))` }} />}
             {callout && <div class="hp-callout" key={callout.n} aria-hidden="true"><b lang="zh-Hans">{callout.zh}</b><span>{t(`puzzle.${callout.k}`)}</span></div>}
           </div>
@@ -449,7 +454,7 @@ export function PuzzleScreen({ level, onDone, onExit }: ScreenProps<PuzzleLevel>
       {party && <MadeCard c={party} />}
       {lore && <CharmCard id={lore} onClose={() => { setLore(null); point(); }} />}
       {pad && <CastPad id={pad.id} big={pad.big} known={taughtBefore} onCast={castIt} onBack={() => { setPad(null); stopAim(); setTip(null); point(); }} />}
-      {over === 'lost' && <LostSheet s={s} made={Object.keys(r.tally)} losses={losing.get(level.id) ?? 1} extra={EXTRA} onRetry={restart} onExtra={carryOn} onMoveOn={() => onDone(result(true, 1, game.current))} onLeave={() => onDone(result(false, 0, game.current))} />}
+      {over === 'lost' && <LostSheet s={s} made={Object.keys(r.tally)} losses={losing.get(level.id) ?? 1} extra={EXTRA} onRetry={restart} onExtra={carryOn} onLeave={() => onDone(result(false, 0, game.current))} />}
       {over && over !== 'lost' && <WonFlourish stars={over.stars} onSkip={() => skipWin.current()} />}
     </div>);
 }
