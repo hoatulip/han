@@ -17,7 +17,7 @@ if (a !== 'start') {
   const { chromium } = createRequire(import.meta.url)('playwright');
   const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json' };
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: w < 700, deviceScaleFactor: 1.5, locale: lang === 'vi' ? 'vi-VN' : 'en-US', reducedMotion: o.includes('--calm') ? 'reduce' : 'no-preference' });
+  const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: w < 700, deviceScaleFactor: 1, locale: lang === 'vi' ? 'vi-VN' : 'en-US', reducedMotion: o.includes('--calm') ? 'reduce' : 'no-preference' });
   const p = await ctx.newPage(), errors = []; let n = 0;
   p.on('pageerror', (e) => errors.push(String(e).slice(0, 200))); p.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 200)));
   const cdp = await ctx.newCDPSession(p), base = `http://127.0.0.1:${port}/han/`;
