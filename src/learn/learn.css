@@ -4,6 +4,8 @@
 /* The land stays in sight above, a flat rock is the desk, paper lies on it */
 .lr { --desk: 86px; } .lr:has(.lr-boss) { --desk: 162px; } .lr:has(.lr-boss.is-small) { --desk: 124px; }
 .lr-col::before { content: ''; position: absolute; z-index: -1; left: 50%; translate: -50% 0; width: 100vw; top: calc(var(--desk) + env(safe-area-inset-top)); bottom: 0; background: var(--paint-desk) 50% 0 / max(100%, 400px) max(100%, 560px) no-repeat #8b9f9d; }
+/* With room at the sides, what Mo writes with lies beside the paper */
+@media (min-width: 1080px) and (min-height: 640px) { .lr-col::after { content: ''; position: absolute; z-index: -1; left: 50%; translate: -50% 0; width: 1040px; height: 330px; bottom: 9%; background: var(--paint-tools-l) 0 62% / 178px auto no-repeat, var(--paint-tools-r) 100% 0 / 190px auto no-repeat; pointer-events: none; } }
 .lr-col { position: relative; isolation: isolate; height: 100%; max-width: 620px; margin: 0 auto; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); padding: max(8px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-left)) 0 max(12px, env(safe-area-inset-right)); gap: 8px; }
 .lr :focus-visible { outline: 3px solid var(--sky-d, #1f6585); outline-offset: 2px; }
 .lr h1:focus { outline: none; }
@@ -222,8 +224,15 @@
 @media (min-width: 700px) { .lr-write:not(.is-air) { --sq: min(100dvh - 372px, 460px); } }
 @media (min-width: 700px) { .lr-col { padding-bottom: 36px; } .lr-sheet { left: 22px; right: 22px; bottom: 40px; } .lr-body { padding: 24px; } }
 @media (max-height: 700px) { .lr-options:not(.is-chars) { gap: 8px; } .lr-options:not(.is-chars) .hl-option { min-height: 48px; padding-block: 7px 9px; } }
+/* After an answer the slip takes its own room at the foot. The answers that do not matter any more go, the question shrinks, so the one you chose and the right one stay in sight */
+.lr-col:has(.lr-options, .lr-slots) .lr-sheet { position: relative; left: auto; right: auto; bottom: auto; margin: 0 -4px max(6px, env(safe-area-inset-bottom)); }
+.lr-col:has(.lr-sheet):has(.lr-options, .lr-slots) .lr-paper { margin-bottom: -4px; }
+@media (max-height: 900px) { .lr-paper.is-done:has(.lr-options, .lr-slots) { :is(.is-dim, .lr-tray, .lr-ask .is-quiet) { display: none; } .lr-body { gap: 8px; padding-block: 8px; } .lr-ask { zoom: .68; } .lr-options.is-chars:not(:has(.is-bad)) { grid-template-columns: minmax(0, 160px); justify-content: center; } .lr-options.is-chars:has(.is-bad) { grid-template-columns: repeat(2, minmax(0, 160px)); justify-content: center; } .lr-options.is-chars .hl-option { min-height: 84px; padding: 4px; } .lr-options .hz svg { max-height: 74px; } } }
+@media (min-width: 700px) { .lr-col:has(.lr-options, .lr-slots) .lr-sheet { margin-bottom: 0; } }
 /* Landscape phones: the prompt and the work sit side by side */
 @media (max-height: 480px) and (orientation: landscape) { .lr-col { max-width: none; grid-template: auto minmax(0, 1fr) auto / minmax(150px, .6fr) minmax(0, 1.6fr); } .lr-options:not(.is-chars) { grid-auto-flow: column; grid-auto-columns: 1fr; max-width: none; } .lr-body { gap: 6px; padding-block: 8px; } .lr-top { grid-column: 1 / -1; } .lr-paper { grid-column: 2; grid-row: 2 / 4; } .lr-guide, .lr-boss { align-self: start; grid-template-columns: 1fr; } .lr-finale { flex-flow: row wrap; justify-content: center; } .lr-finalehead { width: auto; max-width: 40vw; } .lr .lr-write:not(.is-air) { --sq: calc(100dvh - 182px); } .lr .lr-write.is-air :is(.lr-say, .is-quiet) { padding: 8px 12px; border-radius: 4px 7px 5px 8px; background: #0e1a2bc4; } .lr .lr-write.is-air .lr-say { min-height: 0; } .lr .lr-write:not(.is-air) .lr-square { width: var(--sq); } .lr[data-kind='boss'] .lr-write:not(.is-air) { --sq: calc(100dvh - 196px); } .lr-finale { padding-block: 8px; align-content: center; }
+  /* The slip lies beside the answers, where the question was */
+  .lr-col:has(.lr-sheet):has(.lr-options, .lr-slots) { grid-template-columns: minmax(270px, 1fr) minmax(0, 1.1fr); :is(.lr-guide, .lr-boss) { display: none; } .lr-live { grid-column: 1; grid-row: 2 / 4; align-self: start; max-height: 100%; overflow-y: auto; } }
   /* Writing: the square on the left, what to do and the buttons beside it, so nothing falls below the fold */
   .lr .lr-write { display: grid; grid-template: minmax(0, 1fr) auto / auto minmax(118px, 200px); justify-content: center; gap: 8px 14px; } .lr .lr-write > .lr-square { grid-row: 1 / 3; } .lr .lr-say { align-self: end; } .lr .lr-tools { align-self: start; flex-direction: column; align-items: stretch; } }
 
