@@ -1,16 +1,19 @@
 // Hosts a level from another lane: loads it, catches its crashes, takes in its result.
 import { Component, type ComponentChildren, type JSX } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import type { BrushLevel, Level, LevelResult, PuzzleLevel, ReviewEvent, ScreenProps } from '@/contract/types';
+import type { BrushLevel, Level, LessonLevel, LevelResult, ReviewEvent, ScreenProps } from '@/contract/types';
 import { Companion } from '@/art';
 import { music, stopVoice } from '@/audio';
-import { allLevels, getGlyph, storyBeats } from '@/content';
+import { allLevels, getGlyph, getWorld, storyBeats } from '@/content';
 import { t } from '@/i18n';
 import { report } from '../errors';
 import { useModule } from '../lazy';
+import { LandLight } from '../parts';
+import { partyFor } from '../party';
+import { settle } from '../settle';
 import { back, holdBack, swap } from '../router';
 import { beatsAt } from '../story';
-import { dueNow, isPassed, isWalkedRound, recordLeft, recordLoss, recordResult, save } from '../store';
+import { dueNow, fadedness, isPassed, isWalkedRound, recordLeft, recordLoss, recordResult, save } from '../store';
 import { toast } from '../ui/bits';
 import { ResultScreen } from './Result';
 import { StoryPlayer } from './Story';
@@ -46,6 +49,18 @@ function useBackButton(active: boolean, exit: () => void) {
   }) : undefined, [active]);
 }
 
+/** A board has no question of its own, so the shell asks once something has been moved. Lessons ask by themselves. */
+function LeaveBoard({ onStay, onLeave }: { onStay: () => void; onLeave: () => void }) {
+  const stay = useRef<HTMLButtonElement>(null);
+  useEffect(() => stay.current?.focus(), []);
+  return (
+    <div class="leave" role="dialog" aria-modal="true" aria-labelledby="leave-title" onClick={(e) => e.target === e.currentTarget && onStay()} onKeyDown={(e) => { if (e.key === 'Escape') onStay(); }}>
+      <div class="hl-card hl-pop"><h2 class="hl-h2" id="leave-title">{t('shell.leaveTitle')}</h2><p class="hl-body">{t('shell.leaveBody')}</p>
+        <button class="hl-btn is-primary is-wide" ref={stay} data-stay onClick={onStay}>{t('shell.stay')}</button><button class="hl-btn is-quiet is-wide" data-leave onClick={onLeave}>{t('shell.leave')}</button></div>
+    </div>
+  );
+}
+
 export function Waiting({ failed, retry }: { failed: boolean; retry: () => void }) {
   return (
     <div class="waiting" role="status">
@@ -67,6 +82,8 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   useEffect(() => stopVoice, []);
   const leave = () => back();
   const exit = useExit(leave, attempt);
+  const moved = useRef(false), [asking, setAsking] = useState<{ soFar?: ReviewEvent[] } | null>(null);
+  useEffect(() => { moved.current = false; settle(); }, [attempt, !!mod]);
   const losses = useRef(0);                                            // told by the board during this visit
   const unseen = (when: 'boss-intro' | 'boss-outro') => (level?.kind === 'boss' ? beatsAt(storyBeats, level.world, when).find((b) => !save.value.story.includes(b.id)) : undefined);
   // The page was closed while a woken guardian spoke: the map picks the story up there.
@@ -75,7 +92,7 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   const intro = done ? undefined : unseen('boss-intro'), outro = done?.r.passed ? unseen('boss-outro') : undefined;
   useBackButton(!!level && !!mod && !done && !intro && !cut, exit);
   if (!level || cut) return null;
-  if (intro) return <StoryPlayer key={intro.id} beat={intro} faded={0.5} onDone={() => undefined} />;
+  if (intro) return <StoryPlayer key={intro.id} beat={intro} faded={fadedness(save.value, getWorld(level.world).levels)} onDone={() => undefined} />;
   if (outro) return <StoryPlayer key={outro.id} beat={outro} onDone={() => undefined} />;
   const finish = (r: LevelResult) => {
     const told = losses.current;
@@ -88,22 +105,27 @@ export function PlayScreen({ levelId }: { levelId: string }) {
   if (done) {
     return <ResultScreen level={level} result={done.r} news={done.news} onRetry={() => { setDone(null); setAttempt((n) => n + 1); }} />;
   }
+  const board = level.kind === 'puzzle';
+  const touch = (e: Event) => { if (!(e.target as Element).closest?.('[data-exit], [data-stay], [data-leave]')) moved.current = true; };
+  const way = (soFar?: ReviewEvent[]) => { if (board && moved.current) setAsking({ soFar }); else exit(soFar); };
   return (
-    <div class="screen host" data-world={level.world} key={attempt}>
+    <div class="screen host" data-world={level.world} key={attempt} onPointerDownCapture={touch} onKeyDownCapture={touch}>
       {!mod ? <Waiting failed={failed} retry={retry} /> : (
-        <Boundary onCrash={() => { toast(t('shell.crashed')); leave(); }}><OneLevel level={level} mod={mod} onDone={finish} onExit={exit} onLost={() => { losses.current++; recordLoss(level.id); }} /></Boundary>
+        <Boundary onCrash={() => { toast(t('shell.crashed')); leave(); }}><LandLight.Provider value={level.kind === 'boss' ? 0 : fadedness(save.value, getWorld(level.world).levels)}>
+          <OneLevel level={level} mod={mod} onDone={finish} onExit={way} onLost={() => { losses.current++; recordLoss(level.id); }} /></LandLight.Provider></Boundary>
       )}
+      {asking && <LeaveBoard onStay={() => setAsking(null)} onLeave={() => exit(asking.soFar)} />}
     </div>
   );
 }
 
-/** A board may be lost and replayed without leaving it. It tells us through `onLost`, once per loss, so the road can open after two. */
-type Board = (p: ScreenProps<PuzzleLevel>) => JSX.Element;
+/** `written`: what was already written by hand in the opening. A lesson that knows the prop can begin with "you know this one". */
+type Lesson = (p: ScreenProps<LessonLevel> & { written?: string[] }) => JSX.Element;
 function OneLevel({ level, mod, onDone, onExit, onLost }: { level: Level; mod: object; onDone: (r: LevelResult) => void; onExit: (soFar?: ReviewEvent[]) => void; onLost: () => void }) {
   const m = mod as typeof import('@/learn') & typeof import('@/puzzle');
   switch (level.kind) {
-    case 'puzzle': { const Screen = m.PuzzleScreen as Board; return <Screen level={level} onDone={onDone} onExit={onExit} onLost={onLost} />; }
-    case 'lesson': return <m.LessonScreen level={level} onDone={onDone} onExit={onExit} />;
+    case 'puzzle': return <m.PuzzleScreen level={level} onDone={onDone} onExit={onExit} onLost={onLost} party={partyFor(level)} />;
+    case 'lesson': { const Screen = m.LessonScreen as Lesson; return <Screen level={level} onDone={onDone} onExit={onExit} written={save.value.written} />; }
     case 'brush': return <m.BrushScreen level={level} onDone={onDone} onExit={onExit} />;
     case 'boss': return <m.BossScreen level={level} onDone={onDone} onExit={onExit} />;
   }

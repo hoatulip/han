@@ -32,3 +32,5 @@ export function startPrefs(forced: Locale | null): void {
     audioSettings.value = { sfx, music, voice, muted };
   });
 }
+/** Story lines appear whole: chosen in the settings, and always with calm motion. */
+export const wholeLines = () => calm() || save.value.settings.lines === 'whole';

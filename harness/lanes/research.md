@@ -49,6 +49,12 @@
 - **Checked by script:** every stroke map has exactly the stroke count of our stroke data; look-alikes are three other characters from our 73; each choice question has four different options; the right answer moves position.
   Stroke descriptions were written while looking at numbered renders of the real strokes.
 - **Agreed with the creative director (cards lane):** one line per card for world 1. Two corrections: in 月 the lit crescent is stroke 2, not stroke 1 (both of its horns point left); 小 is falling sand, not a seedling.
-- **Decided:** 40 historical, 33 memory pictures. 人 is a *memory* picture: the meaning is old, but two walking legs are not the old form. 天 too: its top line was the head, not the sky.
+- **Decided:** 39 historical, 34 memory pictures. 人 is a *memory* picture: the meaning is old, but two walking legs are not the old form. 天 too: its top line was the head, not the sky.
   No oracle form is described for 25 characters, because none is attested in our sources or we are unsure.
 - **Limits:** the oracle descriptions are typical shapes from reference works and general knowledge, not from rubbings we saw. A paleographer should check them before public launch.
+- **Judged, world 1 (L1 to L4, by the linguist):** first full set 10 of 12 (林, 小 blocked); repaint 9 of 12 (日, 明, 小 blocked on L1); repair 12 of 12. 人 passes L3 only narrowly.
+- **Failed and learned:** (1) 小 as falling sand failed twice: grains drawn at stroke size look big, and an ant beside them made it worse. Small needs a small *body* next to big things. It is now a child, marked as a memory picture.
+  (2) Rounding a shape until it looks natural can erase the strokes: the oval sun had no corner, joint or feet, and read as a zero. (3) A hook must be the end of its stroke: nothing may continue below it.
+- **Blind round 2:** 日 read as a glowing frame, 小 and 口 failed on drawing. 日 was solved by turning the values round (bright round disc, darker strokes). Round 3: the linguist passes all 12; the blind panel decides.
+- **Old forms:** `docs/research/OLD-FORMS.md` and `old-forms.json`: oracle bone and small seal geometry for the 12, checked by eye against real reference shapes.
+- **Corrected:** our briefs described old 月 as two curves. The references show one almost straight line and one bow. Descriptions from memory are leads too: check them against shapes. The other worlds' oracle descriptions still need this check before anyone draws them.

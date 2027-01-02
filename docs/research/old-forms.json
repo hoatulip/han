@@ -1,0 +1,355 @@
+[
+ {
+  "id": "日",
+  "oracle": {
+   "shape": "One closed ring, wider than tall with soft corners, and one short level line in the middle that touches nothing.",
+   "paths": [
+    "M20 30 Q20 22 30 22 L70 22 Q80 22 80 30 L80 70 Q80 78 70 78 L30 78 Q20 78 20 70 Z",
+    "M38 50 L62 50"
+   ],
+   "caption": "The sun with a mark inside. Cutting bone with a knife made the circle a little square.",
+   "checkedAgainst": [
+    "jgw-1203 entry 495",
+    "Oracular font"
+   ]
+  },
+  "seal": {
+   "shape": "One tall oval and one level line across it, touching both sides.",
+   "paths": [
+    "M50 10 Q76 10 76 34 L76 66 Q76 90 50 90 Q24 90 24 66 L24 34 Q24 10 50 10 Z",
+    "M24 48 L76 48"
+   ],
+   "caption": "The sun grows tall, and the mark reaches both sides.",
+   "checkedAgainst": [
+    "Chong Xi Small Seal",
+    "LXGW seal font"
+   ]
+  }
+ },
+ {
+  "id": "月",
+  "oracle": {
+   "shape": "Two lines: one almost straight upright, and one bow to its right whose two ends run a little past the upright at top and bottom.",
+   "paths": [
+    "M34 8 Q78 30 74 52 Q70 74 34 94",
+    "M45 14 L45 87"
+   ],
+   "caption": "A crescent moon. Some old forms have a short line inside, some have none.",
+   "checkedAgainst": [
+    "jgw-1203 entry 515",
+    "Oracular font"
+   ]
+  },
+  "seal": {
+   "shape": "Three lines: an outer curve that rises from the left, goes over the top, comes back in at the middle right and ends in a tail; an inner curve from the left side to the same meeting point; one short curved mark inside.",
+   "paths": [
+    "M20 62 Q18 36 34 20 Q54 4 70 12 Q84 24 76 42 Q68 52 50 56 Q34 72 54 96",
+    "M22 38 Q42 38 50 56",
+    "M48 22 Q60 28 60 42"
+   ],
+   "caption": "The crescent leans over and grows a long tail.",
+   "checkedAgainst": [
+    "Chong Xi Small Seal",
+    "LXGW seal font"
+   ]
+  }
+ },
+ {
+  "id": "山",
+  "oracle": {
+   "shape": "Three pointed peaks on one level base, the middle one tallest and in front: the inner sides of the small peaks stop at its slopes.",
+   "paths": [
+    "M12 80 L88 80",
+    "M32 80 L50 18 L68 80",
+    "M12 80 L26 34 L39 56",
+    "M88 80 L74 34 L61 56"
+   ],
+   "caption": "Three mountain peaks side by side.",
+   "checkedAgainst": [
+    "jgw-1203 entry 678",
+    "Oracular font"
+   ]
+  },
+  "seal": {
+   "shape": "A tall upright in the middle; a deep U around it; two short slanting lines from the foot of the upright down to the sides of the U.",
+   "paths": [
+    "M50 10 L50 60",
+    "M20 42 L20 70 Q20 90 50 90 Q80 90 80 70 L80 42",
+    "M22 76 L50 60 L78 76"
+   ],
+   "caption": "The peaks become lines. The tallest still stands in the middle.",
+   "checkedAgainst": [
+    "Chong Xi Small Seal"
+   ]
+  }
+ },
+ {
+  "id": "水",
+  "oracle": {
+   "shape": "One long winding line from top to bottom; two short slanting dashes on each side, none touching it.",
+   "paths": [
+    "M58 8 Q38 32 47 48 Q62 64 54 76 Q48 86 40 94",
+    "M30 20 L25 34",
+    "M74 20 L69 34",
+    "M29 66 L23 80",
+    "M76 66 L70 80"
+   ],
+   "caption": "A winding stream with water on both sides.",
+   "checkedAgainst": [
+    "jgw-1203 entry 772",
+    "Oracular font"
+   ]
+  },
+  "seal": {
+   "shape": "One long winding line; two curved lines on each side, one above the other, none touching it.",
+   "paths": [
+    "M42 8 Q58 24 54 50 Q50 76 62 94",
+    "M24 22 Q40 36 26 52",
+    "M32 60 Q22 76 32 90",
+    "M68 14 Q82 32 68 48",
+    "M72 56 Q70 74 82 82"
+   ],
+   "caption": "The same stream, its drops drawn out into long curves.",
+   "checkedAgainst": [
+    "Chong Xi Small Seal",
+    "LXGW seal font"
+   ]
+  }
+ },
+ {
+  "id": "人",
+  "oracle": {
+   "shape": "Two lines: head, bent back and leg in one line; one arm slanting down to the left from the shoulder. The figure faces left.",
+   "paths": [
+    "M34 8 L50 28 Q62 44 54 58 Q46 72 50 94",
+    "M46 23 L28 52"
+   ],
+   "caption": "A person seen from the side: one line for the body, one for the arm.",
+   "checkedAgainst": [
+    "jgw-1203 entry 585",
+    "Oracular font"
+   ]
+  },
+  "seal": {
+   "shape": "Two lines: one starts with a short drop, runs level to the right, then bends down as the long right side; the other falls from the level part as the left side.",
+   "paths": [
+    "M30 8 L30 14 Q30 20 38 20 L60 20 Q76 20 70 36 Q58 62 76 94",
+    "M42 20 L32 94"
+   ],
+   "caption": "Body and arm stretch until they are almost the same length.",
+   "checkedAgainst": [
+    "Chong Xi Small Seal",
+    "LXGW seal font"
+   ]
+  }
+ },
+ {
+  "id": "口",
+  "oracle": {
+   "shape": "A wide U with square sides, and one level line across it below the top: both sides stand above the line.",
+   "paths": [
+    "M22 18 L23 70 Q24 80 36 80 L66 80 Q77 80 77 70 L78 18",
+    "M22 42 L78 42"
+   ],
+   "caption": "An open mouth.",
+   "checkedAgainst": [
+    "jgw-1203 entry 75",
+    "Oracular font"
+   ]
+  },
+  "seal": {
+   "shape": "A deep round U, and one level line across it below the top.",
+   "paths": [
+    "M24 14 L24 58 Q24 86 50 86 Q76 86 76 58 L76 14",
+    "M24 38 L76 38"
+   ],
+   "caption": "The same mouth, deeper and rounder.",
+   "checkedAgainst": [
+    "Chong Xi Small Seal"
+   ]
+  }
+ },
+ {
+  "id": "大",
+  "oracle": {
+   "shape": "One upright for head and body; two arms slanting down from it; two legs opening from its foot.",
+   "paths": [
+    "M50 8 L50 56",
+    "M24 46 L50 24 L76 46",
+    "M34 94 Q36 68 50 56 Q64 68 66 94"
+   ],
+   "caption": "A grown person seen from the front.",
+   "checkedAgainst": [
+    "jgw-1203 entry 747",
+    "Oracular font"
+   ]
+  },
+  "seal": {
+   "shape": "The same five limbs as smooth curves, the arms flatter and the legs wider.",
+   "paths": [
+    "M50 8 L50 46",
+    "M18 36 Q38 32 50 22 Q62 32 82 36",
+    "M24 92 Q46 72 50 46 Q54 72 76 92"
+   ],
+   "caption": "The same person in smooth, even lines.",
+   "checkedAgainst": [
+    "Chong Xi Small Seal",
+    "LXGW seal font"
+   ]
+  }
+ },
+ {
+  "id": "小",
+  "oracle": {
+   "shape": "Three short upright marks that touch nothing: one above, two below.",
+   "paths": [
+    "M50 18 L50 40",
+    "M26 56 L25 78",
+    "M74 56 L75 78"
+   ],
+   "caption": "Three tiny grains. Other old forms set the three marks side by side.",
+   "checkedAgainst": [
+    "jgw-1203 entry 55",
+    "Oracular font"
+   ]
+  },
+  "seal": {
+   "shape": "One long upright; one curved line on each side, bending outward at the foot, neither touching it.",
+   "paths": [
+    "M50 8 L50 94",
+    "M32 26 Q36 56 22 82",
+    "M68 26 Q64 56 78 82"
+   ],
+   "caption": "The three grains grow into three long lines.",
+   "checkedAgainst": [
+    "Chong Xi Small Seal",
+    "LXGW seal font"
+   ]
+  }
+ },
+ {
+  "id": "火",
+  "oracle": {
+   "shape": "A rounded base like a bowl, its two ends rising to points; a taller middle point whose sides run down inside; each outer point has a short line running down to the middle one.",
+   "paths": [
+    "M24 24 Q14 64 50 88 Q86 64 76 24",
+    "M24 24 L41 48",
+    "M76 24 L59 48",
+    "M38 60 L50 14 L62 60"
+   ],
+   "caption": "Flames on a round base. Old mountain is nearly the same, but its base is flat.",
+   "checkedAgainst": [
+    "jgw-1203 entry 732",
+    "Oracular font"
+   ]
+  },
+  "seal": {
+   "shape": "One upright that splits into two long legs; one short curved line on each side near the top, touching nothing.",
+   "paths": [
+    "M50 8 L50 48 Q46 76 26 94",
+    "M50 48 Q56 76 76 94",
+    "M34 20 Q38 44 26 62",
+    "M66 20 Q62 44 74 62"
+   ],
+   "caption": "The flame is now four lines, as it still is today.",
+   "checkedAgainst": [
+    "Chong Xi Small Seal"
+   ]
+  }
+ },
+ {
+  "id": "木",
+  "oracle": {
+   "shape": "One upright; a V of two branches meeting it in the upper half; an upside-down V of two roots leaving it in the lower half.",
+   "paths": [
+    "M50 8 L50 94",
+    "M28 18 L50 40 L72 18",
+    "M32 84 L50 62 L68 84"
+   ],
+   "caption": "A tree: branches above, roots below.",
+   "checkedAgainst": [
+    "jgw-1203 entry 428",
+    "Oracular font"
+   ]
+  },
+  "seal": {
+   "shape": "One upright; a U of branches crossing it above; an upside-down U of roots leaving it below.",
+   "paths": [
+    "M50 8 L50 94",
+    "M26 18 Q26 42 50 42 Q74 42 74 18",
+    "M24 86 Q24 54 50 50 Q76 54 76 86"
+   ],
+   "caption": "Branches and roots turn into two smooth curves.",
+   "checkedAgainst": [
+    "Chong Xi Small Seal"
+   ]
+  }
+ },
+ {
+  "id": "林",
+  "oracle": {
+   "shape": "The old tree twice, side by side, same size, not touching.",
+   "paths": [
+    "M28 10 L28 92",
+    "M12 20 L28 40 L44 20",
+    "M15 82 L28 62 L41 82",
+    "M72 10 L72 92",
+    "M56 20 L72 40 L88 20",
+    "M59 82 L72 62 L85 82"
+   ],
+   "caption": "Two trees.",
+   "checkedAgainst": [
+    "jgw-1203 entry 458",
+    "Oracular font"
+   ]
+  },
+  "seal": {
+   "shape": "The seal tree twice, side by side, narrower, not touching.",
+   "paths": [
+    "M28 10 L28 92",
+    "M11 20 Q11 42 28 42 Q45 42 45 20",
+    "M10 84 Q10 54 28 50 Q46 54 46 84",
+    "M72 10 L72 92",
+    "M55 20 Q55 42 72 42 Q89 42 89 20",
+    "M54 84 Q54 54 72 50 Q90 54 90 84"
+   ],
+   "caption": "Still two trees.",
+   "checkedAgainst": [
+    "Chong Xi Small Seal"
+   ]
+  }
+ },
+ {
+  "id": "明",
+  "oracle": {
+   "shape": "A small square sun with a short level mark inside, and the old crescent with one short upright mark inside. Sun left or right: both exist.",
+   "paths": [
+    "M8 36 L42 36 L42 66 L8 66 Z",
+    "M18 51 L32 51",
+    "M52 8 Q92 32 88 52 Q84 72 50 94",
+    "M61 14 L61 87",
+    "M72 42 L72 60"
+   ],
+   "caption": "Sun and moon together. Another old form shows a window and the moon.",
+   "checkedAgainst": [
+    "jgw-1203 entry 518",
+    "Oracular font"
+   ]
+  },
+  "seal": {
+   "shape": "The seal sun, small, on the left; on the right a moon of three lines: an outer line across the top, down the right side and into a tail; an upright from the top to the tail; one short upright inside.",
+   "paths": [
+    "M26 20 Q40 20 40 34 L40 50 Q40 64 26 64 Q12 64 12 50 L12 34 Q12 20 26 20 Z",
+    "M12 41 L40 41",
+    "M54 10 L80 10 Q92 12 92 30 L92 52 Q90 66 70 72 Q52 80 52 96",
+    "M67 10 L67 73",
+    "M79 24 L79 54"
+   ],
+   "caption": "Sun and moon in seal style. The standard dictionary form of the time was 朙, with the window.",
+   "checkedAgainst": [
+    "Chong Xi Small Seal",
+    "LXGW seal font"
+   ]
+  }
+ }
+]
