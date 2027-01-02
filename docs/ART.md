@@ -8,11 +8,13 @@ Everything in `src/art` is original and drawn in code. Importing anything from `
 - Faces only on people, animals and the mountain who is asleep. Never on tiles or objects.
 - Healed land is saturated. Blank land is the same picture as pale paper.
 - Backgrounds are painted stroke by stroke (`tools/art/paint/brushwork.mjs`): the drawing is a sketch, a wide brush lays it in, smaller ones return only where there is more to say. Edges are hard at the `focus` of a scene, soft on turning forms and lost in mist. Figures stay flat and crisp in front.
-- On figures, a shadow edge is a long clean fold that breaks into dry brush only here and there. No grain.
-- Whatever glows lights the picture. `lit()` gives a figure the cast and rim of its place. Shadows start under the soles, grass overlaps them.
-- Fire, water, light and ink are one thing: `stroke()` in `kit.mjs`. It lands heavy, lifts, splits into bristles and flicks off drops. `fire`, `falls` and `current` in `land.mjs` are built on it, and `src/art/power.ts` is the same stroke moving.
+- Figures go under the same brush when they are baked (`figure()` in `brushwork.mjs`): two or three strokes to a fill, colour caught from sky and grass, the original edge cut clean again at the end. Wrap a face in `face()` and it stays finely drawn, in scenes too.
+- Whatever glows lights the picture. `lit()` gives a figure the cast of its place, and a rim only where the form faces the light, swelling and dying along the edge. Keep `wash` under .3 or it bleaches faces and hair. Shadows start under the soles.
+- Fire and light are one stroke: `stroke()` in `kit.mjs` and in `src/art/power.ts`. It lands heavy, lifts and ends in a wet ragged tip. Water is not a stroke: it is ink let loose on wet paper (`bloom`, `run`, `splash`), with pigment at the rim and slivers of bare paper.
 - Each pose is its own drawing with its own head. Never one head on many bodies.
-- Silhouettes that belong to one person: Mo has one water sleeve far too long, cut square and soaked in ink, and one ink streak on the near cheekbone. The sleeve is cloth, never a tail or a pointed tip. Bai has the long hat wings and a scraper that is Mo's brush with an old plasterer's knife for bristles; the strips he peels carry fading words. Dot has ink-wet paws and the dot stroke on the brow. Jing has one plum accent: a collar that stands up like a blade on one side, and a brush through the topknot. The Moon Weaver's own white hair is the warp on a small loom with a crescent beam.
+- Silhouettes that belong to one person: Mo has one sleeve far too long, slit open so that it flies as a sheet, with a turned edge and a torn hem soaked in ink, and one ink streak on the near cheekbone. Never a tail, never a tube. Bai has the long hat wings, one full beard, and a scraper that is Mo's brush with a blade.
+- Guardians are one family: big plain silhouette, the place itself growing on them, one thing in the hand at most, no clothes on animals. Each wears a cinnabar cord with its own word (`tag()`). In trouble the strip is blank and parts of the body have gone back to bare paper (`lose()`).
+- A portrait mood is a new drawing from the shoulders up: `turn()` in `faces.mjs` moves the features round the head as a solid.
 
 ## Pictures
 | Component | Use |
@@ -36,6 +38,7 @@ Figures are joint tables and point lists in `tools/art/paint`, so every pose is 
 `node tools/art/bake.mjs [name prefix]` paints what changed to `src/art/baked` and updates `baked.json`. Needs Chromium from Playwright. Icons: `node tools/art/icons.mjs`.
 Quick look at one painter: `node tools/art/paint/look.mjs out.png mo.mjs "mo('cast')" 900 900`; a scene: `scene-look.mjs out.png w1`; pictures by name: `names-look.mjs out.png mo-,dot- 6 300`;
 a cast as a film strip: `node tools/art/power-look.mjs out.png`; all of it in the running game: `node tools/art/app-look.mjs folder`.
+Review sheets: `node tools/art/sheets.mjs [cast guardians scenes maps]`, laid out from the baked pictures.
 To add a world: write `scene-wN.mjs`, a function in `map.mjs`, colours in `landmarks.mjs`, then add the scene to `jobs.mjs`.
 
 ## Using the tokens
