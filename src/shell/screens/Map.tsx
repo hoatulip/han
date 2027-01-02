@@ -10,6 +10,7 @@ import { t, tl } from '@/i18n';
 import { Hero, Landmark, MapArt, Scene } from '../parts';
 import { between, kindIcon, layoutMap, MAP_W, pathThrough, type Section, type Spot } from '../levels';
 import { calm } from '../prefs';
+import { settle } from '../settle';
 import { back, go, route } from '../router';
 import { currentIndex, fadedness, isOpen, isPassed, save, totalStars, unlockEverything, update } from '../store';
 import { Stars, toast } from '../ui/bits';
@@ -19,6 +20,9 @@ import { openStory, StoryPlayer, StorySheet } from './Story';
 
 /** Where the hero stood when the map was last seen, so it can walk to the next landmark. */
 const stoodAt = signal<number | null>(null);
+
+/** How far the colour reached in each land when the map was last seen. */
+const lastLit = new Map<string, number>();
 
 export const levelName = (l: Level): string => t(`shell.kind.${l.kind}`);
 const worldOf = (l: Level) => worlds.find((w) => w.id === l.world)!;
@@ -160,9 +164,9 @@ function Arrival({ world, onDone }: { world: World; onDone: () => void }) {
     const id = setTimeout(() => done.current(), 2600);
     return () => clearTimeout(id);
   }, []);
-  const n = worlds.indexOf(world) + 1;
+  const n = worlds.indexOf(world) + 1, go = () => { settle(); done.current(); };
   return (
-    <button class="arrival" ref={ref} data-world={world.id} onClick={() => done.current()} aria-label={`${tl(world.name)}. ${tl(world.blurb)} ${t('shell.talkEnd')}`}>
+    <button class="arrival" ref={ref} data-world={world.id} onClick={go} aria-label={`${tl(world.name)}. ${tl(world.blurb)} ${t('shell.talkEnd')}`}>
       <Scene world={world.id} faded={fadeOf(world)} />
       <span class="arrival-card" aria-hidden="true">
         <span class="arrival-n">{t('shell.place', { n })}</span>
@@ -180,12 +184,18 @@ function WorldPart({ x, u, wide, near, now, top, open }: { x: Section; u: number
   const s = save.value, { world, start, spots, way, height } = x;
   const passed = world.levels.filter((l) => isPassed(s, l.id)).length, closed = !isOpen(s, allLevels, start);
   const px = (n: number) => `${(n * u).toFixed(1)}px`;
+  // Colour lies on the road up to the next place to play, and grows there when a level has been passed since the last look.
+  const whole = fadeOf(world) === 0, lit = passed || fadeOf(world) < 1 ? spots[Math.min(passed, spots.length - 1)]!.y + 40 : 0;
+  const [wonY, setWonY] = useState(Math.min(lit, lastLit.get(world.id) ?? lit));
+  useEffect(() => { lastLit.set(world.id, lit); const id = setTimeout(() => setWonY(lit), 60); return () => clearTimeout(id); }, [lit]);
+  const painting = near && <><MapArt world={world.id} />{wide && ['left', 'right'].map((k) => <div key={k} class={`land-more is-${k}`}><MapArt world={world.id} /></div>)}</>;
   const walked = Math.max(0, Math.min(spots.length, now - start + 1));
   const trod = closed ? [] : way.slice(0, passed === spots.length ? undefined : walked + 2);
   const road = pathThrough(top ? way.slice(0, -1) : way, height);
   return (
     <section class="land" data-world={world.id} data-closed={closed} aria-label={tl(world.name)} style={{ bottom: px(x.bottom), height: px(height), '--u': u } as never}>
-      <div class="land-art" style={{ width: px(MAP_W * 2), marginLeft: px(-MAP_W), '--faded': fadeOf(world) } as never}>{near && <><MapArt world={world.id} />{wide && ['left', 'right'].map((k) => <div key={k} class={`land-more is-${k}`}><MapArt world={world.id} /></div>)}</>}</div>
+      {!whole && <div class="land-art is-pale" style={{ width: px(MAP_W * 2), marginLeft: px(-MAP_W) }}>{painting}</div>}
+      {wonY > 0 && <div class={`land-art is-won ${whole ? 'is-whole' : ''}`} style={{ width: px(MAP_W * 2), marginLeft: px(-MAP_W), '--won': px(wonY) } as never}>{painting}</div>}
       {start > 0 && <svg class="gate-cloud" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C14 40 42 42 54 52 66 24 108 26 120 48 138 30 166 32 180 50 200 26 238 28 252 50 270 36 294 38 308 52 326 32 360 36 370 54 382 46 394 50 400 58V78C380 92 352 88 340 76 322 92 290 90 278 76 260 90 226 92 212 76 192 92 158 90 146 76 126 90 96 90 82 76 62 92 30 90 18 76 10 84 2 82 0 78Z" /></svg>}
       {!MapArt.paintsRoad && <svg class="land-road" width={px(MAP_W)} height={px(height)} style={{ marginLeft: px(-MAP_W / 2) }} viewBox={`${-MAP_W / 2} 0 ${MAP_W} ${height}`} aria-hidden="true">
         <path class="p-edge" d={road} /><path class="p-road" d={road} />{trod.length > 1 && <path class="p-trod" d={pathThrough(trod, height)} />}

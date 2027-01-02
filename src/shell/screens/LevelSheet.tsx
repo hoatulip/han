@@ -1,11 +1,13 @@
 // Before a level: what you will meet, what to do, and how well it went last time.
-import type { Level, PuzzleGoal } from '@/contract/types';
+import { useState } from 'preact/hooks';
+import type { Level, PuzzleGoal, PuzzleLevel } from '@/contract/types';
 import { Guardian, Icon, TileArt } from '@/art';
 import { say, sfx } from '@/audio';
 import { allLevels, getGlyph, getGrammar, getSentence, getWorld } from '@/content';
 import { t, tl } from '@/i18n';
 import { gloss } from '../levels';
 import { CharCard } from '../parts';
+import { charmsOf, instead, sleeps, trade } from '../party';
 import { swap } from '../router';
 import { isWalkedRound, save } from '../store';
 import { Pinyin, Stars, Zh } from '../ui/bits';
@@ -25,6 +27,27 @@ function Goal({ g }: { g: PuzzleGoal }) {
   );
 }
 
+function Charms({ l }: { l: PuzzleLevel }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const carried = charmsOf(l), met = (id: string) => id in save.value.met, name = (id: string) => gloss(tl(getGlyph(id).meaning));
+  if (!carried.length) return null;
+  const picks = open ? instead(l, open, met) : [], any = carried.some((id) => instead(l, id, met).length);
+  return (
+    <section class="intro-charms">
+      <h3 class="hl-label">{t('shell.charms')}</h3>
+      <div class="charms">{carried.map((id) => {
+        const asleep = sleeps(l, id), inside = <><CharCard id={id} size={52} /><span>{name(id)}</span>{asleep && <small>{t('shell.asleep')}</small>}</>;
+        return instead(l, id, met).length
+          ? <button key={id} class="charm" aria-expanded={open === id} aria-label={`${id}, ${name(id)}`} onClick={() => { sfx('tap'); void say(id); setOpen(open === id ? null : id); }}>{inside}</button>
+          : <span key={id} class={`charm ${asleep ? 'is-asleep' : ''}`}>{inside}</span>;
+      })}</div>
+      {open && picks.length > 0
+        ? <><p class="hl-small">{t('shell.swapFor', { x: name(open) })}</p><div class="charms">{picks.map((id) => <button key={id} class="charm is-pick" aria-label={`${id}, ${name(id)}`} onClick={() => { sfx('unlock'); void say(id); trade(l, open, id); setOpen(null); }}><CharCard id={id} size={52} /><span>{name(id)}</span></button>)}</div></>
+        : any && <p class="hl-small">{t('shell.charmsNote')}</p>}
+    </section>
+  );
+}
+
 export function LevelSheet({ level: l, number, onClose }: { level: Level; number: number; onClose: () => void }) {
   const world = getWorld(l.world), old = save.value.levels[l.id];
   const title = l.kind === 'boss' ? t('shell.wake', { name: tl(world.guardian) }) : t(`shell.kind.${l.kind}`);
@@ -40,7 +63,7 @@ export function LevelSheet({ level: l, number, onClose }: { level: Level; number
         {l.kind === 'boss' && <div class="intro-guard"><Guardian world={l.world} hp={1} mood={old?.passed ? 'happy' : 'sleepy'} size={150} /></div>}
         <p class="hl-body">{t(`shell.intro.${l.kind}`)}</p>
         {l.kind === 'puzzle'
-          ? <><ul class="goals">{l.goals.map((g, i) => <Goal key={i} g={g} />)}</ul><p class="hl-small">{t('shell.moves', { n: l.moves })}</p></>
+          ? <><ul class="goals">{l.goals.map((g, i) => <Goal key={i} g={g} />)}</ul><p class="hl-small">{t('shell.moves', { n: l.moves })}</p><Charms l={l} /></>
           : l.kind !== 'boss' && (
             <ul class="meet">
               {l.glyphs.map((id) => { const g = getGlyph(id); return (

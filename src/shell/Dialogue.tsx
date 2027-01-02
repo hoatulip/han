@@ -8,7 +8,8 @@ import { Icon } from '@/art';
 import { say, sfx, stopVoice } from '@/audio';
 import { getSentence, sentenceText } from '@/content';
 import { t } from '@/i18n';
-import { calm } from './prefs';
+import { wholeLines } from './prefs';
+import { settle } from './settle';
 
 /** `zh` is a sentence id. The sentence is shown large above the words, with its pinyin, and spoken once. */
 export interface Line { who: string; portrait?: ComponentChildren; text: string; zh?: string }
@@ -24,7 +25,7 @@ export function Dialogue({ lines, onDone }: { lines: Line[]; onDone: () => void 
   useEffect(() => { box.current?.focus({ preventScroll: true }); if (!lines.length) onDone(); }, []);
   useEffect(() => {
     if (!line) return;
-    if (calm()) { setShown(Infinity); return; }
+    if (wholeLines()) { setShown(Infinity); return; }
     setShown(0);
     const id = setInterval(() => setShown((n) => { if (n >= letters.length) clearInterval(id); return n + 1; }), 24);
     return () => clearInterval(id);
@@ -37,7 +38,7 @@ export function Dialogue({ lines, onDone }: { lines: Line[]; onDone: () => void 
     if (!whole) { setShown(Infinity); return; }       // the first tap finishes the line, the next one turns the page
     if (over.current) return;
     sfx('page');
-    if (at + 1 < lines.length) setAt(at + 1); else { over.current = true; onDone(); }
+    if (at + 1 < lines.length) setAt(at + 1); else { over.current = true; settle(); onDone(); }
   };
   return (
     <div class="talk" role="dialog" aria-label={line.who}>
